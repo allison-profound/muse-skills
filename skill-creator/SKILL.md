@@ -42,6 +42,8 @@
 
 - Once connected, run `/opt/muse/skills/custom-connector-setup/bin/scaffold-connector-docs --provider <provider>`. It copies the [connector template](templates/connector/CONNECTOR.md) to `~/workspace/custom-connectors/custom.<provider>/CONNECTOR.md` with the slug, scheme and hosts filled in, and creates `~/workspace/custom-connectors/custom.<provider>/bin/` for helpers. It never replaces an existing doc.
 
+- Call each helper by its full path, such as `python3 ~/workspace/custom-connectors/custom.<provider>/bin/<helper>.py`. Write the full path in every command you save in a connector doc or skill, because skill and connector folders are not on PATH.
+
 - The credential lives in the registered connection `custom.<provider>`, never in a file. Helpers get a surrogate from `dynamic_credentials.py`, which places it where the provider reads the key. Muse swaps in the real credential only on an approved request to a registered host.
 
 ```python

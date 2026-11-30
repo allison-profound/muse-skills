@@ -214,6 +214,10 @@ Browser tasks, their ownership, session and execution state.
 
 - `chosen_browser` uses `text` and is nullable.
 
+- `queued_at` uses `timestamp with time zone` and is required.
+
+  Default: `now()`.
+
 ## Keys and relationships
 
 - PRIMARY KEY `browser_tasks_pkey` covers `task_id`.
