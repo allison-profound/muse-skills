@@ -6,9 +6,11 @@
 
 ## Connect
 
-- `connect-url` returns a link to connect or reconnect, even when an account is already connected, so the link says nothing about connection status. Share it as `[Connect Threads Messages](<connect_url>)` and continue once the user finishes.
+- When a command says Threads Messages is not connected, stop and run `connect-url`. Share its link as `[Connect Threads Messages](<connect_url>)`, wait for the user to finish connecting, then verify with the narrow inbox or thread read the task needs before saying access is restored.
 
-- The other commands act as the user's own Threads account, whose ID comes from `/opt/hatch/bin/threads-cli accounts`.
+- `connect-url` returns a link even when an account is already connected; successfully printing it does not connect the account or prove that messages can be read.
+
+- Pass `--account-id` to every other command. Get the user's Threads account ID from `/opt/hatch/bin/threads-cli accounts`, not `threads-messages-cli accounts`.
 
 ## Read conversations
 
@@ -29,7 +31,7 @@
 - `send` takes a numeric Threads user ID or an existing `thread_fbid`, and it can't look up an @handle. Instagram and Facebook IDs, remembered IDs, and IDs from someone else's result point at the wrong account. These identify the right person:
   - an inbox thread where `is_group` is false and the other participant's `username` matches, or a group thread the user named;
   - the `sender_fbid` on a message from that person, including a request in `PENDING`;
-  - an ID that a `threads-cli` result returns for that exact username, such as a post's `author_id`, once `/opt/hatch/bin/threads-cli user-profile` shows the same username for it.
+  - an ID that a `threads-cli` result returns for that exact username, such as a post's `author_id`, once `/opt/hatch/bin/threads-cli user-profile --user-id <id>` shows the same username for it.
 
 - When none of these identifies the person, say you can't message them by handle and offer the text as a draft.
 

@@ -10,7 +10,9 @@
 
 - If the sign-in does not complete on its own and the user has an authorization code, finish it with `exchange-code --code CODE`.
 
-- A 401 triggers an automatic token refresh. If calls keep failing with `unauthorized`, run `refresh` or ask the user to authorize again. Run `disconnect` only when the user asks to disconnect.
+- A 401 triggers an automatic token refresh and one retry. If a command still fails with `auth token was rejected`, that refresh already ran and the replacement token was rejected too: run `authorize-url` and ask the user to reconnect instead of running `refresh` again. Ask the same way if the automatic refresh itself keeps failing. Run `disconnect` only when the user asks to disconnect.
+
+- A write is never retried after a 401. A write that fails saying Notion may already have applied it is not a sign that Notion needs reconnecting; follow "Read or edit the workspace" and read the target before trying it again.
 
 ```text
 /opt/hatch/bin/notion-cli status

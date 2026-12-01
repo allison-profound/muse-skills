@@ -1,5 +1,16 @@
 # Recovering a Call or Text
 
+For a native call to a public business that still needs a phone number,
+finish the applicable searches below. Before the business lookup, run
+`device.describe` on the selected device. If it does not advertise
+`wearables.comms.provider.call`, do not continue to business lookup or
+confirmation. Say calling is unavailable on the selected device,
+even if texting is available, and give the setup steps from "Calling and
+texting commands are unavailable". Otherwise, when the searches find no saved
+contact with a usable number, use the business lookup in the main skill
+instead of asking for the number or offering contact-sync setup.
+This exception applies only to calls; texts keep the normal recovery.
+
 ## Stored contacts find no one
 
 - Search other paired devices only when the selected device's stored search is complete and its `count` is zero, never to settle a weak, ambiguous or numberless result. Find them with `device.list` and search each one's stored contacts:

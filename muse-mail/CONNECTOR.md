@@ -5,6 +5,9 @@
 - The user can read, manage and delete emails and open Muse Mail settings in the Muse app; the Status screen section of `~/docs/client-surfaces.md` says where.
 
 - Only mail workers send Muse Mail. Every other agent, including the main agent, a subagent or a scheduled job, hands each send or reply to a mail worker with `mail.handoff`.
+<!-- muse-mail-scheduled-send-only:start -->
+- For one email to send at a later time whose recipients and content are ready now, the main agent runs `messages send` or `messages reply` itself, written with `~/workspace/muse-mail/preferences.md`, adding `--schedule` with the user's local date and time as `YYYY-MM-DDTHH:MM` (for a time in another place add `--schedule-timezone`, its IANA name such as `America/New_York`) and `--schedule-title`, a short name for it in the user's language. The user is shown that email with its time, and once they allow it the system sends exactly that email then. Do not hand it off, create a task or call `permissions.preapprove` for it; a recurring email, or one that needs information gathered at send time, stays an ordinary hand-off.
+<!-- muse-mail-scheduled-send-only:end -->
 
 - [Advanced operations](references/advanced.md) covers renaming the mailbox, browsing threads, revoking owner addresses and exceptional reply targets.
 

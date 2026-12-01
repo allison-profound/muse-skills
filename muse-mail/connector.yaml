@@ -4,6 +4,11 @@ description: "Muse's own mailbox and email address, for mail forwarded to Muse, 
 aliases: [muse-mail, muse_mail]
 include_in_prompt: true
 domain: email
+features:
+  muse-mail-scheduled-send:
+    # Approving an email when it is scheduled, so its task sends it with
+    # no card.
+    gk: hatch_hitl_scheduled_preapproval_enabled
 availability:
   gk: muse_mail
   confidential_vm: false

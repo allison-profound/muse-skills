@@ -155,6 +155,9 @@ users threads get --params '{"userId":"me","id":"<thread_id>","format":"full"}'
 - Replies, forwards, draft sends and raw sends are approved exactly as prepared.
 
 - When `permissions.preapprove` is available and a task will send after the user leaves, pre-approve that one send before starting: connector `gmail`, method `users.messages.send`, and a binding with `recipients`, every To, Cc and Bcc address the send will use, plus `thread_id`, the source email's thread ID, for a reply or forward. Omit `thread_id` only for a new email: a new-email pre-approval does not cover a reply or forward, nor the reverse. The send still runs only to exactly those recipients, and anything else asks when it runs.
+<!-- gmail-scheduled-send-only:start -->
+- For one email to send at a later time whose recipients and content are ready now, add `--schedule` to its send command with the user's local date and time as `YYYY-MM-DDTHH:MM` (for a time in another place add `--schedule-timezone`, its IANA name such as `America/New_York`) and `--schedule-title`, a short name for it in the user's language. The user is shown that email with its time, and once they allow it the system sends exactly that email then. Do not create a task or call `permissions.preapprove` for it; a recurring email, or one that needs information gathered at send time, stays an ordinary task.
+<!-- gmail-scheduled-send-only:end -->
 
 - When a successful `+send` prints a `Final sent message (supersedes the original request):` note, that note carries the copy that went out, with `user_edited: true` when the user changed it. Describe that copy, not your original text.
 

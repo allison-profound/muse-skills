@@ -38,9 +38,15 @@ actions:
       lodging.browse:
         label: Search lodging
         approval_phrase: search Expedia lodging
+        # Search results, property details, quotes and booking validation carry
+        # hotel inventory, rates and terms, not codes sent to the user.
+        response_guard: disabled
       lodging.booking.read:
         label: Access bookings
         approval_phrase: access your Expedia bookings
+        # An itinerary read carries the booking's status, hotel, dates and
+        # total, not codes sent to the user.
+        response_guard: disabled
       traveler.read:
         label: See the names of your saved travelers and which details each has saved
         approval_phrase: see your saved travelers

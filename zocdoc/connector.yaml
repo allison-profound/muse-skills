@@ -2,6 +2,7 @@ id: zocdoc
 title: "Zocdoc"
 description: "Use Zocdoc to find US healthcare providers, check insurance coverage and deductibles, and book available appointments."
 aliases: [zocdoc]
+sites: [zocdoc.com]
 include_in_prompt: false
 require_auth: false
 auth:

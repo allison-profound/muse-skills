@@ -16,6 +16,8 @@
 
 - Run `check`. If the connector is not connected, run `connect-url` and share exactly `[Connect Messenger](<connect_url>)`, without the raw URL. Never collect secrets or walk the user through manual sign-in in chat, and continue with the request once they link it.
 
+- If `check` shows `reconnect_required: true`, or `sync` or `repair` reports a key refresh that failed with `device_state`, Messenger is still connected but needs the user's PIN again, usually because it was changed or reset on another device, so some new messages in encrypted chats may not be readable. Tell them so and ask them to disconnect and reconnect Messenger.
+
 - To disconnect, run `disconnect-url` and share exactly `[Disconnect Messenger](<disconnect_url>)`. This removes access to the personal account.
 
 ```sh
@@ -329,7 +331,7 @@
 
 - These markers describe single rows, not the thread or encrypted chat support, so never say encrypted conversations are inaccessible. If it matters, say only that those messages could not be read.
 
-- Do not use repair for freshness, missing history, gaps, send failures or write-registration cleanup, and never loop on a failed repair. If it reports unavailable key refresh or stale device state, ask the user to disconnect and reconnect Messenger.
+- Do not use repair for freshness, missing history, gaps, send failures or write-registration cleanup, and never loop on a failed repair. If it reports unavailable key refresh, ask the user to disconnect and reconnect Messenger.
 
 ## Keep history private
 

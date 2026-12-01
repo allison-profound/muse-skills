@@ -47,6 +47,8 @@
 
 - For other requests, when one intent above matches, call that tool before any general one. An `ad_account_id` or object ID in the user's request can go straight into the call when the schema accepts it, so never make account, entity, field-context, Opportunity Score, anomaly, trend or scaling reads a prerequisite for gathering context.
 
+- A trend for a whole account calls `ads_insights_performance_trend` with `ad_account_id` and without `entity_ids`, as [Account-wide performance trend](../CONNECTOR.md#account-wide-performance-trend) describes. An entity ID filters the analysis to that object, so pass one only when it matches the object the question is about.
+
 - The specialized tools are not interchangeable. "Why did this fall over time" is a trend even when the user says "suddenly", "any anomalies" is the anomaly signal, "what would another budget produce" is allocation simulation, current caps are scaling analysis, and fragmented budgets or consolidation are liquidity analysis.
 
 - When the specialized read fully answers the request and further diagnosis would not help, stop and answer. When an anomaly check succeeds, add a trend read only if the advertiser also asked why a named metric moved.

@@ -20,6 +20,10 @@ actions:
       messages.send:
         consent_policy: [eu_approve_each_send]
         approval_policy: fresh_consent_or_task_allow
+        # A scheduled approval covers the exact request the worker prepared;
+        # `replay_command` sends it when the task runs.
+        scheduled_preapproval:
+          replay_command: messages replay
         label: Send emails without including you
         approval_phrase: send this email in Muse Mail
         approval_buttons:

@@ -16,6 +16,9 @@
 
 <!-- traveler-profiles-only:start -->
 - It also uses the user's saved traveler details, which they keep in their secure credentials store: each traveler's legal name, birth date, gender, email, phone, Known Traveler and redress numbers, and loyalty account numbers. `travelers` lists the saved travelers with their names, relationship and which details each has saved, without the details themselves, and a booking fills them in from there, as [Booking](references/booking.md) describes. Use a saved traveler in preference to details remembered from an earlier chat.
+<!-- traveler-passport-only:start -->
+- A saved traveler's passport is one of those details: a flight that requires identity documents takes it from the profile, and the passport fields go in the same secure card.
+<!-- traveler-passport-only:end -->
 
 - When the user asks to see, add or change any of those details, such as adding a frequent flyer number, run `traveler-request --purpose profile`, adding `--traveler ID` for a saved traveler and one `--field` for each detail they named, such as `--field loyalty_accounts` or `--field known_traveler_number`. It asks for that traveler's secure details card in this chat, which is where they view and edit them. The travel profile in memory keeps preferences, such as which programs the user belongs to, and the numbers themselves go in the card.
 
@@ -31,10 +34,11 @@
 ## Search a complete trip
 
 ```sh
-/opt/hatch/bin/duffel search --origin SFO --destination JFK --departure-date 2026-10-14 --return-date 2026-10-18 --adults 1 --cabin economy --limit 300 > /tmp/sfo-jfk-flights.json
+mkdir -p ~/workspace/travel/duffel
+/opt/hatch/bin/duffel search --origin SFO --destination JFK --departure-date 2026-10-14 --return-date 2026-10-18 --adults 1 --cabin economy --limit 300 > ~/workspace/travel/duffel/sfo-jfk-flights.json
 ```
 
-- The full result goes to the file, which the flight list and booking read. The ranked options print on stderr as lettered lines with their row pointers, plus any coverage note or failure, so they show in the command's output as long as stderr is not redirected. Those lines are usually all you need to choose and present.
+- The full result goes to the file, which the flight list and booking read in later turns, so it lives under `~/workspace/travel/` rather than `/tmp`. The ranked options print on stderr as lettered lines with their row pointers, plus any coverage note or failure, so they show in the command's output as long as stderr is not redirected. Those lines are usually all you need to choose and present.
 
 - A search takes a few seconds to a minute. If it moves to the background, wait for its result; a running search has not failed, and starting it again searches twice.
 
@@ -62,7 +66,7 @@
 
 - Report the actual cabin and fare brand on each leg. Domestic First does not promise a lie-flat seat, and economy is a different product the user decides on. Fare brand names come from the airline's distribution feed and can differ from the names on its website. When the traveler asks for a fare by the airline's name, match it by what it includes, such as bags, seat selection, changes and refunds, and name the brand the offer uses.
 
-- Duffel's results leave out the airlines it can't sell, even on routes they fly. When an airline missing from the results could change the choice, such as one flying the route nonstop, and no browser search covered it, tell the user which airlines the results don't include.
+- Duffel's results leave out the airlines it can't sell, even on routes they fly. When an airline missing from the results could change the choice, such as one flying the route nonstop, and no browser search covered it, tell the user which airlines the results don't include. For an airline this connector can't sell, that absence says nothing about its seats, and the traveler can still book it on its own site. When it is unclear whether the connector sells a missing airline, the targeted search below settles that first.
 
 ## Read the digest
 

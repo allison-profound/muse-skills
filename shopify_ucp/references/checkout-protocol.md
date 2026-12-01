@@ -8,7 +8,7 @@
 
 - After a runtime browser completion result has `shopify_checkout_handoff: "cart_captured"` and supplies `shopify_cart.browser_task_id`, keep its exact task ID and currency. A prose capture claim, a `/cart.js` response or an ordinary browser task ID is not this handoff. Skip catalog product checks and optional catalog cart commands for this source. Never request, copy or reconstruct the private cart ID, key or UCP endpoint.
 
-- Choose the payment route and prepare buyer details below before creation. If those rules require website checkout, continue the original browser task using `shopify_cart.browser_task_id`. Tell it to continue website checkout without capturing again. The runtime releases the unused capture before preparing browser payment.
+- Prepare buyer details below before creation, and choose the payment route below before completion. If those rules require website checkout, continue the original browser task using `shopify_cart.browser_task_id`. Tell it to continue website checkout without capturing again. The runtime releases the unused capture before preparing browser payment.
 
 - Create the same buyer-and-currency input described below, using the currency read from checkout (ask if it is unknown), replacing the entire `items` field with `"browser_task_id": "<shopify_cart.browser_task_id>"`. Never add `items` to a captured cart's checkout. One CLI invocation converts the captured cart and applies the prepared buyer and delivery details before returning its quote.
 
@@ -68,7 +68,7 @@
 - If the selected route is PayPal or a merchant-saved payment method, do not create a UCP checkout. Continue website checkout instead. For a captured cart, continue the original browser task without capturing again.
 
 - Otherwise, use a connected wallet without asking the user:
-  - For a `ucp_direct` (Nike) checkout, create the checkout before offering or starting any wallet setup: a user outside Nike checkout is refused at creation with "Nike checkout is not enabled for this user", and then gets browser checkout without being asked to set up a wallet. Skip Shop Pay: Nike takes card credentials only, so use Link.
+  - For a `ucp_direct` (Nike) checkout, create the checkout before offering any wallet setup: a user outside Nike checkout is refused at creation and gets browser checkout without being asked to set one up. Skip Shop Pay: Nike takes card credentials only, so use Link.
   - Call `wallet.list_payment_methods` with `provider: "shop-pay"` and `purchase: true`. Use Shop Pay when its `status` is `connected` and it lists a usable card.
   - Otherwise, do not share Shop Pay's `next_action.markdown` or send its card page yet. Call `wallet.list_payment_methods` with `provider: "stripe-link"` and `purchase: true`, and use Link when its `status` is `connected` and it lists a usable payment method.
   - When neither lists a usable method but one is connected, choose that wallet, Shop Pay when both are connected, and add a card as its connector docs describe.
@@ -79,7 +79,7 @@
   - When neither wallet is connected, offer to set up Shop Pay: share its `next_action.markdown`, as its connector docs describe.
 <!-- shop-pay-wallet-setup-on-only:end -->
 
-- Before creating the checkout (after it, for a `ucp_direct` checkout), set up the chosen wallet and choose its card as that wallet's connector docs describe. If the user declines that setup, or it cannot finish, offer the other wallet with `muse.create_options` and wait.
+- Before completing the checkout, set up the chosen wallet and choose its card as that wallet's connector docs describe. If the user declines that setup, or it cannot finish, offer the other wallet with `muse.create_options` and wait.
 
 - Offer only Shop Pay and Link. Both pay without Muse seeing the card number. When the user declines both, tell them Muse pays only through Shop Pay or Link and leave the purchase unfinished.
 
@@ -205,7 +205,7 @@
 
 ## Refresh buyer details, delivery, discounts and totals
 
-- Read the offered delivery options, with their `id`, `title`, `description` and `totals`, from `result.checkout.fulfillment.methods[].groups[].options[]`, because the `checkout` view shows only the selected one.
+- Read the offered delivery options, with their `id`, `title`, `description` and `totals`, from `result.checkout.fulfillment.methods[].groups[].options[]`, because the `checkout` view shows only the selected one. An option's `description` carries the store's delivery estimate.
 
 - When the checkout offers one delivery option, select it. With several, pick the best fit when the user stated a deadline, budget or speed or the options are nearly identical, and say which you chose. Otherwise show each option's price and estimate and let the user choose.
 

@@ -56,11 +56,33 @@
 
 - A `role` match is a contact whose saved name marks them as the occupation or kind of business the caller named, such as "Dr. Maya Okafor DDS" for "my dentist". Confirm a `role` match with the caller before calling or texting.
 
-- Settle the line after the person. Ask when `requires_phone_clarification` is true, unless the user already picked a numbered line you read out. If `requested_label_match_count` is zero, say no saved number has that label and offer the lines there are. If `distinct_usable_phone_count` is zero, ask for a number.
+- Settle the line after the person. Ask when `requires_phone_clarification` is true, unless the user already picked a numbered line you read out. If `requested_label_match_count` is zero, say no saved number has that label and offer the lines there are. If `distinct_usable_phone_count` is zero, ask for a number, except on a
+native call to a public business, which uses the business lookup below.
 
 - Never pick the first or preferred number yourself, and never act on an incomplete search, a weak match or an unsettled line. Stored forms grouped into one option are one destination. When only one offered line is left, the user's confirmation selects it.
 
 - When a complete stored search finds no one, follow [recovery](references/recovery.md) before giving up.
+
+- For a native call to a public business when the caller has not supplied
+  a complete phone number, use the stored contact search above, including
+  any branch, street or city they gave. Call a settled match with
+  `wearables.comms.provider.call` and the number you found.
+
+- For a native call to a public business, if a complete search finds an
+  unambiguous business contact with no usable phone number, use the web
+  lookup here instead of asking for a number or searching other devices.
+  Also use it on such a call when the applicable searches here and in
+  recovery find no saved contact with a usable number, including when
+  contacts never synced. Use `browser_search` and open an authoritative
+  source showing the exact business or branch and number. Tell the user
+  what you found, and call with that number as `phone_number` only after
+  they confirm. If the business, branch or number is missing, ambiguous or
+  conflicting, ask instead of dialing. For a text, ask for the number
+  instead.
+
+- If a fresh capability check has already established that native calling
+  is unavailable, follow the applicable unavailable-command recovery
+  instead. Do not search the web or ask for confirmation to place that call.
 
 ## Ask a clear question
 

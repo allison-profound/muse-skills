@@ -4,6 +4,10 @@ Ordered runtime event ledger with request attribution.
 
 - Return to the [table index](/opt/muse/skills/muse_db/references/schema.md) or [query rules](/opt/muse/skills/muse_db/references/querying.md).
 
+## Read restrictions
+
+Redacted. Pairing launcher events and payloads containing credential invitation fragments (pc1.) are withheld. Queries against this table run against the security-barrier view `inspection.events`, which projects the columns listed below.
+
 ## Columns
 
 - `event_seq` uses `bigint` and is required.

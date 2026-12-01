@@ -52,7 +52,6 @@ actions:
     methods:
       designs.read:
         label: Browse designs and check jobs and credits
-        approval_policy: fresh_consent_only
   write:
     default: ask
     label: Write permissions

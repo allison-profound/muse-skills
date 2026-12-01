@@ -60,7 +60,6 @@ actions:
     methods:
       podcasts.read:
         label: Read podcasts, voices and jobs
-        approval_policy: fresh_consent_only
   write:
     default: ask
     label: Write permissions

@@ -8,6 +8,8 @@
 
 - `profile` reads the user's own Threads profile.
 
+- `profile-threads`, `profile-replies` and `profile-media` read the user's posts, replies and media posts, and `followers` and `following` the user's lists, paging with `--first` (alias `--limit`) and `--after`. `--first` defaults to 20, except for `followers`. Omit `--user-id` for the user's own lists: the CLI resolves `profiles[].user_id` from the selected account's `profile` response. Own `followers` and `following` reads also require profile-read access for this lookup; an explicit `--user-id` skips it. The "Other profiles" section covers `--user-id` and the `--since` and `--until` windows.
+
 - `activity-feed` reads activity notifications. `--first` (alias `--limit`) defaults to 50. `--category-filter` narrows the feed to `text_post_app_conversations`, `text_post_app_following`, `text_post_app_private_follow_requests`, `text_post_app_mentions`, `text_post_app_replies`, `text_post_app_user_follows`, `text_post_app_quote_posts` or `text_post_app_reposts`.
 
 - `liked-media` and `saved-posts` read the posts the user liked or saved. Both accept `--since`, `--until`, `--sort-order`, `--after` and `--first` (alias `--limit`), which defaults to 10.
@@ -16,6 +18,8 @@
 /opt/hatch/bin/threads-cli activity-feed --account-id <account_id> --first 20 --category-filter text_post_app_mentions
 /opt/hatch/bin/threads-cli liked-media --account-id <account_id> --since 2026-03-01 --until 2026-03-20 --sort-order asc
 /opt/hatch/bin/threads-cli saved-posts --account-id <account_id> --limit 20 --after <cursor>
+/opt/hatch/bin/threads-cli profile-threads --account-id <account_id> --first 10
+/opt/hatch/bin/threads-cli followers --account-id <account_id> --first 10
 ```
 
 ## Insights
@@ -32,6 +36,8 @@
 
 - `top-posts` returns the most-viewed posts and the service's top three most-liked posts between the required `--start-date` and `--end-date`. `--count` sets how many most-viewed posts come back and defaults to 10.
 
+- When the user names no period for `insights-overview` or `top-posts`, use the last 7 days.
+
 - `insights-overview --time-zone-id` and `top-posts --time-zone-name` default to `America/Los_Angeles`. Pass the user's IANA time zone, such as `Europe/London`, when the dates should follow their calendar.
 
 ```sh
@@ -46,13 +52,13 @@
 
 - `user-profile --username` returns an empty `profiles` list when the handle does not exist or the account cannot see that profile.
 
-- `profile-threads`, `profile-replies` and `profile-media` read a user's posts, replies and media posts with `--user-id`, `--after` and `--first` (alias `--limit`), which defaults to 20.
+- `profile-threads`, `profile-replies` and `profile-media` with `--user-id` read another user's posts, replies and media posts.
 
 - `profile-threads` and `profile-replies` also accept `--since` and `--until`, as unix seconds or a date such as `2026-11-20`. `--since` ends the page at the first older post.
 
 - With `--since`, a reply inside the range keeps the post it answers even when that post is older, and an older pinned post on the first page is left out without ending the page.
 
-- `followers` and `following` read a user's lists with `--user-id`, `--first` and `--after`. `following` defaults to 20 accounts per page.
+- `followers` and `following` with `--user-id` read another user's lists. `following` defaults to 20 accounts per page.
 
 - `followers` and `following` accept `--since` and `--until`, as unix seconds or a date, only for the account's own lists. Each row then carries `followed_at` in unix seconds.
 
@@ -65,7 +71,7 @@
 /opt/hatch/bin/threads-cli user-profile --account-id <account_id> --username <username>
 /opt/hatch/bin/threads-cli profile-threads --account-id <account_id> --user-id <user_id> --first 10 --after <cursor>
 /opt/hatch/bin/threads-cli followers --account-id <account_id> --user-id <user_id> --first 10
-/opt/hatch/bin/threads-cli followers --account-id <account_id> --user-id <own_user_id> --since 2026-11-18
+/opt/hatch/bin/threads-cli followers --account-id <account_id> --since 2026-11-18
 ```
 
 ## Posts and reactions
@@ -130,12 +136,12 @@
 
 - `search --query TEXT` searches Threads by keyword and returns the Top tab. `--recent 1` returns the Recent tab instead, `--trend-fbid` digs into a trend from `trends`, and `--first` (default 20) with `--after` pages the results.
 
-- `feed --variant for_you` or `--variant following` reads the For You or Following feed, with `--first` (default 20) and `--after`. `--sort-by top` or `--sort-by recent` applies only to Following.
+- `feed` reads the For You feed, and `feed --variant following` the Following feed, with `--first` (default 20) and `--after`. `--sort-by top` or `--sort-by recent` applies only to Following.
 
 ```sh
 /opt/hatch/bin/threads-cli trends --account-id <account_id> --first 10
 /opt/hatch/bin/threads-cli search --account-id <account_id> --query "AI news" --recent 1
 /opt/hatch/bin/threads-cli search --account-id <account_id> --query "<trend name>" --trend-fbid <trend_fbid>
 /opt/hatch/bin/threads-cli feed --account-id <account_id> --variant following --sort-by recent
-/opt/hatch/bin/threads-cli feed --account-id <account_id> --variant for_you --after <cursor>
+/opt/hatch/bin/threads-cli feed --account-id <account_id> --after <cursor>
 ```

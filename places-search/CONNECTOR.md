@@ -1,6 +1,8 @@
 # Places
 
-- `browser.search` discovers places and looks up a venue by name and address. `/opt/hatch/bin/places` adds rich details and identifies a place from photos. There is no `places` tool namespace to load and no account to connect.
+- `browser.search` discovers places and looks up a venue by name and address. `/opt/hatch/bin/places` adds rich details and identifies a place from photos. There is no `places` tool namespace to load.
+
+- On a confidential VM, search for places with `/opt/hatch/bin/local-search`, since `browser.search` results there carry only web evidence. `local-search` can't see the device's location, so name the city or neighborhood in `--location`, even for a "near me" request. `places detect` is unavailable there.
 
 - [Place Discovery](/opt/muse/skills/place-discovery/SKILL.md) covers choosing and presenting places.
 
@@ -8,21 +10,21 @@
 
 - Put the whole intent in `primary_query.query`, including the category or exact venue name, the area, any radius and the ranking the user wants. Search for "best sushi restaurants in San Francisco within five miles", not just "sushi".
 
-- Write "near me" or "nearby" in the query only when `message_location` or `last_seen_location` arrived with this turn, since the search cannot see a location learned any other way. When the location came from the user, a device read or their saved home, put the area's name in the query.
+- Outside a confidential VM, write "near me" or "nearby" in the query only when `message_location` or `last_seen_location` arrived with this turn, since the search cannot see a location learned any other way. When the location came from the user or a device read, put the area's name in the query.
 
-- If no location is available, ask the user. Never invent or guess a location.
+- When the user wants places near them and their current location is still unknown, ask where they are before you search. You can offer their home on file as a choice in your question.
 
 - One search covers one area. Search each city or neighborhood the user names separately and cover each in the answer.
 
 - For a named venue, include its exact name and enough of the area to tell branches apart. A follow-up such as "anything cheaper?" refines the previous search.
 
-- For "best", trending or insider requests, `browser.search` returns web evidence and place results together, so use both. Cite web facts in the search's usual citation format.
+- For "best", trending or insider requests, use web evidence and place results together. Outside a confidential VM, `browser.search` returns both. Cite web facts in the search's usual citation format.
 
 - Name only places a tool returned, and leave out permanently or temporarily closed places unless the user asked about them.
 
 ## Read details
 
-- `places details` takes only the numeric `place_id` values that `browser.search` or `places detect` returned, batched in one call. A name or URL cannot replace the ID.
+- `places details` takes only the numeric `place_id` values that `browser.search`, `local-search` or `places detect` returned, batched in one call. A name or URL cannot replace the ID.
 
 ```sh
 /opt/hatch/bin/places details 755728335673330 1124993194757094 --summary

@@ -63,7 +63,6 @@ actions:
     methods:
       kitchen.read:
         label: Read recipes, meal plans and groceries
-        approval_policy: fresh_consent_only
   write:
     default: ask
     label: Write permissions

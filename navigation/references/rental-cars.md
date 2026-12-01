@@ -4,13 +4,23 @@
 
 ## Gather the search inputs
 
+<!-- traveler-profiles-off-only:start -->
 - Establish the exact pickup and drop-off places, local dates, the primary driver's age on the pickup date and two-letter residence country, and any requirement that changes inventory, such as an automatic, vehicle type, seats, luggage, accessibility or a hard total.
+<!-- traveler-profiles-off-only:end -->
+<!-- traveler-profiles-only:start -->
+- Establish the exact pickup and drop-off places, local dates, who drives and their two-letter residence country, and any requirement that changes inventory, such as an automatic, vehicle type, seats, luggage, accessibility or a hard total. A driver with no saved profile also needs their age on the pickup date.
+<!-- traveler-profiles-only:end -->
 
 - Resolve each place to a verified location, and ask one short question when a place is materially ambiguous, such as a city with several airports or similarly named branches.
 
 - The user's newest dates and times set the rental period. When they differ from the trip you knew, the trip may have moved: search their dates and ask once whether the flights moved too, rather than re-pricing the older dates.
 
+<!-- traveler-profiles-off-only:start -->
 - Driver age and residence country change rental prices and eligibility. When either is missing, ask for whichever is missing in one short question before searching.
+<!-- traveler-profiles-off-only:end -->
+<!-- traveler-profiles-only:start -->
+- Driver age and residence country change rental prices and eligibility. A connector search names a saved driver by their saved traveler id and takes the age from the saved birth date, so it needs no age from the user. Ask for the age only for a driver with no saved profile, and for a missing residence country, in one short question before searching.
+<!-- traveler-profiles-only:end -->
 
 - When the user gives dates but no local times, search with 10:00 for both pickup and drop-off and say so in one sentence with the results, such as "I assumed a 10:00 pickup and drop-off; tell me your real times and I'll search again." Ask first when a time clearly matters, such as a flight arrival or an early departure.
 
@@ -27,7 +37,12 @@
 
 - Search each connector in Available connectors that returns live rental-car rates, following its connector doc, and present its rates as soon as they arrive.
 
+<!-- traveler-profiles-off-only:start -->
 - After the list, offer to compare the rental company's own site and a broker from Trip Transport's Websites with `browser.browse`, and say it takes several minutes. Compare right away when no connector returns a rate that meets the request, a connector is unavailable, or a quote's price rises or its terms get worse. Use the same places, local dates and times, driver age and vehicle needs, and stop when another source is unlikely to change the pick.
+<!-- traveler-profiles-off-only:end -->
+<!-- traveler-profiles-only:start -->
+- After the list, offer to compare the rental company's own site and a broker from Trip Transport's Websites with `browser.browse`, and say it takes several minutes. Compare right away when no connector returns a rate that meets the request, a connector is unavailable, or a quote's price rises or its terms get worse. Use the same places, local dates and times and vehicle needs, and stop when another source is unlikely to change the pick. A website comparison or booking needs the driver's age: ask the user for it at that point, for a saved driver too, and keep their birth date out of the browser task.
+<!-- traveler-profiles-only:end -->
 
 - When the user asks for other or specific rental companies, answer from the companies the connector already returned, searching it again for them when its doc says how, and browse for the companies it does not return. This does not replace the website comparison above: still offer it, and run it when the user asks or one of its triggers applies.
 

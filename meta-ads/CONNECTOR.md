@@ -143,6 +143,14 @@
 - For a named campaign’s overall performance over a recent period, such as “How did the [name] campaign perform over the last month?”, use `ads_get_ad_entities` at `level=campaign` for totals in the requested window and to resolve the campaign and its ad account. Unless the user asks for text only, follow it with a campaign-scoped ad-set trend before answering, even if the campaign totals are enough for a text summary.
 - If the trend tool is available and both IDs are confirmed, call `ads_insights_performance_trend` with the resolved `ad_account_id`, that campaign ID in `entity_ids`, and `analysis_level=ADSET`. Omit `analysis_metric`, `hide_ui`, and date arguments. Show the returned card as described in [charts](references/charts.md). Keep the ad-set trend window separate from the requested window for campaign totals. If the trend tool or card is unavailable, give the campaign totals you can verify. Do not substitute an account-wide trend for an unresolved campaign.
 
+### Account-wide performance trend
+
+- When the question covers a whole ad account or business rather than one named campaign, ad set or ad, such as "Visualize my ad performance for ad account 123" or "How are my ads trending?", call `ads_insights_performance_trend` with the `ad_account_id` and omit `entity_ids`. Without `entity_ids` the tool analyzes the account's own ad objects; any ID you pass narrows both the analysis and its card to that object, and an object with no trend data returns nothing.
+
+- Pass an ID in `entity_ids` only when it matches the object the question is about, such as a campaign, ad set or ad the user named or chose, as in [Named campaign performance](#named-campaign-performance). An ID that came from an earlier listing such as `ads_get_ad_entities`, or from an object discussed for a different question, does not match an account-wide question, so leave it out.
+
+- If a call that carried `entity_ids` returns no trend data for an account-wide question, repeat that call once with `entity_ids` removed and every other argument unchanged before saying no trend is available.
+
 ## Read results
 
 - <!-- meta-ads-scoped-discovery-only:start -->`status` and tool results above 128 KiB<!-- meta-ads-scoped-discovery-only:end --><!-- meta-ads-scoped-discovery-off-only:start -->`status`, discovery and `call-tool` results above 128 KiB<!-- meta-ads-scoped-discovery-off-only:end --> come back as a descriptor with `output_file`, `output_bytes` and `output_format`, and the descriptor's `ok` still describes the Ads operation. `output_file` holds the complete original JSON, including any finalization fields, so read only the fields or slice you need from it in a separate call, never print the whole file back, and treat it as temporary.

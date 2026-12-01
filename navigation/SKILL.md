@@ -14,7 +14,12 @@
 
 - Read [rental cars](references/rental-cars.md) before a live search, reservation, status check or cancellation. It covers the search inputs, comparing sources, airport pickups and the shortlist.
 
+<!-- traveler-profiles-off-only:start -->
 - Confirm the driver's age, license country and how long it has been held. Under-25 and over-70 drivers often pay surcharges or face limits, and many countries require an International Driving Permit alongside a foreign license.
+<!-- traveler-profiles-off-only:end -->
+<!-- traveler-profiles-only:start -->
+- Confirm the driver's license country and how long it has been held, and the age of a driver with no saved profile. A connector search names a saved driver by their saved traveler id and takes the age from the saved birth date. Ask for a saved driver's age only when a website comparison or booking needs it. Under-25 and over-70 drivers often pay surcharges or face limits, and many countries require an International Driving Permit alongside a foreign license.
+<!-- traveler-profiles-only:end -->
 
 - Compare the full price, not the daily rate: one-way and after-hours fees, young-driver and extra-driver fees, airport surcharges, mileage limits, the fuel policy, and the deposit hold. Most companies require a credit card in the main driver's name.
 

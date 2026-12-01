@@ -17,6 +17,12 @@ features:
     # Saved traveler details and `traveler-request`, which asks for missing ones in a secure
     # chat form. Duffel's docs describe the flow in their traveler-profiles blocks, and the
     # Flight Booking and Trip Transport skills switch their own ask-in-chat lines on it.
+  traveler-passport:
+    gk: hatch_traveler_passport
+    # A saved traveler's passport, inside traveler-profiles: the worker fills it into a
+    # flight that requires identity documents and `traveler-request` takes the passport
+    # fields only while this is open; the daemon reads the same gate for the secure form's
+    # Passport section. The docs' traveler-passport blocks describe it. No command of its own.
   duffel-stays:
     gk: hatch_duffel_stays
     # stay-search, stay-rates and stay-quote call stay.quote, as car.quote

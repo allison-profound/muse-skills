@@ -1,7 +1,7 @@
 id: ucp
 wire_id: shopify-ucp
 title: "UCP"
-description: "Buy eligible UCP products from Meta Catalog through direct checkout and optional carts, paid with a connected wallet, track the order, and cancel an open checkout."
+description: "Find, price and buy eligible UCP products from Meta Catalog through direct checkout and optional carts, paid with a connected wallet, track the order, and cancel an open checkout."
 aliases: [shopify_ucp, shopify-ucp]
 include_in_prompt: true
 features:

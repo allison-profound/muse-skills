@@ -4,7 +4,23 @@
 
 ## Search
 
+<!-- traveler-profiles-off-only:start -->
 - Resolve each place to verified coordinates with `map.geocode` (load the `map` namespace with `tool_search.load_tool_namespace` first) or another map source, and pass the primary driver's age on the pickup date and two-letter residence country. Times are local to each location.
+
+```sh
+mkdir -p ~/workspace/travel/duffel
+/opt/hatch/bin/duffel car-search \
+  --pickup-date 2026-10-12 --pickup-time 09:00 \
+  --pickup-latitude 37.6213 --pickup-longitude -122.3790 \
+  --dropoff-date 2026-10-15 --dropoff-time 18:00 \
+  --dropoff-latitude 37.6213 --dropoff-longitude -122.3790 \
+  --driver-age 31 --driver-country US | tee ~/workspace/travel/duffel/sfo-cars.json
+```
+<!-- traveler-profiles-off-only:end -->
+<!-- traveler-profiles-only:start -->
+- Resolve each place to verified coordinates with `map.geocode` (load the `map` namespace with `tool_search.load_tool_namespace` first) or another map source, and pass the primary driver's two-letter residence country. Times are local to each location.
+
+- Name the driver one way. For a saved driver, pass `--driver-traveler ID` with the `id` from `/opt/hatch/bin/duffel travelers`: the CLI takes their age on the pickup date from the saved birth date without showing it to you. Pass `--driver-age` only for a driver with no saved profile, so the rates and the reservation agree on the age.
 
 ```sh
 /opt/hatch/bin/duffel car-search \
@@ -12,8 +28,11 @@
   --pickup-latitude 37.6213 --pickup-longitude -122.3790 \
   --dropoff-date 2026-10-15 --dropoff-time 18:00 \
   --dropoff-latitude 37.6213 --dropoff-longitude -122.3790 \
-  --driver-age 31 --driver-country US | tee /tmp/sfo-cars.json
+  --driver-traveler ID --driver-country US | tee /tmp/sfo-cars.json
 ```
+
+- `driver_details_missing` means the saved driver has no birth date: run the `traveler-request` the `error` names, then search again once they save. `traveler_details_unavailable` means their saved details couldn't be read or used: its `error` names the cause, and its `next` says what to do.
+<!-- traveler-profiles-only:end -->
 
 - Read the output as it prints. It is compact JSON for a shortlist, and `tee` saves it unchanged for the native list. Use a new file name for each search and keep the file, unedited, until the list is created.
 
@@ -37,12 +56,12 @@
 
 - When several companies are priced close together, include at least one row from each, since the user may prefer one for its loyalty program.
 
-- Give each rate one `type: "car_rental"` row whose `data` is `{"car_rates_file": "/tmp/sfo-cars.json", "json_pointer": "/rates/N"}`, where `N` is the rate's index in the saved `rates`. The runtime reads the rate from the file, so `data` holds only those two fields.
+- Give each rate one `type: "car_rental"` row whose `data` is `{"car_rates_file": "~/workspace/travel/duffel/sfo-cars.json", "json_pointer": "/rates/N"}`, where `N` is the rate's index in the saved `rates`. The runtime reads the rate from the file, so `data` holds only those two fields.
 
 - Write `title`, `subtitle` and `tertiary_title` in the reply language: the exact returned vehicle name in `title`; the supplier, category or type, transmission, seats and bags in `subtitle`, plus the location type and estimated transfer time for an airport pickup or return; and the full total and currency, mileage terms and payment type in `tertiary_title`. Clients without rental-car cards show only these three lines.
 
 ```json
-{"type":"car_rental","title":"Toyota Corolla or similar","subtitle":"Hertz · Compact · Automatic","tertiary_title":"$212.00 total · Pay at counter","data":{"car_rates_file":"/tmp/sfo-cars.json","json_pointer":"/rates/0"}}
+{"type":"car_rental","title":"Toyota Corolla or similar","subtitle":"Hertz · Compact · Automatic","tertiary_title":"$212.00 total · Pay at counter","data":{"car_rates_file":"~/workspace/travel/duffel/sfo-cars.json","json_pointer":"/rates/0"}}
 ```
 
 - Leave out `image_url` and `icons`: the runtime takes the vehicle image and supplier logo from the saved rate.
@@ -93,7 +112,9 @@
 
 - The five `--driver-*` flags (`--driver-given-name`, `--driver-family-name`, `--driver-date-of-birth`, `--driver-email` and `--driver-phone-number`) are for a driver whose details came through chat: this chat can show no card, or the saved details can't be read. Beside `--driver-traveler`, one of them replaces the saved value, so add it only for what the user asks to change.
 
-- A saved driver's birth date stays out of your view, so `car-book` makes the age check for you. It refuses with `driver_age_mismatch`, without stating the age, when the saved birth date doesn't give the searched age on the pickup date: confirm with the user how old the driver will be on that date and search again with it.
+- After the reservation, save a detail the user typed with one tap. For a driver with no saved profile, run `/opt/hatch/bin/duffel traveler-request --purpose profile` with one `--prefill FIELD=VALUE` per detail used, from `given_name`, `family_name`, `born_on`, `email`, `phone` and `relationship`. For a saved driver whose missing detail a `--driver-*` flag filled, run it with `--traveler ID` and that detail alone, and skip it when a flag only replaced a saved value for this rental.
+
+- A saved driver's birth date stays out of your view, so `car-book` makes the age check for you. It refuses with `driver_age_mismatch`, without stating the age, when the saved birth date doesn't give the age the rate was searched for, as after a search with `--driver-age`: search again with `--driver-traveler ID` and let the user choose from the new results.
 
 - When the quote's `next_step` says the account has no Duffel traveler profile yet, follow it. `car-book` takes the account holder's details from the user's own saved traveler (`relationship: self`), and the `next_step` says which `--customer-*` flags or `traveler-request` to use when that traveler lacks one.
 <!-- traveler-profiles-only:end -->

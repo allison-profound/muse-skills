@@ -9,6 +9,10 @@ features:
   gmail-webhooks:
     gk: hatch_webhook_delivery
     methods: [users.notifications.manage]
+  gmail-scheduled-send:
+    # Approving an email when it is scheduled, so its task sends it with
+    # no card.
+    gk: hatch_hitl_scheduled_preapproval_enabled
 availability:
   confidential_vm: true
 auth:

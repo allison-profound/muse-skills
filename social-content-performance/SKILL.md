@@ -111,6 +111,8 @@
 
 - [vidIQ](/opt/hatch/connectors/vidiq_mcp/CONNECTOR.md) for YouTube channel, video and subscriber analytics.
 
+- [Dream Render](/opt/hatch/connectors/dreamrender/CONNECTOR.md) for making the video a next experiment calls for, such as a Reel from the user's product photos.
+
 ## Websites
 
 - Open a network's own analytics with `browser.browse` when no connector covers that network, measure or period. Give the task the exact account, period and timezone, and have it return each figure with its metric name and any export it produced.

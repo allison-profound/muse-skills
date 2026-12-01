@@ -38,7 +38,7 @@
 
 - Use numeric Threads FBIDs from actual results for accounts, users and posts. Never derive one from a URL or username, and never pass a URL where an FBID is required. The two exceptions are `post --url`, which takes the original link and lets the service resolve it, and `user-profile --username`, which takes a handle and returns that profile.
 
-- `--user-id`, `--author-id` and `--reactor-id` take a numeric user ID, never a username, @handle or profile URL. Take it from `posts[].author_id` in `feed` or `post` output, or from `author_info.user_id` in other results. For a handle, run `user-profile --username` and use its `profiles[].user_id`.
+- `--user-id`, `--author-id` and `--reactor-id` take a numeric user ID, never a username, @handle or profile URL. Take it from `posts[].author_id` in `feed` or `post` output, or from `author_info.user_id` in other results. For a handle, run `user-profile --username` and use its `profiles[].user_id`. Omit `--user-id` on your own profile and follow-graph reads: the CLI resolves it from the selected account's `profile` response. `accounts` lists account-selection IDs, not a `user_id` field; use `profiles[].user_id` from `profile` when an explicit own-user ID is needed.
 
 - `--post-id` and `--post-ids` take numeric post IDs, with at most 10 in one `--post-ids` call. For a post link, run `post --url` and use its `posts[].post_id`.
 

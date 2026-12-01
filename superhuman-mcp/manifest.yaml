@@ -97,7 +97,6 @@ actions:
         label: Read email, accounts, calendar, snippets and shared threads
       mail.attachments:
         label: Download email attachments
-        approval_policy: fresh_consent_only
   write:
     default: ask
     label: Write permissions

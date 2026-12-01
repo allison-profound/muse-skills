@@ -86,17 +86,5 @@
 
 - When a browser task books the stay, say in its assignment why that website rather than a connector: a member rate, points or status; a better price there; available lodging connectors do not sell the chosen rate; no lodging booking connector is available; a connector booking that failed; or the user asked for that site.
 
-- In the confirmation, include the room, the amount still due at the property and the cancellation deadline, and check the account record when one is available.
-
-<!-- travel-browser-preapproval-only:start -->
-## Book on the seller's website
-
-- When the stay books on the seller's site (an Agoda or Google Hotels card, an `expedia_web` rate, a property or booking site Muse found) and `permissions.preapprove` is available and `wallet.list_payment_methods` shows Link connected, with `purchase_preapproval_eligible: true` and a usable card, the user approves the booking before the browser task, and the task books without another card. Follow [approve first](/opt/muse/assets/booking/references/approve-first.md). Without the tool or such a card, or for a booking in the user's own browser (`browser` set to `device`), book as **Complete the chosen reservation** describes, with the approval at checkout, and ask no payment question.
-
-- Signing in carries the guest's status only on the hotel's own site, so the task signs in there with the saved login when the profile lists their program with that chain, and pays with the wallet card unless the profile says the card saved there. A stay sold through another site earns the program's benefits only when that site says so, so claim none there. Two rooms or stays the site books as separate orders follow approve first's **Several bookings**.
-
-- A Google Hotels card shows Google's listing of one seller's total, not the seller's room, payment timing or cancellation terms. Before the review, read them from the seller's page in a research task, as browser booking's **Research offers** describes. A connector's rate already carries its terms.
-
-- `intent` reads like "Book <hotel>, <room and rate>, <dates>, <guests>". `requirements` carry the room, the cancellation terms, payment timing and inclusions. `max_total` is the full stay total including taxes and fees, also for a pay-at-property rate, since the card may be charged later. The task starts from the card's booking page or the rate's validated link, and the confirmation names the cancellation deadline.
-<!-- travel-browser-preapproval-only:end -->
+- In the confirmation, include the room, the amount still due at the property and the cancellation deadline unless the approval card already showed them, and check the account record when one is available.
 

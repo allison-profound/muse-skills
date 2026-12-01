@@ -17,7 +17,8 @@
 - Run Duffel's search in the same step as the browser task, covering every airport, date and cabin the request allows; it takes seconds and its offers join the first list. Duffel's search takes `--max-connections N` for stops, up to two cabins, and no `--seat-infants`:
 
 ```sh
-/opt/hatch/bin/duffel search --origin SFO --destination JFK --departure-date 2026-12-10 --adults 1 --cabin economy --limit 300 > /tmp/sfo-jfk-duffel.json 2>/tmp/sfo-jfk-duffel.txt
+mkdir -p ~/workspace/travel/duffel
+/opt/hatch/bin/duffel search --origin SFO --destination JFK --departure-date 2026-12-10 --adults 1 --cabin economy --limit 300 > ~/workspace/travel/duffel/sfo-jfk-duffel.json 2> ~/workspace/travel/duffel/sfo-jfk-duffel.txt
 ```
 
 - Write the browser's trips with the `currency` `duffel gflights-url` printed, then merge them as Flight Booking's [Merge the sources](/opt/muse/skills/flight-booking/references/merge.md) describes, with Duffel's file under `--duffel` and the connector files of the first merge.

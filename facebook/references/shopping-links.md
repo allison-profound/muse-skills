@@ -1,4 +1,24 @@
-# Shopping from Facebook Reels
+# Shopping from Facebook posts
+
+## Products in an ad
+
+- Read the shared post with `post read --url` as [Reading posts](/opt/hatch/connectors/facebook_cli/references/reading-posts.md) describes. Leave out `--out`, which requests similar-product recommendations.
+
+- Use `ad_info.products` to answer questions about the ad's own catalog products. `featured_products` contains separate similar-product recommendations.
+
+- If you can't tell which product the user means, list the product names and ask which one they mean.
+
+- To present an ad product as a shopping card, look up its `product_id`:
+
+```sh
+/opt/hatch/bin/shopping product-details --product-id '<product_id>' --out '<new file>'
+```
+
+- Pass the successful lookup's file in `result_paths` and its returned `product.id` in `selected_ids` to `shopping.resolve_results`.
+
+- If `ad_info` is returned without products, use the ad text and any available post context or merchant links to continue with [Shopping](/opt/muse/skills/shopping/SKILL.md).
+
+## Products from a Reel
 
 - `post read` is useful for shopping for products found in a Facebook Reel. [Posts](/opt/hatch/connectors/facebook_cli/references/reading-posts.md) explains how to decode share links.
 

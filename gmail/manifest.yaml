@@ -190,6 +190,11 @@ actions:
         # A task pre-approval binds the exact recipients and thread, which
         # Sentinel reads from the verified prepared send at execution.
         preapproval: recipients_and_thread
+        # A scheduled approval covers the exact request the worker prepared;
+        # `replay_command` sends it when the task runs, dated then.
+        scheduled_preapproval:
+          replay_command: gmail +send
+          send_time_fields: [Date, Message-ID]
         label: Send emails
         approval_phrase: send this email in Gmail
         approval_buttons:

@@ -40,6 +40,8 @@
 
 - `shoppable_products` provides product context for some videos and Reels. Use the returned attributes when describing what the video shows or promotes. Product identity, price and availability need additional, separate evidence.
 
+- `ad_info` contains ad text, CTA and catalog products when available. For questions about the ad's products, follow [Shopping from Facebook posts](/opt/hatch/connectors/facebook_cli/references/shopping-links.md).
+
 ## Related readers
 
 - [Group posts](/opt/hatch/connectors/facebook_cli/references/groups.md) for browsing a group.
@@ -48,4 +50,4 @@
 
 - [Marketplace listings](/opt/hatch/connectors/facebook_cli/references/marketplace.md) for an item's details.
 
-- [Shop a Facebook Reel](/opt/hatch/connectors/facebook_cli/references/shopping-links.md) for products shown in a video or Reel, including when to request recommendations with `--out`.
+- [Shopping from Facebook posts](/opt/hatch/connectors/facebook_cli/references/shopping-links.md) for an ad's products or products shown in a video or Reel, including when to request recommendations with `--out`.

@@ -9,9 +9,10 @@
 - Get the destination's coordinates from `map.geocode`, after loading the `map` namespace with `tool_search.load_tool_namespace`. Pass the destination as the user named it in `--location`.
 
 ```sh
+mkdir -p ~/workspace/travel/duffel
 /opt/hatch/bin/duffel stay-search --location "PLACE" \
   --latitude LAT --longitude LNG \
-  --check-in 2026-12-04 --check-out 2026-12-06 --room 2 > /tmp/hotels-PLACE.json
+  --check-in 2026-12-04 --check-out 2026-12-06 --room 2 > ~/workspace/travel/duffel/hotels-PLACE.json
 ```
 
 - Pass one `--room` per room: the number of adults, then any child ages after a colon, such as `--room 2:5,9`.
@@ -107,6 +108,10 @@
 - `book` asks the user to approve, then books with their Link card. A pay-now rate is charged at booking. A guarantee rate charges nothing at booking. The guest pays at the hotel, and the card guarantees the booking, so the hotel can charge it as the rate's terms allow. The approval shows the hotel, dates, rooms, guests, room, amounts and cancellation terms.
 
 - `booking_confirmed` includes the hotel's booking `reference`. `supplier_confirmed_details_pending` means the hotel confirmed the booking and the reference comes later.
+
+<!-- traveler-profiles-only:start -->
+- After the booking, save a detail the user typed with one tap. For a lead guest with no saved profile, run `/opt/hatch/bin/duffel traveler-request --purpose profile` with one `--prefill FIELD=VALUE` per detail used, from `given_name`, `family_name`, `email`, `phone` and `relationship`. For a saved guest whose missing detail `--booking-json` stated, run it with `--traveler ID` and that detail alone, and skip it when the booking only replaced a saved value for this stay.
+<!-- traveler-profiles-only:end -->
 
 - `booking_outcome_unknown` means the booking may exist. Booking the same quote or stay again could book it twice.
 
