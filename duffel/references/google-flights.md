@@ -4,7 +4,7 @@
 
 ## The address, with Duffel
 
-- `duffel gflights-url` builds the trip's exact Google Flights address like `flights gflights-url`, with one Duffel fact: an airline filter (`airlines`) that keeps only the airlines Duffel can't sell or often prices above their own sites, because Duffel's first list covers the rest. It takes the trip flags **Read Google Flights** lists, `--currency` and `--country` for the trip's currency and the traveler's country as [flight comparison](/opt/muse/skills/flight-booking/references/flights.md) settles them, and `--browser-reader` when the flags describe everything the traveler asked for:
+- `duffel gflights-url` builds the trip's exact Google Flights address like `flights gflights-url`, with one Duffel fact: an airline filter (`airlines`) that keeps only the airlines Duffel can't sell or often prices above their own sites, because Duffel's first list covers the rest. A read the runtime takes reads that list first and can then read the same search for every airline, so its one report also carries the page's cheapest trips on the airlines Duffel sells, which the merge prices against Duffel's offers; the report says what it read, and a read the browser makes keeps the filter. It takes the trip flags **Read Google Flights** lists, `--currency` and `--country` for the trip's currency and the traveler's country as [flight comparison](/opt/muse/skills/flight-booking/references/flights.md) settles them, and `--browser-reader` when the flags describe everything the traveler asked for:
 
 ```sh
 /opt/hatch/bin/duffel gflights-url --origin SFO --destination JFK --departure-date 2026-12-10 --adults 1 --cabin economy --currency USD --country us --browser-reader

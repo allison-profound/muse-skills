@@ -6,6 +6,10 @@
 
 - It also searches and reserves pay-at-pickup rental cars with `car-search`, `car-quote` and `car-book`.
 
+<!-- duffel-order-changes-only:start -->
+- It also changes the flights of a booking made here with `change-quote` and `change-booking`, as [Managing a booking](references/manage.md) describes.
+<!-- duffel-order-changes-only:end -->
+
 - It also adds paid bags to a flight booking with `bag-options` and `--bag`, as [Booking](references/booking.md) describes.
 
 - A flight search also reads Google Flights in a browser task, with `gflights-url` and `route`, as [Google Flights](references/google-flights.md) describes.
@@ -70,9 +74,9 @@ mkdir -p ~/workspace/travel/duffel
 
 ## Read the digest
 
-- `lines` are the ranked options to choose the shown trips from, lettered, each with its price, airline, flights with local times, stops, duration, fare brand with bags and change and refund terms, and why it is shown, such as cheapest or fastest; `rows` are their pointers into the file, in the same order. Each line is the cheapest fare on its flights, so fare variants of one schedule appear once. They cover the cheapest, the fastest, the cheapest nonstop, the best tradeoffs, the flights of the cheapest fares with free changes and with a checked bag, the cheapest from other departure and arrival airport pairs as room allows, and a few airlines. Make one flight row for each line you show, from its pointer: `{"type":"flight","data":{"flight_details_file":"FILE","json_pointer":"POINTER"}}`.
+- `lines` are the ranked options to choose the shown trips from, lettered, each with its price, airline, flights with local times, stops, duration, fare brand with bags and change and refund terms, and why it is shown, such as cheapest or fastest; `rows` are their pointers into the file, in the same order. Each line is the cheapest fare on its flights, so fare variants of one schedule appear once. They cover the cheapest, the fastest, the cheapest nonstop, the cheapest departure in each other part of the day the results span (morning, afternoon or evening), the best tradeoffs, the flights of the cheapest fares with free changes and with a checked bag, the cheapest from other departure and arrival airport pairs as room allows, and a few airlines. Make one flight row for each line you show, from its pointer: `{"type":"flight","data":{"flight_details_file":"FILE","json_pointer":"POINTER"}}`.
 
-- `list_rows` points at up to 20 trips: the `rows`, then the cheapest trip of each other airline and airport pair, nonstops and the next cheapest, and `list_lines` describes them in the same order. Adding `{"flight_details_file":"FILE","json_pointer":"/digest/list_rows"}` as the list's `more_flights` puts the ones you didn't show in the list's See all view, so the user can browse more options without another turn. A tap on a See all row matches its line in `list_lines`, at the same position as its pointer. See all lists the trips as the search returned them, so it can include trips you ruled out after searching, such as flights that land after the user's deadline; leave `more_flights` out then.
+- `list_rows` points at up to 20 trips: the `rows`, then the cheapest trip of each other airline, airport pair and part of the day, nonstops and the next cheapest, and `list_lines` describes them in the same order. Adding `{"flight_details_file":"FILE","json_pointer":"/digest/list_rows"}` as the list's `more_flights` puts the ones you didn't show in the list's See all view, so the user can browse more options without another turn. A tap on a See all row matches its line in `list_lines`, at the same position as its pointer. See all lists the trips as the search returned them, so it can include trips you ruled out after searching, such as flights that land after the user's deadline; leave `more_flights` out then.
 
 - Lines lettered with `+`, such as `A+` and `A++`, follow their row: fares on the same flights that include more, cheapest first, each with the price difference and what it adds or lacks. One is the next fare up: the cheapest that includes more and lacks nothing, at most 50% more. The others are the search's cheapest fares with free changes and with a checked bag, at any price, when they are on these flights. They don't list every fuller fare. Each pointer is a complete, bookable offer. Show one as a row or mention it in the reply when what it adds fits this traveler. Each offer's `fare_options` lists up to six fares this search returned for the same flights, its own included and cheapest first, within the search's cabin and filters; each is a complete offer with its own `id`, total, fare brand per slice, bags and change and refund terms. It is absent when the search returned only one fare for those flights.
 
@@ -129,7 +133,7 @@ mkdir -p ~/workspace/travel/duffel
 - The later steps each have a guide, read when that step comes:
   - [Booking](references/booking.md): seats, traveler details, validation, payment and `book`.
   - [Uncertain results](references/recovery.md): a timeout, an unknown outcome or a Link action during or after `book` or `cancel-booking`.
-  - [Managing a booking](references/manage.md): looking up, quoting and cancelling a booking, and what the airline handles instead.
+  - [Managing a booking](references/manage.md): looking up, quoting and cancelling a booking, changing its flights, and what the airline handles instead.
   - [Fare check](references/fare-check.md): Flight Tracking's daily fare check on a booked trip.
 
 ## Talk about results

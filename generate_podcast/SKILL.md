@@ -16,7 +16,7 @@
 <!-- podcast-designed-voices-off-only:end -->
 - Check [language support](references/languages.md) before writing, generating or scheduling an episode. If the narration language is unsupported, briefly explain the podcast limitation, offer three to five supported alternatives and ask which one the user wants. Give the full list only when explicitly requested. Do not generate, schedule retries or silently translate into another language.
 
-- Settle the topic, the angle and who will listen before writing. Aim for 5 to 15 minutes unless the user asks otherwise. A spoken script runs about 180 words a minute. Count Japanese, Korean, Chinese and Thai scripts in characters: about 340, 325, 290 and 400 a minute, counting only the spoken text, without speaker names, punctuation or spaces.
+- Settle the topic, the angle and who will listen before writing. Aim for 5 to 15 minutes unless the user asks otherwise. A spoken script runs about 180 words a minute. Count Japanese, Korean, Chinese and Thai scripts in characters: about 320, 310, 270 and 400 a minute, counting only the spoken text, without speaker names, punctuation or spaces. In a script that mixes languages, count each language's part in its own unit and add the minutes.
 
 - Read the catalog with `/opt/muse/skills/generate_podcast/scripts/podcast-helper manifest read` and look at each recent episode's `topics`. Choose fresh material or a new angle rather than covering the same ground again, which matters most in a recurring series.
 

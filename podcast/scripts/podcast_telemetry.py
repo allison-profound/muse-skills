@@ -29,6 +29,9 @@ class GenerationTelemetry:
         self.retry = retry_generation is not None
         self.request_id = _request_id(self.attempt_id)
         self.stage = "prepare"
+        # generate's script check once it ran: the content-free numbers from
+        # podcast_script_check.telemetry_fields.
+        self.script_check = None
         self._send = send
         self._started = time.monotonic()
         self._finished = False
@@ -55,6 +58,8 @@ class GenerationTelemetry:
                 (time.monotonic() - self._started) * 1000
             ))),
         }
+        if self.script_check is not None:
+            observation["script_check"] = self.script_check
         if outcome == "success":
             if episode_id is not None:
                 observation["episode_id"] = episode_id

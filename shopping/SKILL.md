@@ -485,7 +485,7 @@ For connectors that return a ready-to-present shopping-results JSON file, follow
 <!-- muse-charm-purchase-only:start -->
 ## Shopping for Muse Charm
 
-Follow the instructions in [Muse Charm](~/docs/devices/charm.md) for product look-up and presentation. Purchasing a Muse Charm should follow the "Complete the purchase" instructions above for Meta Catalog products with UCP eligibility.
+Follow the instructions in [Muse Charm](~/docs/devices/charm.md) for product look-up, presentation and purchase.
 
 <!-- muse-charm-purchase-only:end -->
 ## Available connectors

@@ -65,8 +65,7 @@ actions:
         approval_policy: fresh_consent_only
         label: Delete matching Apple Health records
 # health-cli serves several connectors and selects this one from
-# `--provider healthkit`; `nutrition` commands authorize elsewhere and are
-# omitted. `delete` is listed here, unlike `cli_subcommands`, because it is
+# `--provider healthkit`. `delete` is listed here, unlike `cli_subcommands`, because it is
 # authorized against this connector (claim-scoped, inside `delete`).
 commands:
   "query metrics": healthkit.query

@@ -40,6 +40,11 @@ actions:
     methods:
       booking.cancel:
         label: Cancel a flight booking
+      # Approves a change that costs nothing extra.
+      flight.change:
+        label: Change a flight booking
+        approval_policy: fresh_consent_only
+        approval_phrase: change this flight booking with Duffel
       # Each reservation and cancellation is approved on its own: Allow once or
       # Deny, never a standing grant.
       car.book:
@@ -65,6 +70,8 @@ commands:
   booking-status: flight.read
   cancellation-quote: flight.read
   cancel-booking: booking.cancel
+  change-quote: flight.read
+  change-booking: flight.change
   places: flight.read
   car-search: car.quote
   car-quote: car.quote
@@ -93,6 +100,8 @@ cli_subcommands:
   - booking-status
   - cancellation-quote
   - cancel-booking
+  - change-quote
+  - change-booking
   - places
   - car-search
   - car-quote

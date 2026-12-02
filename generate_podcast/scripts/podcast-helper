@@ -40,7 +40,7 @@ from podcast_cast import (
     speaker_styles,
 )
 from podcast_telemetry import GenerationTelemetry
-from podcast_script_check import check_script
+from podcast_script_check import ScriptRefused, check_script, telemetry_fields
 
 
 SPOTIFY_NO_EXTERNAL_ATTEMPT_MARKER = (
@@ -129,8 +129,9 @@ def main():
     )
     sp_gen.add_argument(
         "--minutes",
-        help='Target length in minutes, such as "6" or "5-8". The script is checked against it '
-        "before rendering, and a script far off the target isn't rendered",
+        help='Target length in minutes: the length the user asked for, such as "6", or the default '
+        'range "5-15" when they named none. The script is checked against it before rendering, and a '
+        "script far off the target isn't rendered",
     )
     sp_gen.add_argument(
         "--topics-file",
@@ -872,7 +873,7 @@ def cmd_generate(args):
         telemetry.finish("cancelled")
         raise
     except Exception as error:
-        telemetry.finish("error")
+        telemetry.finish("refused" if isinstance(error, ScriptRefused) else "error")
         print(json.dumps(
             {"ok": False, "error": str(error), **telemetry.result_fields()},
             separators=(",", ":"),
@@ -957,8 +958,9 @@ def _generate(args, telemetry):
     script_check = check_script(
         script_text, args.speaker, args.language, getattr(args, "minutes", None)
     )
+    telemetry.script_check = telemetry_fields(script_check, args.language)
     if not script_check["ok"]:
-        raise ValueError(script_check["line"])
+        raise ScriptRefused(script_check["line"])
     telemetry.stage = "script"
 
     # Optional topics summary: the major topics/key points this episode covered,

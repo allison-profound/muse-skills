@@ -13,12 +13,14 @@
   --description "$HOST_NAME and $COHOST_NAME explain how the moon moves the oceans" \
   --speaker "$HOST_NAME=$HOST_VOICE_ID" \
   --speaker "$COHOST_NAME=$COHOST_VOICE_ID" \
-  --minutes 6 \
+  --minutes 5-15 \
   --cover-prompt "ocean tides under a full moon" \
   --topics-file /tmp/topics.md
 ```
 
-- Before synthesizing, the helper checks the script's length against `--minutes` (a number or a range such as `5-8`) and its format: speaker tags, unmapped names, text before the first tag, and markup that would be read aloud. When something is off it renders nothing and prints `ok: false` with a one-line `script check:` error. Fix only what it lists and run the same command again.
+- Set `--minutes` to the length the user asked for, such as `6`. When they named no length, pass `5-15`, the default length in [Plan the episode](../SKILL.md#plan-the-episode), instead of picking one number.
+
+- Before synthesizing, the helper checks the script's length against `--minutes` and its format: speaker tags, unmapped names, text before the first tag, and markup that would be read aloud. When something is off it renders nothing and prints `ok: false` with a one-line `script check:` error. Fix only what it lists and run the same command again. When the script is under or over the target, lengthen or shorten the script toward the count it gives; never change `--minutes` to make it pass.
 
 - Run `generate` with exec's `yield_ms` at 120000. When the render finishes within that wait, deliver the episode in the same reply. A longer render comes back on its own when it finishes; don't promise the user a finish time.
 
@@ -90,6 +92,10 @@
 
 <!-- podcast-designed-voices-only:start -->
 - A `designed voice can't be used for podcasts`, `designed voice can't host this podcast` or `podcast language not supported` error does not clear on retry. It says why: the voice service refused that saved voice, its voice file is unusable, the episode's language isn't supported, the saved voice library couldn't be read, or another host's voice is neither a catalog voice nor a saved design. Tell the user why, offer a catalog voice, and generate again with their choice. When the error lists the supported languages and the script is in one of them, generate again with that `--language`.
+
+- A `TTS can't speak this text` error does not clear on retry either: the text is in a language neither speech engine supports. Follow [language support](languages.md), tell the user and stop this episode's retries; another voice doesn't help.
+
+- A `TTS failed after a language refusal` error is not final on its own: one engine refused the language and the other failed without a reason. If any of the script is in an unsupported language, handle it like the error above. If all of it is supported, check the voice IDs, then treat it as a transient failure and follow the retry steps above.
 
 <!-- podcast-voice-feature-only:start -->
 <!-- podcast-voice-design-only:start -->

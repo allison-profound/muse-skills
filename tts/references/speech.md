@@ -46,29 +46,13 @@ and language, so listen to the output when the task calls for a polished result.
 
 ## Check the language
 
-Synthesis speaks 25 languages: Arabic, Bengali, Chinese, Dutch, English,
-French, German, Hebrew, Hindi, Indonesian, Italian, Japanese, Kannada, Korean,
-Malay, Marathi, Polish, Portuguese, Spanish, Tagalog, Tamil, Telugu, Thai,
-Turkish and Vietnamese. Other languages, such as Urdu (`ur`), Persian (`fa`),
-Russian (`ru`), Romanian (`ro`), Punjabi (`pa`) and Ukrainian (`uk`), are not
-supported: they are refused, or read with another language's voice, and a
-retry, another voice or a later attempt does not help.
-
-Check the language of the words, not the `--language` code or the alphabet.
-Arabic support does not cover Urdu or Persian written in a related script.
-
-When the words, or any sentence of them, are in an unsupported language:
-
-- Do not call `tts` for them. Briefly say that voice notes don't support the
-  language yet. Offer the words as text in chat, or a voice note in a
-  supported language the user chooses, and ask. Do not translate or
-  transliterate into another language without the user's choice.
-
-- For mixed-language text, a render stops at the first unsupported sentence.
-  Voice only the supported sentences, and only when the user wants that.
-
-- Do not schedule retries. A tool error about empty, truncated or cut-off
-  audio does not override a known unsupported language.
+[Speech languages](/opt/muse/skills/spoken-audio/references/languages.md)
+lists the supported languages and says how to check the words and handle a
+refusal. When the words, or any sentence of them, are in an unsupported
+language, do not call `tts` for them. Briefly say that voice notes don't
+support the language yet, and ask whether they want the words as text in
+chat, a voice note in a supported language they choose, or for mixed text a
+voice note of only the supported sentences.
 
 ## Render short text or a script
 
@@ -124,6 +108,10 @@ lookup before treating validation as complete. Without selection diagnostics,
 check the requested IDs against their sources and correct copying mistakes.
 The opaque response alone proves neither an invalid voice nor a backend outage.
 CVMs retain service-side validation.
+
+When a command renders several pieces, stop at the first refusal that does
+not clear on retry ([Speech languages](/opt/muse/skills/spoken-audio/references/languages.md#refusals)), and ask the user before
+going on with the rest.
 
 An error saying the audio stopped partway is not transient: retrying the same
 text fails the same way. For a sentence in an unsupported language, follow

@@ -26,7 +26,10 @@ device-data calendar --delete-all
 ```
 
 Both searches default to every eligible paired device. Use `--device` to scope
-to one and omit `--query` to list.
+to one and omit `--query` to list. A contact search on glasses can still read
+every paired Muse phone's contacts: it then reports `scope: "all_devices"`.
+Say where a contact is saved from each result's `device_id` and
+`device_display_name`, never from the device you searched.
 
 For calendar results, pass `next_cursor` unchanged as `--cursor` to continue,
 keeping the same device, query and dates. An absent cursor ends pagination;

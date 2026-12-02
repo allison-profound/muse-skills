@@ -1,6 +1,6 @@
 id: duffel
 title: "Duffel"
-description: "Search, book and cancel complete flight itineraries through Duffel, reserve and cancel pay-at-pickup rental cars, and recheck the fare of a booked trip."
+description: "Search, book and cancel complete flight itineraries and hotel stays through Duffel, reserve and cancel pay-at-pickup rental cars, and recheck the fare of a booked trip."
 aliases: [duffel]
 include_in_prompt: true
 features:
@@ -11,6 +11,11 @@ features:
     # reads the same gate at admission, and the Flight Booking skill's
     # gflights-one-list blocks hold the flight list for that report, so the
     # traveler sees one list. No command of its own.
+  duffel-order-changes:
+    gk: hatch_duffel_order_changes
+    # Confirming a change is gated. change-quote is a flight.read that changes
+    # nothing, so it stays callable; its guide is in the gated block.
+    methods: [flight.change]
   traveler-profiles:
     gk: hatch_traveler_profiles
     methods: [traveler.read]
@@ -25,6 +30,7 @@ features:
     # Passport section. The docs' traveler-passport blocks describe it. No command of its own.
   duffel-stays:
     gk: hatch_duffel_stays
+    description_phrase: "and hotel stays"
     # stay-search, stay-rates and stay-quote call stay.quote, as car.quote
     # covers searching cars as well as quoting them. `book --quote-id` checks
     # this feature in the worker, since `book` has no connector method.

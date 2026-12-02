@@ -14,10 +14,10 @@ request_quota:
   mode: enforce
   workers:
     - hatch-gws-cli-fully-isolated
-  queries_per_minute: 60
+  queries_per_minute: 30
   burst: 20
   queries_per_hour: 200
-  queries_per_day: 2000
+  queries_per_day: 1000
 cli:
   binary: hatch_gws_cli
   skill: google_tasks

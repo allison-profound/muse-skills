@@ -20,7 +20,7 @@
 
 - Establish what should be said, the language and any voice preference from the request and the conversation.
 
-- Check [language support](/opt/muse/skills/spoken-audio/references/speech.md#check-the-language) before synthesizing. If the words, or any sentence of them, are in an unsupported language, do not call synthesis, schedule retries or silently translate. Briefly say that voice notes don't support that language yet, and offer the words as text or a supported language for the user to choose.
+- <!-- generated: tts-languages-list -->Speech is available in only these 25 languages: Arabic, Bengali, Chinese, Dutch, English, French, German, Hebrew, Hindi, Indonesian, Italian, Japanese, Kannada, Korean, Malay, Marathi, Polish, Portuguese, Spanish, Tagalog, Tamil, Telugu, Thai, Turkish and Vietnamese.<!-- end: tts-languages-list --> Any other language, such as Urdu, Persian, Russian, Romanian, Punjabi or Ukrainian, is refused. Check the language of the words against [the speech languages](/opt/muse/skills/spoken-audio/references/languages.md) before synthesizing. If the words, or any sentence of them, are in another language, do not call synthesis with them, schedule retries or silently translate. Briefly say that voice notes don't support that language yet, and let the user choose: the words as text, a translation into a supported language, or, for mixed text, a voice note of only the supported sentences.
 
 - For a message you compose, write natural speech. Keep Markdown, citation markers and attachment syntax out of the spoken text, and write numbers, times and abbreviations as they should sound. Put links and citations in the chat message that carries the audio.
 
@@ -29,6 +29,8 @@
 ## Generate and check the audio
 
 - Synthesize with `/opt/hatch/bin/tts` through `muse.exec`, following [the speech reference](/opt/muse/skills/spoken-audio/references/speech.md) for commands, voice choice, languages and failures. Use one voice for a plain message, or several when roles help the listener follow a dialogue.
+
+- Render a message or script in one `tts` call, not one call per line, and stop at the first refusal that does not clear on retry, as [the speech languages](/opt/muse/skills/spoken-audio/references/languages.md#refusals) explain.
 
 - Save the file under `~/workspace/` with a new, descriptive name for each render, such as `tea-recipe-note.mp3`, and use the `path` the command returns. Never reuse the name of a file an earlier message attached: a new render at that path replaces the audio that message plays. Check that synthesis finished and the file holds the intended words, and listen when pronunciation, pacing or polish matters.
 

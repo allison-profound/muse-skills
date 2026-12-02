@@ -36,13 +36,17 @@ request_quota:
   mode: enforce
   workers:
     - hatch-gws-cli-fully-isolated
-  # Match this OAuth project's 6,000-unit per-user minute allowance.
+  # Match this OAuth project's 6,000-unit per-user minute allowance. Gmail prices
+  # drafts.get, messages.get and threads.get by format: a key without a suffix is
+  # the full price (the default format), and gws names .metadata or .minimal reads.
   units_per_minute: 6000
   quota_namespace: google-project-138594053405
   method_units:
     gmail.users.drafts.create: 10
     gmail.users.drafts.delete: 10
-    gmail.users.drafts.get: 20
+    gmail.users.drafts.get: 60
+    gmail.users.drafts.get.metadata: 20
+    gmail.users.drafts.get.minimal: 20
     gmail.users.drafts.list: 5
     gmail.users.drafts.send: 100
     gmail.users.drafts.update: 15
@@ -58,7 +62,9 @@ request_quota:
     gmail.users.messages.batchDelete: 50
     gmail.users.messages.batchModify: 50
     gmail.users.messages.delete: 10
-    gmail.users.messages.get: 20
+    gmail.users.messages.get: 60
+    gmail.users.messages.get.metadata: 20
+    gmail.users.messages.get.minimal: 20
     gmail.users.messages.import: 25
     gmail.users.messages.insert: 25
     gmail.users.messages.list: 5
@@ -113,7 +119,9 @@ request_quota:
     gmail.users.settings.updateVacation: 5
     gmail.users.stop: 50
     gmail.users.threads.delete: 20
-    gmail.users.threads.get: 40
+    gmail.users.threads.get: 120
+    gmail.users.threads.get.metadata: 40
+    gmail.users.threads.get.minimal: 40
     gmail.users.threads.list: 10
     gmail.users.threads.modify: 10
     gmail.users.threads.trash: 20

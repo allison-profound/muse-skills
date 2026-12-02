@@ -25,6 +25,10 @@
 ## Confirm the outcome
 
 - An edit receipt returns `post_id` and `post_url`. Show the returned post link and confirm the edit.
+<!-- facebook-group-posts-only:start -->
+
+- `state: pending_approval` means the edit is saved but the post is waiting for a Group admin to approve it. Until then the post is hidden from the Group and other members can't see it. Tell the user it isn't visible yet rather than confirming it as live.
+<!-- facebook-group-posts-only:end -->
 
 - A timeout, malformed receipt or unknown outcome may mean the edit succeeded. Follow [Reading posts](/opt/hatch/connectors/facebook_cli/references/reading-posts.md) to read the same post and compare its text with the requested replacement. If readback leaves the outcome unclear, report it as unconfirmed and ask the user to check Facebook before deciding on another edit.
 

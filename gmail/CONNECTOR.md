@@ -60,7 +60,7 @@ users threads get --params '{"userId":"me","id":"<thread_id>","format":"full"}'
 
 - Read one message with `+read`, headers alone with `users messages get` and a whole conversation with `users threads get`. Read bodies only for the messages that matter.
 
-- Read several related messages in one call by repeating `--id` in `+read`, up to 20 per call. Each message still costs 20 units.
+- Read several related messages in one call by repeating `--id` in `+read`, up to 20 per call. Each message still costs 60 units.
 
 - `+read` lists the sender, recipients, subject and date first, then the attachments, with filenames, types, sizes, MIME part IDs and download references but no file contents, and puts the body last. Bcc is visible only on messages the user sent. `attachments_coverage` and `body_coverage` describe what was captured, and an incomplete inventory does not prove there are no attachments. A part listed under `unavailable_body_parts` was not read; save it with its download reference when it has one. A part without one cannot be saved here, but for one marked `non_utf8`, `users messages get` with `"format":"raw"` may still show its text.
 
@@ -198,9 +198,9 @@ users threads get --params '{"userId":"me","id":"<thread_id>","format":"full"}'
 
 ## Request limits
 
-- Gmail enforces a per-account budget of request units, so combine overlapping searches and fetch full bodies or attachments only for relevant messages. `+triage --max N` costs up to `5 + 20N` units, `+read` costs 20, `+save-attachment` costs 20 per email plus 20 per fetched attachment, and `+unsubscribe` costs 20 per message.
+- Gmail enforces a per-account budget of request units, so combine overlapping searches and fetch full bodies or attachments only for relevant messages. `+triage --max N` costs up to `5 + 20N` units, `+read` costs 60, `+save-attachment` costs 60 per email plus 20 per fetched attachment, and `+unsubscribe` costs 20 per message.
 
-- A new `+send` costs 101 units, and a new `+draft` costs about 11. Replies and forwards add 20 to read the source, reply-all adds 1 and each forwarded attachment adds 20. A raw command costs the units of the Gmail method it calls.
+- A new `+send` costs 101 units, and a new `+draft` costs about 11. Replies and forwards add 60 to read the source, reply-all adds 1 and each forwarded attachment adds 20. A raw command costs the units of the Gmail method it calls; a message read costs 20 with `"format":"metadata"` or `"minimal"` and 60 otherwise, and a thread read 40 or 120.
 
 - A result with `kind: connector_rate_limited` and `terminal_for_attempt: true` ends Gmail work for this attempt. Report partial progress, and do not sleep, retry, delegate or schedule replacement work, because a later run can continue.
 

@@ -2,27 +2,27 @@
 
 ## Find places that fit
 
-- Establish the area the task concerns, which is the trip destination when the user is planning travel. Then settle the travel range, timing and the needs that decide the choice, using known context for simple assumptions.
+- Establish the area the task concerns: the place the user names, the trip destination when they are planning travel, or their current location when they mean where they are now. A location attached to the turn is where they are, so it decides the search only in that last case. Then settle the travel range, timing and the needs that decide the choice, using known context for simple assumptions.
 
 - When the user asks which places in an area offer something or wants a complete list, start with an official listing for that question, such as one from a tourism board or venue association, rather than relying on search results or articles alone. Include any places the user has already booked in the area, check each candidate, and name the listing and its date in the answer.
 
 - Search for candidates with a place search, following the [Places Search](/opt/hatch/connectors/places/CONNECTOR.md) connector docs. `map.geocode` turns an address into coordinates, `map.reverse_geocode` names a coordinate and `map.navigation` plans a route, but none of them chooses a suitable place or establishes its hours.
 
-- Judge the results instead of following their rank. Set aside wrong-category, wrong-area and closed places unless the user asked about them, and search again with an exact name, a narrower type or clearer area when the set is weak.
+- Judge the results instead of following their rank. Set aside wrong-category, wrong-area and closed places unless the user asked about them, and search again with an exact name, a narrower type or clearer area when the set is weak. Let the question set how much to gather: one fact about the nearest or a named place needs the place that answers it, while a choice or a list needs several candidates.
 
 - Name only places that came back from a tool. Identify each branch by its exact address.
 
-- Check current hours, services and any important accessibility feature in the place's details or on its own site. Opening hours do not establish that a table can be booked, and a high rating does not establish suitability.
+- A search result that states a place's current hours or open status answers a question about just that. Check the place's details or its own site when the result lacks the fact, conflicts with another source, or the choice depends on services, booking or an important accessibility feature. Opening hours do not establish that a table can be booked, and a high rating does not establish suitability.
 
 ## Present a useful choice
 
-- For a recommendation, name two or three places. For a broad request, name a few as a starting point. Open with one short framing line, then put each place on its own line as the bold name followed by a sentence on why it fits. When every named place has a comparable `avg_rating`, order them highest first.
+- For the nearest place of a kind or one fact about one place, answer about that place, and add another only when it is closed or does not fit. For a recommendation, name two or three places. For a broad request, name a few as a starting point. Open with one short framing line, then put each place on its own line as the bold name followed by a sentence on why it fits. When every named place has a comparable `avg_rating`, order them highest first.
 
-- Show one map whenever a chosen place has a place ID and coordinates, even for a single named place, following [map presentation](references/map-presentation.md). The map card carries each place's address, rating, price level and photos, so keep those, IDs and coordinates out of the text, and do not narrate the map. Send the answer as one message with nothing after the map.
+- Show one map whenever a chosen place has a place ID and coordinates, even for a single named place, following [map presentation](references/map-presentation.md). The map card carries each place's address, rating, price level and photos, so keep those, IDs and coordinates out of the text, and do not narrate the map. When named places share a name, such as branches of one chain, add each one's street after its name so the text tells them apart. Send the answer as one message with nothing after the map.
 
 - When no map can be shown, give each place's verified address and only a link a tool returned for it, such as its website or a returned maps URL. Never build a link or write your own turn-by-turn directions.
 
-- For directions, routes or travel times, use `map.navigation` instead of a place map, and never estimate a distance or travel time.
+- For directions, travel times, or how far a place is, get the distance and time from a `map.navigation` trip to that place instead of a place map. For other questions, such as which place is nearest or whether it is open, answer from the search without a trip. Its "away from query location" figure is only a rough distance from where the search looked, so give it as a rough distance, if at all, and don't turn it into a travel time.
 
 - After a recommendation, mention that more options exist. After a broad answer, offer to narrow it down. If the user wants a reservation, pass the place and their constraints to the relevant booking skill.
 

@@ -49,6 +49,8 @@ mkdir -p ~/workspace/travel/duffel
 
 - A fee paid at the hotel, such as a resort fee, can appear only in `conditions` while `fees_paid_at_hotel` is zero, so the total may not include it.
 
+- Before `book`, put in one message: `total_for_stay` with its currency and when it's paid, the cancellation terms, and the room and its beds. When a loyalty number is in play, add whether the booking carries it, which it does under the quote's `loyalty_programme` when the quote names one. The user also needs to know that they can change the card on the approval card, so declining the approval is not the only way to switch cards.
+
 - `ok: false` with a `code` means the rate can't be booked here, and `error` says why.
 
 - `ok: false` without a `code` means the quote request failed, not that the rate is gone. `retriable: true` means quoting again is safe.
@@ -116,5 +118,7 @@ mkdir -p ~/workspace/travel/duffel
 - `booking_outcome_unknown` means the booking may exist. Booking the same quote or stay again could book it twice.
 
 - `booking_rejected` and `booking_not_sent` mean nothing was booked. Their `next_action` says what can happen next.
+
+- `approval_declined` and `approval_timed_out` mean the user declined the approval card or let it lapse: nothing was requested or charged, and the quote stands while it lasts. Ask whether they want another card, have a question about the stay, or want to stop. When they want to go ahead, run the same `book` again: it opens a fresh approval, where the card can be changed. Add `--payment-method-id ID` when they named a card.
 
 - To cancel a stay, read [cancelling a hotel stay](stay-cancel.md). These commands can't look up or change a stay yet.

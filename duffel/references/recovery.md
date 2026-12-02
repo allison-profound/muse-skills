@@ -19,6 +19,8 @@
 
 - `link_card_ineligible` means `book` stopped before the approval card because Link would refuse that card for this purchase: nothing was requested or charged. Tell the user why. When the error says other saved cards can pay, offer the ones from `wallet.list_payment_methods` that the error doesn't rule out; rerun `book` with the chosen card's `--payment-method-id`, or help them pay another way.
 
+- `approval_declined` and `approval_timed_out` mean the user declined the approval card or let it lapse: nothing was requested or charged, and the same offer stands. Ask whether they want another card, have a question about the trip, or want to stop. When they want to go ahead, run the same `book` again on the same offer: it opens a fresh approval, where the card can be changed. Add `--payment-method-id ID` when they named a card.
+
 <!-- duffel-card-retry-off-only:start -->
 - A `failed` Link result, or a `terminal_status` of `canceled`, `expired` or `denied`, ends that checkout without a card and nothing was charged; rerunning the same `book` only returns it, so report it, and book the flight again only from a new search and `validate-booking`. A `terminal_status` of `submitted` or `succeeded` means Link reports the request completed without this command using it: whether a payment happened can't be told here, so report it and stop until the user checks their Link or card activity for the amount. An `unsupported` result ends the attempt: report it and stop.
 <!-- duffel-card-retry-off-only:end -->
@@ -37,7 +39,7 @@
 - `next_step: requote` means no order exists and the approved payment is closed. When `book` re-quoted in the same call, `requote` holds the offer's current terms: present `requote.total_amount` beside `requote.approved_total_amount` and `requote.changed_fields`, and run the same `book` again only when `requote.book_again` is true and the user wants the flight at that price; it asks for a fresh approval. Otherwise follow `next_action`.
 
 <!-- duffel-card-retry-only:start -->
-- `next_step: change_payment` means Duffel declined the card and created no order. Ask which other Link card to use and rerun the same `book` with `--payment-method-id` set to it: that opens one fresh approval for this offer, with no new search. The same `book` with the declined card, or with no card, replays the rejection. With no other card, offer the airline's own site. `card_token_rejected` means Duffel could not use Link's payment token and nothing was charged; rerunning the same `book` starts a fresh checkout with a new one-time card and a fresh approval.
+- `next_step: change_payment` means Duffel declined the card and created no order. Nothing was charged. Offer another card. When the user wants to go ahead, rerun the same `book`: it opens one fresh approval for this offer, with no new search, where they pick the card. Add `--payment-method-id ID` when they named one. The same `book` naming the declined card replays the rejection. With no other card, offer the airline's own site. `card_token_rejected` means Duffel could not use Link's payment token and nothing was charged; rerunning the same `book` starts a fresh checkout with a new one-time card and a fresh approval.
 <!-- duffel-card-retry-only:end -->
 <!-- duffel-card-retry-off-only:start -->
 - `next_step: change_payment` means Duffel declined the card and created no order, and the same `book` returns the same rejection even with another card. Offer a new search and booking with a different card after a fresh approval, or the airline's own site. `card_token_rejected` means Duffel could not use Link's payment token and nothing was charged; follow its `next_action`.
@@ -59,7 +61,7 @@
 - The same offer with the same booking data is the same checkout and can resume, except after a `requote` result, where the same `book` starts a fresh checkout with its own approval. A new offer starts another checkout and may place another hold, so it is a new purchase for the user to choose, not a retry.
 <!-- duffel-card-retry-off-only:end -->
 <!-- duffel-card-retry-only:start -->
-- The same offer with the same booking data is the same checkout and can resume, except after a `requote` result, a declined card when the command names another card, a Link result that issued no card, or a refused Link token, where the same `book` starts a fresh checkout with its own approval. A new offer starts another checkout and may place another hold, so it is a new purchase for the user to choose, not a retry.
+- The same offer with the same booking data is the same checkout and can resume, except after a `requote` result, a declined card (unless the command names the declined card again), a Link result that issued no card, or a refused Link token, where the same `book` starts a fresh checkout with its own approval. A new offer starts another checkout and may place another hold, so it is a new purchase for the user to choose, not a retry.
 <!-- duffel-card-retry-only:end -->
 
 - After success, report every carrier booking reference and ticket status from the receipt. A loyalty account marked `not_confirmed_on_order` is unconfirmed, not rejected. Suggest checking with the airline using the booking reference; rebooking would buy a second ticket.

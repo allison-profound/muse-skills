@@ -65,7 +65,7 @@
 
 - Keep a payment route the user explicitly selected for this purchase.
 
-- If the selected route is PayPal or a merchant-saved payment method, do not create a UCP checkout. Continue website checkout instead. For a captured cart, continue the original browser task without capturing again.
+- If the selected route is PayPal or a merchant-saved payment method, continue website checkout instead of creating a UCP checkout. For PayPal Wallet, set `wallet.provider` to `paypal` in `browser.browse` and ask the checkout specialist to use the merchant's credit/debit-card form, not its PayPal button. For a captured cart, continue the original browser task without capturing again.
 
 - Otherwise, use a connected wallet without asking the user:
   - For a `ucp_direct` (Nike) checkout, create the checkout before offering any wallet setup: a user outside Nike checkout is refused at creation and gets browser checkout without being asked to set one up. Skip Shop Pay: Nike takes card credentials only, so use Link.
@@ -81,7 +81,7 @@
 
 - Before completing the checkout, set up the chosen wallet and choose its card as that wallet's connector docs describe. If the user declines that setup, or it cannot finish, offer the other wallet with `muse.create_options` and wait.
 
-- Offer only Shop Pay and Link. Both pay without Muse seeing the card number. When the user declines both, tell them Muse pays only through Shop Pay or Link and leave the purchase unfinished.
+- For direct checkout, offer only Shop Pay and Link. Both pay without Muse seeing the card number. When the user declines both, leave direct checkout unfinished.
 
 - When the user asks to enter payment on the merchant's site themselves, follow `/opt/muse/skills/shopping/references/browser-checkout.md` from the selected product URLs, explain that they will enter payment during browser takeover and do not create a UCP checkout.
 

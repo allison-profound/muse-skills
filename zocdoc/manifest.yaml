@@ -78,7 +78,7 @@ commands:
 consent_screen:
   bullets:
     - icon: data_types
-      title: "Find care with Zocdoc"
+      title: "Level up with Zocdoc"
       text: "Muse can find US healthcare providers, check insurance coverage and deductibles, and book appointments."
     - icon: info
       title: "You choose what Muse can do"
@@ -88,4 +88,4 @@ consent_screen:
       text: "Muse may take unexpected actions. Monitor it carefully."
   footer_paragraphs:
     - "Learn more about how we use this info in our [Privacy Policy](https://www.facebook.com/privacy/policy/) and [Health Policy](https://www.facebook.com/privacy/policies/health/)."
-    - "Muse will exchange info with Zocdoc. To learn more, view their [terms](https://www.zocdoc.com/about/terms/) and [privacy policy](https://www.zocdoc.com/about/privacy/)."
+    - "Muse will exchange info with Zocdoc. To learn more, view their [terms](https://www.zocdoc.com/about/terms/) and [privacy policy](https://www.zocdoc.com/about/privacypolicy/)."
