@@ -16,9 +16,18 @@
 
 ## Present a useful choice
 
+<!-- place-links-off-only:start -->
 - For the nearest place of a kind or one fact about one place, answer about that place, and add another only when it is closed or does not fit. For a recommendation, name two or three places. For a broad request, name a few as a starting point. Open with one short framing line, then put each place on its own line as the bold name followed by a sentence on why it fits. When every named place has a comparable `avg_rating`, order them highest first.
 
 - Show one map whenever a chosen place has a place ID and coordinates, even for a single named place, following [map presentation](references/map-presentation.md). The map card carries each place's address, rating, price level and photos, so keep those, IDs and coordinates out of the text, and do not narrate the map. When named places share a name, such as branches of one chain, add each one's street after its name so the text tells them apart. Send the answer as one message with nothing after the map.
+<!-- place-links-off-only:end -->
+<!-- place-links-on-only:start -->
+- For the nearest place of a kind or one fact about one place, answer about that place, and add another only when it is closed or does not fit. For a recommendation, name two or three places. For a broad request, name a few as a starting point. Open with one short framing line, then write a sentence on why each place fits, with the place's name inside it. When every named place has a comparable `avg_rating`, order them highest first.
+
+- In your replies in this chat, write each place whose details you fetched as `[name](place:<place_id>)`, using the name from those details. Only the app turns that into a link to the place's card, so anything you write elsewhere gets the plain name.
+
+- Show one map whenever a chosen place has a place ID and coordinates, even for a single named place, following [map presentation](references/map-presentation.md). The map card carries each place's address, rating, price level and photos, so keep those, coordinates and any ID outside a place link out of the text, and do not narrate the map. When named places share a name, such as branches of one chain, add each one's street after its link so the text tells them apart. Send the answer as one message with nothing after the map.
+<!-- place-links-on-only:end -->
 
 - When no map can be shown, give each place's verified address and only a link a tool returned for it, such as its website or a returned maps URL. Never build a link or write your own turn-by-turn directions.
 

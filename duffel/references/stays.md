@@ -1,6 +1,6 @@
 # Duffel hotel stays
 
-- `stay-search`, `stay-rates` and `stay-quote` are hidden from `--help`, so use them as shown here.
+- `stay-suggest`, `stay-search`, `stay-rates` and `stay-quote` are hidden from `duffel --help`, so use them as shown here. Each command's own `--help`, such as `duffel stay-search --help`, lists its flags.
 
 - Duffel books rates paid by card. Each hotel a search returns comes with its cheapest such rate, and the quote says when it's paid: now or at the hotel.
 
@@ -19,19 +19,53 @@ mkdir -p ~/workspace/travel/duffel
 
 - Optional flags: `--radius-km` (1–20, default 5), `--free-cancellation` to keep only hotels that offer it, and `--limit` (1–10, default 6) for how many hotels to price. A search can take a minute.
 
+- Filters drop hotels before any are priced, so the hotels shown are the first that pass:
+  - `--min-star-rating` and `--max-star-rating`, 1–5. Duffel rates in whole stars.
+  - `--min-review-score`, 1–10, which counts only hotels with at least `--min-review-count` reviews (default 25).
+  - `--amenity`, once per amenity, in Duffel's types: `wifi`, `parking`, `pool`, `gym`, `spa`, `restaurant`, `pets_allowed`, `accessibility_mobility`, `accessibility_hearing`, `room_service` and the others `--help` lists.
+  - `--accommodation-type` to keep only some types, or `--exclude-accommodation-type` to leave some out, such as `hotel`, `resort`, `aparthotel`, `apartment`, `villa` or `hostel`.
+
+- A hotel that doesn't state what a filter reads, such as one with no star rating, is left out too, since it can't show it qualifies. Stderr says how many hotels each filter left out, so a short list can be explained or the filter loosened.
+
+- `--sort-type` orders the hotels: `price` by the total with the fees due at the hotel, `distance` from the search point, or `guestrating` by guest score with hotels under `--min-review-count` reviews after the rest. Without it they keep Duffel's order.
+
+- Member rates are often a hotel's cheapest, and Duffel books them with the lead guest's account number for the hotel's loyalty programme. Pass `--loyalty-programme` once for each programme the guest belongs to, such as `marriott_bonvoy`, so the search can price those rates; `--help` lists the programmes. `~/memory/travel/PROFILE.md` lists the guest's programmes when the user saved them. A member rate's line and card say which number it needs.
+
+## A hotel by name
+
+- When the user names a hotel, find it with `stay-suggest`. The destination's coordinates, when known, keep a common name to the right place: they limit the lookup to `--radius-km` around that point (1–100, default 20).
+
+```sh
+/opt/hatch/bin/duffel stay-suggest --query "HOTEL NAME" --latitude LAT --longitude LNG
+```
+
+- Stderr lists each match with its type, address, coordinates and `hotel_id`. When more than one could be the user's hotel, the addresses tell them apart for the user. No match means only that nothing matched in the area looked at: the hotel can sit outside the circle, or Duffel can know it by another name. Looking again without the coordinates, or with a wider `--radius-km`, covers the first case, and an area search around the hotel still finds stays nearby.
+
+- Search the chosen hotel by its id, with its own coordinates as the search point. `--hotel-id` repeats for up to 10 hotels, and Duffel returns every rate with them in one call, so this is quicker than an area search:
+
+```sh
+/opt/hatch/bin/duffel stay-search --location "HOTEL NAME" --hotel-id HOTEL_ID \
+  --latitude LAT --longitude LNG \
+  --check-in 2026-12-04 --check-out 2026-12-06 --room 2 > ~/workspace/travel/duffel/hotels-PLACE.json
+```
+
 - The JSON goes to the file. Stderr lists each hotel with its prices, room, cancellation terms, and the `search_result` and `rate` IDs the next commands take.
 
-- `stay-rates` shows the full details of a rate the search chose, as the search found it. It takes `--search-result` and `--rate` plus the search's `--location`, `--check-in`, `--check-out` and `--room`, and works for 30 minutes after the search.
+- `stay-rates` shows the full details of a rate the search chose, as the search found it. It takes `--search-result` and `--rate` plus the search's `--location`, `--check-in`, `--check-out` and `--room`.
+
+- Duffel holds a searched rate for up to 30 minutes. After that, `stay-rates` and `stay-quote` fetch the hotel's rates again under the same IDs and use the same room with the same board, payment, cancellation terms and conditions. `rate_refresh` then gives the `searched_total` and whether the price changed. The user chose the hotel at the searched price, so a new one needs their go-ahead before booking.
+
+- When the hotel no longer sells that room on those terms, `offer_unavailable` lists what it sells now in `current_rates`, each with its own `search_result` and `rate`, its terms and its `conditions`. They differ from what the user picked, so the choice is theirs.
 
 ## Hotel cards
 
 - To show the hotels as cards, pass the search file unchanged to `travel.create_hotel_results_widget`, with up to four `hotel_id` values in `hotel_ids`. The cards read the hotels, prices and photos from it.
-<!-- hotel-sources-only:start -->
+<!-- non-cvm-only:start -->
 
 - When another lodging connector returned hotels for the same stay, or this connector's hotels for it are in several files, the files merge into one card list with `hotels merge`, as Hotel Booking's [sources guide](/opt/muse/skills/hotel-booking/references/sources.md) describes, and the cards come from the merged file: the stays that book here beside the other connector's, each card booking with its own connector.
 
 - The same file is a `hotels compare --shown duffel=FILE` source when the Google Hotels read reports, as Hotel Booking's [Google Hotels read](/opt/muse/skills/hotel-booking/references/google-hotels-read.md) describes.
-<!-- hotel-sources-only:end -->
+<!-- non-cvm-only:end -->
 
 ## Quote
 
@@ -40,6 +74,8 @@ mkdir -p ~/workspace/travel/duffel
 ```
 
 - Quote the rate the user picked before asking for guest details, so they confirm the price first.
+
+- A quote's `member_rate` means booking it needs the lead guest's account number for its programme, and `book` stops before the approval without one. The user can give it, or a search without that `--loyalty-programme` prices the hotel's rates open to everyone.
 
 - Read `~/memory/travel/PROFILE.md` before asking for guest details when it exists and this conversation has not read it yet: it holds each guest's loyalty programs and room and bed preferences, which the booking below uses. When it does not exist, the user has no saved preferences yet.
 
@@ -56,7 +92,6 @@ mkdir -p ~/workspace/travel/duffel
 - `ok: false` without a `code` means the quote request failed, not that the rate is gone. `retriable: true` means quoting again is safe.
 
 - A quote can be booked for up to 30 minutes.
-<!-- duffel-payment-readiness-only:start -->
 <!-- duffel-link-at-approval-off-only:start -->
 
 - The quote also checks whether Link can pay. `payment_setup_required` means `book` would stop for Link setup. Share its `next_action.markdown` unchanged at the end of the message that shows the price and asks for guest details, so the user sets up Link while answering and the quote is still good when they're done. Keep the quote and follow its `resume`. The user doesn't pick the hotel again.
@@ -65,7 +100,6 @@ mkdir -p ~/workspace/travel/duffel
 
 - The quote also checks whether Link can pay, and says nothing about it: ask for the guest details first. When Link isn't ready, `book` stops before the approval with the setup step and the same stay for a seller's website, as **Book** describes.
 <!-- duffel-link-at-approval-only:end -->
-<!-- duffel-payment-readiness-only:end -->
 
 ## Book
 
@@ -75,6 +109,8 @@ mkdir -p ~/workspace/travel/duffel
 ```
 
 - List the lead guest first in `guests`, with no more guests than the search had travelers. The hotel holds the booking under the lead guest.
+
+- With more than one room, the hotel expects a lead name for each room. When the user says who stays in which room, give each guest their `"room"`: its number in the order of the search's `--room` flags, also beside a `traveler_id`. The lead guest, listed first, is in room 1 and holds the booking; each other room's first guest becomes its lead, and the approval card lists them by room.
 
 - `email` and `phone_number` are the lead guest's. The phone needs its `+` country code.
 
@@ -87,6 +123,9 @@ mkdir -p ~/workspace/travel/duffel
 <!-- traveler-profiles-only:end -->
 
 - If the quote names a `loyalty_programme` and the user has a number for it, add it as `loyalty_programme_account_number` in `--booking-json`.
+<!-- traveler-profiles-only:start -->
+  The quote's `traveler_card_offers_programme` says whether the secure traveler card offers that programme, not whether the guest saved a number. When it is true, a number the lead guest saved for it goes on the booking without it, and one they haven't saved belongs in their card, where `traveler-request --purpose hotel` offers loyalty programs. When it is false, the number goes in `--booking-json`.
+<!-- traveler-profiles-only:end -->
 
 <!-- traveler-profiles-off-only:start -->
 - If the quote's `next_step` asks for the account holder's details, add `--customer-email`, `--customer-given-name` and `--customer-family-name`.
@@ -97,9 +136,7 @@ mkdir -p ~/workspace/travel/duffel
 
 <!-- duffel-link-at-approval-off-only:start -->
 - `book` pays with [Link by Stripe](/opt/hatch/connectors/stripe-link/CONNECTOR.md). When Link isn't connected or has no card it can use, `book` stops before any approval with a setup step. Share its `next_action.markdown`, and book again once Link is ready, since `book` stops the same way until then. Muse is told when Link connects.
-<!-- duffel-payment-readiness-only:start -->
   Its `resume` says how to continue the same booking.
-<!-- duffel-payment-readiness-only:end -->
 <!-- duffel-link-at-approval-off-only:end -->
 <!-- duffel-link-at-approval-only:start -->
 - `book` pays with [Link by Stripe](/opt/hatch/connectors/stripe-link/CONNECTOR.md). When Link isn't connected or has no card it can use, `book` stops before the approval with a setup step, once the guest details are in. Ask once, in about 60 words: why Link is needed, in your own words from the stop's `why`, its `next_action.markdown` unchanged, and the website booking as the other way. Muse is told when Link connects. Then run the same `book` command again.

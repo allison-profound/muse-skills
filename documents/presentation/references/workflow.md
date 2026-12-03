@@ -104,7 +104,12 @@ html, body { margin: 0; background: #111; }
 
 ## 6. Source imagery and charts
 
+<!-- image-gen-tool-only:start -->
+- A real subject, such as a company, product, place or person, logos included, comes from the [Image Search skill](/opt/muse/skills/image-search/SKILL.md). A concept subject comes from `media.image_gen` following [image direction](image-directive.md), with `artifact_media_dir` as `output_dir`.
+<!-- image-gen-tool-only:end -->
+<!-- legacy-image-tool-only:start -->
 - A real subject, such as a company, product, place or person, logos included, comes from the [Image Search skill](/opt/muse/skills/image-search/SKILL.md). A concept subject comes from `media.generate_image` following [image direction](image-directive.md), with `artifact_media_dir` as `output_dir`.
+<!-- legacy-image-tool-only:end -->
 
 - Get the cover hero this way plus at least two illustrative images. Copy image-search results under `.src/media/`, use relevant local or user-supplied assets when available, and embed each as a `data:` URI.
 
@@ -114,7 +119,12 @@ html, body { margin: 0; background: #111; }
 
 - Never claim image-led output when the deck has no `<img>`, `data:image` or CSS `url(...)` assets.
 
+<!-- image-gen-tool-only:start -->
+- Build data charts as matplotlib images colored from the StylePlan palette, following [authoring](authoring.md), so charts match the deck. Never use `media.image_gen` for charts, maps, tables or factual diagrams, and put no decorative images on stat or statement slides.
+<!-- image-gen-tool-only:end -->
+<!-- legacy-image-tool-only:start -->
 - Build data charts as matplotlib images colored from the StylePlan palette, following [authoring](authoring.md), so charts match the deck. Never use `media.generate_image` for charts, maps, tables or factual diagrams, and put no decorative images on stat or statement slides.
+<!-- legacy-image-tool-only:end -->
 
 ## 7. Embed fonts and assemble
 
@@ -220,7 +230,12 @@ bun run "/opt/muse/assets/artifacts/scripts/render_audit.mjs" \
 
 - Drop `--require-cover-image` when the hero could not be sourced or generated, or the brief asks for a deck with no imagery, and you documented the replacement visual system in step 6. A brief that only forbids synthetic imagery keeps the flag, because a sourced logo or photo is not synthetic.
 
+<!-- image-gen-tool-only:start -->
+- Drop `--require-generated-imagery` in those same two cases, on a deliberately chart-only or fully sourced deck, and on an in-place edit that does not regenerate imagery. It requires an image `media.image_gen` actually returned, counted by the sidecar the tool writes. A sourced photo has no sidecar, and nothing on disk separates a sourced file from a drawn one, so a fully sourced deck drops the flag rather than trying to pass it.
+<!-- image-gen-tool-only:end -->
+<!-- legacy-image-tool-only:start -->
 - Drop `--require-generated-imagery` in those same two cases, on a deliberately chart-only or fully sourced deck, and on an in-place edit that does not regenerate imagery. It requires an image `media.generate_image` actually returned, counted by the sidecar the tool writes. A sourced photo has no sidecar, and nothing on disk separates a sourced file from a drawn one, so a fully sourced deck drops the flag rather than trying to pass it.
+<!-- legacy-image-tool-only:end -->
 
 - Drop `--require-restraint` on any in-place edit of an existing deck, re-themes and reorders included, as the [editing guide](editing.md) explains. Only a fresh build keeps it.
 

@@ -96,11 +96,11 @@ The campaign's Special Ad Category matches what is advertised, judged by the off
 
 - Advantage+ Audience is on by default: location, a minimum age up to 25, language and exclusions stay fixed, while age, gender, interests and custom audiences are suggestions Meta can go beyond, so two or three interests the business supports are enough. Turning it off, for a stricter age range or narrowing the advertiser asks for, makes those settings limits; housing, employment and financial products and services restrict them further, as [safety](safety.md) describes.
 
-- Places, interests and languages come from one [targeting](campaign-targeting.md) search, and country codes can be used as they are. If the search finds only some of the places, keep those and ask the advertiser about the rest. Hold off on the estimate until they answer, since pricing only what was found assumes the missing place is dropped. A missing place shouldn't be swapped for a nearby one, widened or dropped.
+- Places, interests and languages come from a [targeting](campaign-targeting.md) search, so read that guide before you search. Country codes don't need one. If the search finds only some of the places, keep those and ask the advertiser about the rest. Hold off on the estimate until they answer, since pricing only what was found assumes the missing place is dropped. A missing place shouldn't be swapped for a nearby one, widened or dropped.
 
 - An existing custom audience fits when the request or account points to it and it's ready to use; Meta blocks flagged audiences and expires ones unused for two years. Tools: `ads_get_ad_account_custom_audiences`, `ads_get_custom_audience`.
 
-- The plan describes the audience only as its targeting encodes it; personas shape the creative, not the targeting.
+- The plan describes the audience only as its targeting encodes it; personas shape the creative, not the targeting, except in a Special Ad Category, where the creative can't aim at a group the targeting can't.
 
 ### How it delivers and spends
 
@@ -132,14 +132,12 @@ The campaign uses only as many campaigns, ad sets and ads as real differences an
 
 ## Binding constraints
 
-Sometimes the evidence shows the request can't be built as asked, or that it could go in clearly different directions. That's a question for the advertiser, and their answer can change the plan, so ask it before you show one.
+Research can show that something the advertiser asked for or chose can't be built as asked, depends on something that isn't set up yet, or would work better with another option. That's a question for the advertiser, and their answer can change the plan, so ask it and let them settle it before you show one.
 
 Explain what you found and why it matters. Then offer the paths as options. Put your recommendation first, then what they asked for if it can still be built. Add any other change that would solve the problem. Don't show a plan or ask for approval in the same message.
-
-Once they choose, do the research their answer affects, then price the final plan once.
 
 ## Recommend the plan
 
 - The plan should lead with your recommendation, in business language for a beginner and setting names for an experienced advertiser. Each setting gets its value and a short basis, with the two to four findings that changed a decision. Mention only the assumptions or gaps that limit the plan.
 
-- It asks "Proceed with this strategy?" with the options `Approve this strategy` and `No, make changes`. Approval goes to [creative](campaign-creative.md) without redoing research. A revision should rerun only the research it affects, reprice once if needed and show the whole revised plan.
+- It ends by asking the advertiser to approve the strategy or ask for changes, with an option for each. Approval goes to [creative](campaign-creative.md) without redoing research. A revision should rerun only the research it affects, reprice once if needed and show the whole revised plan.

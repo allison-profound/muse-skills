@@ -122,7 +122,12 @@ description: Write clear, readable slides using the deck's shared theme and layo
 
 ## Use images for the content
 
+<!-- image-gen-tool-only:start -->
+- By default every deck needs imagery. Source a real subject, such as a logo, product, place or person, through the [Image Search skill](/opt/muse/skills/image-search/SKILL.md), and generate a concept with `media.image_gen` following [image direction](image-directive.md).
+<!-- image-gen-tool-only:end -->
+<!-- legacy-image-tool-only:start -->
 - By default every deck needs imagery. Source a real subject, such as a logo, product, place or person, through the [Image Search skill](/opt/muse/skills/image-search/SKILL.md), and generate a concept with `media.generate_image` following [image direction](image-directive.md).
+<!-- legacy-image-tool-only:end -->
 
 - An all-typography deck, or one that fills space with CSS gradients and inline SVG, misses the brief unless imagery cannot be obtained or the brief asks for no imagery at all. Charts carry the data and images carry the concept.
 

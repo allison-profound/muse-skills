@@ -92,4 +92,6 @@ consent_screen:
         confidential_vm:
           text: "OpenTable works by connecting through Meta, which means the info exchanged is visible to Meta. [Learn more](https://muse.ai/privacy)"
           placement: callout
+        european_region:
+          omit: true
     - "Muse will exchange info with OpenTable. By connecting, you agree to OpenTable's [Terms of Use](https://www.opentable.com/legal/terms-and-conditions) and [Privacy Policy](https://www.opentable.com/legal/privacy-policy)."

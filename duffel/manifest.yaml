@@ -26,8 +26,6 @@ actions:
         label: Read rental car reservations
       car.quote:
         label: Search, compare, and quote rental cars
-      stay.read:
-        label: Compare hotel prices you were shown with Duffel
       stay.quote:
         label: Search, compare, and quote hotel rates
       flight.route:
@@ -80,7 +78,7 @@ commands:
   car-book: car.book
   car-booking-status: car.read
   car-cancel: car.cancel
-  stay-shadow: stay.read
+  stay-suggest: stay.quote
   stay-search: stay.quote
   stay-rates: stay.quote
   stay-quote: stay.quote
@@ -108,7 +106,7 @@ cli_subcommands:
   - car-book
   - car-booking-status
   - car-cancel
-  - stay-shadow
+  - stay-suggest
   - stay-search
   - stay-rates
   - stay-quote
@@ -135,4 +133,6 @@ consent_screen:
         confidential_vm:
           text: "Duffel works by connecting through Meta, which means the info exchanged is visible to Meta. [Learn more](https://muse.ai/privacy)"
           placement: callout
+        european_region:
+          omit: true
     - "Muse will exchange info with Duffel. To learn more, view their [terms](https://duffel.com/booking-terms-and-conditions) and [privacy policy](https://duffel.com/traveller-privacy-notice)."

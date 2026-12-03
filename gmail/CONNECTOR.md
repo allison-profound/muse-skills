@@ -188,6 +188,8 @@ users threads get --params '{"userId":"me","id":"<thread_id>","format":"full"}'
 
 - Filing mail under a label means adding that label, and also removing `INBOX` when the user wants it out of the inbox.
 
+- Use `+mark` to change read state, `+trash` to move mail to the trash, and `users messages untrash` or `users threads untrash` to restore it. A raw label change cannot add or remove `UNREAD` or `TRASH`.
+
 ## Unsubscribe
 
 - Run `+unsubscribe --message-id <id> [--message-id <id> ...]` for up to 20 selected messages. It works only for mail that supports RFC 8058 one-click unsubscribe with aligned Gmail DKIM covering From and both unsubscribe headers, and any Gmail DMARC result must also pass and align.

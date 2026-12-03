@@ -14,6 +14,7 @@ Copy the system voice's `id` exactly to `--voice` or `--speaker`. For a named
 voice, require one match and ask if the name is ambiguous.
 
 <!-- speech-designed-voices-only:start -->
+<!-- speech-voice-design-only:start -->
 Saved designed voices from `~/user/voices.json` work too. A missing
 saved-voices file means there are no saved designs. With `jq`, read only
 `saved_voice_id`, `voice_id` and `voice_name` from that file, and select the
@@ -27,6 +28,12 @@ to the saved record and use that record's `voice_id`. With a saved voice,
 `--speed` from 50 to 200. Write a dialogue as a script for
 `synthesize-script`.
 
+<!-- speech-voice-design-only:end -->
+<!-- speech-voice-design-off-only:start -->
+Saved designed voices can't speak here, so don't offer them. `tts` speaks one
+as a standard voice and says so.
+
+<!-- speech-voice-design-off-only:end -->
 <!-- speech-designed-voices-only:end -->
 
 Honor the user's voice choice. Otherwise prefer Helio (`avocado_v2:MAI_03`),
@@ -117,6 +124,9 @@ An error saying the audio stopped partway is not transient: retrying the same
 text fails the same way. For a sentence in an unsupported language, follow
 Check the language and ask before voicing only the supported part. For long
 text, split it and render again.
+
+An `Out of disk space` error is not transient either: don't retry it or
+schedule retries for it.
 
 For a transient failure with valid IDs, retain the exact request and
 schedule bounded retries after about five minutes, ten minutes, thirty minutes

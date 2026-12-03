@@ -315,8 +315,8 @@ For connectors that return a ready-to-present shopping-results JSON file, follow
 - When variants such as sizes or colors exist for a named product, offer (with `muse.create_options` alongside any other follow-on actions) to show them without naming more products.
 
 - After presenting results from "Search the catalog", offer both of these in the same `muse.create_options` widget as any other follow-up offers, including when that widget carries other options. Don't offer them after a deal hunt, including a deal hunt for a category, or after a specific product search:
-  - A deal-hunting search for the top pick, such as "Find deals on Bambino Plus". Write the product's short plain name in the label, never its citation marker. Skip it when you already looked for deals or compared sellers' prices in this request.
-  - Adjusting the search, such as "Adjust my search". If the user chooses it, ask in plain text what to change, such as budget, features, size or brand, then search again with their feedback added to the request's constraints.
+  - A deal-hunting search for the top pick. Write the product's short plain name in the label, never its citation marker. Skip it when you already looked for deals or compared sellers' prices in this request.
+  - Adjusting the search. If the user chooses it, ask in plain text what to change, such as budget, features, size or brand, then search again with their feedback added to the request's constraints.
 <!-- product-search-improvements-on-only:end -->
 
 - Never put results in a Markdown file, link or attachment unless the user asks.
@@ -455,7 +455,9 @@ For connectors that return a ready-to-present shopping-results JSON file, follow
 
 ## Show items on the user
 
+<!-- style-tryon-acceptance-contract:start -->
 - Follow [try-on](/opt/muse/skills/style-tryon/references/flow.md) when the user accepts a try-on offer, asks to see or compare items on themselves, or picks a favorite from a try-on comparison. Read it in the same step as `~/workspace/style-tryon/photo.txt`, which names their saved photo when they have one.
+<!-- style-tryon-acceptance-contract:end -->
 
 - A try-on shows the user, from their own photo, wearing clothing, shoes or accessories such as bags, hats, scarves or glasses from their results.
 

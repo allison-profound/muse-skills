@@ -15,7 +15,7 @@
 ## Search promising sources
 
 - Use `muse.connector_search` to find lodging connectors available in this session, and read their docs before using them.
-<!-- hotel-sources-only:start -->
+<!-- non-cvm-only:start -->
 
 <!-- google-hotels-beside-connectors-only:start -->
 - [Hotel sources](sources.md) covers which sources to run for the stay, the one step that runs them with the Google Hotels read, and the cards; the rest of this section covers what each search needs.
@@ -23,7 +23,9 @@
 <!-- google-hotels-beside-connectors-off-only:start -->
 - [Hotel sources](sources.md) covers which sources to run for the stay, the one step that runs them, and the cards, with the Google Hotels read as the search where no connector covers the stay; the rest of this section covers what each search needs.
 <!-- google-hotels-beside-connectors-off-only:end -->
-<!-- hotel-sources-only:end -->
+<!-- non-cvm-only:end -->
+
+- Each connector's search names its own filters and order, such as a star range, a guest score, amenities, a hotel's name or a sort, in its doc and its search command's `--help`. A criterion a connector has no flag for is applied while reading its results, since a flag it doesn't list fails the search.
 
 - Use browser tasks for interactive searches and confirm a promising rate with the actual seller. Neither a working connector nor a discount label proves the best value.
 
@@ -44,7 +46,7 @@
 - Present the comparison as [booking presentation](/opt/muse/assets/booking/references/presentation.md) describes, with stable option labels. Follow a connector's own result layout when its docs supply one.
 
 - For native result cards from one connector, follow that connector's documented preview size and See all behavior. For text comparisons, follow booking presentation and any applicable connector text-result guidance. Use the comparison table when comparing different sellers, and honor explicit requests for a map.
-<!-- hotel-sources-only:start -->
+<!-- non-cvm-only:start -->
 
 <!-- google-hotels-beside-connectors-only:start -->
 - <!-- expedia-hotel-merge-off-only:start -->Expedia's hotels are their own card list and the other connectors' hotels share one<!-- expedia-hotel-merge-off-only:end --><!-- expedia-hotel-merge-only:start -->The connectors' hotels, Expedia's among them, share one card list<!-- expedia-hotel-merge-only:end -->, and the Google Hotels cards follow as one more list when the read finds a lower total or a hotel worth adding, as [Google Hotels read](google-hotels-read.md) describes. A seller's total on those cards is Google's listing until the seller's checkout confirms it.
@@ -52,27 +54,26 @@
 <!-- google-hotels-beside-connectors-off-only:start -->
 - <!-- expedia-hotel-merge-off-only:start -->Expedia's hotels are their own card list and the other connectors' hotels share one<!-- expedia-hotel-merge-off-only:end --><!-- expedia-hotel-merge-only:start -->The connectors' hotels, Expedia's among them, share one card list<!-- expedia-hotel-merge-only:end -->. Where no connector covers the stay, the Google Hotels cards are the list, as [Google Hotels read](google-hotels-read.md) describes, and a seller's total on them is Google's listing until the seller's checkout confirms it.
 <!-- google-hotels-beside-connectors-off-only:end -->
-<!-- hotel-sources-only:end -->
+<!-- non-cvm-only:end -->
 
 ## Complete the chosen reservation
 
 - Once the user picks a rate, continue with its seller and answer questions from that seller's data.
-<!-- hotel-sources-only:start -->
+<!-- non-cvm-only:start -->
 
 - Before booking a stay the user chose from a card list, from the card or in chat, run `/opt/hatch/bin/hotels route --file FILE --hotel-id ID` with the file behind the list (the connector's unchanged search file, the merged file or the Google Hotels card file) and the card's hotel id. Whenever you know which rate the user chose, from the hotel's details or named in chat, add that rate's `--offer-id` and `--rate-id`: without them the hotel's offer in the file is routed, and an Expedia hotel's other rates book by their own terms. It reads the file as saved and contacts no seller. Its `route` says where the stay books: `in_chat` continues with the connector's own booking commands as its doc describes, and `expedia_web`, `agoda_site`, `accor_site` and `seller_site` book on that site in a browser task that starts from `booking_url`, through [browser booking](/opt/muse/assets/booking/references/browser-booking.md). `hotels route --help` describes the output. When it answers that the file doesn't list the hotel or the rate (a hotel See all added, or a rate quoted since the search), the booking review's own terms decide the same way, as the connector's doc describes. A stay found on a site with no file behind it books through browser booking as the bullets below describe.
-<!-- hotel-sources-only:end -->
+<!-- non-cvm-only:end -->
 
 - Follow [checkout](/opt/muse/assets/booking/references/checkout.md) for the final refresh. For a stay, look for changes to the room, bed, view, fees, cancellation terms and benefits.
 
 - The final review shows the property and address, dates, occupancy, exact room and rate, full total, payment timing, deposit or card hold, inclusions, benefits, and the cancellation deadline with its timezone.
 
 - Use native checkout only when fresh provider data marks that exact rate as eligible. When a rate needs the provider's own checkout, show its validated link, and continue through it with [browser booking](/opt/muse/assets/booking/references/browser-booking.md) once the user has asked to finish the booking. Never switch property, room or terms to force a particular checkout route.
-<!-- hotel-sources-only:start -->
+<!-- non-cvm-only:start -->
 
 - A stay picked from a Google Hotels card books on the seller the card names, in a browser task from the hotel's Google Hotels page, as [Google Hotels read](google-hotels-read.md) describes.
-<!-- hotel-sources-only:end -->
+<!-- non-cvm-only:end -->
 
-<!-- expedia-payment-readiness-only:start -->
 <!-- expedia-link-at-approval-off-only:start -->
 - When native checkout will charge the stay to Link, the connector's validation also checks whether Link can pay, after the guest details, as its docs describe. When it can't, share the setup step it returns before booking. Once Link is ready, continue the same booking from where it stopped, keeping the room and rate the user chose.
 
@@ -81,7 +82,6 @@
 - When native checkout will charge the stay to Link, collect the guest details first. The connector's `book` stops before the approval when Link can't pay and asks once, with why and the seller's website as the other way, as its docs describe. A user who would rather not connect Link books the same stay on the seller's website, with the approval at checkout.
 
 <!-- expedia-link-at-approval-only:end -->
-<!-- expedia-payment-readiness-only:end -->
 - When the seller refuses the card or billing details in native checkout, offer the recovery options the connector returns, or the same property and dates on the seller's website through [browser booking](/opt/muse/assets/booking/references/browser-booking.md).
 
 - When a browser task books the stay, say in its assignment why that website rather than a connector: a member rate, points or status; a better price there; available lodging connectors do not sell the chosen rate; no lodging booking connector is available; a connector booking that failed; or the user asked for that site.

@@ -6,10 +6,6 @@ include_in_prompt: true
 require_auth: false
 non_confidential: true
 features:
-  expedia-payment-readiness:
-    # validate-booking's payment_setup_required and book's Link setup resume
-    # hint. The readiness read and its logging run whatever the gate says.
-    gk: hatch_travel_payment_readiness
   expedia-link-at-approval:
     gk: hatch_travel_link_at_approval
     # Native checkout asks for Link only when `book` stops before the
@@ -18,9 +14,9 @@ features:
     # about Link. The same gate as Duffel's feature.
   expedia-hotel-merge:
     gk: hatch_hotel_sources_merge_expedia
-    # Within hotel-sources: whether Expedia's hotels join the other lodging
-    # connectors' in one merged card list (`hotels merge`) instead of
-    # showing as their own list. The runtime checks it when it builds a
+    # Whether Expedia's hotels join the other lodging connectors' in one
+    # merged card list (`hotels merge`) instead of showing as their own
+    # list. The runtime checks it when it builds a
     # merged list, and the skill's blocks of this name carry both wordings.
     # Off until blending Expedia with Duffel and Agoda is chosen.
   expedia-traveler-profiles:

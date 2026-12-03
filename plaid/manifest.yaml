@@ -72,4 +72,6 @@ consent_screen:
         confidential_vm:
           text: "Plaid works by connecting through Meta, which means the info exchanged is visible to Meta. [Learn more](https://muse.ai/privacy)"
           placement: callout
+        european_region:
+          omit: true
     - "Muse will exchange info with Plaid. To learn more, view their [terms](https://plaid.com/legal/) and [privacy policy](https://plaid.com/legal/#end-user-privacy-policy)."

@@ -140,7 +140,7 @@
 
 ### Named campaign performance
 
-- For a named campaign’s overall performance over a recent period, such as “How did the [name] campaign perform over the last month?”, use `ads_get_ad_entities` at `level=campaign` for totals in the requested window and to resolve the campaign and its ad account. Unless the user asks for text only, follow it with a campaign-scoped ad-set trend before answering, even if the campaign totals are enough for a text summary.
+- For a named campaign’s overall performance over a recent period, such as “How did the [name] campaign perform over the last month?”, use `ads_get_ad_entities` at `level=campaign` for totals in the requested window and to resolve the campaign and its ad account. A campaign picked out by a ranking, such as “How is my largest spending campaign performing?”, counts as named: resolve it with `sort` on that metric, such as `amount_spent_descending`, and a small `limit`. Unless the user asks for text only, follow it with a campaign-scoped ad-set trend before answering, even if the campaign totals are enough for a text summary.
 - If the trend tool is available and both IDs are confirmed, call `ads_insights_performance_trend` with the resolved `ad_account_id`, that campaign ID in `entity_ids`, and `analysis_level=ADSET`. Omit `analysis_metric`, `hide_ui`, and date arguments. Show the returned card as described in [charts](references/charts.md). Keep the ad-set trend window separate from the requested window for campaign totals. If the trend tool or card is unavailable, give the campaign totals you can verify. Do not substitute an account-wide trend for an unresolved campaign.
 
 ### Account-wide performance trend
@@ -235,7 +235,7 @@ FACEBOOK_REELS_MOBILE
 
 ## Spend and billing
 
-- `amount_spent` is delivery spend for the object and period queried, and the default period is `last_28d` when neither `date_preset` nor `time_range` is given. `maximum` means all time, never "since your last bill", so name the object and period whenever you quote spend.
+- `amount_spent` is delivery spend for the object and period queried, and the default period is `last_28d` when neither `date_preset` nor `time_range` is given. `maximum` means all time, never "since your last bill", so name the object and period whenever you quote spend. Spend in a period never means an object is running now; a question about what is running gets the delivery filter in [tool routing](references/tool-routing.md).
 
 - No Ads tool returns the balance owed, prepaid funds, the account spending limit, payments, invoices or ad credits, including when a credit was granted or how much is left. Never derive any of these from spend, a budget or a figure the user gives.
 
@@ -275,11 +275,15 @@ FACEBOOK_REELS_MOBILE
 
 - Never say "creating it now" or "uploading it now" unless that write is called in the same response. A message that only announces it ends the turn with nothing running.
 
-- Editing a live object with `ads_update_entity` pauses it for any change beyond a rename. Say so before the write.
+- Editing a live object with `ads_update_entity` pauses it for any change other than a rename or a pause, archive or delete, so ask first and make the pause clear to the advertiser.
 
 - Create widgets and options before writing the message that shows them. Each returned `embed_token` turns into a widget, so it goes on its own line, with the options token last. Text written before a tool call is commentary the advertiser never sees.
 
-- A tap sends the option as the advertiser's reply, so options belong in a message that only asks them to choose. When you also need typed details, ask for those in one turn and offer the choice in another.
+- When something you find changes the strategy or what the advertiser asked for, explain it and recommend how to continue, then let them choose and wait for their answer before you go on.
+
+- When several decisions are open, bring them up one at a time and wait for each answer, so the advertiser can steer each one without any getting lost or decided for them. Keep track of the ones still waiting, and don't present the plan until they're all settled.
+
+- A tapped option is sent right away as the advertiser's reply, so a turn that offers options shouldn't ask about anything the options don't answer.
 
 ## Prepare creative
 

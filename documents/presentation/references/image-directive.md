@@ -4,7 +4,12 @@ description: Choose imagery and frame each generated image for its role in the d
 
 # Direct slide imagery
 
+<!-- image-gen-tool-only:start -->
+- Art-direct every `media.image_gen` prompt for a deck so the imagery reads as one consistent, magazine-grade visual system instead of random stock. The palette values (`primary`, `accent`, `paper`) and the deck's `image_style` come from the StylePlan.
+<!-- image-gen-tool-only:end -->
+<!-- legacy-image-tool-only:start -->
 - Art-direct every `media.generate_image` prompt for a deck so the imagery reads as one consistent, magazine-grade visual system instead of random stock. The palette values (`primary`, `accent`, `paper`) and the deck's `image_style` come from the StylePlan.
+<!-- legacy-image-tool-only:end -->
 
 - Source a real subject, such as a company, product, place or person, through the [Image Search skill](/opt/muse/skills/image-search/SKILL.md) instead of generating it. Generate the cover hero by default when its subject depicts nothing real.
 
@@ -20,7 +25,12 @@ description: Choose imagery and frame each generated image for its role in the d
   - Composition. Decide the image's role first, as described below.
   - Color and value. Grade toward the palette's `primary` and `accent` while keeping a clear, well-exposed focal subject.
   - Quality. Ask for a polished result and a high resolution.
+<!-- image-gen-tool-only:start -->
+  - Aspect ratio. Request the panel's ratio and set `size` to it: tall or portrait for a side panel, such as `1152x1440`, and 16:9 for a full-bleed cover, such as `2560x1440`.
+<!-- image-gen-tool-only:end -->
+<!-- legacy-image-tool-only:start -->
   - Aspect ratio. Request the panel's ratio: tall or portrait for a side panel, 16:9 for a full-bleed cover.
+<!-- legacy-image-tool-only:end -->
   - Exclusions. No text, letters, numbers, equations, formulas, axis labels, legends, captions, watermarks, logos, dashboards or interface elements, and no clutter in the text zone.
 
 ## Frame the image for its role
@@ -37,7 +47,12 @@ description: Choose imagery and frame each generated image for its role in the d
 
 - For photography, ask for soft intentional lighting, shallow depth of field, fine detail and sharp focus. For illustration, ask for clean shapes, consistent line weight and a balanced layout.
 
+<!-- image-gen-tool-only:start -->
+- Set `size` to about twice the image's width and height on the 1280x720 slide, since slides are exported at 2560x1440: `2560x1440` for a full-bleed 16:9 image, about `1280x1440` for a half-slide panel. A sourced photo for hero or full-bleed use needs a long edge of at least 1536 pixels.
+<!-- image-gen-tool-only:end -->
+<!-- legacy-image-tool-only:start -->
 - Request a long edge of at least 1536 pixels so the image stays crisp across a full-bleed slide, never soft, blurry, upscaled or pixelated.
+<!-- legacy-image-tool-only:end -->
 
 - Hold a sourced photo to the same bar. Check the downloaded file's pixel size with `gm identify` and reject a candidate below that long edge for hero or full-bleed use rather than upscaling it.
 

@@ -24,7 +24,8 @@
 - Pick the tool by intent, leading with the one that most directly answers:
   - a standard delivery readout, or a comparison or ranking of accounts, campaigns, ad sets or ads, uses `ads_get_ad_entities` at the level the question named
   - why a metric moved over time, including a drop or rise called sudden, or a trend of cost per result, CPC, CPM, CTR, conversion rate or ROAS, uses `ads_insights_performance_trend`
-  - for a named campaign's overall performance over a recent period (for example, “How did the [name] campaign perform over the last month?”), include the campaign-scoped ad-set trend card alongside the campaign readout, as described below
+  - a request to visualize, chart or graph ad performance, including comparing ads, uses `ads_insights_performance_trend` and its report card, as [charts](charts.md) describes
+  - for a named campaign's overall performance over a recent period (for example, “How did the [name] campaign perform over the last month?” or “How is my largest spending campaign performing?”), include the campaign-scoped ad-set trend card alongside the campaign readout, as described below
   - whether the account has detected anomalies, without one named metric's movement, uses `ads_insights_anomaly_signal`
   - auction competitiveness, quality or bid ranking, under-delivery or audience overlap uses `ads_insights_auction_ranking_benchmarks`
   - comparison with similar advertisers or the industry uses `ads_insights_industry_benchmark`
@@ -75,7 +76,7 @@
 
 - For all time or lifetime, use `maximum`, never `data_maximum`, which can pair results with spend that is no longer retained and report a spend and cost per result of zero.
 
-- Status words are query scope, not fields to show. For "active", "running", "live" or "still on", or to exclude paused objects, call `ads_get_field_context` for `effective_status` and pass its filter on every applicable read, currently `"filtering":[{"field":"effective_status","operator":"IN","value":["ACTIVE"]}]`, because requesting the field alone filters nothing.
+- Status words are query scope, not fields to show. For "running", "live", "still on" or "active" in the sense of delivering now, call `ads_get_field_context` for `delivery` and pass its filter on every applicable read, currently `"filtering":[{"field":"delivery","operator":"IN","value":["active"]}]`, because requesting the field alone filters nothing. `effective_status` stays `ACTIVE` after a schedule ends, so use its filter only to exclude paused objects.
 
 - Use breakdowns such as placement, age or platform only when the user asks why something happened or wants a segment view.
 

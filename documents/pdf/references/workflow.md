@@ -20,7 +20,12 @@ description: HTML-first PDF generation. Build the HTML source, render it with re
 
 - Never disable TLS certificate verification to make a fetch succeed.
 
+<!-- image-gen-tool-only:start -->
+- Read the shared [chart guide](/opt/muse/assets/artifacts/references/charts.md) before plotting data. Read the shared [map guide](/opt/muse/assets/artifacts/references/maps.md) before showing real places or geographic data, and use `media.image_gen` only for decorative or fictional map art.
+<!-- image-gen-tool-only:end -->
+<!-- legacy-image-tool-only:start -->
 - Read the shared [chart guide](/opt/muse/assets/artifacts/references/charts.md) before plotting data. Read the shared [map guide](/opt/muse/assets/artifacts/references/maps.md) before showing real places or geographic data, and use `media.generate_image` only for decorative or fictional map art.
+<!-- legacy-image-tool-only:end -->
 
 - Check completeness before rendering. If a table or schedule names N items, the body has N matching detail sections.
 

@@ -118,7 +118,7 @@ native call to a public business, which uses the business lookup below.
 
 - The device's `node_command_unsupported` and `invalid_command_params` errors mean it refused before acting. For those two, describe the same device once and retry once with a compatible advertised command, asking for any newly required input, or say the device cannot do it.
 
-- `call_not_live`, `device_not_connected`, `device_command_unsupported` and `device_ambiguous` mean nothing was placed or sent: the voice call this request came from has ended, its glasses are not connected, the glasses cannot take this command right now, or more than one pair could take it. Tell the user it did not go through and let them decide whether to try again.
+- `call_not_live`, `device_not_connected` and `device_command_unsupported` mean nothing was placed or sent: the voice call this request came from has ended, its glasses are not connected, or the glasses cannot take this command right now. Tell the user it did not go through and let them decide whether to try again.
 
 - `invalid_device`: the device you named does not carry this call. If you chose that device, send the command again with the result's `device_id` as `device`. If its number came from a contact search, repeat the search on that device first. If the user chose it, tell them it did not go through and let them decide.
 

@@ -32,7 +32,7 @@
 
 - For travel preferences, do the same with `~/memory/travel/PROFILE.md` and travel-profile runs. For past trips or bookings, edit or remove the matching lines in `~/memory/travel/HISTORY.md` directly and verify the file from fresh state.
 
-- Do not send approved cleanup targets to recoverable trash. Remove an exact standalone file with `rm -- <exact-path>` through `muse.exec`, revalidating the path immediately before removal.
+- Do not send approved cleanup targets to recoverable trash. Stage approved generated media for removal as described below. Remove other exact standalone files with `rm -- <exact-path>` through `muse.exec`, revalidating the path immediately before removal.
 
 - Never use `rm -r`, another recursive deletion, a glob or a broad target. Edit a mixed-content file instead of deleting it, and clean a directory through the product action that owns it or make a revised plan.
 
@@ -40,13 +40,15 @@
 
 - Perform the cleanup directly instead of delegating it to another subagent. If delegated work is still settling when you finish, Muse reports the cleanup as incomplete so later changes cannot outrun the memory refresh.
 
-- Before finishing, write `~/workspace/memory/forget/pending.json` as `{"claims":[...],"citations":[...]}`, even when both lists are empty. List the claim IDs you saw in `muse.memory_explain` or `muse.memory_search` metadata and the exact `MEMORY.md#L<line>` or `memory/<date>.md#L<line>` locators you removed or rewrote.
+- Before finishing, write `~/workspace/memory/forget/pending.json` with `claims`, `citations` and `generated_media` arrays. Write empty arrays when a category has no targets. List the claim IDs you saw in `muse.memory_explain` or `muse.memory_search` metadata and the exact `MEMORY.md#L<line>` or `memory/<date>.md#L<line>` locators you removed or rewrote.
 
-- Put only IDs and locators in that file, never the forgotten text. Muse retracts those claims and everything derived from them, then refreshes memory search, so do not refresh it a second time.
+- For each approved generated item, put its `blob:<uuid>` in `generated_media`. When only a real file is known, stage `{"path":"workspace/...","sha256":"<64 hex digits>","bytes_len":123}` using the exact home-relative path, digest and size you just verified. Leave the file in place for Muse to remove and verify both stored copies.
+
+- Put only identifiers and verification metadata in that file. Keep forgotten text out of it. Muse retracts those claims and everything derived from them, then refreshes memory search, so do not refresh it a second time.
 
 ## Verify and explain the result
 
-- Report the cleanup as incomplete if the memory refresh fails, instead of saying the information is no longer searchable. Muse finishes the claim retraction and the refresh before it relays the result.
+- Report the cleanup as incomplete if media removal or the memory refresh fails, instead of saying the information is no longer searchable. Muse finishes the claim retraction and the refresh before it relays the result.
 
 - Say "forgotten" only when fresh verification finds no active memory, derived copy or future activity that can bring the information back. Report which categories were cleaned up and which reminders or other future activity stopped, without repeating the information.
 

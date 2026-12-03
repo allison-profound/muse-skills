@@ -10,13 +10,11 @@
 
 - Choose at most one seat per passenger and segment. Repeat `--seat PASSENGER:SEGMENT:SEAT`, with one-based numbers, once per seat, such as `--seat 1:1:28B --seat 2:1:28C`; the CLI reads each flag as one seat.
 
-- When the user picks an offer, run `seat-options` for it and propose a free seat for each traveler on each flight: their saved or stated preference, otherwise a window or aisle, with travelers who fly together side by side. Weigh each seat's facts before choosing. An `exit_row` seat brings extra legroom and the airline's exit-row conditions, so offer it to a traveler who wants legroom and skip it for a child, an infant's adult or anyone a disclosure excludes. Pass over a seat whose `disclosures` say limited recline, no window or a lavatory beside it unless nothing else fits. `over_wing`, `deck` and `cabin` say where it is.
+- When the user picks an offer, run `seat-options` for it and propose a free seat for each traveler on each flight, so the booking carries seats they would pick without a separate round. Start from their saved or stated preference, else a window or aisle, with travelers who fly together side by side. An `exit_row` seat suits a traveler who wants legroom, not a child, an infant's adult or anyone its conditions exclude, and a seat whose `disclosures` note limited recline, no window or a lavatory beside it is a last resort. `over_wing`, `deck` and `cabin` say where a seat is.
 
-- Name each proposed seat in the review message with its position, what makes it the pick and that it is free, as a choice the traveler can change or decline before validation, and carry their answer into `--seat`. A reply that says nothing about seats keeps the proposed ones, which the approval card then shows. When no free seat fits, when `flights_summary` shows few free seats or none in their preferred position, or when a paid seat fits much better than any free one, name the cheapest paid seat that fits with its price, once, and keep the booking moving without waiting for a seat choice.
+- Put the proposed seats in the review message as a choice the traveler can change before validation, and carry their answer into `--seat`. A reply that leaves seats alone keeps them, and the approval card shows them. When no free seat fits, free seats are scarce in `flights_summary`, or a paid seat fits much better, the cheapest paid seat that fits is worth naming once with its price, without holding the booking for a seat choice.
 
-- When Duffel returned no seat map for a flight, say so once in that same review message, with the airline assigning that flight's seats at check-in, and go on with the booking here. The airline's website is not a place to look for that flight's seat map or to pick its seats, so no browser task is started for it.
-
-- A `seat_map_request_failed` result is a different case: the request failed, so whether those flights have seats to choose is unknown, and nothing in it says how the airline assigns them. Its `seat_map_status` and `seat_map_error_codes` carry what came back. Say once in that same review message that the seat map could not be read, and keep the booking moving without waiting for a seat choice.
+- A flight in `segments_without_seat_map` gets its seats from the airline at check-in, and its website has no seat map to offer either, so the review message says so once and the booking goes on without a browser task. `seat_map_request_failed` is different: the request failed, so seat availability is unknown, and its `seat_map_status` and `seat_map_error_codes` say what came back. The review message says once that the seat map could not be read, and the booking goes on.
 
 - The fare's own bag allowance is on each flight row. When the user wants more checked bags than it includes, or asks to add one, `bag-options --offer-id OFFER` lists the bags the airline sells with that offer: each traveler's bags per journey, with type, weight limit, how many can be added and the price per bag. An empty list means Duffel sells no extra bags for it, so the airline's site is the place to add them after booking.
 
@@ -50,14 +48,24 @@
 <!-- traveler-profiles-only:end -->
 
 <!-- traveler-profiles-off-only:start -->
+<!-- flight-loyalty-sign-in-off-only:start -->
 - Validation also needs the adult with each lap infant, and passport details only when it asks. The CLI sets `title` from gender and gives every passenger the first passenger's email and phone, so ask for a title or a second contact only when the traveler wants one. Ask for a traveler's loyalty account number as one optional item in that same question when the travel profile lists their program with the airline or a partner that credits it, lists the airline among the ones they fly, or the travel history shows an earlier flight on it. Use a number they already gave, and when they have none, book without it rather than asking again.
+<!-- flight-loyalty-sign-in-off-only:end -->
+<!-- flight-loyalty-sign-in-only:start -->
+- Validation also needs the adult with each lap infant, and passport details only when it asks. The CLI sets `title` from gender and gives every passenger the first passenger's email and phone, so ask for a title or a second contact only when the traveler wants one. Ask for a traveler's loyalty account number as one optional item in that same question when the travel profile lists their program with the airline or a partner that credits it, lists the airline among the ones they fly, or the travel history shows an earlier flight on it. The flight skill's booking guide says when that question also offers booking signed in on the airline's website. Use a number they already gave, and when they have none and would rather not sign in, book without it rather than asking again.
+<!-- flight-loyalty-sign-in-only:end -->
 <!-- traveler-profiles-off-only:end -->
 <!-- traveler-profiles-only:start -->
 - Validation also needs the adult with each lap infant, and passport details only when it asks. The CLI sets `title` from gender and gives every passenger the first passenger's email and phone, so ask for a title or a second contact only when the traveler wants one.
 <!-- traveler-passport-only:start -->
 - A passport goes in the secure traveler form, like a Known Traveler number: a saved traveler's comes from their profile, and when it is missing or expired, or the passenger is not saved yet, run `/opt/hatch/bin/duffel traveler-request --purpose flight --field passport_number --field passport_country --field passport_expires_on`, adding `--traveler ID` for a saved traveler. When this chat can show no card, book on the airline's site through `browser.browse` instead, where the traveler enters the passport themselves.
 <!-- traveler-passport-only:end -->
+<!-- flight-loyalty-sign-in-off-only:start -->
 - A saved traveler's loyalty accounts come from their profile, and the CLI adds the ones the offer takes. Every flight `traveler-request` card offers loyalty programs as optional, so leave `loyalty_accounts` out of `--field`: a traveler without the number at hand still saves and books. When the traveler's `loyalty_programs` lacks a program and the travel profile lists it with the airline or a partner that credits it, lists the airline among the ones they fly, or the travel history shows an earlier flight on it, tell the user once that they can add it in that traveler's card: their `traveler-request` card when one is shown, otherwise the profile card `validate-booking` shows. Wait for their answer before `book`. When they save it, run `validate-booking` again, so the booking carries the number, and when they have none, book without it rather than asking again.
+<!-- flight-loyalty-sign-in-off-only:end -->
+<!-- flight-loyalty-sign-in-only:start -->
+- A saved traveler's loyalty accounts come from their profile, and the CLI adds the ones the offer takes. Every flight `traveler-request` card offers loyalty programs as optional, so leave `loyalty_accounts` out of `--field`: a traveler without the number at hand still saves and books. When the traveler's `loyalty_programs` lacks a program and the travel profile lists it with the airline or a partner that credits it, lists the airline among the ones they fly, or the travel history shows an earlier flight on it, tell the user once that they can add it in that traveler's card: their `traveler-request` card when one is shown, otherwise the profile card `validate-booking` shows. The same line offers booking signed in on the airline's website when the flight skill's booking guide allows it. Wait for their answer before `book`. When they save it, run `validate-booking` again, so the booking carries the number. When they choose the airline's website, that guide routes the trip there. When they have none, book without it rather than asking again.
+<!-- flight-loyalty-sign-in-only:end -->
 <!-- traveler-profiles-only:end -->
 
 <!-- traveler-profiles-off-only:start -->
@@ -94,7 +102,7 @@
 - Add each traveler's loyalty account to their passenger whenever they have one for the airline or a partner program that credits it, as `"loyalty_programme_accounts": [{"airline_iata_code": "DL", "account_number": "ACCOUNT_NUMBER"}]`, with one object per programme. It puts their status and mileage earning on the booking, and a traveler without the number at hand still books. Validation confirms whether the airline supports it, and the user decides whether to drop an account that fails.
 <!-- traveler-profiles-off-only:end -->
 <!-- traveler-profiles-only:start -->
-- Validation confirms whether the airline supports each saved loyalty account. When one fails, the user decides whether to drop it. `"loyalty_programme_accounts": []` beside that traveler's `traveler_id` books without their saved accounts.
+- Validation confirms whether the airline supports each saved loyalty account. When one fails, the user decides whether to drop it. `"loyalty_programme_accounts": []` beside that traveler's `traveler_id` books without their saved accounts. A number the traveler gives in this conversation goes there too, as `[{"airline_iata_code": "DL", "account_number": "ACCOUNT_NUMBER"}]`, and the saved accounts for other airlines stay on the booking.
 <!-- traveler-profiles-only:end -->
 
 - Leave out the fields the CLI owns, which are `id`, `infant_passenger_id`, `user_id`, `type`, `selected_offers`, `services`, `payment` and `payments`.
@@ -116,14 +124,12 @@
 <!-- traveler-passport-off-only:end -->
 <!-- traveler-profiles-only:end -->
 
-<!-- duffel-payment-readiness-only:start -->
 <!-- duffel-link-at-approval-off-only:start -->
 - Validation also checks whether Link can pay. `payment_setup_required` means `book` would stop for Link setup, even when `ready_to_book` is true. Share its `next_action.markdown` unchanged at the end of the same message that asks for any missing details, so the user sets up Link while answering, and don't run `book` until Link is ready. Keep the offer and booking JSON and follow its `resume`; the user doesn't pick the flight again.
 <!-- duffel-link-at-approval-off-only:end -->
 <!-- duffel-link-at-approval-only:start -->
 - Validation also checks whether Link can pay, and says nothing about it: collect the traveler details first. When Link isn't ready, `book` stops before the approval with the setup step and the same flights for the airline's website, as **Book** describes.
 <!-- duffel-link-at-approval-only:end -->
-<!-- duffel-payment-readiness-only:end -->
 
 - Treat `selected_offer` as the current itinerary, price, bags and fare terms. Check each slice's `from` and `to` against the chosen airports, and stop if they differ.
 
@@ -156,9 +162,8 @@
 
 <!-- duffel-link-at-approval-off-only:start -->
 - If Link is not connected, explain the one-time card and share its connection link.
-<!-- duffel-payment-readiness-only:start -->
   When `book` itself stops for Link setup, its `resume` says how to continue: once Link is ready, rerun the same `book` unchanged rather than starting the booking over.
-<!-- duffel-payment-readiness-only:end --> For an airline-site fallback, use `browser.browse` and follow `~/docs/chat/payments-and-purchases.md`. Use Wallet for payment or assign browser takeover for the user to enter payment on the merchant site. Do not pass card details in task text. If neither supported route works, stop with the itinerary prepared and say that payment is blocked.
+  For an airline-site fallback, use `browser.browse` and follow `~/docs/chat/payments-and-purchases.md`. Use Wallet for payment. Do not pass card details in task text. If no payment route works, stop with the itinerary prepared and say that payment is blocked.
 <!-- duffel-link-at-approval-off-only:end -->
 <!-- duffel-link-at-approval-only:start -->
 - When Link isn't connected or has no card it can use, `book` stops before the approval with a setup step, once the traveler details are in. Ask once, in about 60 words: why Link is needed, in your own words from the stop's `why`, its `next_action.markdown` unchanged, and the airline's website as the other way. Muse is told when Link connects. Then run the same `book` command again.

@@ -63,6 +63,8 @@
 
 ## Choose the payment route
 
+- An order that costs nothing, such as free items or a code that covers the whole total, needs no wallet. Create the checkout, and when its quote shows `payment.required: false`, run `checkout complete` with only the checkout ID and any delivery option. It asks the user to confirm the free order.
+
 - Keep a payment route the user explicitly selected for this purchase.
 
 - If the selected route is PayPal or a merchant-saved payment method, continue website checkout instead of creating a UCP checkout. For PayPal Wallet, set `wallet.provider` to `paypal` in `browser.browse` and ask the checkout specialist to use the merchant's credit/debit-card form, not its PayPal button. For a captured cart, continue the original browser task without capturing again.

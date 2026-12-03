@@ -116,6 +116,9 @@ consent_screen:
       title: "Keep an eye on things"
       text: "Muse may take unexpected actions. Monitor it carefully."
   footer_paragraphs:
-    - "The info used for your tasks is part of your interactions with Muse, which we may use to improve AI at Meta. You can manage this in Settings. [Learn more](https://muse.ai/privacy)"
+    - text: "The info used for your tasks is part of your interactions with Muse, which we may use to improve AI at Meta. You can manage this in Settings. [Learn more](https://muse.ai/privacy)"
+      variants:
+        european_region:
+          omit: true
     - "Muse will exchange info with Shopify. To learn more, view their [terms](https://www.shopify.com/legal/terms) and [privacy policy](https://www.shopify.com/legal/privacy/merchants)."
     - "Public documentation and store planning tools work before sign-in; store tools use your connected Shopify identity. You can disconnect at any time in Settings."

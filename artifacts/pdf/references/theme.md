@@ -69,4 +69,9 @@ description: The theme JSON design system stored under ~/workspace/themes/, its 
 
 - Fonts must render offline, so map every theme font to an installed local family verified with `fc-list` before using it in CSS. Do not rely on Google Fonts imports or Microsoft fonts. The [PDF workflow](/opt/muse/skills/documents/pdf/references/workflow.md) lists reliable local families.
 
+<!-- image-gen-tool-only:start -->
+- Build hero and illustrative image prompts for `media.image_gen` from the `visual` block (style, mood, lighting, palette and references), pass `artifact_media_dir` as `output_dir`, set `size` from `orientation` (`1920x1280` for landscape, `1536x1536` for square, `1280x1920` for vertical), and apply the theme's `filter` to the embedded images.
+<!-- image-gen-tool-only:end -->
+<!-- legacy-image-tool-only:start -->
 - Build hero and illustrative image prompts for `media.generate_image` from the `visual` block (style, mood, lighting, palette and references), pass `artifact_media_dir` as `output_dir`, and apply the theme's `filter` to the embedded images.
+<!-- legacy-image-tool-only:end -->

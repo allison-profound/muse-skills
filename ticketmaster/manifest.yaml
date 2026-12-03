@@ -1,6 +1,4 @@
 version: 1
-gating:
-  denied_regions: [GB, EUROPEAN_REGION]
 metadata:
   visible_in_settings: false
 auth: none
@@ -42,4 +40,6 @@ consent_screen:
         confidential_vm:
           text: "Ticketmaster works by connecting through Meta, which means the info exchanged is visible to Meta. [Learn more](https://muse.ai/privacy)"
           placement: callout
+        european_region:
+          omit: true
     - "Muse will exchange info with Ticketmaster. To learn more, view their [terms](https://legal.ticketmaster.com/terms-of-use/) and [privacy policy](https://privacy.ticketmaster.com/privacy-policy)."

@@ -45,10 +45,12 @@ else the library voices with that accent label, in catalog order. Plain US Engli
 today's rules.
 """
 
+import argparse
 import hashlib
 import json
 import os
 import re
+import subprocess
 import time
 import unicodedata
 from pathlib import Path
@@ -572,13 +574,22 @@ def _best(voices, base, region, gender, used, prefer_origin=None):
 
 def plan_cast(*, language, hosts, catalog, saved, current=None, locale=None,
               presentation_locale=None, voices=None, series=None, traits=None,
-              genders=None, host_languages=None, accents=None, new_voices=False, styles=None,
-              varieties=None):
+              genders=None, host_languages=None, accents=None, new_voices=False, no_saved=False,
+              muse_gender=None, stand_ins=None, styles=None, varieties=None):
     """Plan every host. `hosts` is the ordered host names (main host first);
     the other mappings go from a host name to a value. `styles` holds the
     native-speech descriptions (`load_styles`), `varieties` maps an English
-    region to its accent and voices (`load_varieties`)."""
+    region to its accent and voices (`load_varieties`). With `no_saved` (saved
+    designs can't speak here, so tts-cli would swap one for a stand-in) no saved
+    voice is picked automatically. One the user asked for goes out as its
+    stand-in from `stand_ins` (saved id to the voice tts renders it as, the
+    standard voice of the same gender), as a voice note does, and the plan says
+    so once; with no stand-in known, the user's voice goes through and tts swaps
+    it at render. `muse_gender`, the gender of the voice tts renders for Muse's
+    saved voice, still sets the main host's. A series voice passes through as
+    recorded."""
     voices = voices or {}
+    stand_ins = stand_ins or {}
     series = series or {}
     traits = traits or {}
     genders = genders or {}
@@ -593,6 +604,10 @@ def plan_cast(*, language, hosts, catalog, saved, current=None, locale=None,
         if gender not in GENDERS:
             raise CastError("bad_argument", f"--gender for {name} must be F or M")
     base, region = resolve_locale(language, locale, presentation_locale)
+    withheld = current if no_saved and current is not None and current.kind == "saved" else None
+    if withheld is not None:
+        current = None
+    pickable = [] if no_saved else saved
     result = {
         "ok": True,
         "language": base,
@@ -623,7 +638,9 @@ def plan_cast(*, language, hosts, catalog, saved, current=None, locale=None,
             english_accent[name] = asked
         elif own in varieties:
             english_accent[name] = varieties[own][0]
-    if all(host_locales[n][0] == "en" for n in hosts) and not english_accent:
+    # Muse's saved voice that can't host still sets the main host's gender, so cast plans that
+    # English episode too.
+    if all(host_locales[n][0] == "en" for n in hosts) and not english_accent and withheld is None:
         result["use_existing_rules"] = True
         return result
     if base == "en" and named_region in varieties:
@@ -631,6 +648,15 @@ def plan_cast(*, language, hosts, catalog, saved, current=None, locale=None,
 
     used = set()
     planned = []
+    withheld_swaps = []
+
+    def speaks_as(name, voice_id):
+        """The voice a saved design the user asked for goes out as when it can't speak here."""
+        stand_in = stand_ins.get(voice_id)
+        if stand_in is None:
+            return voice_id
+        withheld_swaps.append({"host": name, "requested": voice_id, "voice": stand_in})
+        return stand_in
 
     # First pass: voices the user named, then series voices. A voice the user
     # asked for on this host beats the series' voice for it.
@@ -639,11 +665,16 @@ def plan_cast(*, language, hosts, catalog, saved, current=None, locale=None,
         explicit = voices.get(name)
         if explicit:
             if explicit == "current":
-                if current is None:
+                if withheld is not None:
+                    entry.update(source="user", voice_id=speaks_as(name, withheld.voice_id))
+                elif current is None:
                     raise CastError("current_voice_unresolved", "Muse has no current voice to use")
-                entry.update(source="user", voice_id=current.voice_id)
+                else:
+                    entry.update(source="user", voice_id=current.voice_id)
             else:
                 entry.update(source="user", voice_id=resolve_voice_name(explicit, catalog, saved))
+                if no_saved and any(v.voice_id == entry["voice_id"] for v in saved):
+                    entry["voice_id"] = speaks_as(name, entry["voice_id"])
             if series.get(name) and series[name] != entry["voice_id"]:
                 entry["note"] = "replaces the series voice for this host at the user's request"
             voice = _find(entry["voice_id"], catalog, saved)
@@ -681,9 +712,12 @@ def plan_cast(*, language, hosts, catalog, saved, current=None, locale=None,
         twin = None
         if index == 0 and current is not None and not current_taken and not described:
             twin = current
+        # Muse's saved voice that can't host still sets the main host's gender.
+        twin_gender = twin.gender if twin is not None else (
+            muse_gender if withheld is not None and index == 0 and not described else None)
         if gender is None and not trait:
-            if twin is not None and twin.gender:
-                gender, gender_source = twin.gender, "muse_voice"
+            if twin_gender:
+                gender, gender_source = twin_gender, "muse_voice"
             else:
                 taken = [g for i, g in enumerate(known) if g and i != index]
                 gender = ("M" if taken[-1] == "F" else "F") if taken else ("M" if index > 0 else "F")
@@ -743,7 +777,7 @@ def plan_cast(*, language, hosts, catalog, saved, current=None, locale=None,
             known[index] = current.gender
             continue
         if not described and not new_voices:
-            pick = _best(saved, hbase, hregion, gender, used, prefer_origin="podcast_auto")
+            pick = _best(pickable, hbase, hregion, gender, used, prefer_origin="podcast_auto")
             if pick is not None:
                 entry.update(source="saved", voice_id=pick.voice_id, saved_voice_id=pick.saved_voice_id)
                 if pick.language_inferred:
@@ -842,15 +876,24 @@ def plan_cast(*, language, hosts, catalog, saved, current=None, locale=None,
             no_style.append(entry["name"])
 
     result["hosts"] = planned
+    if withheld_swaps:
+        result["saved_voice_withheld"] = withheld_swaps
+        result["saved_voice_note"] = (
+            "Voice design is off, so the saved designed voice the user asked for speaks as the standard voice "
+            "of the same gender. Generate with this plan, and tell the user once that their designed voice "
+            "isn't available.")
     if any(e["source"] == "fallback" and "style" not in e and host_locales[e["name"]][0] != "en" for e in planned):
         result["note"] = "non-English audio with these voices may sound a little accented; tell the user once"
     # Ready-to-run steps, so the agent follows the plan instead of re-deriving it:
     # `speakers` are generate's --speaker values for every host (a host picked by
     # traits starts on its first candidate), and `choose` lists those hosts'
     # candidates with their descriptions so the agent can swap in the one that fits.
+    # A host whose saved design is withheld is planned on its stand-in, but `speakers` keeps the saved
+    # id: tts swaps it at render and writes the one voice_saved_audio_withheld row for the episode.
     choices = [e for e in planned if e.get("candidates") and not e.get("voice_id")]
     described_by_id = {v.voice_id: v.description for v in catalog}
-    result["speakers"] = [f"{e['name']}={e.get('voice_id') or e['start_voice_id']}"
+    requested = {swap["host"]: swap["requested"] for swap in withheld_swaps}
+    result["speakers"] = [f"{e['name']}={requested.get(e['name']) or e.get('voice_id') or e['start_voice_id']}"
                           for e in planned if e.get("voice_id") or e.get("start_voice_id")]
     if no_style:
         result["no_style"] = no_style
@@ -977,6 +1020,18 @@ def parse_mapping(values, flag):
     return mapping
 
 
+def voice_status(voice_ids):
+    """`tts voice-status` for these voices: whether saved designs speak here and the voice each id
+    renders as. None when it fails."""
+    cmd = ["tts", "voice-status"] + [arg for voice_id in voice_ids for arg in ("--voice", voice_id)]
+    try:
+        run = subprocess.run(cmd, capture_output=True, text=True, timeout=60, check=False)
+        status = json.loads(run.stdout) if run.returncode == 0 else None
+    except (OSError, ValueError, subprocess.TimeoutExpired):
+        return None
+    return status if isinstance(status, dict) and status.get("ok") else None
+
+
 def cmd_cast(args):
     """Entry point for `podcast-helper cast`; prints the plan as JSON."""
     paths = default_paths()
@@ -993,6 +1048,24 @@ def cmd_cast(args):
         current = load_current(paths["current"], saved, catalog)
         if current is not None and current.voice_id in excluded:
             current = None
+        # tts-cli owns whether a saved design can speak here (voice design and the cTTS route) and
+        # which voice speaks for one that can't. If it can't say, plan without saved voices.
+        # Its answer also names the voice each saved design speaks as, for a host the user gives one.
+        no_saved, muse_gender, unchecked = getattr(args, "no_saved_voices", False), None, False
+        stand_ins = {}
+        if saved or (current is not None and current.kind == "saved"):
+            ids = list(dict.fromkeys(([current.voice_id] if current is not None else [])
+                                     + [v.voice_id for v in saved]))
+            status = voice_status(ids)
+            unchecked = status is None
+            no_saved = no_saved or unchecked or not status.get("saved_designs_speak")
+            if no_saved and not unchecked:
+                speaks = status.get("voices") or {}
+                stand_ins = {voice_id: speaks[voice_id] for voice_id in ids
+                             if speaks.get(voice_id) and speaks[voice_id] != voice_id}
+                if current is not None:
+                    speaks_as = _find(speaks.get(current.voice_id), catalog, [])
+                    muse_gender = speaks_as.gender if speaks_as is not None else None
         saved = [v for v in saved if v.voice_id not in excluded]
         catalog = [v for v in catalog if v.voice_id not in excluded]
         plan = plan_cast(
@@ -1010,11 +1083,16 @@ def cmd_cast(args):
             host_languages=parse_mapping(args.host_language, "--host-language"),
             accents=parse_mapping(args.accent, "--accent"),
             new_voices=args.new_voices,
+            no_saved=no_saved,
+            muse_gender=muse_gender,
+            stand_ins=stand_ins,
             styles=load_styles(paths["styles"]),
             varieties=load_varieties(paths["varieties"], catalog),
         )
         if excluded:
             plan["excluded_voices"] = sorted(excluded)
+        if unchecked:
+            plan["saved_voices"] = "left out: tts voice-status failed"
     except CastError as error:
         plan = {"ok": False, "error": error.code, "message": str(error), **error.extra}
     print(json.dumps(plan, ensure_ascii=False, separators=(",", ":")))
@@ -1023,8 +1101,8 @@ def cmd_cast(args):
 
 def speaker_styles(language, speakers, no_style=(), paths=None):
     """generate's `--speaker-description` values: NAME=TEXT for each NAME=VOICE_ID speaker whose voice
-    doesn't speak the episode's language, except the hosts in `no_style`. Errors leave the episode
-    unstyled rather than failing it."""
+    (for a saved design tts withholds, the voice it speaks as) doesn't speak the episode's language,
+    except the hosts in `no_style`. Errors leave the episode unstyled rather than failing it."""
     paths = paths or default_paths()
     try:
         base, region = resolve_locale(language, None, None)
@@ -1037,13 +1115,17 @@ def speaker_styles(language, speakers, no_style=(), paths=None):
         return []
     skip = set(no_style or [])
     text = style_text(base, region, styles)
+    mappings = [tuple(part.strip() for part in mapping.partition("=")[::2]) for mapping in speakers or []]
+    # A saved design tts withholds renders as its stand-in, so the stand-in decides the style.
+    saved_ids = sorted({voice_id for _, voice_id in mappings if any(v.voice_id == voice_id for v in saved)})
+    status = voice_status(saved_ids) if text and saved_ids else None
+    renders = (status.get("voices") or {}) if status and not status.get("saved_designs_speak") else {}
     out = []
-    for mapping in speakers or []:
-        name, _, voice_id = mapping.partition("=")
-        name, voice_id = name.strip(), voice_id.strip()
+    for name, voice_id in mappings:
         if not name or not voice_id or name in skip:
             continue
-        if text and needs_style(_find(voice_id, catalog, saved), base):
+        voice = _find(renders.get(voice_id), catalog, []) or _find(voice_id, catalog, saved)
+        if text and needs_style(voice, base):
             out.append(f"{name}={text}")
     return out
 
@@ -1070,6 +1152,8 @@ def add_cast_parser(subparsers):
     sp.add_argument("--accent", action="append", metavar="NAME=ACCENT",
                     help="The user wants this host to speak with this accent, such as 'American'")
     sp.add_argument("--new-voices", action="store_true", help="The user asked for new voices: don't reuse saved ones")
+    # Plans as if saved designs can't speak (tests); tts still names Muse's stand-in.
+    sp.add_argument("--no-saved-voices", action="store_true", help=argparse.SUPPRESS)
     sp.add_argument("--exclude-voice", action="append", metavar="VOICE_ID",
                     help="A voice the podcast voice service refused: plan without it (repeat)")
     return sp

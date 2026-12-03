@@ -57,7 +57,6 @@
 
 - Run `flightaware --help` for the full command list, including aircraft owner and type lookups, route and count queries and advanced search. Run `flightaware COMMAND --help` for filters and pagination, such as `--max-pages` and `--cursor`.
 
-<!-- flight-compensation-only:start -->
 ## Check compensation
 
 - `compensation check` decides which passenger-rights laws cover one journey and what each pays: EU261, UK261, Canada's APPR and Israel's Aviation Services Law, plus whether a US refund is owed. Give the booked legs of one journey on one booking in order, from one place the traveler stays to the next, each as `IDENT@YYYY-MM-DD:AAA-BBB` with the local departure date and the leg's airports, or as an `fa_flight_id`. The airports can be left out when the flight number flies one sector that day.
@@ -84,7 +83,6 @@
 - `compensation record --law LAW --status STATUS` logs where a claim stands for reporting, with `--total` and `--currency` for the amount and `--passengers` for the travelers. It records no flight or traveler, and it changes nothing at the airline.
 
 - [Flight compensation](/opt/muse/skills/flight-tracking/references/compensation.md) says when to check, how to tell the traveler and how to file a claim.
-<!-- flight-compensation-only:end -->
 
 ## File a flight intent
 

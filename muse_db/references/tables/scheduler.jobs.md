@@ -88,6 +88,8 @@ Saved schedules, enabled state and their source identity.
 
   Default: `gen_random_uuid()`.
 
+- `dispatch_override_at_utc` uses `bigint` and is nullable.
+
 ## Keys and relationships
 
 - PRIMARY KEY `jobs_pkey` covers `job_id`.

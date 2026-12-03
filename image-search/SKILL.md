@@ -74,6 +74,19 @@ substitute an unrelated local image when a fetch fails.
 This is text-to-image search, not reverse-image identification. Do not use it
 to identify an unknown person from a supplied photograph.
 
+<!-- image-gen-tool-only:start -->
+## Reference photos for image generation
+
+To give `media.image_gen` a reference photo of a real thing, choose a result as
+above and save it under `workspace/` with the fetch command (the second command)
+in step 2. Accept only a PNG, JPEG or WebP image, and convert any other image
+first. It is used once, so the preflight and step 2's rejections of
+hotlink-blocked, expiring, redirecting or unstable URLs don't apply.
+Open the file with `muse.read` and check that it shows the right subject before
+passing its path in `images`. Never look for photos of a person who is not a
+public figure.
+
+<!-- image-gen-tool-only:end -->
 ## Available connectors
 
 - This skill uses native tools and does not require an account connector.

@@ -4,6 +4,7 @@ description: "Read the user's Facebook friends, profiles, timelines, posts, comm
 aliases: [facebook-cli, facebook_cli, facebook-marketplace, facebook_marketplace]
 wire_id: facebook
 include_in_prompt: true
+sites: [facebook.com]
 features:
   marketplace-availability:
     gk: hatch_fb_connector_marketplace_test

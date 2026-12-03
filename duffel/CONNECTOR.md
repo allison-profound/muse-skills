@@ -15,7 +15,7 @@
 - A flight search also reads Google Flights in a browser task, with `gflights-url` and `route`, as [Google Flights](references/google-flights.md) describes.
 
 <!-- duffel-stays-only:start -->
-- It also books hotel stays with `stay-search`, `stay-rates`, `stay-quote` and `book --quote-id`. Read [hotel stays](references/stays.md) before any hotel command. The flight sections below don't apply to hotels.
+- It also books hotel stays with `stay-suggest`, `stay-search`, `stay-rates`, `stay-quote` and `book --quote-id`. Read [hotel stays](references/stays.md) before any hotel command. The flight sections below don't apply to hotels.
 <!-- duffel-stays-only:end -->
 
 <!-- traveler-profiles-only:start -->

@@ -171,13 +171,21 @@ mkdir -p ~/workspace/travel/expedia
 - A booking that used a saved traveler's email returns `booking_email_note` in place of `booking_email`. When saved details can't be read, or lack an email or phone the booking needs, the command fails before anything reaches Expedia, and its error ends with what to do: the `traveler-request` that adds a missing detail, or asking in chat for this booking when the details can't be read. `travelers` shows the current ids.
 <!-- expedia-traveler-profiles-only:end -->
 
-- For booking review<!-- hotel-sources-only:start --><!-- expedia-hotel-merge-only:start --> of a `native_checkout` rate<!-- expedia-hotel-merge-only:end --><!-- hotel-sources-only:end -->, run `validate-booking` after guest details<!-- expedia-link-at-approval-off-only:start --> and Link are ready<!-- expedia-link-at-approval-off-only:end -->. Compare the fresh rate with `displayed_terms` for the same offer and rate. Explain material changes and follow the checkout guide if the price rises or terms worsen. Continue when `ready_to_book` is true.<!-- hotel-sources-only:start --><!-- expedia-hotel-merge-only:start --> A review of an `expedia_web` rate, which a merged hotel list can start, books on Expedia's site as `expedia_web` above describes, so it needs neither Link nor `ready_to_book`.<!-- expedia-hotel-merge-only:end --><!-- hotel-sources-only:end --> For other checkouts, this separate call is optional because `book` refreshes the rate.
+- For booking review, run `validate-booking` after guest details. Compare the fresh rate with `displayed_terms` for the same offer and rate. Explain material changes and follow the checkout guide if the price rises or terms worsen. Continue when `ready_to_book` is true. For other checkouts, this separate call is optional because `book` refreshes the rate.
+<!-- expedia-link-at-approval-off-only:start -->
+
+- Booking review also waits until Link is ready.
+<!-- expedia-link-at-approval-off-only:end -->
+<!-- non-cvm-only:start -->
+<!-- expedia-hotel-merge-only:start -->
+
+- Booking review is for a `native_checkout` rate. A review of an `expedia_web` rate, which a merged hotel list can start, books on Expedia's site as `expedia_web` above describes, so it needs neither Link nor `ready_to_book`.
+<!-- expedia-hotel-merge-only:end -->
+<!-- non-cvm-only:end -->
 
 - Before `book`, give the user one message with the rate's total in its currency, its cancellation or change rules, the room and bed type, and, when a loyalty number is in play, that this Expedia booking carries no hotel loyalty number. The user also needs to know that they can change the card on the approval card, so declining the approval is not the only way to switch cards.
 
-<!-- expedia-payment-readiness-only:start -->
 - `validate-booking` also checks whether Link can pay a pay-now rate. `payment_setup_required` means `book` would stop for Link setup: share its `next_action.markdown` unchanged and end the message, and don't run `book` until Link is ready. Keep the booking document unchanged and follow its `resume`, so the user doesn't choose the room again. A `book` that stops for Link setup carries the same `resume`.
-<!-- expedia-payment-readiness-only:end -->
 
 - Call `book --body-json '<unchanged document>'` once to open checkout approval, and never retry a failed booking automatically. For `billing_address_incomplete`, once the user gives the missing billing details, run the same command with the `--billing-*` flags it names. Those flags don't change the purchase, so it resumes the approved checkout. `link_request_open` means Stripe Link refused this payment request for a few minutes because a matching one from an earlier attempt was created in the last few minutes; nothing was created or charged, and this checkout keeps its approval. Run the same command again after 5 minutes only if the earlier attempt is known to have ended without a booking or charge. If it may have booked or is unresolved, stop and recover it as below. If the outcome is uncertain, follow **Recover a booking or arrange changes** below. Add `--payment-method-id ID` only for a card the user chose for this purchase. Otherwise omit it: the approval preselects the wallet default, or a usable card if none is marked default. The user can change the card there. The card id goes in that option only: a document that carries one (`payment_method_id`, `card_id` or the like) is refused by `book` and `validate-booking` as `card_in_document` before anything reaches Expedia, and the error names the `book` option to pass instead.
 
@@ -208,14 +216,14 @@ mkdir -p ~/workspace/travel/expedia
 ## Present results
 
 - For Expedia-only search results, use native hotel cards by default when the selected search-row offers meet the user's requirements. Preview up to four qualifying properties with `travel.create_hotel_results_widget`; See all opens the original search. More than four matching results alone is not a reason to switch to a table.
-<!-- hotel-sources-only:start -->
+<!-- non-cvm-only:start -->
 <!-- expedia-hotel-merge-only:start -->
 
 - When another lodging connector returned hotels for the same stay, or this connector's hotels for it are in several files, the files merge into one card list with `hotels merge`, as Hotel Booking's [sources guide](/opt/muse/skills/hotel-booking/references/sources.md) describes, and the cards come from the merged file: Expedia's stays beside the other connector's, each card booking with its own connector.
 <!-- expedia-hotel-merge-only:end -->
 
 - When the Google Hotels read runs beside this search, its cards follow in one more list, as Hotel Booking's [Google Hotels read](/opt/muse/skills/hotel-booking/references/google-hotels-read.md) describes. `hotels compare --shown expedia=FILE` reads this search's unchanged file.
-<!-- hotel-sources-only:end -->
+<!-- non-cvm-only:end -->
 
 - Follow an explicit ranking request. Otherwise sort budget and lowest-price searches by complete-stay total, and keep the order results come back in for other searches; that order is Muse's ranking, not Expedia's.
 

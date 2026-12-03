@@ -50,7 +50,12 @@
 
 ## Add cover art
 
+<!-- image-gen-tool-only:start -->
+- Always pass `--cover-prompt` with a short description of the episode's theme. The helper generates square cover art itself, so do not call `media.image_gen` for a cover.
+<!-- image-gen-tool-only:end -->
+<!-- legacy-image-tool-only:start -->
 - Always pass `--cover-prompt` with a short description of the episode's theme. The helper generates square cover art itself, so do not call `media.generate_image` for a cover.
+<!-- legacy-image-tool-only:end -->
 
 - With `--series-id`, the first episode that passes it generates the series cover and later episodes in the series reuse it. Without it, every episode gets its own art.
 
@@ -107,6 +112,8 @@
 
 <!-- podcast-designed-voices-only:end -->
 - A `not allowed to use voiceID` error does not clear on retry, because that voice is not permitted. For a newly chosen cast, select another permitted voice from [Podcast preferred voices](podcast_preferred_voices.json), avoiding IDs already assigned to other speakers. Consult the full catalog only for a user-requested voice or voice characteristics, or when the shortlist has run out of distinct voices. If the rejected voice was explicitly requested or belongs to an established series' cast, explain the problem and ask before changing it. Fix an authentication failure or an invalid request rather than retrying it. [The speech reference](/opt/muse/skills/spoken-audio/references/speech.md) explains how to check voice IDs after an opaque HTTP 500.
+
+- An `Out of disk space` error is not transient: don't retry it or schedule retries for it.
 
 ## Use the other helper commands
 

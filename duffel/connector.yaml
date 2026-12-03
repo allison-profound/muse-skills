@@ -11,6 +11,19 @@ features:
     # reads the same gate at admission, and the Flight Booking skill's
     # gflights-one-list blocks hold the flight list for that report, so the
     # traveler sees one list. No command of its own.
+  flight-loyalty-sign-in:
+    gk: hatch_flight_loyalty_sign_in
+    # The one-line question in the trip message when the traveler has an
+    # account with the airline whose number the booking would not carry:
+    # book signed in on the airline's website, or, for a Duffel trip, add the
+    # number in the traveler card. The Flight Booking skill's and this guide's
+    # flight-loyalty-sign-in blocks switch on it. No command of its own.
+  flight-recommended-row:
+    gk: hatch_flight_recommended_row
+    # The flight list under the reply: the reply's three parts come first and
+    # the list's token last, so the list sits under the words that recommend a
+    # trip from it. The Flight Booking skill's flight-recommended-row blocks
+    # switch on it. No command of its own.
   duffel-order-changes:
     gk: hatch_duffel_order_changes
     # Confirming a change is gated. change-quote is a flight.read that changes
@@ -31,29 +44,18 @@ features:
   duffel-stays:
     gk: hatch_duffel_stays
     description_phrase: "and hotel stays"
-    # stay-search, stay-rates and stay-quote call stay.quote, as car.quote
-    # covers searching cars as well as quoting them. `book --quote-id` checks
-    # this feature in the worker, since `book` has no connector method.
+    # stay-suggest, stay-search, stay-rates and stay-quote call stay.quote, as
+    # car.quote covers searching cars as well as quoting them. `book --quote-id`
+    # checks this feature in the worker, since `book` has no connector method.
     files: [references/stays.md]
     methods: [stay.quote]
-  duffel-stays-shadow:
-    gk: hatch_duffel_stays_shadow
-    # The runtime runs `stay-shadow` in the background beside shown Expedia
-    # hotel results. It is left out of the CLI help and the connector docs.
-    methods: [stay.read]
-  duffel-card-retry:
-    gk: hatch_duffel_card_retry
-    # After Duffel declines the card, Link issues no card, or Duffel refuses
-    # Link's payment token, `book` with another `--payment-method-id` (or,
-    # for the token, the same command) opens a fresh checkout and approval
-    # for the same offer instead of replaying the failure. Checked in the
-    # worker, since `book` has no connector method; the recovery text in
-    # references/recovery.md switches on it.
-  duffel-payment-readiness:
-    # validate-booking's and stay-quote's payment_setup_required and book's
-    # Link setup resume hint. The readiness read and its logging run whatever
-    # the gate says.
-    gk: hatch_travel_payment_readiness
+  united-cloud-booking:
+    gk: hatch_flight_united_cloud_booking
+    # A United trip from the merged flight list books on united.com in the
+    # cloud browser when no device browser is listed, instead of the hand-off
+    # link: the airline booking policy's UA routes for this feature. The
+    # `flights` and `duffel route` CLIs read the gate themselves, so no text
+    # switches on it. No command of its own.
   duffel-link-at-approval:
     gk: hatch_travel_link_at_approval
     # A flight or stay asks for Link only when `book` stops before the

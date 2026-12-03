@@ -5,11 +5,10 @@
 ## Connect
 
 ```text
-/opt/hatch/bin/tessie-api verify
 /opt/hatch/bin/tessie-api authorize-url
 ```
 
-- Run `verify` when the connection is unknown. `"ok": true` means the stored token works or Tessie could not be reached to check it, while "No API key configured" or an invalid-key error means the user needs to connect.
+- Run `vehicles` when the connection is unknown. A not-connected error, or `"status": 401` or `403` in its output, means the user needs to connect.
 
 - Run `authorize-url` and share its `connect_url` as a Connect Tessie link, where the user enters their token. They can create one in [Tessie's API settings](https://dash.tessie.com/settings/api).
 

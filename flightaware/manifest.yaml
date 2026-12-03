@@ -89,7 +89,7 @@ commands:
   schedules: schedule.read
   disruptions: disruption.read
   # Reads flight history plus the airports and airlines it names, and logs
-  # claims; gated by the flight-compensation feature in connector.yaml.
+  # claims.
   "compensation check": compensation.read
   "compensation screen": compensation.read
   "compensation record": compensation.read
@@ -111,4 +111,6 @@ consent_screen:
         confidential_vm:
           text: "FlightAware works by connecting through Meta, which means the info exchanged is visible to Meta. [Learn more](https://muse.ai/privacy)"
           placement: callout
+        european_region:
+          omit: true
     - "Muse will exchange info with FlightAware. To learn more, view their [terms](https://www.flightaware.com/about/terms-of-use) and [privacy policy](https://www.flightaware.com/about/privacy)."

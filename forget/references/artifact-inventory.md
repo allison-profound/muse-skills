@@ -87,8 +87,13 @@
   the workspace is a repository. Removing the working copy does not erase those
   histories.
 
-- Do not use recoverable trash for approved cleanup. Permanently remove an exact
-  standalone file with `rm -- <exact-path>` after revalidating the target.
+- For approved generated media, stage the selected publication ID or the verified
+  home-relative filename, SHA-256 and byte length in the confirmed cleanup
+  manifest described in SKILL.md. The runtime removes the matching workspace
+  file and publication, then checks the catalog before reporting success.
+
+- Do not use recoverable trash for approved cleanup. Permanently remove other exact
+  standalone files with `rm -- <exact-path>` after revalidating the target.
 
 - Never use `rm -r`, another recursive shell deletion, globs, or home/root paths.
   Edit mixed-content files in place and use the owning product action for

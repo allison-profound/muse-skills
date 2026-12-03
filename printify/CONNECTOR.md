@@ -8,14 +8,13 @@
 
 - The user creates a token in [Printify's API settings](https://printify.com/app/account/api) and enters it in the connect flow. `set-token` reads a token from stdin and is the only command that stores one, so never pass a token as an argument, write an auth file or repeat a token in chat.
 
-- Run `verify` when you need to confirm the token works. It reports `ok: false` only when no token is stored or Printify answers HTTP 401 or 403, and it also reports `ok: true` when Printify cannot be reached. On HTTP 401, say the token may have expired and that the user can create a new one in the same settings.
+- When a command returns HTTP 401, say the token may have expired and that the user can create a new one in the same settings.
 
 - `status` reports `ok` and `status`, plus `connect_url` and sometimes `reason` when Printify is not connected. Run `disconnect` only when the user asks.
 
 ```text
 /opt/hatch/bin/printify status
 /opt/hatch/bin/printify authorize-url
-/opt/hatch/bin/printify verify
 /opt/hatch/bin/printify disconnect
 ```
 
