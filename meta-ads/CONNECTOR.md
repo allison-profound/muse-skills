@@ -16,6 +16,9 @@
 
 - Each task has its own guide, and you read it before you start.
   - Planning or creating a Meta ad uses [campaign creation](references/campaign-creation.md). Meta ads run on Facebook, Instagram, Messenger, Threads, WhatsApp and the Audience Network. An image or post that isn't for an ad doesn't use this guide<!-- meta-ads-ig-boost-only:start -->. A request to boost or promote an existing Instagram post follows [boosting an Instagram post](references/ig-boost.md)<!-- meta-ads-ig-boost-only:end -->.
+<!-- meta-ads-fb-boost-only:start -->
+  - Boosting a post the owner already published on their Facebook Page also uses campaign creation, which loads [boost](references/boost.md). That guide covers Facebook posts only.
+<!-- meta-ads-fb-boost-only:end -->
   - Ad ideas start from the account's current creatives and their ad-level results for the advertiser's goal. [Advertising Campaigns](/opt/muse/skills/advertising-campaigns/SKILL.md) covers how to shape and present them.
   - Any other change uses [write operations](references/writes.md). This includes editing a campaign, ad set or ad, and creating or changing an audience, catalog or pixel rule.
 
@@ -58,6 +61,9 @@
 /opt/hatch/bin/meta-ads-cli creative generate-image --placement <feed|story|reel> --prompt '<text>' --output-dir workspace/your_files
 /opt/hatch/bin/meta-ads-cli render-campaign-summary --summary-json '<json-object>'
 /opt/hatch/bin/meta-ads-cli render-campaign-success --success-json '<json-object>'
+<!-- meta-ads-fb-boost-only:start -->
+/opt/hatch/bin/meta-ads-cli render-boost-summary --summary-json '<json-object>'
+<!-- meta-ads-fb-boost-only:end -->
 /opt/hatch/bin/meta-ads-cli render-chart --chart-json '<json-object>'
 /opt/hatch/bin/meta-ads-cli status
 /opt/hatch/bin/meta-ads-cli disconnect-url
@@ -239,10 +245,18 @@ FACEBOOK_REELS_MOBILE
 
 - No Ads tool returns the balance owed, prepaid funds, the account spending limit, payments, invoices or ad credits, including when a credit was granted or how much is left. Never derive any of these from spend, a budget or a figure the user gives.
 
+<!-- meta-ads-fb-boost-only:start -->
+- A boost's plan is the one exception: `ads_create_plan` with `include_payment_summary` returns the account's ad credits balance and whether it covers that boost, which the plan shows as returned; it answers nothing else about billing.
+
+<!-- meta-ads-fb-boost-only:end -->
 - For those questions, say billing and credit details are not visible here, without naming the tools or data you lack, and point the user to Billing and Payments in Ads Manager.
 
 ## Keep state in the conversation
 
+<!-- meta-ads-fb-boost-only:start -->
+- A boost starts, continues or is offered only in reply to the owner's own message in this conversation. Background, proactivity, self-improvement and scheduled runs leave boosts alone: no Ads reads for one, no nudge, no staging or publishing, and no goal, tracked item, reminder or schedule for a boost or its plan.
+
+<!-- meta-ads-fb-boost-only:end -->
 - Account eligibility, tool availability, errors, objects, statuses and metrics are live state. Fetch them again in each conversation, and never write them to memory, files or skill docs, or use any of those as a campaign ledger.
 
 - Stable business facts in memory can inform a plan but never establish an account's current state or permission to act. Never write or update memory from Ads work. A read-only request permits only reads, apart from output files the user asked for.

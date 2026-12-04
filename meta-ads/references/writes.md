@@ -285,6 +285,10 @@
 
 ## Other writes
 
+<!-- meta-ads-fb-boost-only:start -->
+- A boost of a post on the owner's Facebook Page follows [boost](boost.md), which covers Facebook posts only.
+
+<!-- meta-ads-fb-boost-only:end -->
 <!-- meta-ads-ig-boost-only:start -->
 - Instagram boosts follow [boosting an Instagram post](ig-boost.md) for what to ask, preview and approve. `ads_boost_ig_post` creates the campaign, ad set and ad together, all paused:
   - `confirmed=false` resolves every setting and creates nothing. Pass the settings the advertiser gave and the ones you recommend, and leave the rest for the tool to fill in.

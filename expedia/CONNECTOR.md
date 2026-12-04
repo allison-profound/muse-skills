@@ -95,6 +95,10 @@ mkdir -p ~/workspace/travel/expedia
 
 - Run one search per distinct destination, stay and party, and reuse its `hotels` for comparison and presentation. Search again when those change or a property the user named is missing. `--limit` trims local output only.
 
+<!-- hotel-booking-flow-only:start -->
+- For a property the user names, search its name with its city as `--location` (a property destination resolves like a landmark), and check that a returned property is the one they named by name and address before showing it as theirs; an `ambiguous_location` result lists the choices as above. Run the area search beside it, as the Hotel Booking skill's sources guide says, with the area as `--location`.
+<!-- hotel-booking-flow-only:end -->
+
 - Totals are in USD. Rates priced in another currency are left out, and a property with no USD rate for the stay is dropped and counted in `excluded_non_usd_count`.
 
 ## Inspect rooms and rates
@@ -126,6 +130,10 @@ mkdir -p ~/workspace/travel/expedia
 - `native_checkout` means Expedia accepts online payment for that rate through Link by Stripe. Keep the amounts charged now, charged later and due at the property separate.
 
 - `expedia_web` means the rate books only on Expedia's site through the validated `expedia_url`. Never call `book` for it. A link opens the property page and does not make a booking. Open that exact URL with `browser.browse` only once the user has asked to finish the booking, and follow [browser booking](/opt/muse/assets/booking/references/browser-booking.md).
+
+<!-- hotel-booking-flow-only:start -->
+- A stay the user asks to book on Expedia, or a hotel this connector sells, goes through the connector's search first: a `native_checkout` rate books in chat, and `expedia_web` (a rate paid at the property, for one) is the case that opens expedia.com in a browser task, with that reason in the task text. A browser task on expedia.com for a `native_checkout` rate repeats the search on a site that often refuses the cloud browser.
+<!-- hotel-booking-flow-only:end -->
 
 ## Validate and book
 

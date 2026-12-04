@@ -18,7 +18,7 @@
 /opt/hatch/bin/instacart status
 /opt/hatch/bin/instacart authorize-url
 /opt/hatch/bin/instacart list-tools
-/opt/hatch/bin/instacart search-products --shopping-results --arguments-json '<JSON object>'
+/opt/hatch/bin/instacart search-products --arguments-json '<JSON object>'
 /opt/hatch/bin/instacart cart --arguments-json '<JSON object>' [--expected-retailer '<task store>'] [--include-addresses]
 /opt/hatch/bin/instacart add-to-cart --product-id <id> [--retailer-name <expected-retailer>]
 ```
@@ -31,7 +31,13 @@
 
 - Passing `retailer_name` selects the active retailer, which Instacart shares across sessions. Omit it on cart reads. For searches, include it when selecting or switching stores to fulfill the user's request; omit it when searching the already-selected store. Check that the returned retailer is the intended store before using the data; resolve a missing or mismatched retailer first.
 
-- When searching for products to fulfill the user's request, select or switch Instacart stores as needed without asking for confirmation. To select or switch stores, pass `retailer_name` without item changes. Pass `{"show_retailer_selector": true}` to show other stores when the user asks.
+- When searching for products to fulfill the user's request, select or switch Instacart stores as needed without asking for confirmation. To select or switch stores, pass `retailer_name` without item changes.
+
+- When the user asks which stores are available, run `/opt/hatch/bin/instacart cart --arguments-json '{"show_retailer_selector":true}'`. Use the names in `result.artifacts.retailers[].name` to build the store picker in Hatch. Keep those names when you also extract the delivery address.
+
+- Show up to 10 distinct stores, starting at the top of Instacart's list, using `widget.create_list_widget`. Label each row with the exact store name. Set its `type` to `send_message` and include the store name in `data.text` so tapping the row asks to switch to that store. Put the returned `embed_token` on its own line in the reply.
+
+- If the widget can’t be shown, list the same stores in chat. If Instacart returns no store names, say so. When more than 10 distinct stores are available, mention that there are more and ask whether the user has a particular store in mind. Check the full list for any store they name.
 
 - On cart reads for delivery orders or address questions and changes, add `--include-addresses`. The entry in `result.artifacts.addresses` with `is_default: true` is the current address. If none is marked, ask the user to check it on Instacart rather than assuming the first entry.
 
@@ -75,7 +81,7 @@
 
 - Preserve Instacart's retailer and product order, prices, brands, images and availability, never rerank results and never supply a missing price, brand, image, availability or quantity. Do not compare prices across Instacart retailers or recommend a retailer based on price. User-requested comparisons with another service follow the [Grocery and Food Delivery](/opt/muse/skills/groceries/SKILL.md) skill.
 
-- For every product search, run `search-products --shopping-results` and save stdout to a file. Pass the result files and selected product IDs to `shopping.resolve_results`, then present the returned `path` with `shopping.create_shopping_results_widget`, keeping `provider: instacart`, the retailer and `primary_action: add_to_cart`.
+- Save the complete output of each `search-products` call to a file. Use `result` for Instacart's search details and choose product IDs from the top-level `products` array. Pass the original files and selected IDs to `shopping.resolve_results`, then pass its `path` to `shopping.create_shopping_results_widget`. If the search returns `shopping_results_error`, explain why the cards could not be shown.
 
 - When browsing one product or category, show the full product selection in the shopping widget, with a short accompanying summary. Include every distinct product ID in the returned order, up to the tools’ 50-product limit, unless the user asks for a shortlist.
 
@@ -126,7 +132,7 @@
 
 - Apply the choice with `update-checkout`. Send the preset ID in `tip`, or integer cents for a custom tip (zero for no tip). For a displayed exact amount or a custom amount the user entered, add the local flag `--confirmed-tip-cents <cents>`. For a newly selected percentage whose amount was not shown, ask the user to confirm the returned dollar amount, then save that choice with the confirmed cents. Use `tip_next_action` for any outstanding tip choice.
 
-- Review the returned retailer, delivery address and time, drop-off instructions, saved card, complete `cost` and `legal` disclosures. Amounts are integer cents. Preserve all returned fees, discounts, tax and tip, and never infer a missing fee or authorization amount. `legal.order` includes payment timing and any authorization hold; `legal.links` supplies terms and privacy URLs. Never request card numbers in chat.
+- Review the returned retailer, delivery address and time, drop-off instructions, saved card, itemized `cost`, and legal disclosures. Amounts are integer cents. The quoted card hold is `auth_amount`. Never infer it from the total or from prose. Never request card numbers in chat.
 
 - When the tip is confirmed, `status` is `ready_for_complete`, and all messages are resolved, call `finalize-checkout` once. It presents a native purchase approval with the current items, charges, delivery, saved payment and legal disclosures before sending the order. The purchase approval is the confirmation step; do not request an extra chat confirmation or launch a browser checkout in parallel. On denial, stop. If the user later asks to retry that cart, call `initialize-checkout` without `--requested-tip-percent` and ask for a fresh tip choice on the new checkout.
 

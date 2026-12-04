@@ -4,6 +4,305 @@ metadata:
 auth:
   provider: vercel
   required: true
+  mcp:
+    endpoint: https://mcp.vercel.com/
+    oauth:
+      type: oauth
+      authorization_url: https://vercel.com/oauth/authorize
+      token_url: https://vercel.com/api/login/oauth/token
+      registration_url: https://vercel.com/api/login/oauth/register
+      revoke_url: https://vercel.com/api/login/oauth/token/revoke
+      resource: https://mcp.vercel.com/
+      scope: openid email offline_access profile
+      token_endpoint_auth_method: none
+    # Exact historical names and permission keys from the dedicated Vercel CLI.
+    tool_names:
+      access_groups.read:
+        - list_access_group_members
+        - list_access_group_projects
+        - read_access_group
+        - read_access_group_project
+      agent_runs.read:
+        - get_agent_run
+        - get_agent_run_trace
+        - list_agent_run_projects
+        - list_agent_runs
+      ai_gateway.read:
+        - get_ai_gateway_virtual_model_config
+      analytics.read:
+        - aggregate_events
+        - aggregate_pageviews
+        - count_events
+        - count_pageviews
+        - get_web_analytics
+      billing.read:
+        - list_billing_charges
+        - list_contract_commitments
+      caching.manage:
+        - invalidate_by_src_images
+        - invalidate_by_tags
+        - record_events
+        - upload_artifact
+      caching.read:
+        - artifact_query
+        - status
+      certificates.manage:
+        - issue_cert
+        - upload_cert
+      checks.manage:
+        - create_check
+        - create_deployment_check_run
+        - rerequest_check
+        - update_check
+        - update_deployment_check_run
+        - update_project_check
+      checks.read:
+        - get_check
+        - get_deployment_check_run
+        - get_project_check
+        - list_check_runs
+      cli.execute:
+        - use_vercel_cli
+      credentials.create:
+        - create_api_keys
+        - create_sdk_key
+        - create_edge_config_token
+        - get_project_token
+      credentials.exchange:
+        - exchange_sso_token
+      deployment_files.read:
+        - get_deployment_file_contents
+      deployments.cancel:
+        - cancel_deployment
+      deployments.publish:
+        - create_deployment
+        - upload_file
+        - deploy_to_vercel
+      deployments.read:
+        - get_deployment
+        - list_deployment_files
+        - list_deployments
+      dns.manage:
+        - replace_domains_by_domain_records
+        - update_record
+      documentation.read:
+        - search_vercel_documentation
+      domains.manage:
+        - create_or_transfer_domain
+        - add_project_domain
+      domains.read:
+        - get_domain_order
+        - get_purchase_quote
+        - get_bulk_availability
+        - get_contact_info_schema
+        - get_domain_availability
+        - get_domain_contact_verification
+        - get_domain_price
+        - get_domains_records_by_record_id
+        - get_order
+        - get_tld
+        - get_tld_price
+        - list_certs
+        - list_domains
+        - list_supported_tlds
+        - list_project_domains
+        - check_domain_availability_and_price
+        - get_bulk_price
+        - search_domains
+      drains.manage:
+        - create_drain
+        - test_drain
+        - update_drain
+      drains.read:
+        - get_drain
+        - list_drains
+      environments.manage:
+        - create_project_env
+        - edit_project_env
+        - update_shared_env_variable
+      environments.read:
+        - get_custom_environment
+        - list_project_custom_environments
+      feature_flags.manage:
+        - create_flag
+        - update_flag
+        - update_flag_segment
+        - update_flag_settings
+      feature_flags.read:
+        - get_flag
+        - get_flag_segment
+        - get_flag_settings
+        - list_feature_flag_sdk_keys
+        - list_flags
+        - list_flags_v2
+      firewall.manage:
+        - put_firewall_config
+        - update_attack_challenge_mode
+        - update_firewall_config
+      firewall.read:
+        - get_active_attack_status
+        - get_bypass_ip
+        - get_firewall_config
+      global_config.manage:
+        - patch_edge_config_items
+        - patch_edge_config_schema
+        - restore_edge_config_backup
+        - update_edge_config
+      global_config.read:
+        - get_edge_config_backup
+      integrations.read:
+        - get_configuration
+        - get_webhook
+        - list_integration_billing_plans
+        - list_integration_configuration_products
+        - list_integration_configurations
+        - search_repo
+      key_management.manage:
+        - activate_kms_signing_key
+        - create_kms_issuer_policy
+        - create_kms_signing_key
+        - revoke_kms_signing_key
+        - update_kms_issuer
+        - update_kms_issuer_policy
+      key_management.read:
+        - get_kms_issuer
+      key_management.sign:
+        - sign_kms_message
+        - sign_kms_token
+      microfrontends.read:
+        - get_microfrontends_config
+        - get_microfrontends_config_for_project
+        - list_microfrontends_group_projects
+      networking.manage:
+        - create_connector
+        - update_network
+      networking.read:
+        - read_network
+      observability.read:
+        - list_deployment_events
+        - create_observability_query
+        - get_observability_schema
+        - get_project_trace
+        - get_runtime_errors
+        - get_runtime_logs
+        - get_deployment_build_logs
+      projects.create:
+        - create_git_project
+        - create_project
+      projects.import:
+        - import-claude-design-from-url
+      projects.manage:
+        - pause_project
+        - unpause_project
+      projects.read:
+        - get_git_deployment_context
+        - get_project
+        - list_projects
+        - list_teams
+        - get_project_deployment_protection
+      projects.transfer:
+        - accept_project_transfer_request
+      projects.update:
+        - update_project
+      protected_content.fetch:
+        - web_fetch_vercel_url
+      purchases.execute:
+        - buy_addon
+        - buy_credits
+        - buy_credits_endpoint
+        - buy_domain
+        - buy_pro
+        - buy_domains
+        - buy_single_domain
+      rolling_releases.manage:
+        - approve_rolling_release_stage
+        - complete_rolling_release
+        - request_promote
+        - request_rollback
+        - start_rolling_release
+        - update_rolling_release_config
+      rolling_releases.read:
+        - get_rolling_release
+        - get_rolling_release_billing_status
+        - get_rolling_release_config
+        - list_promote_aliases
+      routing.manage:
+        - add_route
+        - assign_alias
+        - edit_route
+        - generate_route
+        - stage_redirects
+        - stage_routes
+        - update_route_versions
+        - update_version
+      routing.read:
+        - list_aliases
+        - list_bulk_redirect_versions
+        - list_bulk_redirects
+        - list_deployment_aliases
+        - list_project_route_versions
+        - list_project_routes
+      sandbox_files.read:
+        - read_session_file
+      sandboxes.create:
+        - create_sandboxes_v2
+        - create_sandboxes_v3
+        - create_sandboxes_v4
+      sandboxes.execute:
+        - kill_session_command
+        - run_session_command
+      sandboxes.manage:
+        - create_sandboxes_sessions_by_session_id_snapshot_v2
+        - create_sandboxes_sessions_by_session_id_snapshot_v3
+        - create_session_directory
+        - extend_session_timeout
+        - stop_session
+        - update_sandbox
+        - update_session_network_policy
+        - write_session_files
+      sandboxes.read:
+        - get_named_sandbox
+        - get_session
+        - get_session_command
+        - get_session_command_logs
+        - get_session_snapshot
+        - list_sandboxes
+        - list_session_commands
+        - list_session_snapshots
+        - list_sessions
+      secrets.read:
+        - get_auth_token
+        - filter_project_envs
+        - get_project_env
+        - get_shared_env_var
+        - get_edge_config_token
+      security.manage:
+        - update_project_protection_bypass
+        - patch_url_protection_bypass
+        - update_project_deployment_protection
+      security.share:
+        - get_access_to_vercel_url
+      storage.manage:
+        - create_storage_stores_blob
+      storage.read:
+        - get_storage_stores_by_id
+      teams.join:
+        - join_team
+      teams.read:
+        - get_auth_user
+        - get_team
+        - get_team_access_request
+        - list_event_types
+        - list_team_members
+        - list_user_events
+      toolbar.manage:
+        - add_toolbar_reaction
+        - change_toolbar_thread_resolve_status
+        - edit_toolbar_message
+        - reply_to_toolbar_thread
+      toolbar.read:
+        - get_toolbar_thread
+        - list_toolbar_threads
 connector: vercel
 category: business
 display_name: Vercel
@@ -195,6 +494,8 @@ actions:
         label: Fetch protected Vercel content
         approval_phrase: fetch protected content from Vercel
       purchases.execute:
+        # Purchases can charge immediately and are non-refundable: approve each one.
+        approval_policy: fresh_consent_only
         label: Make purchases
         approval_phrase: make a purchase through Vercel
       rolling_releases.manage:

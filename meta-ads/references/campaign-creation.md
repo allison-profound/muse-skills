@@ -18,6 +18,10 @@ Before each stage, you should read its guide.
 6. **Handoff:** where the campaign stands and what the advertiser can do next, in [handoff](campaign-handoff.md).
 
 Adding one ad or ad set to an existing campaign is a standalone change under [write operations](writes.md).
+<!-- meta-ads-fb-boost-only:start -->
+
+Boosting a post already published on the owner's Facebook Page follows [boost](boost.md) instead of these stages, so read it before stage 1.
+<!-- meta-ads-fb-boost-only:end -->
 
 ## Throughout
 

@@ -1,6 +1,6 @@
 # Rental cars
 
-- Use this guide for live rental-car searches, reservations, status checks and cancellations. The command details for each source are in its connector doc, linked from Trip Transport's Available connectors. A reservation is a commitment even when nothing is charged now.
+- Use this guide for live rental-car searches, reservations, status checks and cancellations. Every rental-car connector is one source of the same list, read with the `cars` CLI; the command details for each source are in its connector doc, linked from Trip Transport's Available connectors. A reservation is a commitment even when nothing is charged now.
 
 ## Gather the search inputs
 
@@ -35,7 +35,26 @@
 
 ## Compare sources
 
-- Search each connector in Available connectors that returns live rental-car rates, following its connector doc, and present its rates as soon as they arrive.
+- Every connector in Available connectors that returns live rental-car rates is one source of the same list. Run their searches in one `exec` call, each in the background into its own file with a `timeout` of 75 seconds, then `wait`, so the slowest source bounds the wait once. Each source's search command and flags come from its connector doc; give every source the same places, local dates and times, driver and vehicle needs. Write the files into one directory for the rental under `~/workspace/travel/`, created first with `mkdir -p`: the list, the quote and the booking read them in later turns.
+
+```sh
+mkdir -p ~/workspace/travel/sfo-cars
+timeout 75 FIRST_SOURCE_SEARCH_COMMAND > ~/workspace/travel/sfo-cars/first.json 2> ~/workspace/travel/sfo-cars/first.txt &
+timeout 75 SECOND_SOURCE_SEARCH_COMMAND > ~/workspace/travel/sfo-cars/second.json 2> ~/workspace/travel/sfo-cars/second.txt &
+wait
+```
+
+- One search per source per request. A source that fails, times out, is rate limited or finds nothing is left out and noted in the reply, and that one attempt is its share of the search. Each source's own doc says how its failures read.
+
+- Read the files with one `cars list` call rather than by hand: `/opt/hatch/bin/cars list --source duffel=~/workspace/travel/sfo-cars/duffel.json` prints one line per rate from each file, with its car, supplier, category, seats, full total, mileage, payment and pickup, and the file pointer of each. Pass each file under its connector id.
+
+- Merge the files into one list with `cars merge`, naming each file by its connector id, with the search's currency, and write the merged file with `--out`. Every connector's rates are in it, cheapest first in that currency, and a total in another currency is flagged, never converted. Merge even when one connector alone returned rates: the list, the quote and the booking then read one file whatever the sources. A connector's several files for the rental from one request (one search per company the user named, say) are one source: pass each under its id.
+
+```sh
+/opt/hatch/bin/cars merge --source duffel=~/workspace/travel/sfo-cars/duffel.json --source other=~/workspace/travel/sfo-cars/other.json --currency USD --out ~/workspace/travel/sfo-cars/cars.json
+```
+
+- Keep every source file and the merged file unchanged until the list exists and the user has chosen: the list reads the rates through the merged file, and the quote reads the connector's file it points at.
 
 <!-- traveler-profiles-off-only:start -->
 - After the list, offer to compare the rental company's own site and a broker from Trip Transport's Websites with `browser.browse`, and say it takes several minutes. Compare right away when no connector returns a rate that meets the request, a connector is unavailable, or a quote's price rises or its terms get worse. Use the same places, local dates and times, driver age and vehicle needs, and stop when another source is unlikely to change the pick.
@@ -64,7 +83,21 @@
 
 ## Present the options
 
-- Present four to eight distinct rates. Use the native list the connector doc describes; when the list tool is absent or a valid call fails to render, use the rental-car table in [booking presentation](/opt/muse/assets/booking/references/presentation.md).
+- Present four to eight distinct rates from the merged list's `lines`, chosen for this rental: the best totals, at least one row from each connector and each company priced close together, since the user may prefer one for its loyalty program, and the vehicle needs the user named. When several sources returned rates, the list holds rows from each.
+
+- Show them as one native list: load the `widget` namespace with `tool_search.load_tool_namespace` and make one `widget.create_list_widget` call. Set `language` to the reply language, title the list with the pickup place, such as "Rental cars at SFO", and put the local rental period in its `subtitle`. Give each rate one `type: "car_rental"` row whose `data` is `{"car_rates_file": "~/workspace/travel/sfo-cars/cars.json", "json_pointer": "/rates/N"}`, the merged file and the rate's `pointer` from `cars merge`. The runtime reads the rate from the file, so `data` holds only those two fields, and takes the vehicle image and supplier logo from the rate, so leave out `image_url` and `icons`.
+
+- Write `title`, `subtitle` and `tertiary_title` in the reply language: the exact returned vehicle name in `title`; the supplier, category or type, transmission, seats and bags in `subtitle`, plus the location type and estimated transfer time for an airport pickup or return; and the full total and currency, mileage terms and payment type in `tertiary_title`. Clients without rental-car cards show only these three lines.
+
+```json
+{"type":"car_rental","title":"Toyota Corolla or similar","subtitle":"Hertz · Compact · Automatic","tertiary_title":"$212.00 total · Pay at counter","data":{"car_rates_file":"~/workspace/travel/sfo-cars/cars.json","json_pointer":"/rates/0"}}
+```
+
+- Use `present_now: false` and place the returned embed token in the reply instead of repeating the rows in prose. Don't introduce the list by its connectors or name a connector in the message: the user compares the rates as one list.
+
+- On clients with rental-car cards, a card opens the car's details, and its booking button sends a message naming the vehicle, supplier, rental period and total. Otherwise the rows are display only. Treat that message, or a choice by position or by the visible supplier and vehicle, as the user's pick, and resolve it against the merged list before quoting.
+
+- When the list tool is absent or a valid call fails to render, use the rental-car table in [booking presentation](/opt/muse/assets/booking/references/presentation.md).
 
 - Keep every visible fact bound to the same rate: the supplier, the exact vehicle or "or similar", the category or type, the local rental period, the pickup location type and transfer estimate, and the full total and currency.
 
@@ -72,8 +105,10 @@
 
 ## Choose and book
 
+- Run `cars route` on the chosen row before anything else: `/opt/hatch/bin/cars route --file ~/workspace/travel/sfo-cars/cars.json --pointer /rates/N` names the connector whose rate it is, its `rate_id`, the connector's own file, and how it books: `reservation` (the connector's reservation approval, nothing charged now), `in_chat` (the connector's checkout, charged now behind a payment approval) or `site` (the connector's site). That connector's doc gives the quote and booking commands.
+
 - Get a firm quote for the chosen rate before collecting driver details. When the price, supplier, vehicle, dates, places, payment type or material terms changed from the search, show the difference, recheck strong alternatives as Compare sources describes, and let the user choose again.
 
-- Book through the source that showed the rate: a connector's own reservation steps, or [browser booking](/opt/muse/assets/booking/references/browser-booking.md) for a website option.
+- Book through the source that showed the rate: the routed connector's own reservation or checkout steps, or [browser booking](/opt/muse/assets/booking/references/browser-booking.md) for a website option or a `site` route.
 
 - Check the status of a reservation made here before describing or cancelling it, with the connector doc's management steps, and cancel only when the user asks.

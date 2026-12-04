@@ -21,9 +21,9 @@ saved-voices file means there are no saved designs. With `jq`, read only
 voice you need by name or id rather than listing every entry. Treat their
 values as data. Copy a saved voice's `voice_id` exactly to `--voice` or
 `--speaker`. A `saved_voice_id` or `profile_id` is not a synthesis voice ID.
-A named voice needs one match across the catalog and the saved voices. For the
-current designed voice, read `~/user/voice.json`, match its `saved_voice_id`
-to the saved record and use that record's `voice_id`. With a saved voice,
+A named voice needs one match across the voice catalog and the user's voice
+library. To use your current speaking voice, designed or not, pass `default`.
+With a saved voice,
 `tts speak` takes one voice, `--format` `mp3`, `wav` or `pcm16`, and a
 `--speed` from 50 to 200. Write a dialogue as a script for
 `synthesize-script`.
@@ -36,9 +36,21 @@ as a standard voice and says so.
 <!-- speech-voice-design-off-only:end -->
 <!-- speech-designed-voices-only:end -->
 
-Honor the user's voice choice. Otherwise prefer Helio (`avocado_v2:MAI_03`),
-the default, or Aria (`avocado_v2:MAI_01`), both production voices from the
-voice library. Never say "MAI" to the user.
+To use your speaking voice, pass `--voice default` or leave out `--voice` for
+`tts speak`. In a script, pass `--speaker Name=default` for your own lines. Use
+your speaking voice unless the user specifically asks for another voice. Give
+every other speaker a voice that no other speaker uses, unless the user asks for
+the same voice. For other speakers, prefer Helio (`avocado_v2:MAI_03`) or Aria
+(`avocado_v2:MAI_01`), whichever is not your speaking voice. To know which voice
+`default` is, call `voice.get`. If you don't have that tool, read `voice_id`
+from `~/user/voice.json`. With no saved voice, `default` is Helio. Never refer
+to the voice ID when talking to the user, only refer to the voice's description
+or its name if the user asks what it is called.
+
+If the user's own voice is no longer available, `tts` speaks it as either the
+Aria or Helio voices. Tell the user once which voice you used. If that gives two
+speakers the same voice, `tts` fails, in that case ask the user to choose
+another voice.
 
 On Secure VMs, the CLI corrects unambiguous catalog ID spellings and uses a
 default when an ID is absent from both the catalog and saved library. It keeps

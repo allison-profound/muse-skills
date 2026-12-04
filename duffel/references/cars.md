@@ -1,6 +1,6 @@
 # Duffel rental cars
 
-- These commands apply to rental cars only; the flight sections of Duffel's `CONNECTOR.md` do not. [Trip Transport](/opt/muse/skills/trip-transport/SKILL.md) covers gathering inputs, airport pickups and comparing sources. Use the commands as written here rather than running `--help`.
+- These commands apply to rental cars only; the flight sections of Duffel's `CONNECTOR.md` do not. Duffel is one source of Trip Transport's rental-car list: [Trip Transport](/opt/muse/skills/trip-transport/SKILL.md) covers gathering inputs, running every source in one step, the one list, airport pickups and comparing sources. Use the commands as written here rather than running `--help`.
 
 ## Search
 
@@ -34,9 +34,9 @@ mkdir -p ~/workspace/travel/duffel
 - `driver_details_missing` means the saved driver has no birth date: run the `traveler-request` the `error` names, then search again once they save. `traveler_details_unavailable` means their saved details couldn't be read or used: its `error` names the cause, and its `next` says what to do.
 <!-- traveler-profiles-only:end -->
 
-- Read the output as it prints. It is compact JSON for a shortlist, and `tee` saves it unchanged for the native list. Use a new file name for each search and keep the file, unedited, until the list is created.
+- Read the output as it prints. It is compact JSON for a shortlist, and `tee` saves it unchanged as a `cars merge` source (`--source duffel=FILE`). Use a new file name for each search and keep the file, unedited, until the list is created.
 
-- The output is `{ok, status, search_id, rates_total, rates_returned, suppliers, rates}`, where `rates_total` counts every rate Duffel returned before filters. Each entry of `rates` has `rate_id` (internal), `total_amount` and `total_currency`, `payment_type` (`postpaid`, `guarantee` or `prepaid`), `mileage` (`{type: "unlimited"}` or `{type: "limited", limit, unit}`), `supplier` (`name`, `logo_url`), `car` (`name`, `category`, `type`, `transmission`, `max_passengers`, `baggage` with `large` and `small`, `air_conditioning`, `fuel` and at most one image in `images`), `pickup_location` and `dropoff_location` (`name`, `access` as `in_terminal`, `shuttle`, `meet_and_greet` or `call_for_pickup`, `address`, `opening_hours` and up to two `additional_information` entries), the local `pickup_date`, `pickup_time`, `dropoff_date` and `dropoff_time`, and `expires_at`, the UTC time until which Duffel quotes the rate. A field Duffel did not return is absent.
+- The output is `{ok, status, provider, search_id, rates_total, rates_returned, suppliers, rates}`, the shared car output with `provider` `duffel`, where `rates_total` counts every rate Duffel returned before filters. Each entry of `rates` has `rate_id` (internal), `total_amount` and `total_currency`, `payment_type` (`postpaid`, `guarantee` or `prepaid`), `mileage` (`{type: "unlimited"}` or `{type: "limited", limit, unit}`), `supplier` (`name`, `logo_url`), `car` (`name`, `category`, `type`, `transmission`, `max_passengers`, `baggage` with `large` and `small`, `air_conditioning`, `fuel` and at most one image in `images`), `pickup_location` and `dropoff_location` (`name`, `access` as `in_terminal`, `shuttle`, `meet_and_greet` or `call_for_pickup`, `address`, `opening_hours` and up to two `additional_information` entries), the local `pickup_date`, `pickup_time`, `dropoff_date` and `dropoff_time`, and `expires_at`, the UTC time until which Duffel quotes the rate. A field Duffel did not return is absent.
 
 - `suppliers` lists every rental company among the rates that match the other filters, cheapest first, as `{name, rates, cheapest_total, currency}`. It ignores `--supplier`, so a company missing from it has no rate from this source for the search.
 
@@ -52,23 +52,9 @@ mkdir -p ~/workspace/travel/duffel
 
 ## Show the rates as a list
 
-- Load the `widget` namespace with `tool_search.load_tool_namespace` and make one `widget.create_list_widget` call. Set `language` to the reply language, title the list with the pickup place, such as "Rental cars at SFO", and put the local rental period in its `subtitle`.
+- Duffel's rates show in the one rental-car list of Trip Transport's [rental-car guide](/opt/muse/skills/trip-transport/references/rental-cars.md): merge this file with the other sources' files with `cars merge`, and give each rate a `car_rental` row pointing at the merged file. The guide has the row's fields and the call.
 
 - When several companies are priced close together, include at least one row from each, since the user may prefer one for its loyalty program.
-
-- Give each rate one `type: "car_rental"` row whose `data` is `{"car_rates_file": "~/workspace/travel/duffel/sfo-cars.json", "json_pointer": "/rates/N"}`, where `N` is the rate's index in the saved `rates`. The runtime reads the rate from the file, so `data` holds only those two fields.
-
-- Write `title`, `subtitle` and `tertiary_title` in the reply language: the exact returned vehicle name in `title`; the supplier, category or type, transmission, seats and bags in `subtitle`, plus the location type and estimated transfer time for an airport pickup or return; and the full total and currency, mileage terms and payment type in `tertiary_title`. Clients without rental-car cards show only these three lines.
-
-```json
-{"type":"car_rental","title":"Toyota Corolla or similar","subtitle":"Hertz · Compact · Automatic","tertiary_title":"$212.00 total · Pay at counter","data":{"car_rates_file":"~/workspace/travel/duffel/sfo-cars.json","json_pointer":"/rates/0"}}
-```
-
-- Leave out `image_url` and `icons`: the runtime takes the vehicle image and supplier logo from the saved rate.
-
-- Use `present_now: false` and place the returned embed token in the reply instead of repeating the rows in prose.
-
-- On clients with rental-car cards, a card opens the car's details, and its booking button sends a message naming the vehicle, supplier, rental period and total. Otherwise the rows are display only. Treat that message, or a choice by position or by the visible supplier and vehicle, as the user's pick, and resolve it against the search output before quoting.
 
 ## Quote and answer questions
 
@@ -76,7 +62,7 @@ mkdir -p ~/workspace/travel/duffel
 /opt/hatch/bin/duffel car-quote --rate-id RATE_ID
 ```
 
-- Quote the selected rate before collecting driver details. The quote adds the supplier's `conditions`, `charges` and `privacy_policies`. Answer questions about fees, deposit, excess, fuel, mileage, age rules, cancellation and pickup from the search row and the quote, quoting the supplier's wording, and say plainly when the quote does not state something, such as taxes or airport fees.
+- `cars route` on the chosen row names the rate's `rate_id` in this file. Quote the selected rate before collecting driver details. The quote adds the supplier's `conditions`, `charges` and `privacy_policies`. Answer questions about fees, deposit, excess, fuel, mileage, age rules, cancellation and pickup from the search row and the quote, quoting the supplier's wording, and say plainly when the quote does not state something, such as taxes or airport fees.
 
 - Check that the returned payment type is `postpaid`. When the price, supplier, vehicle, dates, places, payment type or material terms changed from the search, show the difference before going further.
 

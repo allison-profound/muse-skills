@@ -1,6 +1,6 @@
 # Cancelling a hotel stay
 
-- Cancel only when the user asks. `/opt/hatch/bin/duffel stay-cancel --booking-id bok_...` takes the `booking_id` that `book` returned. Stays can't be looked up yet, so it needs that id.
+- Cancel only when the user asks. `/opt/hatch/bin/duffel stay-cancel --booking-id bok_...` takes the `booking_id` that `book` returned or `stay-booking` lists, as [hotel bookings after checkout](stay-bookings.md) describes.
 
 - The user approves first. The approval shows the hotel, the dates and what cancelling refunds at that moment, or for a stay paid at the hotel, what the hotel can charge. If that changes before the user approves, nothing is sent, and `cancellation_terms_changed` means running `stay-cancel` again to show the current terms.
 

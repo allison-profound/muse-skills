@@ -2,6 +2,10 @@
 
 Use this guide to price the proposed campaign strategy, and again when the plan changes significantly; an earlier estimate that changed the plan was evidence, not its price. Everything priced is confirmed by the advertiser or settled by evidence. An existing campaign's budget questions belong to [tool routing](tool-routing.md).
 
+<!-- meta-ads-fb-boost-only:start -->
+A boost is priced by its plan tool instead, as [boost](boost.md) describes.
+
+<!-- meta-ads-fb-boost-only:end -->
 `meta-ads-cli estimate-budget` prices the whole campaign in one call, with its flags in `estimate-budget --help`.
 
 - A campaign is prospecting by default, or retargeting when its audience is people who are already engaged, such as site visitors or a customer list. The stage covers the whole campaign.

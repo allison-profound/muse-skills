@@ -36,6 +36,7 @@ cli_subcommands:
   - estimate-budget
   - render-campaign-summary
   - render-campaign-success
+  - render-boost-summary
   - render-chart
   - render-performance-trend
   - render-ad-previews
@@ -148,6 +149,7 @@ commands:
   # Local deterministic presentation rendering; does not access Meta Ads.
   render-campaign-summary: null
   render-campaign-success: null
+  render-boost-summary: null
   render-chart: null
   render-performance-trend: null
   render-ad-previews: null

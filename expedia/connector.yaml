@@ -2,6 +2,12 @@ id: expedia
 title: "Expedia"
 description: "Search Expedia hotels and other lodging, inspect room rates, book pay-now rates and recover uncertain bookings."
 aliases: [expedia]
+# The site this connector covers: a new browser task that names it is
+# refused once with this doc's path (hatch_browser_connector_doc_first), so
+# a plain Expedia search or booking reaches the connector and Hotel Booking
+# first; a task started after reading the doc, such as an expedia_web
+# booking, goes through.
+sites: [expedia.com]
 include_in_prompt: true
 require_auth: false
 non_confidential: true
@@ -19,6 +25,15 @@ features:
     # list. The runtime checks it when it builds a
     # merged list, and the skill's blocks of this name carry both wordings.
     # Off until blending Expedia with Duffel and Agoda is chosen.
+  hotel-booking-flow:
+    gk: hatch_hotel_booking_flow
+    # Every hotel booking through the Hotel Booking skill: a hotel the user
+    # names is searched through the connectors beside its area, with
+    # alternatives after its card; a stay a connector's search returned books
+    # through that connector, `hotels route` deciding; the brand loyalty ask
+    # under the chosen stay; and this doc's search-first rule. Declared here
+    # because a skill feature carries no gate; the gate is read per owner,
+    # whatever connectors the session has, so it covers every session.
   expedia-traveler-profiles:
     gk: hatch_traveler_profiles
     methods: [traveler.read]
@@ -29,5 +44,20 @@ availability:
   scopes: [internal-test, external-connectors-test, alpha, prod, prod-cvm, quail, swarm, swarm-cvm, canary, canary-cvm-2, debug-cvm]
   gk: hatch_connector_exp_enable
   confidential_vm: true
+hotels:
+  # Expedia's own search file and the original card kind; rates its native
+  # checkout doesn't take book on expedia.com. The partner: within the price
+  # margin its in-chat offer stands for a hotel, and a merged list that holds
+  # its cards names every card's connector.
+  output: expedia
+  cards: hotel_results
+  named_on_cards: true
+  image_hosts: [images.trvl-media.com, mediaim.expedia.com, images.travelnow.com, travel-assets.com]
+  booking: in_chat
+  site_hosts: [expedia.com]
+  reads: cli
+  merge_rank: 90
+  partner: true
+  merge_feature: expedia-hotel-merge
 auth:
   authorize: cli

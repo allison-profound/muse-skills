@@ -114,7 +114,7 @@
       "format": "esm"
     },
     "node_modules/maplibre-gl/dist/maplibre-gl.js": {
-      "bytes": 1056837,
+      "bytes": 1058059,
       "imports": [],
       "format": "cjs"
     },
@@ -318,13 +318,70 @@
         }
       ]
     },
-    "node_modules/@meta/maps/dist/baseStyles.js": {
-      "bytes": 15374,
+    "node_modules/@meta/maps/dist/rasterTiles.js": {
+      "bytes": 2777,
       "imports": [],
       "format": "esm"
     },
+    "node_modules/@meta/maps/dist/utils/retry.js": {
+      "bytes": 741,
+      "imports": [],
+      "format": "esm"
+    },
+    "node_modules/@meta/maps/dist/baseStyles.js": {
+      "bytes": 18295,
+      "imports": [
+        {
+          "path": "node_modules/@meta/maps/dist/rasterTiles.js",
+          "kind": "import-statement",
+          "original": "./rasterTiles"
+        },
+        {
+          "path": "node_modules/@meta/maps/dist/utils/retry.js",
+          "kind": "import-statement",
+          "original": "./utils/retry"
+        },
+        {
+          "path": "<runtime>",
+          "kind": "import-statement",
+          "external": true
+        }
+      ],
+      "format": "esm"
+    },
     "node_modules/@meta/maps/dist/utils/attributionControl.js": {
-      "bytes": 2286,
+      "bytes": 5458,
+      "imports": [],
+      "format": "esm"
+    },
+    "node_modules/@meta/maps/dist/controls/controlStyles.js": {
+      "bytes": 13147,
+      "imports": [],
+      "format": "esm"
+    },
+    "node_modules/@meta/maps/dist/controls/AttributionControl.js": {
+      "bytes": 11862,
+      "imports": [
+        {
+          "path": "node_modules/@meta/maps/dist/utils/attributionControl.js",
+          "kind": "import-statement",
+          "original": "../utils/attributionControl"
+        },
+        {
+          "path": "node_modules/@meta/maps/dist/controls/controlStyles.js",
+          "kind": "import-statement",
+          "original": "./controlStyles"
+        },
+        {
+          "path": "<runtime>",
+          "kind": "import-statement",
+          "external": true
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/@meta/maps/dist/controls/controlInsets.js": {
+      "bytes": 2068,
       "imports": [],
       "format": "esm"
     },
@@ -334,13 +391,35 @@
       "format": "esm"
     },
     "node_modules/@meta/maps/dist/utils/capabilities.js": {
-      "bytes": 1762,
+      "bytes": 2167,
       "imports": [],
       "format": "esm"
     },
     "node_modules/@meta/maps/dist/utils/mapErrors.js": {
-      "bytes": 1422,
+      "bytes": 5059,
       "imports": [],
+      "format": "esm"
+    },
+    "node_modules/@meta/maps/dist/NestMapErrorFallback.js": {
+      "bytes": 1514,
+      "imports": [
+        {
+          "path": "node_modules/react/jsx-runtime.js",
+          "kind": "import-statement",
+          "original": "react/jsx-runtime"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/@meta/maps/dist/useNestMapAutoLogging.js": {
+      "bytes": 6830,
+      "imports": [
+        {
+          "path": "node_modules/react/index.js",
+          "kind": "import-statement",
+          "original": "react"
+        }
+      ],
       "format": "esm"
     },
     "node_modules/@meta/maps/dist/utils/rtlTextPlugin.js": {
@@ -348,8 +427,18 @@
       "imports": [],
       "format": "esm"
     },
+    "node_modules/@meta/maps/dist/utils/selectStyle.js": {
+      "bytes": 1437,
+      "imports": [],
+      "format": "esm"
+    },
+    "node_modules/@meta/maps/dist/version.js": {
+      "bytes": 211,
+      "imports": [],
+      "format": "esm"
+    },
     "node_modules/@meta/maps/dist/NestMapCore.js": {
-      "bytes": 12528,
+      "bytes": 24724,
       "imports": [
         {
           "path": "node_modules/react/jsx-runtime.js",
@@ -377,9 +466,19 @@
           "original": "./baseStyles"
         },
         {
-          "path": "node_modules/@meta/maps/dist/utils/attributionControl.js",
+          "path": "node_modules/@meta/maps/dist/controls/AttributionControl.js",
           "kind": "import-statement",
-          "original": "./utils/attributionControl"
+          "original": "./controls/AttributionControl"
+        },
+        {
+          "path": "node_modules/@meta/maps/dist/controls/controlInsets.js",
+          "kind": "import-statement",
+          "original": "./controls/controlInsets"
+        },
+        {
+          "path": "node_modules/@meta/maps/dist/controls/controlStyles.js",
+          "kind": "import-statement",
+          "original": "./controls/controlStyles"
         },
         {
           "path": "node_modules/@meta/maps/dist/utils/cameraEvents.js",
@@ -397,9 +496,29 @@
           "original": "./utils/mapErrors"
         },
         {
+          "path": "node_modules/@meta/maps/dist/NestMapErrorFallback.js",
+          "kind": "import-statement",
+          "original": "./NestMapErrorFallback"
+        },
+        {
+          "path": "node_modules/@meta/maps/dist/useNestMapAutoLogging.js",
+          "kind": "import-statement",
+          "original": "./useNestMapAutoLogging"
+        },
+        {
           "path": "node_modules/@meta/maps/dist/utils/rtlTextPlugin.js",
           "kind": "import-statement",
           "original": "./utils/rtlTextPlugin"
+        },
+        {
+          "path": "node_modules/@meta/maps/dist/utils/selectStyle.js",
+          "kind": "import-statement",
+          "original": "./utils/selectStyle"
+        },
+        {
+          "path": "node_modules/@meta/maps/dist/version.js",
+          "kind": "import-statement",
+          "original": "./version"
         }
       ],
       "format": "esm"
@@ -420,8 +539,24 @@
       ],
       "format": "esm"
     },
+    "node_modules/@meta/maps/dist/controls/controlPlacement.js": {
+      "bytes": 2500,
+      "imports": [
+        {
+          "path": "node_modules/@meta/maps/dist/controls/controlInsets.js",
+          "kind": "import-statement",
+          "original": "./controlInsets"
+        },
+        {
+          "path": "node_modules/@meta/maps/dist/controls/controlStyles.js",
+          "kind": "import-statement",
+          "original": "./controlStyles"
+        }
+      ],
+      "format": "esm"
+    },
     "node_modules/@meta/maps/dist/NestMapNavigationControl.js": {
-      "bytes": 1625,
+      "bytes": 2012,
       "imports": [
         {
           "path": "node_modules/react/index.js",
@@ -437,12 +572,17 @@
           "path": "node_modules/@meta/maps/dist/hooks/useNestMap.js",
           "kind": "import-statement",
           "original": "./hooks/useNestMap"
+        },
+        {
+          "path": "node_modules/@meta/maps/dist/controls/controlPlacement.js",
+          "kind": "import-statement",
+          "original": "./controls/controlPlacement"
         }
       ],
       "format": "esm"
     },
     "node_modules/@meta/maps/dist/NestMapScaleControl.js": {
-      "bytes": 764,
+      "bytes": 1000,
       "imports": [
         {
           "path": "node_modules/react/index.js",
@@ -458,28 +598,22 @@
           "path": "node_modules/@meta/maps/dist/hooks/useNestMap.js",
           "kind": "import-statement",
           "original": "./hooks/useNestMap"
-        }
-      ],
-      "format": "esm"
-    },
-    "node_modules/@meta/maps/dist/useNestMapAutoLogging.js": {
-      "bytes": 4835,
-      "imports": [
+        },
         {
-          "path": "node_modules/react/index.js",
+          "path": "node_modules/@meta/maps/dist/controls/controlPlacement.js",
           "kind": "import-statement",
-          "original": "react"
+          "original": "./controls/controlPlacement"
         }
       ],
       "format": "esm"
     },
     "node_modules/@meta/maps/dist/mapTelemetry.js": {
-      "bytes": 8796,
+      "bytes": 9352,
       "imports": [],
       "format": "esm"
     },
     "node_modules/@meta/maps/dist/useNestMapInstrumentation.js": {
-      "bytes": 2625,
+      "bytes": 3231,
       "imports": [
         {
           "path": "node_modules/react/index.js",
@@ -495,7 +629,7 @@
       "format": "esm"
     },
     "node_modules/@meta/maps/dist/NestMap.js": {
-      "bytes": 4538,
+      "bytes": 4427,
       "imports": [
         {
           "path": "node_modules/react/jsx-runtime.js",
@@ -536,17 +670,22 @@
           "path": "node_modules/@meta/maps/dist/useNestMapInstrumentation.js",
           "kind": "import-statement",
           "original": "./useNestMapInstrumentation"
+        },
+        {
+          "path": "node_modules/@meta/maps/dist/utils/selectStyle.js",
+          "kind": "import-statement",
+          "original": "./utils/selectStyle"
         }
       ],
       "format": "esm"
     },
     "node_modules/@meta/maps/dist/staticMapUrl.js": {
-      "bytes": 4686,
+      "bytes": 4751,
       "imports": [],
       "format": "esm"
     },
     "node_modules/@meta/maps/dist/NestStaticMap.js": {
-      "bytes": 812,
+      "bytes": 903,
       "imports": [
         {
           "path": "node_modules/react/jsx-runtime.js",
@@ -660,8 +799,8 @@
       ],
       "format": "esm"
     },
-    "node_modules/@meta/maps/dist/NestMapBasemapControl.js": {
-      "bytes": 3291,
+    "node_modules/@meta/maps/dist/controls/MenuControl.js": {
+      "bytes": 6441,
       "imports": [
         {
           "path": "node_modules/react/jsx-runtime.js",
@@ -672,12 +811,43 @@
           "path": "node_modules/react/index.js",
           "kind": "import-statement",
           "original": "react"
+        },
+        {
+          "path": "node_modules/react-dom/index.js",
+          "kind": "import-statement",
+          "original": "react-dom"
+        },
+        {
+          "path": "node_modules/@meta/maps/dist/hooks/useNestMap.js",
+          "kind": "import-statement",
+          "original": "../hooks/useNestMap"
+        },
+        {
+          "path": "node_modules/@meta/maps/dist/controls/controlPlacement.js",
+          "kind": "import-statement",
+          "original": "./controlPlacement"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/@meta/maps/dist/NestMapBasemapControl.js": {
+      "bytes": 1106,
+      "imports": [
+        {
+          "path": "node_modules/react/jsx-runtime.js",
+          "kind": "import-statement",
+          "original": "react/jsx-runtime"
+        },
+        {
+          "path": "node_modules/@meta/maps/dist/controls/MenuControl.js",
+          "kind": "import-statement",
+          "original": "./controls/MenuControl"
         }
       ],
       "format": "esm"
     },
     "node_modules/@meta/maps/dist/NestMapPoliticalViewControl.js": {
-      "bytes": 3300,
+      "bytes": 1110,
       "imports": [
         {
           "path": "node_modules/react/jsx-runtime.js",
@@ -685,9 +855,9 @@
           "original": "react/jsx-runtime"
         },
         {
-          "path": "node_modules/react/index.js",
+          "path": "node_modules/@meta/maps/dist/controls/MenuControl.js",
           "kind": "import-statement",
-          "original": "react"
+          "original": "./controls/MenuControl"
         }
       ],
       "format": "esm"
@@ -839,7 +1009,7 @@
       "format": "esm"
     },
     "node_modules/@meta/maps/dist/NestMapGeolocateControl.js": {
-      "bytes": 2548,
+      "bytes": 2829,
       "imports": [
         {
           "path": "node_modules/react/index.js",
@@ -855,6 +1025,438 @@
           "path": "node_modules/@meta/maps/dist/hooks/useNestMap.js",
           "kind": "import-statement",
           "original": "./hooks/useNestMap"
+        },
+        {
+          "path": "node_modules/@meta/maps/dist/controls/controlPlacement.js",
+          "kind": "import-statement",
+          "original": "./controls/controlPlacement"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/@meta/maps/assets/boundaries/countries.json": {
+      "bytes": 2107469,
+      "imports": []
+    },
+    "node_modules/@meta/maps/assets/boundaries/us_states.json": {
+      "bytes": 249273,
+      "imports": []
+    },
+    "node_modules/@meta/maps/dist/boundaries/index.js": {
+      "bytes": 5880,
+      "imports": [
+        {
+          "path": "node_modules/@meta/maps/assets/boundaries/countries.json",
+          "kind": "dynamic-import",
+          "original": "../../assets/boundaries/countries.json"
+        },
+        {
+          "path": "node_modules/@meta/maps/assets/boundaries/us_states.json",
+          "kind": "dynamic-import",
+          "original": "../../assets/boundaries/us_states.json"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/@meta/maps/dist/spec/conditions.js": {
+      "bytes": 2744,
+      "imports": [],
+      "format": "esm"
+    },
+    "node_modules/@meta/maps/dist/spec/format.js": {
+      "bytes": 1849,
+      "imports": [],
+      "format": "esm"
+    },
+    "node_modules/@meta/maps/dist/spec/template.js": {
+      "bytes": 1610,
+      "imports": [],
+      "format": "esm"
+    },
+    "node_modules/@meta/maps/dist/spec/ramps.js": {
+      "bytes": 3561,
+      "imports": [],
+      "format": "esm"
+    },
+    "node_modules/@meta/maps/dist/spec/types.js": {
+      "bytes": 112,
+      "imports": [],
+      "format": "esm"
+    },
+    "node_modules/@meta/maps/dist/spec/validate.js": {
+      "bytes": 68632,
+      "imports": [
+        {
+          "path": "node_modules/@meta/maps/dist/spec/ramps.js",
+          "kind": "import-statement",
+          "original": "./ramps"
+        },
+        {
+          "path": "node_modules/@meta/maps/dist/spec/template.js",
+          "kind": "import-statement",
+          "original": "./template"
+        },
+        {
+          "path": "node_modules/@meta/maps/dist/spec/types.js",
+          "kind": "import-statement",
+          "original": "./types"
+        },
+        {
+          "path": "<runtime>",
+          "kind": "import-statement",
+          "external": true
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/@meta/maps/dist/spec/lib-index-types.js": {
+      "bytes": 353,
+      "imports": [
+        {
+          "path": "<runtime>",
+          "kind": "import-statement",
+          "external": true
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/@meta/maps/dist/spec/renderer/camera.js": {
+      "bytes": 3615,
+      "imports": [],
+      "format": "esm"
+    },
+    "node_modules/@meta/maps/dist/spec/renderer/colors.js": {
+      "bytes": 900,
+      "imports": [
+        {
+          "path": "node_modules/@meta/maps/dist/spec/ramps.js",
+          "kind": "import-statement",
+          "original": "../ramps"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/@meta/maps/dist/spec/renderer/controlTheme.js": {
+      "bytes": 383,
+      "imports": [],
+      "format": "esm"
+    },
+    "node_modules/@meta/maps/dist/spec/renderer/insertSlot.js": {
+      "bytes": 1119,
+      "imports": [],
+      "format": "esm"
+    },
+    "node_modules/@meta/maps/dist/spec/renderer/legendLayout.js": {
+      "bytes": 2719,
+      "imports": [],
+      "format": "esm"
+    },
+    "node_modules/@meta/maps/dist/spec/joins.js": {
+      "bytes": 4030,
+      "imports": [],
+      "format": "esm"
+    },
+    "node_modules/@meta/maps/dist/spec/legend-model.js": {
+      "bytes": 4939,
+      "imports": [
+        {
+          "path": "node_modules/@meta/maps/dist/spec/ramps.js",
+          "kind": "import-statement",
+          "original": "./ramps"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/@meta/maps/dist/spec/geometry/ellipse.js": {
+      "bytes": 4828,
+      "imports": [],
+      "format": "esm"
+    },
+    "node_modules/@meta/maps/dist/spec/geometry/latlng.js": {
+      "bytes": 995,
+      "imports": [],
+      "format": "esm"
+    },
+    "node_modules/@meta/maps/dist/spec/geometry/polyline.js": {
+      "bytes": 565,
+      "imports": [
+        {
+          "path": "node_modules/@meta/maps/dist/routing/decodePolyline.js",
+          "kind": "import-statement",
+          "original": "../../routing/decodePolyline"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/@meta/maps/dist/spec/geometry/wkb.js": {
+      "bytes": 10427,
+      "imports": [
+        {
+          "path": "<runtime>",
+          "kind": "import-statement",
+          "external": true
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/@meta/maps/dist/spec/geometry/wkt.js": {
+      "bytes": 9701,
+      "imports": [
+        {
+          "path": "<runtime>",
+          "kind": "import-statement",
+          "external": true
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/@meta/maps/dist/spec/geometry/buildFeatures.js": {
+      "bytes": 5538,
+      "imports": [
+        {
+          "path": "node_modules/@meta/maps/dist/spec/geometry/ellipse.js",
+          "kind": "import-statement",
+          "original": "./ellipse"
+        },
+        {
+          "path": "node_modules/@meta/maps/dist/spec/geometry/latlng.js",
+          "kind": "import-statement",
+          "original": "./latlng"
+        },
+        {
+          "path": "node_modules/@meta/maps/dist/spec/geometry/polyline.js",
+          "kind": "import-statement",
+          "original": "./polyline"
+        },
+        {
+          "path": "node_modules/@meta/maps/dist/spec/geometry/wkb.js",
+          "kind": "import-statement",
+          "original": "./wkb"
+        },
+        {
+          "path": "node_modules/@meta/maps/dist/spec/geometry/wkt.js",
+          "kind": "import-statement",
+          "original": "./wkt"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/@meta/maps/dist/spec/classify.js": {
+      "bytes": 6816,
+      "imports": [
+        {
+          "path": "node_modules/@meta/maps/dist/spec/ramps.js",
+          "kind": "import-statement",
+          "original": "./ramps"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/@meta/maps/dist/spec/upgrade.js": {
+      "bytes": 304,
+      "imports": [],
+      "format": "esm"
+    },
+    "node_modules/@meta/maps/dist/spec/renderer/prepare.js": {
+      "bytes": 14006,
+      "imports": [
+        {
+          "path": "node_modules/@meta/maps/dist/spec/joins.js",
+          "kind": "import-statement",
+          "original": "../joins"
+        },
+        {
+          "path": "node_modules/@meta/maps/dist/spec/legend-model.js",
+          "kind": "import-statement",
+          "original": "../legend-model"
+        },
+        {
+          "path": "node_modules/@meta/maps/dist/spec/geometry/buildFeatures.js",
+          "kind": "import-statement",
+          "original": "../geometry/buildFeatures"
+        },
+        {
+          "path": "node_modules/@meta/maps/dist/spec/classify.js",
+          "kind": "import-statement",
+          "original": "../classify"
+        },
+        {
+          "path": "node_modules/@meta/maps/dist/spec/conditions.js",
+          "kind": "import-statement",
+          "original": "../conditions"
+        },
+        {
+          "path": "node_modules/@meta/maps/dist/spec/lib-index-types.js",
+          "kind": "import-statement",
+          "original": "../lib-index-types"
+        },
+        {
+          "path": "node_modules/@meta/maps/dist/spec/geometry/polyline.js",
+          "kind": "import-statement",
+          "original": "../geometry/polyline"
+        },
+        {
+          "path": "node_modules/@meta/maps/dist/spec/upgrade.js",
+          "kind": "import-statement",
+          "original": "../upgrade"
+        },
+        {
+          "path": "node_modules/@meta/maps/dist/spec/validate.js",
+          "kind": "import-statement",
+          "original": "../validate"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/@meta/maps/dist/spec/renderer/symbols.js": {
+      "bytes": 7001,
+      "imports": [],
+      "format": "esm"
+    },
+    "node_modules/@meta/maps/dist/spec/renderer/expressions.js": {
+      "bytes": 8207,
+      "imports": [
+        {
+          "path": "node_modules/@meta/maps/dist/spec/renderer/symbols.js",
+          "kind": "import-statement",
+          "original": "./symbols"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/@meta/maps/dist/spec/renderer/layerStyles.js": {
+      "bytes": 16826,
+      "imports": [
+        {
+          "path": "node_modules/@meta/maps/dist/spec/renderer/expressions.js",
+          "kind": "import-statement",
+          "original": "./expressions"
+        },
+        {
+          "path": "node_modules/@meta/maps/dist/spec/renderer/symbols.js",
+          "kind": "import-statement",
+          "original": "./symbols"
+        },
+        {
+          "path": "node_modules/@meta/maps/dist/spec/renderer/colors.js",
+          "kind": "import-statement",
+          "original": "./colors"
+        },
+        {
+          "path": "node_modules/@meta/maps/dist/spec/ramps.js",
+          "kind": "import-statement",
+          "original": "../ramps"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/@meta/maps/dist/spec/renderer/MetaMapFromSpec.js": {
+      "bytes": 66019,
+      "imports": [
+        {
+          "path": "node_modules/react/jsx-runtime.js",
+          "kind": "import-statement",
+          "original": "react/jsx-runtime"
+        },
+        {
+          "path": "node_modules/react/index.js",
+          "kind": "import-statement",
+          "original": "react"
+        },
+        {
+          "path": "node_modules/@meta/maps/dist/NestMap.js",
+          "kind": "import-statement",
+          "original": "../../NestMap"
+        },
+        {
+          "path": "node_modules/@meta/maps/dist/NestMapLayer.js",
+          "kind": "import-statement",
+          "original": "../../NestMapLayer"
+        },
+        {
+          "path": "node_modules/@meta/maps/dist/NestMapSource.js",
+          "kind": "import-statement",
+          "original": "../../NestMapSource"
+        },
+        {
+          "path": "node_modules/@meta/maps/dist/NestMapContext.js",
+          "kind": "import-statement",
+          "original": "../../NestMapContext"
+        },
+        {
+          "path": "node_modules/@meta/maps/dist/boundaries/index.js",
+          "kind": "import-statement",
+          "original": "../../boundaries"
+        },
+        {
+          "path": "node_modules/@meta/maps/dist/spec/conditions.js",
+          "kind": "import-statement",
+          "original": "../conditions"
+        },
+        {
+          "path": "node_modules/@meta/maps/dist/spec/format.js",
+          "kind": "import-statement",
+          "original": "../format"
+        },
+        {
+          "path": "node_modules/@meta/maps/dist/spec/template.js",
+          "kind": "import-statement",
+          "original": "../template"
+        },
+        {
+          "path": "node_modules/@meta/maps/dist/spec/validate.js",
+          "kind": "import-statement",
+          "original": "../validate"
+        },
+        {
+          "path": "node_modules/@meta/maps/dist/spec/lib-index-types.js",
+          "kind": "import-statement",
+          "original": "../lib-index-types"
+        },
+        {
+          "path": "node_modules/@meta/maps/dist/useNestMapAutoLogging.js",
+          "kind": "import-statement",
+          "original": "../../useNestMapAutoLogging"
+        },
+        {
+          "path": "node_modules/@meta/maps/dist/spec/renderer/camera.js",
+          "kind": "import-statement",
+          "original": "./camera"
+        },
+        {
+          "path": "node_modules/@meta/maps/dist/spec/renderer/colors.js",
+          "kind": "import-statement",
+          "original": "./colors"
+        },
+        {
+          "path": "node_modules/@meta/maps/dist/spec/renderer/controlTheme.js",
+          "kind": "import-statement",
+          "original": "./controlTheme"
+        },
+        {
+          "path": "node_modules/@meta/maps/dist/spec/renderer/insertSlot.js",
+          "kind": "import-statement",
+          "original": "./insertSlot"
+        },
+        {
+          "path": "node_modules/@meta/maps/dist/spec/renderer/legendLayout.js",
+          "kind": "import-statement",
+          "original": "./legendLayout"
+        },
+        {
+          "path": "node_modules/@meta/maps/dist/spec/renderer/prepare.js",
+          "kind": "import-statement",
+          "original": "./prepare"
+        },
+        {
+          "path": "node_modules/@meta/maps/dist/spec/renderer/symbols.js",
+          "kind": "import-statement",
+          "original": "./symbols"
+        },
+        {
+          "path": "node_modules/@meta/maps/dist/spec/renderer/layerStyles.js",
+          "kind": "import-statement",
+          "original": "./layerStyles"
         }
       ],
       "format": "esm"
@@ -977,7 +1579,7 @@
       "format": "esm"
     },
     "node_modules/@meta/maps/dist/hooks/useNestMapPlaceSearch.js": {
-      "bytes": 2267,
+      "bytes": 2437,
       "imports": [
         {
           "path": "node_modules/react/index.js",
@@ -992,32 +1594,66 @@
       ],
       "format": "esm"
     },
-    "node_modules/@meta/maps/assets/boundaries/countries.json": {
-      "bytes": 2107472,
-      "imports": []
+    "node_modules/@meta/maps/dist/internal/urls.js": {
+      "bytes": 6462,
+      "imports": [],
+      "format": "esm"
     },
-    "node_modules/@meta/maps/assets/boundaries/us_states.json": {
-      "bytes": 249273,
-      "imports": []
-    },
-    "node_modules/@meta/maps/dist/boundaries/index.js": {
-      "bytes": 5880,
+    "node_modules/@meta/maps/dist/internal/credentials.js": {
+      "bytes": 2601,
       "imports": [
         {
-          "path": "node_modules/@meta/maps/assets/boundaries/countries.json",
-          "kind": "dynamic-import",
-          "original": "../../assets/boundaries/countries.json"
-        },
-        {
-          "path": "node_modules/@meta/maps/assets/boundaries/us_states.json",
-          "kind": "dynamic-import",
-          "original": "../../assets/boundaries/us_states.json"
+          "path": "node_modules/@meta/maps/dist/internal/urls.js",
+          "kind": "import-statement",
+          "original": "./urls"
         }
       ],
       "format": "esm"
     },
+    "node_modules/@meta/maps/dist/hooks/useNestMapInternalStyle.js": {
+      "bytes": 868,
+      "imports": [
+        {
+          "path": "node_modules/react/index.js",
+          "kind": "import-statement",
+          "original": "react"
+        },
+        {
+          "path": "node_modules/@meta/maps/dist/internal/credentials.js",
+          "kind": "import-statement",
+          "original": "../internal/credentials"
+        },
+        {
+          "path": "node_modules/@meta/maps/dist/internal/urls.js",
+          "kind": "import-statement",
+          "original": "../internal/urls"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/@meta/maps/dist/hooks/useNestMapInternalVersions.js": {
+      "bytes": 2159,
+      "imports": [
+        {
+          "path": "node_modules/react/index.js",
+          "kind": "import-statement",
+          "original": "react"
+        },
+        {
+          "path": "node_modules/@meta/maps/dist/internal/urls.js",
+          "kind": "import-statement",
+          "original": "../internal/urls"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/@meta/maps/dist/internal/presets.js": {
+      "bytes": 2989,
+      "imports": [],
+      "format": "esm"
+    },
     "node_modules/@meta/maps/dist/index.js": {
-      "bytes": 8187,
+      "bytes": 9551,
       "imports": [
         {
           "path": "node_modules/@meta/maps/dist/NestMap.js",
@@ -1028,6 +1664,11 @@
           "path": "node_modules/@meta/maps/dist/NestMapCore.js",
           "kind": "import-statement",
           "original": "./NestMapCore"
+        },
+        {
+          "path": "node_modules/@meta/maps/dist/NestMapErrorFallback.js",
+          "kind": "import-statement",
+          "original": "./NestMapErrorFallback"
         },
         {
           "path": "node_modules/@meta/maps/dist/NestStaticMap.js",
@@ -1098,6 +1739,21 @@
           "path": "node_modules/@meta/maps/dist/NestMapGeolocateControl.js",
           "kind": "import-statement",
           "original": "./NestMapGeolocateControl"
+        },
+        {
+          "path": "node_modules/@meta/maps/dist/spec/renderer/MetaMapFromSpec.js",
+          "kind": "import-statement",
+          "original": "./spec/renderer/MetaMapFromSpec"
+        },
+        {
+          "path": "node_modules/@meta/maps/dist/spec/lib-index-types.js",
+          "kind": "import-statement",
+          "original": "./spec/lib-index-types"
+        },
+        {
+          "path": "node_modules/@meta/maps/dist/spec/renderer/prepare.js",
+          "kind": "import-statement",
+          "original": "./spec/renderer/prepare"
         },
         {
           "path": "node_modules/@meta/maps/dist/NestMap.js",
@@ -1248,6 +1904,21 @@
           "path": "node_modules/@meta/maps/dist/hooks/useNestMapImage.js",
           "kind": "import-statement",
           "original": "./hooks/useNestMapImage"
+        },
+        {
+          "path": "node_modules/@meta/maps/dist/hooks/useNestMapInternalStyle.js",
+          "kind": "import-statement",
+          "original": "./hooks/useNestMapInternalStyle"
+        },
+        {
+          "path": "node_modules/@meta/maps/dist/hooks/useNestMapInternalVersions.js",
+          "kind": "import-statement",
+          "original": "./hooks/useNestMapInternalVersions"
+        },
+        {
+          "path": "node_modules/@meta/maps/dist/useNestMapAutoLogging.js",
+          "kind": "import-statement",
+          "original": "./useNestMapAutoLogging"
         },
         {
           "path": "node_modules/@meta/maps/dist/useNestMapAutoLogging.js",
@@ -1360,6 +2031,21 @@
           "original": "./utils/capabilities"
         },
         {
+          "path": "node_modules/@meta/maps/dist/internal/urls.js",
+          "kind": "import-statement",
+          "original": "./internal/urls"
+        },
+        {
+          "path": "node_modules/@meta/maps/dist/internal/presets.js",
+          "kind": "import-statement",
+          "original": "./internal/presets"
+        },
+        {
+          "path": "node_modules/@meta/maps/dist/internal/credentials.js",
+          "kind": "import-statement",
+          "original": "./internal/credentials"
+        },
+        {
           "path": "node_modules/@meta/maps/dist/boundaries/index.js",
           "kind": "import-statement",
           "original": "./boundaries"
@@ -1447,58 +2133,85 @@
           "bytesInOutput": 51
         },
         "node_modules/maplibre-gl/dist/maplibre-gl.js": {
-          "bytesInOutput": 1045772
+          "bytesInOutput": 1046975
         },
         "src/index.tsx": {
           "bytesInOutput": 4864
         },
         "node_modules/@meta/maps/dist/NestMap.js": {
-          "bytesInOutput": 2003
+          "bytesInOutput": 2016
         },
         "node_modules/@meta/maps/dist/NestMapContext.js": {
           "bytesInOutput": 48
         },
         "node_modules/@meta/maps/dist/NestMapCore.js": {
-          "bytesInOutput": 4168
+          "bytesInOutput": 7925
         },
         "node_modules/maplibre-gl/dist/maplibre-gl.css": {
           "bytesInOutput": 0
         },
+        "node_modules/@meta/maps/dist/rasterTiles.js": {
+          "bytesInOutput": 1359
+        },
+        "node_modules/@meta/maps/dist/utils/retry.js": {
+          "bytesInOutput": 215
+        },
         "node_modules/@meta/maps/dist/baseStyles.js": {
-          "bytesInOutput": 5654
+          "bytesInOutput": 5581
         },
         "node_modules/@meta/maps/dist/utils/attributionControl.js": {
-          "bytesInOutput": 823
+          "bytesInOutput": 1241
+        },
+        "node_modules/@meta/maps/dist/controls/controlStyles.js": {
+          "bytesInOutput": 9417
+        },
+        "node_modules/@meta/maps/dist/controls/AttributionControl.js": {
+          "bytesInOutput": 5744
+        },
+        "node_modules/@meta/maps/dist/controls/controlInsets.js": {
+          "bytesInOutput": 720
         },
         "node_modules/@meta/maps/dist/utils/cameraEvents.js": {
           "bytesInOutput": 474
         },
         "node_modules/@meta/maps/dist/utils/capabilities.js": {
-          "bytesInOutput": 315
+          "bytesInOutput": 373
         },
         "node_modules/@meta/maps/dist/utils/mapErrors.js": {
-          "bytesInOutput": 392
+          "bytesInOutput": 1299
+        },
+        "node_modules/@meta/maps/dist/NestMapErrorFallback.js": {
+          "bytesInOutput": 854
+        },
+        "node_modules/@meta/maps/dist/useNestMapAutoLogging.js": {
+          "bytesInOutput": 1390
         },
         "node_modules/@meta/maps/dist/utils/rtlTextPlugin.js": {
           "bytesInOutput": 297
         },
+        "node_modules/@meta/maps/dist/utils/selectStyle.js": {
+          "bytesInOutput": 280
+        },
+        "node_modules/@meta/maps/dist/version.js": {
+          "bytesInOutput": 16
+        },
         "node_modules/@meta/maps/dist/NestMapNavigationControl.js": {
-          "bytesInOutput": 696
+          "bytesInOutput": 742
         },
         "node_modules/@meta/maps/dist/hooks/useNestMap.js": {
           "bytesInOutput": 60
         },
-        "node_modules/@meta/maps/dist/NestMapScaleControl.js": {
-          "bytesInOutput": 289
+        "node_modules/@meta/maps/dist/controls/controlPlacement.js": {
+          "bytesInOutput": 804
         },
-        "node_modules/@meta/maps/dist/useNestMapAutoLogging.js": {
-          "bytesInOutput": 1147
+        "node_modules/@meta/maps/dist/NestMapScaleControl.js": {
+          "bytesInOutput": 344
         },
         "node_modules/@meta/maps/dist/useNestMapInstrumentation.js": {
-          "bytesInOutput": 505
+          "bytesInOutput": 634
         },
         "node_modules/@meta/maps/dist/mapTelemetry.js": {
-          "bytesInOutput": 1442
+          "bytesInOutput": 1522
         },
         "node_modules/@meta/maps/dist/index.js": {
           "bytesInOutput": 18
@@ -1522,7 +2235,7 @@
           "bytesInOutput": 1445
         }
       },
-      "bytes": 1302241
+      "bytes": 1328626
     },
     "dist/hatch-maps.css": {
       "imports": [

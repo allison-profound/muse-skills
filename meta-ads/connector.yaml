@@ -1,6 +1,6 @@
 id: meta_ads
 title: "Meta Business Manager"
-description: "Help with Facebook and Instagram ads using the advertiser's Meta ad accounts: come up with ad ideas and creative based on what the account already runs, read spend, results, campaigns, audiences, catalogs, pixels and experiments, price and create paused campaigns, and answer how-to, setup and policy questions from Meta's own Help Center and policy sources, which are more current and reliable than web results."
+description: "Help with Facebook and Instagram ads using the advertiser's Meta ad accounts: come up with ad ideas and creative based on what the account already runs, read spend, results, campaigns, audiences, catalogs, pixels and experiments, boost the owner's existing Facebook posts when they ask in the conversation, price and create paused campaigns, and answer how-to, setup and policy questions from Meta's own Help Center and policy sources, which are more current and reliable than web results."
 aliases: [meta-ads, meta_ads, "facebook ads", "instagram ads"]
 wire_id: meta_business
 include_in_prompt: true
@@ -26,6 +26,17 @@ features:
   meta-ads-ig-boost:
     gk: hatch_ads_ig_boost_guidance
     files: [references/ig-boost.md]
+  # Boost in Muse has two gates. WWW's Facebook-universe `ads_mcp_boost_in_muse`
+  # enforces the boost tools for the FB user; this Abra gate decides whether
+  # Muse shows the boost guidance, and whether meta-ads-cli
+  # builds the draft publish card and adds a draft read, with its holds, to an
+  # activation without object_ids. The CVM Stefi policy denies every Ads operation, so on
+  # a confidential VM the feature stays closed.
+  meta-ads-fb-boost:
+    gk: hatch_meta_ads_boost_in_muse
+    confidential_vm: false
+    description_phrase: "boost the owner's existing Facebook posts when they ask in the conversation,"
+    files: [references/boost.md]
 auth:
   connect: professional_consent
   disconnect: cli

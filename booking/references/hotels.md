@@ -48,6 +48,8 @@
 - For native result cards from one connector, follow that connector's documented preview size and See all behavior. For text comparisons, follow booking presentation and any applicable connector text-result guidance. Use the comparison table when comparing different sellers, and honor explicit requests for a map.
 <!-- non-cvm-only:start -->
 
+- When `hotels list` reports `more_hotels` for a connector, say how many hotels match in all, when it counts them, and offer to show more. On yes, run that connector's search again with the same arguments and its `next_cursor`, as its doc names it, into a new file. Show that file's stays as new cards.
+
 <!-- google-hotels-beside-connectors-only:start -->
 - <!-- expedia-hotel-merge-off-only:start -->Expedia's hotels are their own card list and the other connectors' hotels share one<!-- expedia-hotel-merge-off-only:end --><!-- expedia-hotel-merge-only:start -->The connectors' hotels, Expedia's among them, share one card list<!-- expedia-hotel-merge-only:end -->, and the Google Hotels cards follow as one more list when the read finds a lower total or a hotel worth adding, as [Google Hotels read](google-hotels-read.md) describes. A seller's total on those cards is Google's listing until the seller's checkout confirms it.
 <!-- google-hotels-beside-connectors-only:end -->
@@ -62,6 +64,10 @@
 <!-- non-cvm-only:start -->
 
 - Before booking a stay the user chose from a card list, from the card or in chat, run `/opt/hatch/bin/hotels route --file FILE --hotel-id ID` with the file behind the list (the connector's unchanged search file, the merged file or the Google Hotels card file) and the card's hotel id. Whenever you know which rate the user chose, from the hotel's details or named in chat, add that rate's `--offer-id` and `--rate-id`: without them the hotel's offer in the file is routed, and an Expedia hotel's other rates book by their own terms. It reads the file as saved and contacts no seller. Its `route` says where the stay books: `in_chat` continues with the connector's own booking commands as its doc describes, and `expedia_web`, `agoda_site`, `accor_site` and `seller_site` book on that site in a browser task that starts from `booking_url`, through [browser booking](/opt/muse/assets/booking/references/browser-booking.md). `hotels route --help` describes the output. When it answers that the file doesn't list the hotel or the rate (a hotel See all added, or a rate quoted since the search), the booking review's own terms decide the same way, as the connector's doc describes. A stay found on a site with no file behind it books through browser booking as the bullets below describe.
+
+<!-- hotel-booking-flow-only:start -->
+- A hotel the user named is searched first, as [hotel sources](sources.md) describes, so its route reads from that connector's file like any other card's.
+<!-- hotel-booking-flow-only:end -->
 <!-- non-cvm-only:end -->
 
 - Follow [checkout](/opt/muse/assets/booking/references/checkout.md) for the final refresh. For a stay, look for changes to the room, bed, view, fees, cancellation terms and benefits.

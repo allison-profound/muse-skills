@@ -183,6 +183,8 @@
 
 - If setup for the requested wallet is declined or leaves no usable card, keep the checkout and offer the other wallet.
 
+- Some promotions need no code, such as bonus items, a free gift or an automatic discount. UCP checkout can leave these out. If one you expect is missing from the checkout then continue in the browser from the product page rather than the checkout URL. Follow `/opt/muse/skills/shopping/references/browser-checkout.md` and tell the browser task to use website checkout.
+
 - Take the first branch that matches the selected wallet:
 
   - Shop Pay completes directly when the latest `checkout create`, `checkout update` or `checkout get` output reported neither `requires_escalation` nor a message requiring buyer input or review, and the checkout has the recipient's name and address. Otherwise continue in the browser with Shop Pay.

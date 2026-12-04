@@ -13,6 +13,10 @@
 - Do not wait for its answer. If the client supports `ui.list` and `ui.navigate`, find the `chat.session` UI target and navigate to the new chat in `perform` mode, and say the chat opened only after navigation succeeds.
 
 - If creating the chat or sending the message fails, continue here. If only navigation fails, name the new chat so the user can open it without repeating the planning work. Provider-backed and Shared Agent chats cannot receive this handoff, so stay where the request started.
+<!-- trip-plan-flow-only:start -->
+
+- Offer no dedicated trip chat and stay where the request started: the trip flow runs in this chat, its searches, its table and its bookings together, so the bullets above about creating one do not apply.
+<!-- trip-plan-flow-only:end -->
 
 ## Build the brief from relevant context
 

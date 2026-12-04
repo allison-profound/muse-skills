@@ -12,7 +12,11 @@
 
 ## Rental cars
 
-- Read [rental cars](references/rental-cars.md) before a live search, reservation, status check or cancellation. It covers the search inputs, comparing sources, airport pickups and the shortlist.
+- Read [rental cars](references/rental-cars.md) before a live search, reservation, status check or cancellation. It covers the search inputs, the one search that runs every rental-car connector and shows their rates as one list, airport pickups and the shortlist.
+<!-- trip-plan-flow-only:start -->
+
+- When the rental car belongs to a trip that has its table, the car is a row of [the trip plan](/opt/muse/assets/booking/references/trip-plan.md), and only because the user asked for one: a car is never added to the table unasked, and a rental car asked for on its own starts no table. Put the row in at Searching before the search, show the rates as that guide shows a part (the table first, then the list, then your suggestion), turn the row Picked on the user's choice and Booked once the reservation is made.
+<!-- trip-plan-flow-only:end -->
 
 <!-- traveler-profiles-off-only:start -->
 - Confirm the driver's age, license country and how long it has been held. Under-25 and over-70 drivers often pay surcharges or face limits, and many countries require an International Driving Permit alongside a foreign license.
@@ -63,7 +67,7 @@
 
 - Book through the source that showed the live option, whether a connector, the operator's own site or a reseller. Follow [checkout](/opt/muse/assets/booking/references/checkout.md) for the final refresh, worse terms, approval, an uncertain result and cancellation.
 
-- A connector's pay-at-pickup rental-car reservation charges no card, so it follows its connector doc's reservation and approval steps and the [rental-car guide](references/rental-cars.md)'s worse-terms recheck instead of checkout.
+- A connector's pay-at-pickup rental-car reservation (a `reservation` route from `cars route`) charges no card, so it follows its connector doc's reservation and approval steps and the [rental-car guide](references/rental-cars.md)'s worse-terms recheck instead of checkout. A rate that charges now (an `in_chat` route) follows checkout with the connector's own payment approval.
 
 - When the trip has a plan, write the result back to it through [Trip Planning](/opt/muse/skills/trip-planning/SKILL.md), keeping proposed, selected and booked options distinct.
 
@@ -85,7 +89,7 @@
 
 ## Available connectors
 
-- [Duffel](/opt/hatch/connectors/duffel/CONNECTOR.md) for live rental-car rates with pay-at-pickup reservation and cancellation; its [rental-car reference](/opt/hatch/connectors/duffel/references/cars.md) has the commands.
+- [Duffel](/opt/hatch/connectors/duffel/CONNECTOR.md) for live rental-car rates with pay-at-pickup reservation and cancellation, a source of the one car list; its [rental-car reference](/opt/hatch/connectors/duffel/references/cars.md) has the commands.
 
 - [Places Search](/opt/hatch/connectors/places/CONNECTOR.md) for rental desks, stations, terminals and their opening hours.
 

@@ -2,6 +2,10 @@
 
 This stage of campaign creation turns the accepted strategy into what people see in each ad: the image or video, the text, the headline and the button. First you write a creative plan. After the advertiser accepts it, you generate the media or take it from their files or account. The advertiser approves anything you made, and then the creative moves on as described below. Approving creative doesn't create or publish anything. You should read [creative generation](campaign-creative-generation.md) before you write ad text or generate or edit any media.
 
+<!-- meta-ads-fb-boost-only:start -->
+A boost skips this stage, because the post is the creative.
+
+<!-- meta-ads-fb-boost-only:end -->
 ## Plan the creative
 
 - The idea should fit the business and offer something new. It can build on what the account already runs and how those ads performed, or on one existing ad, saying what's different and why it's worth trying. Product details, prices, offers and claims come from the advertiser or a verified source. Other brands' public ads can inspire, but they don't prove anything works. The plan says what evidence it's based on, and says so when there's little to go on. Tools: `ads_get_creatives`, `ads_get_ad_entities`, `ads_library_search`.

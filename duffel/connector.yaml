@@ -24,6 +24,13 @@ features:
     # the list's token last, so the list sits under the words that recommend a
     # trip from it. The Flight Booking skill's flight-recommended-row blocks
     # switch on it. No command of its own.
+  trip-plan-flow:
+    gk: hatch_trip_plan_flow
+    # The trip plan flow: the travel skills' trip-plan-flow blocks (Trip
+    # Planning, Flight Booking, Hotel Booking, Trip Transport for a rental
+    # car the user asks for) switch on it. The plan's state is a table in the
+    # reply, kept by the skill text alone: no widget, no tool, no command of
+    # its own.
   duffel-order-changes:
     gk: hatch_duffel_order_changes
     # Confirming a change is gated. change-quote is a flight.read that changes
@@ -56,6 +63,12 @@ features:
     # link: the airline booking policy's UA routes for this feature. The
     # `flights` and `duffel route` CLIs read the gate themselves, so no text
     # switches on it. No command of its own.
+  flight-best-fare:
+    gk: hatch_flight_best_fare_wins
+    # The best fare wins the merged flight list: a Duffel offer on a trip's
+    # flights books it only at or below the source's price, instead of up to
+    # the larger of $25 or 5% above it. The `flights` and `duffel route` CLIs
+    # read the gate themselves, so no text switches on it. No command of its own.
   duffel-link-at-approval:
     gk: hatch_travel_link_at_approval
     # A flight or stay asks for Link only when `book` stops before the
@@ -69,3 +82,21 @@ availability:
   # where the connector is offered at all; the SDK checks it before every command.
   gk: hatch_duffel_enabled
   confidential_vm: true
+hotels:
+  # Duffel Stays: the shared hotel output, booked in chat. Most users don't
+  # know Duffel's name, so its cards name no provider. Every photo in sampled
+  # searches came from Hotelbeds.
+  output: shared
+  cards: hotel_results_v2
+  named_on_cards: false
+  image_hosts: [photos.hotelbeds.com]
+  booking: in_chat
+  reads: cli
+  merge_rank: 10
+  search_feature: duffel-stays
+  cards_feature: duffel-stays
+cars:
+  # Rental cars: the shared car output, reserved in chat and paid at pickup.
+  output: shared
+  booking: reservation
+  merge_rank: 10

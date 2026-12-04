@@ -6,7 +6,7 @@
     "build": "bun build.mjs"
   },
   "dependencies": {
-    "@meta/maps": "^1.4.0",
+    "@meta/maps": "2.11.0",
     "react": "^19.2.0",
     "react-dom": "^19.2.0"
   },

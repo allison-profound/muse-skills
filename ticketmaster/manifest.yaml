@@ -6,6 +6,9 @@ connector: ticketmaster
 display_name: Ticketmaster
 icon: ticketmaster
 description: Find events and manage tickets
+cli:
+  binary: ticketmaster
+  skill: ticketmaster
 actions:
   read:
     default: allow

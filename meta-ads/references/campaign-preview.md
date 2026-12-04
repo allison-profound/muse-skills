@@ -1,5 +1,9 @@
 # Preview the campaign before creating it
 
+<!-- meta-ads-fb-boost-only:start -->
+- A boost shows its plan message with `Publish it` instead of this preview, as [boost](boost.md) describes.
+
+<!-- meta-ads-fb-boost-only:end -->
 - You should show the preview only when every create tool is listed. If one is missing, you should tell the advertiser creation isn't available instead.
 
 - `meta-ads-cli render-campaign-summary --summary-json` takes exactly these keys: `campaign_name`, `goal`, `optimization`, `destination`, `structure` (with whole numbers `ad_set_count` and `ad_count`), `budget`, `schedule`, `audience_and_geography`, `audience_description` and `placements`. The values describe the approved plan without adding or leaving out an important setting. Creative and ad category were reviewed earlier.

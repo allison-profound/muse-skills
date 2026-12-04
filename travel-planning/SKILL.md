@@ -13,6 +13,12 @@
 - For substantial planning, read [the planning kickoff](references/planning-kickoff.md) before gathering personal context or offering a dedicated trip chat. When routes, airports or the order of cities are still open, use [flight route discovery](references/flight-itinerary-discovery.md).
 
 - When choosing or moving dates, check the whole candidate span on the connected calendars, including all-day travel and out-of-office entries. Keep an exact date the user gave but mention a conflict once, and do not call dates a fit when no calendar is available. Reveal only the conflict detail the choice needs, and never infer another traveler's availability from the user's calendar.
+<!-- trip-plan-flow-only:start -->
+
+## Keep the trip table
+
+- On a request to plan a trip, read and apply [the trip plan](/opt/muse/assets/booking/references/trip-plan.md): the trip table opens the first reply, before any search, the parts the user asked for or accepted are presented one at a time, and the table is posted again as the plan grows. This plan's state lives in that table. A request for one flight or one hotel on its own belongs to that part's skill, which brings the table in once the booking completes.
+<!-- trip-plan-flow-only:end -->
 
 ## Keep one plan
 
@@ -75,6 +81,8 @@
 - [MobiMatter](/opt/hatch/connectors/mobimatter_mcp/CONNECTOR.md) for travel eSIM plans and data usage abroad.
 
 - [Agoda](/opt/hatch/connectors/agoda/CONNECTOR.md) for finding things to do at the destination, including tours, attraction tickets and experiences.
+
+- [Klook](/opt/hatch/connectors/klook/CONNECTOR.md) for hotels, attraction tickets, tours and activities.
 
 - [easyJet](/opt/hatch/connectors/easyjet/CONNECTOR.md) for easyJet flight and hotel holiday packages from the UK, and returned links to book on easyJet.
 

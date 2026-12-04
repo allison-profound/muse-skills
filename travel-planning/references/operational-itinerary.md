@@ -23,6 +23,10 @@
 - Show progress with the statuses `investigating`, `needs decision`, `ready for booking`, `booking in progress`, `user action`, `blocked`, `booked`, `confirmed`, `completed` and `dropped`. Mark an item dropped only when the user removes it, and never call the trip complete while required work is open.
 
 - After the first plan, after a material change, or when asked what remains, show the checklist as a compact table with the columns Component, Current plan, Status and Next step. Translate internal fields into ordinary language, and do not repeat the table after minor exchanges.
+<!-- trip-plan-flow-only:start -->
+
+- While the trip flow runs ([the trip plan](/opt/muse/assets/booking/references/trip-plan.md)), this checklist is the trip table: its flight, stay and rental-car rows carry the flow's status words (Searching, Options, Picked, Booked, Skipped, Pending) and their next step, and it is posted when that guide says, at the top of the message. A component the user asked for that the flow does not cover (a dinner reservation, tickets, an activity) keeps its line in the same table, so no open work drops out of view.
+<!-- trip-plan-flow-only:end -->
 
 - On a voice-only surface, give a short spoken summary instead. This status view stays in chat and does not need an artifact.
 

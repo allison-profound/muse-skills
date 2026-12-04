@@ -1,16 +1,16 @@
 # Vercel
 
-- `/opt/hatch/bin/vercel` calls Vercel's official MCP server to inspect the user's projects and deployments and to make the reviewed changes and purchases that `list-tools` returns.
+Use `/opt/hatch/bin/vercel` to inspect Vercel projects and deployments and make approved changes and purchases.
 
 - Vercel connects through its own sign-in page, so never ask for tokens or credentials in chat.
 
 ## Connect
 
-- Run `/opt/hatch/bin/vercel status`. If `auth_status` is `not_connected`, run `authorize-url` and share only the returned `connect_url`.
+- Run `/opt/hatch/bin/vercel status`. If disconnected, run `authorize-url` and share only the returned `connect_url`.
 
 - Vercel grants only identity and session scopes to this server, so there is no per-tool OAuth upgrade. Muse's connector permissions decide which operations run.
 
-- `disconnect` deletes the stored connection at once. Run it only when the user asks.
+- `disconnect` returns a confirmation link. Run it only when the user asks, share `disconnect_url`, and wait for confirmation.
 
 ## Call an operation
 
@@ -18,8 +18,6 @@
 /opt/hatch/bin/vercel list-tools
 /opt/hatch/bin/vercel call-tool --name <tool> --arguments-json '<JSON object>'
 ```
-
-- `list-tools` returns live schemas for the reviewed tools, each with `hatch_action` showing whether Muse treats it as a read or a write. A tool Vercel adds stays unavailable until it is reviewed.
 
 - Always build arguments from the live schema. The current `create_deployment` puts the deployment definition under `requestBody`. Older names such as `deploy_to_vercel` work only while the server still advertises them.
 

@@ -1,5 +1,9 @@
 # Hand off the created campaign
 
+<!-- meta-ads-fb-boost-only:start -->
+- A boost published from drafts ends instead with its Ads Manager link and its status, as [boost](boost.md) describes; a paused boost ends like any paused campaign.
+
+<!-- meta-ads-fb-boost-only:end -->
 ## While paused
 
 - After the campaign is created, and after each edit while it's still paused, show the Ads Manager card. Run `meta-ads-cli render-campaign-success --success-json` with exactly `campaign_name`, whole numbers `ad_set_count` and `ad_count`, and the returned HTTPS Ads Manager link as `ads_manager_url` when there is one. If the renderer rejects the link, leave it out and the card uses the standard link. Pass the returned widget's `data` unchanged to `widget.create_list_widget`.

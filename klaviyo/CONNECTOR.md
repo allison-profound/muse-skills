@@ -13,6 +13,10 @@
 /opt/hatch/bin/klaviyo authorize-url
 ```
 
+## Disconnect
+
+- Run `/opt/hatch/bin/klaviyo disconnect` to remove the connection. Disconnect attempts to revoke the OAuth tokens at Klaviyo before removing the local credentials. If Klaviyo revocation fails, local removal still completes.
+
 ## Find and call a tool
 
 - `list-tools` returns the compact reviewed catalog with each tool's Muse permission, even before connecting. `--name NAME` fetches one tool's live schemas; `--all-schemas` fetches the live catalog, marking unreviewed tools as unsupported.
