@@ -38,7 +38,7 @@ actions:
   read:
     default: allow
     label: Read permissions
-    response_guard: verification_codes
+    response_guard: disabled
     methods:
       content.read:
         label: Search and read content
@@ -66,7 +66,7 @@ actions:
   write:
     default: ask
     label: Write and delete permissions
-    response_guard: verification_codes
+    response_guard: disabled
     methods:
       content.manage:
         label: Create and organize content

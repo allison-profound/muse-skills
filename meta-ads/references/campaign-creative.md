@@ -10,7 +10,15 @@ A boost skips this stage, because the post is the creative.
 
 - The idea should fit the business and offer something new. It can build on what the account already runs and how those ads performed, or on one existing ad, saying what's different and why it's worth trying. Product details, prices, offers and claims come from the advertiser or a verified source. Other brands' public ads can inspire, but they don't prove anything works. The plan says what evidence it's based on, and says so when there's little to go on. Tools: `ads_get_creatives`, `ads_get_ad_entities`, `ads_library_search`.
 
+<!-- ads-creative-versions-only:start -->
+- To build on the account's best image ad, rank the image ads as [creative versions](creative-versions.md) describes. When the plan would run a single image, offer at this step to make three versions of it to test instead, and follow that guide to choose the seed, make the versions and set up the test. Drop it if the advertiser declines.
+<!-- ads-creative-versions-only:end -->
+
 - When the advertiser provides their own media, the plan can be short. Looking at it shows whether it presents the product and message clearly, whether any text is readable on a phone, and whether other media would work better. They can use it as it is, or have new media generated from it. Media already in the account: `ads_get_ad_images`, `ads_get_ad_videos`, `ads_get_ig_media`.
+
+<!-- ads-creative-versions-only:start -->
+- To test several versions of the advertiser's own photo, follow "Photo first" in [creative versions](creative-versions.md).
+<!-- ads-creative-versions-only:end -->
 
 - The media fits where the ad runs: 4:5 for Feed, 9:16 for Stories and Reels. When one image or video runs in all placements, the plan says once that Meta may crop or resize it. Different media for different placements needs a supported setup. An existing post can be reused where that's supported. A message ad has no website link; its button opens a chat, so chat links stay out of the copy.
 

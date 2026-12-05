@@ -45,7 +45,7 @@ actions:
   read:
     default: ask
     label: "Read permissions"
-    response_guard: verification_codes
+    response_guard: disabled
     methods:
       get_user_info:
         label: "Get user info"

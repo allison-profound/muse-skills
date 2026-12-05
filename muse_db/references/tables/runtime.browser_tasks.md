@@ -218,6 +218,8 @@ Browser tasks, their ownership, session and execution state.
 
   Default: `now()`.
 
+- `brazil_placement` uses `boolean` and is nullable.
+
 ## Keys and relationships
 
 - PRIMARY KEY `browser_tasks_pkey` covers `task_id`.

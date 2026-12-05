@@ -1,6 +1,6 @@
 # Google Flights
 
-- Flight Booking's [Read Google Flights](/opt/muse/skills/flight-booking/references/google-flights-read.md) owns the Google Flights read: when it runs, the browser's assignment (which both address commands print), how its trips are written and merged, and how a tapped trip is routed with `flights route`. This guide covers only what Duffel adds to it. Both Duffel commands here send nothing to Duffel and sell nothing; `--help` lists their flags.
+- Flight Booking's [Read Google Flights](/opt/muse/skills/flight-booking/references/google-flights-read.md) owns the Google Flights read: when it runs, the browser's assignment (which both address commands print), how its trips are written and merged, and how a tapped trip is routed with `flights route`. This guide covers only what Duffel adds to it. Both Duffel commands here send nothing to Duffel and sell nothing; `--help` lists their flags. A multi-city trip takes repeated `--leg ORIGIN:DESTINATION:YYYY-MM-DD` and is read by the browser model; `--flex-days` is refused with the dates to search one by one.
 
 ## The address, with Duffel
 
@@ -14,12 +14,16 @@
 
 - Name an airline the traveler asked for with `--airlines`, as its IATA code (`UA` for United), since the filter takes codes; that search stays unmarked for the runtime reader, so the browser reads it and keeps the filter. Add `--all-airlines` only when the traveler asked for nonstop flights or a wider comparison, or when Duffel's search failed or has nothing that meets the request, such as no nonstop when the traveler asked for one; then the browser's narrowed read is too narrow, so <!-- gflights-one-list-only:start -->close it and start a new read from the `--all-airlines` address for the same trip, since a read the runtime takes accepts no update<!-- gflights-one-list-only:end --><!-- gflights-one-list-off-only:start -->send its task an update with the `--all-airlines` address for the same trip<!-- gflights-one-list-off-only:end -->. Otherwise leave it off, so the search stays on the airlines that can beat the first list.
 
-- Run Duffel's search in the same step as the browser task, covering every airport, date and cabin the request allows; it takes seconds and its offers join the first list. Duffel's search takes `--max-connections N` for stops, up to two cabins, and no `--seat-infants`:
+- Run Duffel's search in the same step as the browser task, in the searches' own command after `duffel gflights-url` has printed rather than chained behind it, covering every airport, date and cabin the request allows; it takes seconds and its offers join the first list. Duffel's search takes `--max-connections N` for stops, up to two cabins, and no `--seat-infants`:
 
 ```sh
 mkdir -p ~/workspace/travel/duffel
 /opt/hatch/bin/duffel search --origin SFO --destination JFK --departure-date 2026-12-10 --adults 1 --cabin economy --limit 300 > ~/workspace/travel/duffel/sfo-jfk-duffel.json 2> ~/workspace/travel/duffel/sfo-jfk-duffel.txt
 ```
+<!-- gflights-one-list-only:start -->
+
+- With a `--browser-reader` address, run that search with `background: true`, as **Run the sources at once** in [flight comparison](/opt/muse/skills/flight-booking/references/flights.md) says: the one list waits for the runtime's report in any case.
+<!-- gflights-one-list-only:end -->
 
 - Write the browser's trips with the `currency` `duffel gflights-url` printed, then merge them as Flight Booking's [Merge the sources](/opt/muse/skills/flight-booking/references/merge.md) describes, with Duffel's file under `--duffel` and the connector files of the first merge.
 
@@ -29,7 +33,7 @@ mkdir -p ~/workspace/travel/duffel
 
 - A browser trip Duffel didn't match keeps the airline booking policy's route. When its entry has a `duffel_recheck` command, Duffel may still sell those exact flights even though the broad search didn't return them: before booking on the airline's site, run that command into a new file and route the tapped trip again with `flights route --trips MERGED_FILE --offer /offers/N --duffel RECHECK_FILE`. When it now routes to `duffel`, book with Duffel; otherwise continue with the first decision. Run the re-check once per tapped trip.
 
-- When `decision.verify_price` is true, Google Flights' price for this airline often differs from the airline's own: confirm it with Duffel or on the airline's site before calling it the price.
+- When a printed trip's `verify_price` is true (`decision.verify_price` in the merged file and in what `flights route` prints), Google Flights' price for this airline often differs from the airline's own: confirm it with Duffel or on the airline's site before calling it the price.
 
 - Pass `--device-browser` to `flights merge` and `flights route` when the browser status lists a device browser (the Chrome extension or the in-app browser) for this message. An airline the policy books in the traveler's own browser, such as United, then routes to `airline_site` with `decision.browser` set to `device` instead of a hand-off. Follow `decision.instructions` for it.
 <!-- duffel-link-at-approval-only:start -->

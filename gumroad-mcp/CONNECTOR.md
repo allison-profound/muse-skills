@@ -36,8 +36,6 @@
 
 - Publishing makes a product live for buyers. Show the product's name, price and description before publishing it.
 
-- Verification codes in results are replaced with a `[credential:<id>]` placeholder. Never try to recover the original code.
-
 ## Check the result
 
 - Check the result for provider errors before reporting success.

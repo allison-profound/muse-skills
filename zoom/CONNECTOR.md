@@ -33,8 +33,6 @@ call-tool --server <server> --name <tool> --arguments-json '<json-object>'
 
 - Find meeting creation, updates and deletion in the live catalog, never from scopes or earlier results. If `meeting_create` is offered, read its schema first, and the CLI fills in `userId` as `me` when you leave it out.
 
-- Verification codes in results appear as a `[credential:<id>]` placeholder. Never try to recover the code.
-
 ## Recordings and transcripts
 
 - Before promising a recap, confirm the connected user can open that meeting's recording or transcript. An attendee usually cannot read the host's private recording, and some summaries need a separate Zoom license, so explain a missing asset right away.

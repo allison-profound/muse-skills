@@ -78,6 +78,12 @@
 
 - Status words are query scope, not fields to show. For "running", "live", "still on" or "active" in the sense of delivering now, call `ads_get_field_context` for `delivery` and pass its filter on every applicable read, currently `"filtering":[{"field":"delivery","operator":"IN","value":["active"]}]`, because requesting the field alone filters nothing. `effective_status` stays `ACTIVE` after a schedule ends, so use its filter only to exclude paused objects.
 
+- Delivery status being `active` means set to deliver, not spending; out-of-budget ad sets and ads the campaign budget has stopped funding still read `active`. When the user asks what's running, live, active or spending without a period, also request today's `amount_spent`. Call an ad running only if it spent today, not anywhere in the 28-day default, and describe the rest as set to deliver with no spend today. If the account's day has barely started, you may also check yesterday, but report it as yesterday's spend, not as delivery now.
+
+- State which day the spend covers. Follow-ups keep the same ads until the user changes them, but not the day: the trend tool takes no date, so label any trend with the period it actually shows. If the user wants a trend over time for that day, say the trend card can't produce it and give that day's figures, rather than presenting the parent's or a longer trend as that day. To chart that day's figures across ads, such as spend by ad, use `render-chart` as charts.md describes.
+
+- For "how are they doing", give the spending ads' results for a stated recent period, and say only what you read for the others: no spend today if today is all you read, or no spend in that period only if you read that period for them.
+
 - Use breakdowns such as placement, age or platform only when the user asks why something happened or wants a segment view.
 
 - Call `ads_get_field_context`, which takes only `field_names`, when unsure a field exists at the level, or after `additional_info` reports one unsupported. Never invent a name, and in `filtering`, every `value` is an array even for one value.
@@ -196,7 +202,12 @@
 
 - `ads_get_ad_preview` previews one existing ad from a resolved `ad_id` or `creative_id`. An account-wide preview is not one call, so name the ad being previewed. Follow **Show ad previews** in the [connector guide](../CONNECTOR.md#show-ad-previews) for placement selection, calling and presentation.
 
+<!-- ads-creative-versions-only:start -->
+- Ranking which creative works follows [creative versions](creative-versions.md), which ranks ads with `ads_get_ad_entities` within one optimization goal. Creative health or why creative performance changed are performance questions for the insights tools, but numbers only rank ads. Read the creatives as well, because they are one of the few explanations the data can support.
+<!-- ads-creative-versions-only:end -->
+<!-- ads-creative-versions-off-only:start -->
 - Creative health, the best creative or why creative performance changed are performance questions for the insights tools, but numbers only rank ads. Read the creatives as well, because they are one of the few explanations the data can support.
+<!-- ads-creative-versions-off-only:end -->
 
 ## Public Ad Library
 

@@ -81,6 +81,9 @@ cli_subcommands:
   - "post reactions remove"
   - "profile info"
   - "timeline fetch"
+  - "story create"
+  - "story audiences"
+  - "story read"
   - "story feed"
   - "marketplace search"
   - "marketplace saved"
@@ -232,15 +235,15 @@ actions:
       pages.read:
         label: Read posts and analytics from your Pages
         approval_phrase: read posts and analytics from your Facebook Pages
-        response_guard: verification_codes
+        response_guard: disabled
       pages.creator.read:
         label: Read followers, Page details, posting ideas, content protection and stories
         approval_phrase: read followers and followed profiles for you and your Facebook Pages, and your Pages' details, posting recommendations, content protection, creator guidance and stories
-        response_guard: verification_codes
+        response_guard: disabled
       pages.monetization.read:
         label: Read earnings, monetization eligibility and payouts for your Pages
         approval_phrase: read earnings, monetization eligibility and payouts for your Facebook Pages
-        response_guard: verification_codes
+        response_guard: disabled
       post.audiences.read:
         label: Read your current Facebook posting audience and choices
         approval_phrase: read your Facebook posting audience and choices
@@ -260,6 +263,9 @@ actions:
         approval_policy: fresh_consent_only
         label: Post and edit content on your Profile
         approval_phrase: post and edit content on your Profile
+        approval_button_variants:
+          photo_story:
+            approval_phrase: add this photo to your Facebook story
       groups.posts.create_and_edit:
         approval_policy: fresh_consent_only
         label: Post and edit Groups content
@@ -382,6 +388,9 @@ commands:
   "link-sharing decode-url": facebook.search
   "profile info": facebook.search
   "timeline fetch": facebook.search
+  "story create": post.create
+  "story audiences": post.audiences.read
+  "story read": facebook.search
   "story feed": facebook.search
   "marketplace search": facebook.search
   "marketplace saved": facebook.search

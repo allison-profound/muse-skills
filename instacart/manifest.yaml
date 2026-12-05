@@ -51,6 +51,7 @@ actions:
         approval_phrase: prepare Instacart checkout without placing an order
         response_guard: disabled
       order.place:
+        purchase: merchant_saved
         default: ask
         approval_policy: fresh_consent_only
         label: Place Instacart orders

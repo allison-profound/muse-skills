@@ -30,7 +30,7 @@ actions:
   read:
     default: allow
     label: Read
-    response_guard: verification_codes
+    response_guard: disabled
     methods:
       profile.read:
         label: Access Expedia profile
@@ -50,6 +50,8 @@ actions:
       traveler.read:
         label: See the names of your saved travelers and which details each has saved
         approval_phrase: see your saved travelers
+purchase_commands:
+  book: wallet
 cli_subcommands:
   - profile
   - search

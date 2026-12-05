@@ -168,6 +168,10 @@
 
 - Creatives cannot be edited in place. To change an ad's image, video, text, link or call to action, create a new creative with `ads_create_creative` and a new ad with `ads_create_ad`, and say the original ad keeps its status and keeps delivering if live, offering to pause it, or archive it in a paused hierarchy, as its own approved step. Any new media or copy follows the generation limits and image screening in [creative generation](campaign-creative-generation.md).
 
+<!-- ads-creative-versions-only:start -->
+- New versions of an ad's image to test, and the A/B test that compares them, follow [creative versions](creative-versions.md).
+<!-- ads-creative-versions-only:end -->
+
 - A published ad set's pixel or conversion event, and a switch between daily and lifetime budget, cannot be edited. Offer a copy with the new setting through `source_adset_id`, or `source_campaign_id` for a campaign budget, and pausing the original as its own step.
 
 - In draft mode, updates stay staged until publication. Check the result before saying a pause or other change took effect.

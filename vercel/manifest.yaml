@@ -494,6 +494,7 @@ actions:
         label: Fetch protected Vercel content
         approval_phrase: fetch protected content from Vercel
       purchases.execute:
+        purchase: merchant_saved
         # Purchases can charge immediately and are non-refundable: approve each one.
         approval_policy: fresh_consent_only
         label: Make purchases

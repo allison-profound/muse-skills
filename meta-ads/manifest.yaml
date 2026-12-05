@@ -39,6 +39,7 @@ cli_subcommands:
   - render-boost-summary
   - render-chart
   - render-performance-trend
+  - render-creative-versions
   - render-ad-previews
   - creative generate-image
 actions:
@@ -152,6 +153,7 @@ commands:
   render-boost-summary: null
   render-chart: null
   render-performance-trend: null
+  render-creative-versions: null
   render-ad-previews: null
   # Local media preparation through media-generation; it neither reads nor
   # changes the advertiser's Meta Ads account.

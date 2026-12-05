@@ -21,6 +21,14 @@ features:
       - references/signals-connections-app.md
       - references/signals-connections-crm.md
       - references/signals-connections-offline.md
+  ads-creative-versions-card:
+    gk: hatch_ads_creative_versions_card
+    # `render-creative-versions` is local rendering with no connector method,
+    # so the gate hides only its reference and the text that uses it.
+    files: [references/creative-versions-card.md]
+  ads-creative-versions:
+    gk: muse_for_business_eap
+    files: [references/creative-versions.md]
   meta-ads-preview-attachments:
     gk: hatch_internal_users
   meta-ads-ig-boost:

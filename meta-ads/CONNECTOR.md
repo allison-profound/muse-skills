@@ -20,6 +20,9 @@
   - Boosting a post the owner already published on their Facebook Page also uses campaign creation, which loads [boost](references/boost.md). That guide covers Facebook posts only.
 <!-- meta-ads-fb-boost-only:end -->
   - Ad ideas start from the account's current creatives and their ad-level results for the advertiser's goal. [Advertising Campaigns](/opt/muse/skills/advertising-campaigns/SKILL.md) covers how to shape and present them.
+<!-- ads-creative-versions-only:start -->
+  - New versions of an existing ad's image to test, or of a photo the advertiser shares and asks to improve or make versions of, and ranking which image ads work, use [creative versions](references/creative-versions.md).
+<!-- ads-creative-versions-only:end -->
   - Any other change uses [write operations](references/writes.md). This includes editing a campaign, ad set or ad, and creating or changing an audience, catalog or pixel rule.
 
 <!-- shopify-sma-only:start -->
@@ -269,6 +272,10 @@ FACEBOOK_REELS_MOBILE
 
 - [Metrics](references/metrics.md) holds Meta's metric names, units and definition rules, and [charts](references/charts.md) covers `render-chart`.
 
+<!-- ads-creative-versions-card-only:start -->
+- [Creative versions card](references/creative-versions-card.md) covers `render-creative-versions`, the image-ad ranking and new versions as one page the user opens from the chat.
+<!-- ads-creative-versions-card-only:end -->
+
 - A performance overview helps the advertiser understand what they spent, what outcomes it produced, and how efficiently the ads reached and engaged their audience. Choose carefully the metrics that explain performance against the campaign's goal and the advertiser's question.
   - CPM provides context about the cost of delivery
   - For purchase campaigns, available Purchase ROAS connects advertising spend to returned purchase value.
@@ -303,13 +310,22 @@ FACEBOOK_REELS_MOBILE
 
 - Campaign creative follows [creative](references/campaign-creative.md), and writing ad text, including headlines for ad ideas, or generating images or video follows [creative generation](references/campaign-creative-generation.md).
 
+<!-- ads-creative-versions-only:start -->
+- Versions of an existing ad's image or of a photo the advertiser shares for their ads, and testing them, follow [creative versions](references/creative-versions.md).
+<!-- ads-creative-versions-only:end -->
+
 - Generated creative is working material the advertiser may want to inspect, download or reuse. Provide a direct link to the saved file so they can access it, using its returned file location rather than only naming the folder.
 
 - <!-- meta-ads-scoped-discovery-only:start -->New media reaches Ads only through `meta-ads-cli ads_creative_upload_media`,<!-- meta-ads-scoped-discovery-only:end --><!-- meta-ads-scoped-discovery-off-only:start -->New media reaches Ads only through `call-tool --name ads_creative_upload_media`,<!-- meta-ads-scoped-discovery-off-only:end --> and only after the advertiser approves it. Send `ad_account_id` as digits without `act_`, `media_type` as `IMAGE` or `VIDEO`, its `media_handle`, or its exact local path as `file` only when no handle exists, and an optional `name`. Media URLs are rejected, so download the file first.
 
 - An upload returns `image_hash` or `video_id` for later creative calls. Any approval it needs happens before the transfer, the Ads upload is never retried, and a failure after staging returns a `staged_media_handle` and marks the operation not retryable.
 
-- <!-- meta-ads-scoped-discovery-only:start -->`--output-dir <dir>` works only with<!-- meta-ads-scoped-discovery-only:end --><!-- meta-ads-scoped-discovery-off-only:start -->`call-tool --output-dir <dir>` works only with<!-- meta-ads-scoped-discovery-off-only:end --> `ads_creative_create_image_variations`, which then saves each variation and returns its `local_path`.
+<!-- meta-ads-scoped-discovery-only:start -->
+- `--output-dir <dir>` works only with `ads_creative_create_image_variations` and `ads_get_async_result`, which then save each image variation and return its `local_path` in `materialized_images`.
+<!-- meta-ads-scoped-discovery-only:end -->
+<!-- meta-ads-scoped-discovery-off-only:start -->
+- `call-tool --output-dir <dir>` works only with `ads_creative_create_image_variations` and `ads_get_async_result`, which then save each image variation and return its `local_path` in `materialized_images`.
+<!-- meta-ads-scoped-discovery-off-only:end -->
 
 <!-- data-connections-only:start -->
 ## Use data connections

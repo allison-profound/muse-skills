@@ -45,6 +45,8 @@
 
 - `--today` and `--tomorrow` cover whole days, while `--week` and `--days N` start now and run 7 or N days ahead. Days follow the Google account's timezone, so add `--timezone <IANA zone>` when the user is somewhere else.
 
+- Run `+agenda` once per account in a task, with one window that covers everything the task needs. Each call reads the calendar list and every calendar again. `--week` and `--days N` already include the rest of today, so read the rest of today and tomorrow with `--days 2`, not two calls. Pass one range flag: with `--today` and `--tomorrow` together, it reads only today.
+
 - `+agenda` reads at most 50 events from each calendar and leaves out any calendar it could not read. For a long or busy window, or a calendar that seems missing, use `events list` on that calendar and pass each `nextPageToken` back as `pageToken` until none remains.
 
 - Trust the events `+agenda` returns for the window you asked for, and get "today" and "tomorrow" right against the current date.

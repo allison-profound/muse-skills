@@ -37,14 +37,14 @@ actions:
   read:
     default: allow
     label: Read permissions
-    response_guard: verification_codes
+    response_guard: disabled
     methods:
       mcp.read:
         label: Read GitHub repository content
   write:
     default: ask
     label: Write permissions
-    response_guard: verification_codes
+    response_guard: disabled
     methods:
       mcp.write:
         approval_policy: fresh_consent_only

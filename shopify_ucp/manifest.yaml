@@ -70,6 +70,7 @@ actions:
         label: Update checkout discounts
         approval_phrase: update discount codes on a Shopify checkout
       checkout.complete:
+        purchase: wallet
         # The final checkout call consumes the payment credential prepared
         # after the selected wallet's explicit payment-method approval. The
         # wallet owns the user HITL, so Shopify completion must not prompt again.

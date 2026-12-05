@@ -32,7 +32,7 @@ actions:
       mcp.call.read:
         label: Read information through Zoom
         approval_phrase: read information through Zoom
-        response_guard: verification_codes
+        response_guard: disabled
   write:
     default: ask
     label: Change information through Zoom

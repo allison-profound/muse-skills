@@ -49,6 +49,7 @@ actions:
       orders.create:
         label: Create orders
       api.write:
+        purchase: merchant_saved
         label: Write or delete via raw API request
         approval_phrase: make changes through the Printify API
       products.delete:

@@ -35,8 +35,6 @@
 
 - Keep Granola's citation links in answers to the user.
 
-- Verification codes in results appear as a `[credential:<id>]` placeholder. Never try to recover the code.
-
 ## Related skills
 
 - [Meeting Notes and Follow-ups](/opt/muse/skills/meeting-follow-up/SKILL.md)

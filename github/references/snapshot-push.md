@@ -115,7 +115,7 @@ Use `github call-tool --name push_files --arguments-json '<json-object>'`
 only for assembled content that did not come from local files and fits in
 command arguments; it does not perform that file-input validation.
 Both call the same MCP `push_files` tool through the existing provider handler,
-connector token, write approval, and response guard. The adapter only prepares
+connector token, and write approval. The adapter only prepares
 local inputs; branch checks and sync records follow this procedure.
 
 ## Record confirmed success and recover failures

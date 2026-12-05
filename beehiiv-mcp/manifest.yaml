@@ -40,7 +40,7 @@ actions:
   read:
     default: ask
     label: "Read permissions"
-    response_guard: verification_codes
+    response_guard: disabled
     methods:
       derive_brand_spec:
         label: "Derive brand spec"
@@ -347,7 +347,7 @@ actions:
   write:
     default: ask
     label: "Write permissions"
-    response_guard: verification_codes
+    response_guard: disabled
     methods:
       add_automation_step:
         label: "Add automation step"

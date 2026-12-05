@@ -22,7 +22,7 @@ actions:
   read:
     default: allow
     label: Read permissions
-    response_guard: verification_codes
+    response_guard: disabled
     methods:
       # Exact hosted MCP names; the CLI filters tools/list to this allowlist.
       query_granola_meetings:

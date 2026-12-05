@@ -38,6 +38,8 @@ actions:
       workflows.read:
         label: Read workflows and triggers
         approval_phrase: read workflows and triggers
+        # Run results and trigger samples carry text from the user's connected apps.
+        response_guard: verification_codes
   write:
     default: ask
     label: Write and delete permissions
@@ -45,6 +47,7 @@ actions:
       actions.execute_read:
         label: Run Zapier-labeled read actions
         approval_phrase: run a Zapier-labeled read action
+        response_guard: verification_codes
       actions.configure:
         label: Configure actions
         approval_phrase: configure actions in Zapier
@@ -73,6 +76,7 @@ actions:
         default: allow
         label: Create or edit workflow drafts
         approval_phrase: create or edit workflow drafts in Zapier
+        response_guard: verification_codes
 commands:
   status: null
   authorize-url: null

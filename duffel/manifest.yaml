@@ -38,8 +38,12 @@ actions:
     default: ask
     label: Create or change Duffel travel bookings
     methods:
+      # Each cancellation is approved on its own: Allow once or Deny, never a
+      # standing grant, since it voids the tickets and cannot be undone.
       booking.cancel:
         label: Cancel a flight booking
+        approval_policy: fresh_consent_only
+        approval_phrase: cancel this flight booking with Duffel
       # Approves a change that costs nothing extra.
       flight.change:
         label: Change a flight booking
@@ -48,6 +52,7 @@ actions:
       # Each reservation and cancellation is approved on its own: Allow once or
       # Deny, never a standing grant.
       car.book:
+        purchase: pay_at_pickup
         label: Reserve a rental car
         approval_policy: fresh_consent_only
         approval_phrase: book a car with Duffel
@@ -95,6 +100,8 @@ commands:
   traveler-request: null
   # Lists saved travelers' names and saved field ids from authd; touches no Duffel data.
   travelers: traveler.read
+purchase_commands:
+  book: wallet
 cli_subcommands:
   - search
   - seat-options

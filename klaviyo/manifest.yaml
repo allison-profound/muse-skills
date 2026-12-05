@@ -36,6 +36,7 @@ actions:
       campaigns.deliver:
         label: Send or cancel campaigns
         approval_phrase: send or cancel campaigns in Klaviyo
+        approval_policy: fresh_consent_only
       flows.manage:
         label: Manage flows and automation
         approval_phrase: create, edit, or activate flows and their actions in Klaviyo

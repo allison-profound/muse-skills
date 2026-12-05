@@ -36,8 +36,11 @@ request_quota:
   mode: enforce
   workers:
     - hatch-gws-cli-fully-isolated
-  queries_per_minute: 60
-  burst: 20
+  limits:
+    total:
+      global: { per_minute: 60, burst: 20 }
+      scheduled: { per_minute: 6, mode: shadow }
+      sync: { per_minute: 3, mode: shadow }
 cli:
   binary: hatch_gws_cli
   skill: google_calendar

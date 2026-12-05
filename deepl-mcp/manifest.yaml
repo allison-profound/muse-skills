@@ -69,7 +69,7 @@ actions:
   read:
     default: ask
     label: "Read permissions"
-    response_guard: verification_codes
+    response_guard: disabled
     methods:
       get_source_languages:
         label: "Get source languages"
@@ -94,7 +94,7 @@ actions:
   write:
     default: ask
     label: "Write permissions"
-    response_guard: verification_codes
+    response_guard: disabled
     methods:
       translate_text:
         label: "Translate text"

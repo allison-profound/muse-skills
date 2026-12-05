@@ -41,6 +41,7 @@ actions:
     label: Write and delete permissions
     methods:
       reservation.book:
+        purchase: wallet
         label: Book reservations
         approval_phrase: book a reservation on OpenTable
       reservation.modify:

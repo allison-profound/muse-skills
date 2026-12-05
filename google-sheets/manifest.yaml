@@ -14,8 +14,13 @@ request_quota:
   mode: enforce
   workers:
     - hatch-gws-cli-fully-isolated
-  queries_per_minute: 60
-  burst: 20
+  limits:
+    total:
+      global: { per_minute: 60, burst: 20 }
+    read:
+      scheduled: { per_minute: 3, mode: shadow }
+    write:
+      scheduled: { per_minute: 4, mode: shadow }
 cli:
   binary: hatch_gws_cli
   skill: google_sheets

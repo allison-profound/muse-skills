@@ -142,7 +142,7 @@ actions:
   read:
     default: ask
     label: "Read permissions"
-    response_guard: verification_codes
+    response_guard: disabled
     methods:
       get_account:
         label: "Get account"

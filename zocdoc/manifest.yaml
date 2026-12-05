@@ -38,7 +38,7 @@ actions:
   read:
     default: allow
     label: Search Zocdoc
-    response_guard: verification_codes
+    response_guard: disabled
     methods:
       catalog.read:
         label: Inspect reviewed Zocdoc capabilities
@@ -61,7 +61,7 @@ actions:
   write:
     default: ask
     label: Book appointments
-    response_guard: verification_codes
+    response_guard: disabled
     methods:
       appointments.book:
         label: Confirm an appointment booking

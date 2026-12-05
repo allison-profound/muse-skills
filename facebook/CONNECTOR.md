@@ -151,6 +151,10 @@
 
 - A Reel posted by a Page is a Page post with one video. Post it with `pages posts create` and a single video `--file`.
 
+<!-- facebook-photo-stories-only:start -->
+- For a personal photo Story, use [Writing Stories](/opt/hatch/connectors/facebook_cli/references/writing-stories.md) and `story create`.
+<!-- facebook-photo-stories-only:end -->
+
 - Facebook doesn't allow a Page giveaway or contest that makes people share the post, tag friends or post on a personal profile to enter. Have them enter by liking or commenting instead.
 
 - A Page post can be scheduled from 10 minutes to 29 days (696 hours) ahead. Keep a later post as an idea and schedule it once it's inside that window.
@@ -173,6 +177,9 @@
 <!-- facebook-profile-media-only:start -->
   - personal Reels
 <!-- facebook-profile-media-only:end -->
+<!-- facebook-photo-stories-only:start -->
+  - photo story
+<!-- facebook-photo-stories-only:end -->
   - comments and replies
 <!-- facebook-group-posts-only:start -->
   - text<!-- facebook-profile-media-only:start --> and media<!-- facebook-profile-media-only:end --> posts in Groups the user can post in
@@ -238,7 +245,18 @@
 
 - [Friends](/opt/hatch/connectors/facebook_cli/references/friends.md) (`me friends`, including interest searches with `--json-query` and birthdays), [profiles](/opt/hatch/connectors/facebook_cli/references/profile.md) (`profile info` and presenting profile details) and [timelines](/opt/hatch/connectors/facebook_cli/references/reading-timeline.md) (`timeline fetch` and paging). Read the profiles guide before presenting someone's profile details.
 
-- [Feeds](/opt/hatch/connectors/facebook_cli/references/feed.md) (`feed newsfeed`, `feed friends`), [stories](/opt/hatch/connectors/facebook_cli/references/story.md) (`story feed`), [groups](/opt/hatch/connectors/facebook_cli/references/groups.md) (`groups search`, `groups details`, `groups posts`) and [events](/opt/hatch/connectors/facebook_cli/references/events.md) (`events search`, `events details`).
+- [Feeds](/opt/hatch/connectors/facebook_cli/references/feed.md) (`feed newsfeed`, `feed friends`) for reading posts in the user's feeds.
+
+<!-- facebook-photo-stories-only:start -->
+- [Writing Stories](/opt/hatch/connectors/facebook_cli/references/writing-stories.md) (`story create`, `story audiences`) for publishing a personal photo Story and inspecting its audience.
+<!-- facebook-photo-stories-only:end -->
+
+- [Reading Stories](/opt/hatch/connectors/facebook_cli/references/reading-stories.md) (`story feed`) for reading the Story tray.
+<!-- facebook-photo-stories-only:start -->
+  - It also covers `story read`, for checking an earlier publication.
+<!-- facebook-photo-stories-only:end -->
+
+- [Groups](/opt/hatch/connectors/facebook_cli/references/groups.md) (`groups search`, `groups details`, `groups posts`) and [events](/opt/hatch/connectors/facebook_cli/references/events.md) (`events search`, `events details`).
 
 <!-- facebook-group-moderation-only:start -->
 - [Group moderation](/opt/hatch/connectors/facebook_cli/references/groups-moderation.md) (`groups pending-posts`, `groups pending-membership-requests`, `groups pending-participation-requests`, `groups spam`<!-- facebook-group-moderation-batch2-only:start -->, `groups reported-content`<!-- facebook-group-moderation-batch2-only:end --><!-- facebook-group-moderation-batch2-only:start -->, `groups alerted-content`<!-- facebook-group-moderation-batch2-only:end -->). Read it before listing or moderating a Group's queue.

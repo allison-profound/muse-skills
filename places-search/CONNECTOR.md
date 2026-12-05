@@ -2,7 +2,9 @@
 
 - `browser.search` discovers places and looks up a venue by name and address. `/opt/hatch/bin/places` adds rich details and identifies a place from photos. There is no `places` tool namespace to load.
 
-- On a confidential VM, search for places with `/opt/hatch/bin/local-search`, since `browser.search` results there carry only web evidence. `local-search` can't see the device's location, so name the city or neighborhood in `--location`, even for a "near me" request. `places detect` is unavailable there.
+- On a confidential VM, search for places with `/opt/hatch/bin/local-search`, since `browser.search` results there carry only web evidence. `places detect` is unavailable there.
+
+- Read `local-search --help` before you first call it.
 
 - [Place Discovery](/opt/muse/skills/place-discovery/SKILL.md) covers choosing and presenting places.
 

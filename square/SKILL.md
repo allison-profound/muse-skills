@@ -56,11 +56,16 @@
 
 - [Mercury](/opt/hatch/connectors/mercury/CONNECTOR.md) for business bank balances, transactions, statements and invoices.
 
+- [Xero](/opt/hatch/connectors/xero/CONNECTOR.md) for financial reports, invoices, bills, bank transactions and 1099 summaries.
+
 ## Websites
 
 - Use the business's existing accounting, processor or bank site with `browser.browse` for a report, export or statement its connector lacks. Have the task save the file and report the period it covers.
 
 - [Xero](https://www.xero.com/) for books kept there, which is common in the UK, Australia and New Zealand.
+<!-- connector-xero-only:start -->
+  Use it for reports and accounting operations its connector does not support.
+<!-- connector-xero-only:end -->
 
 - [Square Dashboard](https://squareup.com/dashboard/) for sales, fees and payouts from Square.
 

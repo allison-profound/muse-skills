@@ -16,6 +16,10 @@ For ads about politics or social issues, housing, jobs, financial products, heal
 
 - Ad images come from `meta-ads-cli creative generate-image`, which makes each image at the exact shape for Feed, Stories or Reels and checks the result. Its flags are in `--help`.
 
+<!-- ads-creative-versions-only:start -->
+- Versions of an existing ad's image to test come from `ads_creative_create_image_variations` for an open-ended request, and from `creative generate-image` for an explicit change, as [creative versions](creative-versions.md) describes.
+<!-- ads-creative-versions-only:end -->
+
 - The prompt is the advertiser's request in their own words, with separate constraints as separate entries. A source image adapts one of the advertiser's images.
 
 - Video comes from `media.generate_video` with the same request, saved to `workspace/your_files`. It doesn't set a shape, so the prompt states it, 9:16 for Stories and Reels or 4:5 for Feed, and the file is measured afterward. A video that doesn't fit sends the plan back for another look, not another try.

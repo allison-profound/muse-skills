@@ -107,6 +107,8 @@
 
 - [JustPark](/opt/hatch/connectors/justpark/CONNECTOR.md) for UK parking near a station, venue or address, and the user's JustPark bookings.
 
+- [Turo](/opt/hatch/connectors/turo/CONNECTOR.md) for live rental-car rates, a source of the one car list.
+
 ## Websites
 
 - Use `browser.browse` for live availability and booking on operator and reseller sites. Give the task the local dates and times, the travelers, the vehicle or ticket type, and ask for the full price with its fees and cancellation terms.
