@@ -62,6 +62,10 @@ cli_subcommands:
   - booking-status
   - traveler-request
   - travelers
+# The CLI's hidden spelling of `search`, which agents write in place of the
+# documented one.
+cli_subcommand_aliases:
+  "search-hotels": "search"
 consent_screen:
   bullets:
     - icon: data_types

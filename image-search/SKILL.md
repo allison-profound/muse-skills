@@ -22,8 +22,14 @@ URLs as follows:
 - `thumbnail_cdn_url` is Meta's renderable CDN preview and the fallback when
   `media_url` is absent. Treat it as a cache URL, not the sole durable copy of
   an artifact.
+<!-- image-gen-tool-only:start -->
+- `media_handle` is an internal, non-renderable field. `candidate_ref` is what
+  `image-search stage` takes.
+<!-- image-gen-tool-only:end -->
+<!-- legacy-image-tool-only:start -->
 - `media_handle` and `candidate_ref` are internal, non-renderable fields. Do
   not fetch, display, or pass them as image URLs.
+<!-- legacy-image-tool-only:end -->
 - `page_url` is the source page. Retain it for provenance or attribution.
 
 The service returns only results with `media_url` or `thumbnail_cdn_url`.
@@ -31,8 +37,14 @@ Ignore any result that lacks both renderable URL fields.
 Choose the result that best matches the request rather than blindly taking the
 first one.
 
+<!-- image-gen-tool-only:start -->
+A search returns locators only: it does not download, upload, or turn an
+image into a Muse media reference. A Feed may use a suitable remote image URL.
+<!-- image-gen-tool-only:end -->
+<!-- legacy-image-tool-only:start -->
 This skill returns locators only: it does not download, upload, or turn an
 image into a Muse media reference. A Feed may use a suitable remote image URL.
+<!-- legacy-image-tool-only:end -->
 For an Artifact that needs a durable local copy, pass the chosen locator and
 source page through the Artifact's supported media-ingestion path; do not treat
 the CDN thumbnail as permanent storage.
@@ -77,11 +89,20 @@ to identify an unknown person from a supplied photograph.
 <!-- image-gen-tool-only:start -->
 ## Reference photos for image generation
 
-To give `media.image_gen` a reference photo of a real thing, choose a result as
-above and save it under `workspace/` with the fetch command (the second command)
-in step 2. Accept only a PNG, JPEG or WebP image, and convert any other image
-first. It is used once, so the preflight and step 2's rejections of
-hotlink-blocked, expiring, redirecting or unstable URLs don't apply.
+`media.image_gen` gets reference photos from a search through
+`image-search stage`.
+
+```sh
+/opt/hatch/bin/image-search stage '<candidate_ref>' --output workspace/<name>
+```
+
+Stage adds the extension to output; use its printed path. Pass the staged photo
+as is, because an edited photo loses its link to the search, and describe any
+necessary edit in the prompt.
+
+When a result fails to save, try another result. If none can be saved, or no
+result has a `candidate_ref`, generate the image without a reference photo.
+
 Open the file with `muse.read` and check that it shows the right subject before
 passing its path in `images`. Never look for photos of a person who is not a
 public figure.

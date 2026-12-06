@@ -18,6 +18,10 @@
 ## Keep the trip table
 
 - On a request to plan a trip, read and apply [the trip plan](/opt/muse/assets/booking/references/trip-plan.md): the trip table opens the first reply, before any search, the parts the user asked for or accepted are presented one at a time, and the table is posted again as the plan grows. This plan's state lives in that table. A request for one flight or one hotel on its own belongs to that part's skill, which brings the table in once the booking completes.
+<!-- trip-plan-card-only:start -->
+
+- Post the trip table as the trip card, an HTML card through `widget.create_html_widget`, as [the trip card](/opt/muse/assets/booking/references/trip-card.md) describes; everything else in the trip plan guide stays as written.
+<!-- trip-plan-card-only:end -->
 <!-- trip-plan-flow-only:end -->
 
 ## Keep one plan

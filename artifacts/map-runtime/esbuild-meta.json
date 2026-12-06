@@ -2064,7 +2064,7 @@
       "format": "esm"
     },
     "src/index.tsx": {
-      "bytes": 24002,
+      "bytes": 24511,
       "imports": [
         {
           "path": "node_modules/react/index.js",
@@ -2136,7 +2136,7 @@
           "bytesInOutput": 1046975
         },
         "src/index.tsx": {
-          "bytesInOutput": 4864
+          "bytesInOutput": 4990
         },
         "node_modules/@meta/maps/dist/NestMap.js": {
           "bytesInOutput": 2016
@@ -2235,7 +2235,7 @@
           "bytesInOutput": 1445
         }
       },
-      "bytes": 1328626
+      "bytes": 1328752
     },
     "dist/hatch-maps.css": {
       "imports": [

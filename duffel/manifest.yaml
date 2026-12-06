@@ -100,6 +100,8 @@ commands:
   traveler-request: null
   # Lists saved travelers' names and saved field ids from authd; touches no Duffel data.
   travelers: traveler.read
+  # Reads only Duffel's rollout gate; touches no Duffel data.
+  status: null
 purchase_commands:
   book: wallet
 cli_subcommands:
@@ -132,6 +134,13 @@ cli_subcommands:
   - route
   - traveler-request
   - travelers
+  - status
+# The CLI's hidden spellings of these commands, which agents write in place of
+# the documented ones.
+cli_subcommand_aliases:
+  "search-cars": "car-search"
+  "hotel-search": "stay-search"
+  "search-hotels": "stay-search"
 consent_screen:
   bullets:
     - icon: data_types

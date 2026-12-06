@@ -131,6 +131,11 @@ NO_VARIETY_REGIONS = {("ar", "AR")}
 # accent label until they do.
 ACCENT_REGION = {
     "French Canadian": ("fr", "CA"),
+    "French": ("fr", "FR"),
+    "Mexican Spanish": ("es", "MX"),
+    "European Spanish": ("es", "ES"),
+    "Brazilian Portuguese": ("pt", "BR"),
+    "European Portuguese": ("pt", "PT"),
 }
 
 # Writing systems that give a saved voice's preview language away on their

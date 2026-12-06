@@ -31,6 +31,12 @@ features:
     # car the user asks for) switch on it. The plan's state is a table in the
     # reply, kept by the skill text alone: no widget, no tool, no command of
     # its own.
+  trip-plan-card:
+    gk: hatch_trip_plan_card
+    # The trip plan card: the travel skills' trip-plan-card blocks, nested in
+    # the trip-plan-flow blocks, switch on it and post the flow's trip table
+    # as an HTML card through widget.create_html_widget. Skill text only, no
+    # command of its own, nothing without trip-plan-flow.
   duffel-order-changes:
     gk: hatch_duffel_order_changes
     # Confirming a change is gated. change-quote is a flight.read that changes
