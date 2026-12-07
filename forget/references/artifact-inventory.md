@@ -106,8 +106,8 @@
 - If only a directory archive remains and no owning permanent-delete action
   exists, report that limitation instead of deleting it recursively.
 
-- Preserve unrelated content in a mixed file. Daily logs are historical sources,
-  not disposable scratch space. Removing or redacting one claim must also
+- Preserve unrelated content in a mixed file. Daily memory files are historical
+  sources, not disposable scratch space. Removing or redacting one claim must also
   reconcile their search rows and every downstream projection.
 
 ## 3. Memory retrieval and derived projections

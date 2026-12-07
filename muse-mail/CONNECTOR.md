@@ -41,6 +41,8 @@
 
 - When the user asks for your email address, give the mailbox's `email_address`.
 
+- An address that differs from your `email_address` only by hyphens or dots before the `@` is also your address, and no other mailbox can receive mail sent to it.
+
 - Muse Mail cannot create a separate receiving address, such as for newsletters, sign-ups or one vendor. Say so when the user asks for one.
 
 ## Verify the user's address

@@ -202,7 +202,7 @@ users threads get --params '{"userId":"me","id":"<thread_id>","format":"full"}'
 
 - Gmail enforces a per-account budget of request units, so combine overlapping searches and fetch full bodies or attachments only for relevant messages. `+triage --max N` costs up to `5 + 20N` units, `+read` costs 60, `+save-attachment` costs 60 per email plus 20 per fetched attachment, and `+unsubscribe` costs 20 per message.
 
-- A new `+send` costs 101 units, and a new `+draft` costs about 11. Replies and forwards add 60 to read the source, reply-all adds 1 and each forwarded attachment adds 20. A raw command costs the units of the Gmail method it calls; a message read costs 20 with `"format":"metadata"` or `"minimal"` and 60 otherwise, and a thread read 40 or 120.
+- A new `+send` costs 101 units, and a new `+draft` costs about 11. Replies and forwards add 60 to read the source, a reply or reply-all adds 1 and each forwarded attachment adds 20. A raw command costs the units of the Gmail method it calls; a message read costs 20 with `"format":"metadata"` or `"minimal"` and 60 otherwise, and a thread read 40 or 120.
 
 - A result with `kind: connector_rate_limited` and `terminal_for_attempt: true` ends Gmail work for this attempt. Report partial progress, and do not sleep, retry, delegate or schedule replacement work, because a later run can continue.
 

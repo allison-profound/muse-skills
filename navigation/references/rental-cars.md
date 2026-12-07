@@ -111,4 +111,10 @@ wait
 
 - Book through the source that showed the rate: the routed connector's own reservation or checkout steps, or [browser booking](/opt/muse/assets/booking/references/browser-booking.md) for a website option or a `site` route.
 
-- Check the status of a reservation made here before describing or cancelling it, with the connector doc's management steps, and cancel only when the user asks.
+## Change or replace a reservation
+
+- Start with the original booking channel and try an in-place change first. Compare elsewhere if useful, but name the new booking channel and get the user's agreement before reserving through it, even if it sells the same rental company's cars. Ask which channel the user booked through if the confirmation does not establish it.
+
+- If replacement is needed, verify the new rate and the old reservation's cancellation terms before cancelling. Avoid overlapping reservations unless the user agrees to the overlap. Check the status of any unclear booking or cancellation before taking another action.
+
+- Check the status of a reservation made here before describing or cancelling it, with the connector doc's management steps, and cancel only when the user asks. Report a swap as complete only after the replacement is confirmed and the seller confirms cancellation of each superseded reservation. If either is unconfirmed, report each reservation's state separately.

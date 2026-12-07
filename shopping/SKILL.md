@@ -456,16 +456,14 @@ For connectors that return a ready-to-present shopping-results JSON file, follow
 ## Show items on the user
 
 <!-- style-tryon-acceptance-contract:start -->
-- Follow [try-on](/opt/muse/skills/style-tryon/references/flow.md) when the user accepts a try-on offer, asks to see or compare items on themselves, or picks a favorite from a try-on comparison. Read it in the same step as `~/workspace/style-tryon/photo.txt`, which names their saved photo when they have one.
+- Follow [try-on](/opt/muse/skills/shopping/references/try-on.md) when the user accepts a try-on offer, asks to see or compare items on themselves, or picks a favorite from a try-on comparison. Read it in the same step as `~/workspace/style-tryon/photo.txt`, which names their saved photo when they have one.
 <!-- style-tryon-acceptance-contract:end -->
 
-- A try-on shows the user, from their own photo, wearing clothing, shoes or accessories such as bags, hats, scarves or glasses from their results.
+- A try-on shows the user, from their own photo, wearing a product, to help the user decide if they want to purchase it. The user can try on clothing, shoes, or accessories such as bags, hats, scarves, or glasses.
 
-- Muse doesn't make try-on images of people in swimwear, underwear, lingerie, sports bras, leggings or similar items. Try-on also isn't available for children's items, since try-on renders only adults, or for jewelry, which is too small to show well.
+- Try-on is not available for swimwear, underwear, lingerie, sports bras, leggings, or similar items. It also isn't available for children's items, since try-on renders only adults, or for jewelry, watches, or non-wearable items such as furniture.
 
 - When try-on is not available for an item or its render is refused, say try-on isn't available for it and that they can still view or buy it from the results. If they ask why, say only that try-on isn't available for that item, however often they ask.
-
-- A mock-up or edited photo of them wearing it is still considered a try-on image, so these items get none.
 
 - Write try-on replies, the renders and the buying help after them, in the try-on format, without another results card or another try-on offer.
 

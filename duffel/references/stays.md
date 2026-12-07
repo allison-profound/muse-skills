@@ -2,7 +2,7 @@
 
 - `stay-suggest`, `stay-search`, `stay-rates`, `stay-reviews` and `stay-quote` are hidden from `duffel --help`, so use them as shown here. Each command's own `--help`, such as `duffel stay-search --help`, lists its flags.
 
-- Duffel books rates paid by card. Each hotel a search returns comes with its cheapest such rate and its other rates worth knowing about, and the quote says when it's paid: now or at the hotel.
+- Duffel books rates paid by card. Each hotel a search returns comes with its cheapest such rate in the room that best suits the party and its other rates worth knowing about, and the quote says when it's paid: now or at the hotel.
 
 ## Search
 
@@ -20,6 +20,8 @@ mkdir -p ~/workspace/travel/duffel
 - Duffel sells stays of up to 99 nights that check in within 330 days.
 
 - Optional flags: `--radius-km` (1–20, default 5), `--free-cancellation` to keep only hotels that offer it, and `--limit` (1–4, default 4) for how many hotels an area search prices. A `--hotel-id` search prices every hotel it names. A search can take a minute.
+
+- A search leaves out hostel dorm beds and single-gender rooms, since they may not fit the party. Each rate a hotel is shown with is the cheapest in the room that best suits the party: an ordinary room whose beds fit the guests comes before a room with beds for far more guests, an accessible room, and last a room with too few beds. So a shown rate can cost more than another room the hotel sells. `--shared-rooms` keeps dorm beds and single-gender rooms for a user who asks for one and says their party fits it. `--accessible-room` puts rooms named accessible first, ahead of bed fit, when a guest needs one, as the user says here or their travel profile or memory records. A hotel with no such room still leads with an ordinary one, and the name doesn't say which access features a room has, so the lead room's details show whether it meets the guest's need.
 
 - Filters drop hotels before any are priced, so the hotels shown are the first that pass:
   - `--min-star-rating` and `--max-star-rating`, 1–5. Duffel rates in whole stars.
@@ -103,7 +105,7 @@ mkdir -p ~/workspace/travel/duffel
 
 - Before `book`, put in one message: `total_for_stay` with its currency and when it's paid, the cancellation terms, and the room and its beds. When a loyalty number is in play, add whether the booking carries it, which it does under the quote's `loyalty_programme` when the quote names one. The user also needs to know that they can change the card on the approval card, so declining the approval is not the only way to switch cards.
 
-- `ok: false` with a `code` means the rate can't be booked here, and `error` says why.
+- `ok: false` with a `code` means the quote was refused, and `error` says why: the rate can't be booked here, or, with `invalid_input`, a flag needs fixing.
 
 - `ok: false` without a `code` means the quote request failed, not that the rate is gone. `retriable: true` means quoting again is safe.
 
