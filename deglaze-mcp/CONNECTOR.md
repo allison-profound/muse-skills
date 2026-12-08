@@ -30,6 +30,6 @@ whose result is unknown.
 
 ## Related skills
 
-- [Grocery and Food Delivery](/opt/muse/skills/groceries/SKILL.md)
+- [Groceries](/opt/muse/skills/groceries/SKILL.md)
 
 - Use `muse.skill_search` to find other skills and `muse.connector_search` to find other connectors.

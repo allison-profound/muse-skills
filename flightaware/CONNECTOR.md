@@ -49,7 +49,7 @@
 
 - `search` finds airborne flights. Return one page by default and ask before pulling more.
 
-- Airport reads are `airport`, `airport-delays`, `airport-flights`, `airport-weather` and `nearby-airports`. Airline reads are `operator` and `operator-flights`. `airport-flights` and `operator-flights` take a kind after the code, such as `arrivals` or `all`.
+- Airport reads are `airport`, `airport-delays`, `airport-flights`, `airport-weather` and `nearby-airports`. Airline reads are `operator` and `operator-flights`. `airport-flights` and `operator-flights` take a kind after the code, such as `arrivals` or `all`. For one airline's scheduled departures, filter `airport-flights ORIGIN scheduled-departures` locally, or use `schedules` with `--airline` when its date window fits.
 
 - `airport-weather` takes `observations`, the default, or `forecast` after the airport code. Use `airport-weather ORIGIN forecast` for weather expected later, such as the trip to the airport before a flight.
 
@@ -92,9 +92,9 @@
 
 - Create the status job through [Flight Tracking](/opt/muse/skills/flight-tracking/SKILL.md), which sets its owner, name, deduplication, failure handling and stop conditions. Write the rules below into the job's body with the exact command lines each run needs.
 
-- Monitoring rules version: 4. Write `Monitoring rules version: 4` into the job body and the trip state file. At the start of each run, read the current version with `grep -m1 'Monitoring rules version' /opt/hatch/connectors/flightaware/CONNECTOR.md`. When it is newer than the body's, read this section and the skill's **Decide what to tell the user**, rewrite the body from them with `cron.update` before the FlightAware calls, and record the new version in the state file.
+- Monitoring rules version: 5. Write `Monitoring rules version: 5` into the job body and the trip state file. At the start of each run, read the current version with `grep -m1 'Monitoring rules version' /opt/hatch/connectors/flightaware/CONNECTOR.md`. When it is newer than the body's, read this section and the skill's **Decide what to tell the user**, rewrite the body from them with `cron.update` before the FlightAware calls, and record the new version in the state file.
 
-- Read a leg more than two days out with `schedules` over its local departure date, with `--airline` and `--flight-number`, and a leg within two days with `flight IDENT --date`. An empty `schedules` page is a query problem: check the codes and the date once, and after three empty runs in a row record degraded coverage as the skill says, instead of reading it as no change.
+- Read a leg more than two days out with `schedules DATE DATE --airline ICAO --flight-number N`, giving the same local departure date twice as positional arguments. Within two days use `flight IDENT --date DATE`. For a forecast use `airport-weather ORIGIN forecast`, with `forecast` positional. Copy the actual command lines into the job. A CLI usage error calls for checking `flightaware COMMAND --help` and correcting the command once. It is not an empty read or a provider rate limit. For an empty `schedules` page, check the codes and date once and record degraded coverage after three empty runs in a row, as the skill says.
 
 - Set the schedule by the next active leg's departure. Run daily while it is more than 48 hours away, hourly from 48 hours to 4 hours before departure, and every 15 minutes from 4 hours before departure through landing. Create the job at the band that applies now.
 

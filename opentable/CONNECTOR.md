@@ -21,9 +21,9 @@
 /opt/hatch/bin/opentable search-availability --rid RID --start-date-time 2026-10-14T19:30 --party-size 4
 ```
 
-- `lookup-rid` finds restaurant IDs by name or by `--cuisine` and `--price`, with `--city` when known. If there is no clear match, try spacing or punctuation variants, pass only the city name, or drop `--country-code`, while keeping the requested location fixed. Use only a returned restaurant ID.
+- `lookup-rid` finds restaurant IDs by name or by `--cuisine` and `--price`, with `--city` when known. `--city` matches the city exactly as written in the restaurant's address, so a metro-area or neighbourhood name finds only the restaurants whose address uses that name. Addresses in one area can use either the borough or the neighbourhood as the city; if one finds nothing, try the other. If there is no clear match, try spacing or punctuation variants, pass only the city name, or drop `--country-code`, while keeping the requested location fixed. Use only a returned restaurant ID.
 
-- If `lookup-rid` still finds no match, stop the OpenTable attempt without checking availability or inventing an ID. Report that result when the user only asked whether the restaurant is on OpenTable, and otherwise continue with the other routes.
+- If `lookup-rid` still finds no match for restaurants you chose yourself, search by `--cuisine` with the city that addresses in the user's area use as `--city`. If that finds nothing either, or the user named the restaurant, stop the OpenTable attempt without checking availability or inventing an ID. Report that result when the user only asked whether the restaurant is on OpenTable, and otherwise continue with the other routes.
 
 - `search-availability` takes a restaurant-local `--start-date-time` and `--party-size`. It searches 150 minutes forward by default, adjustable with `--forward-minutes` and `--backward-minutes`, and `--require-attributes` asks for one seating type, such as `bar`, `counter` or `outdoor`.
 

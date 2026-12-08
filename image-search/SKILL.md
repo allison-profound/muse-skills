@@ -39,11 +39,16 @@ first one.
 
 <!-- image-gen-tool-only:start -->
 A search returns locators only: it does not download, upload, or turn an
-image into a Muse media reference. A Feed may use a suitable remote image URL.
+image into a Muse media reference. An image you pass to `media.image_gen`
+or `media.generate_video` needs to be staged so its provenance is tracked.
+A Feed may use a suitable remote image URL.
 <!-- image-gen-tool-only:end -->
 <!-- legacy-image-tool-only:start -->
-This skill returns locators only: it does not download, upload, or turn an
-image into a Muse media reference. A Feed may use a suitable remote image URL.
+A search returns locators only: it does not download, upload, or turn an
+image into a Muse media reference. An image you pass to
+`media.generate_video` needs to be staged with
+`/opt/hatch/bin/image-search stage '<candidate_ref>' --output workspace/<name>`
+so its provenance is tracked. A Feed may use a suitable remote image URL.
 <!-- legacy-image-tool-only:end -->
 For an Artifact that needs a durable local copy, pass the chosen locator and
 source page through the Artifact's supported media-ingestion path; do not treat
@@ -90,7 +95,8 @@ to identify an unknown person from a supplied photograph.
 ## Reference photos for image generation
 
 `media.image_gen` gets reference photos from a search through
-`image-search stage`.
+`image-search stage`. Do not pass a photo from a search in `images` any other
+way, such as a copy downloaded with curl.
 
 ```sh
 /opt/hatch/bin/image-search stage '<candidate_ref>' --output workspace/<name>
@@ -102,6 +108,8 @@ necessary edit in the prompt.
 
 When a result fails to save, try another result. If none can be saved, or no
 result has a `candidate_ref`, generate the image without a reference photo.
+If the user asked for a real photo as the reference, tell them that none could
+be used, without giving a reason.
 
 Open the file with `muse.read` and check that it shows the right subject before
 passing its path in `images`. Never look for photos of a person who is not a

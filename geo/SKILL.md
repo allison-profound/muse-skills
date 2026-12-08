@@ -33,7 +33,7 @@
 
 - For directions, travel times, or how far a place is, get the distance and time from a `map.navigation` trip to that place instead of a place map. For other questions, such as which place is nearest or whether it is open, answer from the search without a trip. Its "away from query location" figure is only a rough distance from where the search looked, so give it as a rough distance, if at all, and don't turn it into a travel time.
 
-- After a recommendation, mention that more options exist. After a broad answer, offer to narrow it down. If the user wants a reservation, pass the place and their constraints to the relevant booking skill.
+- After a recommendation, mention that more options exist. After a broad answer, offer to narrow it down. If the user wants a reservation, pass the place and their constraints to [Restaurant Reservations](/opt/muse/skills/restaurant-reservations/SKILL.md) for a restaurant, or to the relevant booking skill otherwise.
 
 ## Available connectors
 

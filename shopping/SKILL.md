@@ -10,6 +10,8 @@ For connectors that return a ready-to-present shopping-results JSON file, follow
 
 - When the user asks to search or shop at a specific retailer, check whether this session has a connector for it, under "When available" or with `muse.connector_search`. When that connector's doc gives its own search steps, follow them in place of this skill's `browser.search` context gathering, its Meta Catalog, Marketplace and browser product searches, and the `browser.open` page checks and review research in its verification section. Still read the shopping profile, resolve the required attributes and ask any clarifying questions as "Understand what the user needs" describes. After the search, filter and rank the results as the verification section describes, then resolve and present them as "Resolve and cite products" and "Present the results" describe.
 
+- When a request names several stores, such as a price comparison, search each store that has a connector through it at the same time, and give a browser task only the stores without one.
+
 ## Understand what the user needs
 
 <!-- deal-search-on-only:start -->
@@ -145,7 +147,7 @@ For connectors that return a ready-to-present shopping-results JSON file, follow
 - Keep the brief's "Do not search Amazon." and never name Amazon as a site to search, even as an example, unless the user asked for Amazon.
 
 <!-- walmart-disable-browser-only:start -->
-- Keep the brief's "Do not search Walmart." and don't name Walmart as a site to search, even as an example, including when the user asked for Walmart: Walmart results come from the Walmart connector and Meta Catalog. The connector works without a connected Walmart account but only in the US, so leave that sentence out for a user outside the US.
+- Keep the brief's "Do not search Walmart." and don't name Walmart as a site to search, even as an example, including when the user asked for Walmart: Walmart results come from the Walmart connector and Meta Catalog. This holds for every browser task you brief for product details, prices or stock, such as a price comparison or deal check across stores: check Walmart through its connector at the same time. The connector works without a connected Walmart account but only in the US, so leave that sentence out for a user outside the US.
 
 <!-- walmart-disable-browser-only:end -->
 ```json
@@ -183,6 +185,10 @@ For connectors that return a ready-to-present shopping-results JSON file, follow
 - Filter out results that miss a constraint, look low quality or sit outside the normal price range for the product.
 
 - Drop any non-Marketplace product that is not on a dedicated product page showing in-stock availability. A browser product search already verified its pages, so it needs no second fetch; open the other sources' product URLs with `browser.open`. `browser.open` cannot fetch Meta-owned hosts such as instagram.com, facebook.com and threads.com, so read those through the [Facebook](/opt/hatch/connectors/facebook_cli/CONNECTOR.md) or [Instagram](/opt/hatch/connectors/instagram/CONNECTOR.md) connector.
+<!-- walmart-disable-browser-only:start -->
+
+- For a US user, check a walmart.com product through the [Walmart](/opt/hatch/connectors/walmart/CONNECTOR.md) connector instead of `browser.open`, as its "Price and stock checks" describes, because walmart.com blocks page reads.
+<!-- walmart-disable-browser-only:end -->
 
 - Never show a price, availability or product URL from `browser.search` results, because they are unreliable. Get product details from a browser product search instead.
 
@@ -348,6 +354,10 @@ For connectors that return a ready-to-present shopping-results JSON file, follow
 - When the user shares a store link and asks about its offers, start with that link. If they also share a social post that you can't read, keep checking the store link they shared.
 
 - Open that store link with `browser.open`. If the output shows more lines are available and you haven't found the offer details, read the next lines using the returned page ID and `line_start`.
+<!-- walmart-disable-browser-only:start -->
+
+- For a walmart.com link from a US user, read the item through the [Walmart](/opt/hatch/connectors/walmart/CONNECTOR.md) connector instead of `browser.open` or `browser.browse`, as "Shop from a link" describes.
+<!-- walmart-disable-browser-only:end -->
 
 - If the page text does not show the offer information the user asked for, give `browser.browse` that page's URL and say which details still need checking, such as a discount, code or end date. Tell the user you're checking, then report the offers when the result arrives.
 
@@ -391,6 +401,10 @@ For connectors that return a ready-to-present shopping-results JSON file, follow
 - Read an Instagram or Facebook link through the [Instagram](/opt/hatch/connectors/instagram/CONNECTOR.md) or [Facebook](/opt/hatch/connectors/facebook_cli/CONNECTOR.md) connector first and follow the matching workflow in [social links](references/social-shopping-links.md). A detected or similar product does not prove an exact match or the best price.
 
 - Read a pasted Marketplace item or share link through the Facebook connector as its [docs](/opt/hatch/connectors/facebook_cli/CONNECTOR.md) describe, never in the browser, then search for similar items from its title and description.
+<!-- walmart-disable-browser-only:start -->
+
+- For a US user, read a walmart.com link's product details, price and stock, including a product the user asks you to buy, through the [Walmart](/opt/hatch/connectors/walmart/CONNECTOR.md) connector as its "Price and stock checks" and search steps describe. Don't read them with `browser.open` or `browser.browse`, because walmart.com blocks page reads. Buying the item still follows "Complete the purchase", including the Walmart connector's browser checkout for an account or item its checkout can't take.
+<!-- walmart-disable-browser-only:end -->
 
 - Compare a used item with a new one on transport, inspection, seller reliability and the missing warranty, and keep new, used and refurbished offers distinct.
 <!-- product-search-improvements-on-only:start -->

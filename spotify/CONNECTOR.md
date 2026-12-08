@@ -10,8 +10,6 @@
 
 - When it is not connected, run `spotify-api authorize-url` and share the link as `[Connect to Spotify](<connect_url>)`, with the URL inside the Markdown link. A command that fails as not connected prints a `Connect link:`; share that link the same way instead of running `authorize-url`.
 
-- If playlist changes stop working after a reconnect, ask the user to connect again so the new grant carries the latest scopes.
-
 - When the user asks to disconnect, run `spotify-api disconnect`. It removes the connection right away and returns `disconnect_outcome: disconnected`, with no link to share. `spotify-api status` confirms the result.
 
 - `save-to-spotify` has no connect command. When it reports a token or "not connected" error, ask the user to connect Spotify in Settings > Connections > Spotify, then retry.
@@ -71,6 +69,8 @@
 
 - To insert items at a position, add `--position-type BEFORE_UID` or `AFTER_UID` with `--position-uid <uid>` to `add-to-collection`, and pass `--revision-id <rev>` from the latest response.
 
+- `add-to-collection` and `update-collection` can change only private playlists. When either returns `public_playlist_not_editable`, tell the user the playlist is public, so you can't change it. If it is their own playlist, making it private in the Spotify app lets you try again. To try again after an add of the item playing now, pass the returned `item.uri` as `--uris` in place of `--current`, so a song change in the meantime doesn't add a different track. Don't suggest connecting again, because a new connection gets the same permissions. A 403 "Insufficient client scope" from either, without that status, means the connection predates playlist changes: ask the user to connect Spotify again.
+
 ## Present results
 
 - Include a Spotify link for every item you mention. Use `spotify_url`, or build `https://open.spotify.com/<type>/<id>` from `spotify_uri`. Name Spotify as the source.
@@ -99,7 +99,7 @@
 
 ### Results
 
-- If the lookup returns `not_found`, say the item was not found on Spotify. Play nothing else.
+- If the lookup returns `not_found`, say the item was not found on Spotify. Play nothing else. A `wearable-play` `not_found` for DJ or the caller's Liked Songs says why in its `message`: relay that instead.
 
 - If Spotify is not connected, follow Connect above.
 
@@ -173,7 +173,7 @@
 
 ## Limits
 
-- `home`, `recommendations`, `check-saved`, `section-items`, playlist deletion, removing items from a playlist and reordering a playlist are unavailable. Do not promise them.
+- `home`, `recommendations`, `check-saved`, `section-items`, playlist deletion, changing a public playlist, removing items from a playlist and reordering a playlist are unavailable. Do not promise them.
 
 - `spotify-api` is limited to 300 requests a minute, with bursts of up to 50. Prefer one broad call over many narrow ones.
 

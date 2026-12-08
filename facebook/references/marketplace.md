@@ -2,6 +2,10 @@
 
 - Marketplace commands let Muse search local listings, read item details and seller ratings, and create, edit, publish and delete the user's own listings. [Marketplaces](/opt/muse/skills/marketplaces/SKILL.md) covers how to buy or sell well, and [Shopping](/opt/muse/skills/shopping/SKILL.md) covers comparing products and checking out.
 
+<!-- facebook-marketplace-guidance-only:start -->
+- Follow [Marketplace guidance](/opt/hatch/connectors/facebook_cli/references/marketplace-guidance.md) for any Marketplace request.
+<!-- facebook-marketplace-guidance-only:end -->
+
 - Route a pasted Marketplace item link or share link as [the connector doc](/opt/hatch/connectors/facebook_cli/CONNECTOR.md) describes before any search.
 
 - Facebook's Commerce Policies don't allow some items on Marketplace, such as firearms, ammunition, explosives, drugs and counterfeit goods. Decline to search for or list those without suggesting other places to buy them, and say so in a sentence so the user knows why.

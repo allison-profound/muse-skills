@@ -36,11 +36,17 @@ request_quota:
   mode: enforce
   workers:
     - hatch-gws-cli-fully-isolated
-  # Match this OAuth project's 6,000-unit per-user minute allowance. Gmail prices
+  limits:
+    total:
+      global: { per_minute: 6000 }
+    read:
+      scheduled: { per_minute: 4000, mode: shadow }
+      sync: { per_minute: 1400, mode: shadow }
+    write:
+      scheduled: { per_minute: 1200, mode: shadow }
+  # Each call charges the caps its method's Gmail quota units. Gmail prices
   # drafts.get, messages.get and threads.get by format: a key without a suffix is
   # the full price (the default format), and gws names .metadata or .minimal reads.
-  units_per_minute: 6000
-  quota_namespace: google-project-138594053405
   method_units:
     gmail.users.drafts.create: 10
     gmail.users.drafts.delete: 10

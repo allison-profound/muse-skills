@@ -69,6 +69,17 @@ features:
   marketplace-listing-renew:
     gk: hatch_fb_connector_marketplace_test
     methods: [marketplace.listing.renew]
+  # Same gate as Instagram's catalog-source-product feature.
+  catalog-source-product-facebook:
+    gk: hatch_catalog_search_source_product
+  facebook-marketplace-guidance:
+    gk: hatch_fb_marketplace_guidance
+    files: [references/marketplace-guidance.md, references/handling-errors.md]
+    # `guidance --scope` is refused by the CLI's own check.
+  # Everyone outside facebook-marketplace-guidance, so each user gets one set of failure rules.
+  facebook-guidance-error-scope:
+    gk: hatch_fb_guidance_error_scope
+    # The CLI adds the `error` scope to failure guidance when either feature is open.
 onboarding: true
 non_confidential: true
 availability:

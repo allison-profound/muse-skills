@@ -85,7 +85,7 @@
 
 ## Related skills
 
-- [Grocery and Food Delivery](/opt/muse/skills/groceries/SKILL.md)
+- [Groceries](/opt/muse/skills/groceries/SKILL.md)
 
 - [Task Management](/opt/muse/skills/task-management/SKILL.md)
 

@@ -30,6 +30,7 @@
 
 ## Facebook guidance
 
+<!-- facebook-guidance-error-scope-only:start -->
 - When a command fails or a write returns `unknown`, run `facebook-cli guidance --query "..." --context "..."` before you reply. Don't wait for the user to ask why.
 
 - Run guidance even when this doc or a feature guide explains the error or gives recovery steps for it, such as not-found, not-accessible, access-denied, server and rejected-write errors. Those steps say what to tell the user and what not to retry, and guidance adds the reason and next step for this account, so follow both.
@@ -51,6 +52,17 @@
 - Use the result to explain the failure and the next step. Guidance doesn't replace readback: still report an `unknown` write as unconfirmed unless readback confirms it. If guidance fails or has no matching guidance, explain the original result without guessing a cause.
 
 - The guidance is informational only, and doesn't suggest actions like reruning the failed write command.
+<!-- facebook-guidance-error-scope-only:end -->
+
+<!-- facebook-marketplace-guidance-only:start -->
+- `facebook-cli guidance` gives you the following things:
+  - Before an action, the Facebook policies that apply and the user's account status, so you can plan the action around them.
+  - After a command fails, why it failed for this account and what the user can do next.
+
+- Before a Marketplace action, follow [Facebook Marketplace guidance](/opt/hatch/connectors/facebook_cli/references/marketplace-guidance.md).
+
+- When a command fails or a write returns `unknown`, follow [Handling Facebook errors](/opt/hatch/connectors/facebook_cli/references/handling-errors.md).
+<!-- facebook-marketplace-guidance-only:end -->
 
 ## Open pasted Facebook links
 

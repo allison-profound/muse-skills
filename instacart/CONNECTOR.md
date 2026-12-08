@@ -1,6 +1,6 @@
 # Instacart
 
-- Instacart searches groceries and manages the user's cart at a chosen store through Instacart's official service. Run `/opt/hatch/bin/instacart`. The Grocery and Food Delivery skill decides when to use Instacart.
+- Instacart searches groceries and manages the user's cart at a chosen store through Instacart's official service. Run `/opt/hatch/bin/instacart`. The Groceries skill decides when to use Instacart.
 
 - Say that shopping is happening through Instacart when you start a task, summarize cart changes and offer checkout. Name the retailer when you know it, without repeating the brand in every product line.
 
@@ -79,7 +79,7 @@
 
 ## Present products and the cart
 
-- Preserve Instacart's retailer and product order, prices, brands, images and availability, never rerank results and never supply a missing price, brand, image, availability or quantity. Do not compare prices across Instacart retailers or recommend a retailer based on price. User-requested comparisons with another service follow the [Grocery and Food Delivery](/opt/muse/skills/groceries/SKILL.md) skill.
+- Preserve Instacart's retailer and product order, prices, brands, images and availability, never rerank results and never supply a missing price, brand, image, availability or quantity. Do not compare prices across Instacart retailers or recommend a retailer based on price. User-requested comparisons with another service follow the [Groceries](/opt/muse/skills/groceries/SKILL.md) skill.
 
 - Save the complete output of each `search-products` call to a file. Use `result` for Instacart's search details and choose product IDs from the top-level `products` array. Pass the original files and selected IDs to `shopping.resolve_results`, then pass its `path` to `shopping.create_shopping_results_widget`. If the search returns `shopping_results_error`, explain why the cards could not be shown.
 
@@ -141,6 +141,6 @@
 
 ## Related skills
 
-- [Grocery and Food Delivery](/opt/muse/skills/groceries/SKILL.md)
+- [Groceries](/opt/muse/skills/groceries/SKILL.md)
 
 - Use `muse.skill_search` to find other skills and `muse.connector_search` to find other connectors.

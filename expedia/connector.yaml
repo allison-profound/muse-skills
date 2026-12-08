@@ -34,6 +34,14 @@ features:
     # under the chosen stay; and this doc's search-first rule. Declared here
     # because a skill feature carries no gate; the gate is read per owner,
     # whatever connectors the session has, so it covers every session.
+  hotel-pre-search-ask:
+    gk: hatch_hotel_pre_search_ask
+    # One message before the first hotel search: the Hotel Booking skill's
+    # blocks of this name ask once, with chips, for what the request leaves
+    # open (what the trip is for and where, who is staying, the kind of hotel
+    # or budget), taking what the profile, calendar and request already
+    # settle. Declared here like hotel-booking-flow, since a skill feature
+    # carries no gate. Skill text only, no command of its own.
   expedia-traveler-profiles:
     gk: hatch_traveler_profiles
     methods: [traveler.read]

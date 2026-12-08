@@ -74,12 +74,7 @@
   - Call `wallet.list_payment_methods` with `provider: "shop-pay"` and `purchase: true`. Use Shop Pay when its `status` is `connected` and it lists a usable card.
   - Otherwise, do not share Shop Pay's `next_action.markdown` or send its card page yet. Call `wallet.list_payment_methods` with `provider: "stripe-link"` and `purchase: true`, and use Link when its `status` is `connected` and it lists a usable payment method.
   - When neither lists a usable method but one is connected, choose that wallet, Shop Pay when both are connected, and add a card as its connector docs describe.
-<!-- shop-pay-wallet-setup-off-only:start -->
-  - When neither wallet is connected, ask with `muse.create_options` and wait, offering to set up Shop Pay or Link. Then share only the chosen wallet's `next_action.markdown`, as its connector docs describe.
-<!-- shop-pay-wallet-setup-off-only:end -->
-<!-- shop-pay-wallet-setup-on-only:start -->
   - When neither wallet is connected, offer to set up Shop Pay: share its `next_action.markdown`, as its connector docs describe.
-<!-- shop-pay-wallet-setup-on-only:end -->
 
 - Before completing the checkout, set up the chosen wallet and choose its card as that wallet's connector docs describe. If the user declines that setup, or it cannot finish, offer the other wallet with `muse.create_options` and wait.
 

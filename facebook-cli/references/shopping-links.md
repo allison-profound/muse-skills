@@ -62,6 +62,14 @@
 
 - If a required detail is missing, explain what you couldn't verify.
 
+<!-- catalog-source-product-facebook-only:start -->
+- When `featured_products_status` is `unavailable` and you search the Reel's detected products, search only its `Primary` products.
+
+- When you name or list the Reel's `shoppable_products`, use only `Primary` products. Leave out `Secondary` products, which are background props. If the user asks for one, search it like any other product.
+
+- Pass `--source-media-id` and `--source-product` on every search for a detected product, as [Meta Catalog](/opt/hatch/connectors/meta_catalog_search/CONNECTOR.md) describes. If you can't tell which detected product the user means, ask which one they mean.
+<!-- catalog-source-product-facebook-only:end -->
+
 ## Use recommendations
 
 - If the user hasn't specified a product, product type, or hard requirement, use the products from `system_recommended_product_ids` or `tagged_product_ids` when the list is not empty. If neither list has IDs, use the recommendations returned by `post read --out`. Do not filter or reorder these recommendations just to match a soft preference.
