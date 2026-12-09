@@ -389,6 +389,10 @@ commands:
 
 webhooks:
   version: 2
+  registration:
+    shared_app:
+      app: gmail
+      cagi_audience: hatch-webhook-relay:gmail
   sources:
     mailbox_changes:
       label: Gmail mailbox changes (test)

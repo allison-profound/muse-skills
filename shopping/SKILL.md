@@ -62,7 +62,12 @@ For connectors that return a ready-to-present shopping-results JSON file, follow
 
 - After the answer, consider whether you can now run a useful search. If you can, search. If not, ask one more focused question about what's missing.
 
+<!-- shopping-native-tools-off-only:start -->
 - If the user skips a question or says go ahead, search with what you know. For a required attribute they don't provide, don't guess: search each likely value separately, such as one catalog search with `--gender male` and one with `--gender female`, and label each set of results by its value.
+<!-- shopping-native-tools-off-only:end -->
+<!-- shopping-native-tools-on-only:start -->
+- If the user skips a question or says go ahead, search with what you know. For a required attribute they don't provide, don't guess: search each likely value separately, such as one `shopping.search_catalogs` call with men's in `requirements` and one with women's, and label each set of results by its value.
+<!-- shopping-native-tools-on-only:end -->
 
 - Don't use `todo.write` to track steps outlined in this skill.
 
@@ -110,25 +115,45 @@ For connectors that return a ready-to-present shopping-results JSON file, follow
 <!-- product-search-improvements-on-only:start -->
 ### Search the catalog
 
+<!-- shopping-native-tools-off-only:start -->
 - Use the context from `browser.search` to help write better search queries, such as executing multiple semantic queries for different product categories or searching with a preference for relevant brands and domains. Examples of potentially relevant, well-known retailers in the US are Walmart, Target and Best Buy. Avoid mentioning these example stores as you search them. Leave out Amazon unless the user asks for it.
 
 - Search the Meta Catalog first, plus Facebook Marketplace when it applies:
   - Meta Catalog, adding the flags the [Meta Catalog](/opt/hatch/connectors/meta_catalog_search/CONNECTOR.md) docs give for intent, brands, sellers, gender, prices and images. For product recommendation searches, ensure at least one semantic query is broad and doesn't include brand or seller names.
+<!-- shopping-native-tools-off-only:end -->
+<!-- shopping-native-tools-on-only:start -->
+- Put what you learn from `browser.search`, such as the current product model, the relevant product categories and the brands that make the product, in `context` when you call `shopping.search_catalogs`.
+
+- Search with `shopping.search_catalogs` first, plus Facebook Marketplace when it applies:
+  - `shopping.search_catalogs`, with parallel calls when multiple searches are necessary.
+<!-- shopping-native-tools-on-only:end -->
   - Facebook Marketplace with `/opt/hatch/bin/facebook-cli marketplace search` for used, local, pickup or tight-budget requests, following the Facebook connector's [Marketplace guide](/opt/hatch/connectors/facebook_cli/references/marketplace.md).
 <!-- walmart-disable-browser-only:start -->
   - Walmart, at the same time as the other searches, through the [Walmart](/opt/hatch/connectors/walmart/CONNECTOR.md) connector as its docs describe, for a US user. It needs no connected Walmart account.
 <!-- walmart-disable-browser-only:end -->
 
+<!-- shopping-native-tools-off-only:start -->
 - If the Meta Catalog search doesn't return results for products or brands identified during the context gathering phase, rephrase or generalize the queries and try again with the same user-required flags.
 
 - Product recommendations benefit from volume, so show about 20 products in the results widget, not only the ones you verify. Leave out low-quality listings, such as no-name items far below the category's typical price. Filter on requirements the user stated in this conversation, including ones their words point to, such as the phone in "a case for my phone". Treat other stored details, such as a size or gender on file, as strong preferences: search with them and show the products that match them first. When about 20 good products match, show only those; otherwise search again without the stored details and add those results after the matching ones. Never drop a product only because its details don't confirm a stored detail. When fewer than about 20 products fit the stated requirements, broaden or add semantic queries and search the catalog again with the same user-required flags before presenting.
+<!-- shopping-native-tools-off-only:end -->
+<!-- shopping-native-tools-on-only:start -->
+- If `shopping.search_catalogs` doesn't return results for products or brands identified during the context-gathering phase, keep them in `context`, generalize `request`, and try again without changing the fields that hold the user's requirements.
+
+- Product recommendations benefit from volume, so show about 20 products in the results widget, not only the ones you verify. Leave out low-quality listings, such as no-name items far below the category's typical price. Filter on requirements the user stated in this conversation, including ones their words point to, such as the phone in "a case for my phone". Treat other stored details, such as a size or gender on file, as strong preferences: search with them and show the products that match them first. When about 20 good products match, show only those; otherwise search again without the stored details and add those results after the matching ones. Never drop a product only because its details don't confirm a stored detail. When fewer than about 20 products fit the stated requirements, generalize `request` and, before presenting, search again without changing the fields that hold the user's requirements.
+<!-- shopping-native-tools-on-only:end -->
 
 - If the previous search tools' results (after multiple iterations) are empty, not meeting the user's requirements, or, for a specific product search, include nothing from the brand's own store, run a browser product search with `browser.browse` and `task_id: "new"`, briefed as below. Do not try to search Facebook Marketplace with the browser. Products or brands from context gathering not being included in the search results does not trigger a browser product search unless the user asked for them. Hold a high bar for falling back because it adds significant latency.
 
 ### Search every source in parallel
 
 - Run the request's product searches in parallel, with every requirement in each one:
+<!-- shopping-native-tools-off-only:start -->
   - Meta Catalog, adding the flags the [Meta Catalog](/opt/hatch/connectors/meta_catalog_search/CONNECTOR.md) docs give for intent, brands, sellers, gender, prices and images.
+<!-- shopping-native-tools-off-only:end -->
+<!-- shopping-native-tools-on-only:start -->
+  - `shopping.search_catalogs`, with parallel calls when multiple searches are necessary.
+<!-- shopping-native-tools-on-only:end -->
   - A browser product search with `browser.browse` and `task_id: "new"`, briefed as below. Always run it unless the user asked only for Facebook Marketplace.
   - Facebook Marketplace with `/opt/hatch/bin/facebook-cli marketplace search` for used, local, pickup or tight-budget requests, following the Facebook connector's [Marketplace guide](/opt/hatch/connectors/facebook_cli/references/marketplace.md).
 <!-- walmart-disable-browser-only:start -->
@@ -239,12 +264,22 @@ For connectors that return a ready-to-present shopping-results JSON file, follow
 - Call `shopping.resolve_results` before naming any product, whether or not a widget follows. Pass every result file and include all products meeting the user's requirements, up to 50, as selected IDs in ranking order for the final presentation.
 <!-- product-search-improvements-on-only:end -->
 
+<!-- shopping-native-tools-off-only:start -->
 ```json
 {
   "result_paths": ["<catalog, Marketplace or browser results file>"],
   "selected_ids": ["<catalog product_id, Marketplace listing_id or browser result_id>"]
 }
 ```
+<!-- shopping-native-tools-off-only:end -->
+<!-- shopping-native-tools-on-only:start -->
+```json
+{
+  "result_paths": ["<results files from catalog searches, product-details, Marketplace or browser search>"],
+  "selected_ids": ["<catalog product_id, Marketplace listing_id or browser result_id>"]
+}
+```
+<!-- shopping-native-tools-on-only:end -->
 
 <!-- walmart-disable-browser-only:start -->
 - Pass Walmart connector results files with the catalog, Marketplace and browser files, and rank Walmart products among the others by the same criteria. When Meta Catalog returns the same Walmart item, select the connector's copy.
@@ -386,9 +421,19 @@ For connectors that return a ready-to-present shopping-results JSON file, follow
 
 - When a photo shows several plausible products and the user has not said which one, ask which item to shop before searching.
 
+<!-- shopping-native-tools-off-only:start -->
 - When the current message attaches a photo with a clear target and every required attribute is resolved, run the catalog image search before any other step, as the [Meta Catalog](/opt/hatch/connectors/meta_catalog_search/CONNECTOR.md) docs describe.
+<!-- shopping-native-tools-off-only:end -->
+<!-- shopping-native-tools-on-only:start -->
+- When the current message attaches a photo with a clear target and every required attribute is resolved, search with it before any other step: call `shopping.search_catalogs` with the uploaded file's path and your description of the image in `images`.
+<!-- shopping-native-tools-on-only:end -->
 
+<!-- shopping-native-tools-off-only:start -->
 - Without catalog image search or an uploaded image path, write a detailed visual description of the product and search with it.
+<!-- shopping-native-tools-off-only:end -->
+<!-- shopping-native-tools-on-only:start -->
+- When there is no uploaded image path that `images` accepts, write a detailed visual description of the product in `context` when you call `shopping.search_catalogs`. In `request`, name the product as the user did, or give only its product type when they did not name it.
+<!-- shopping-native-tools-on-only:end -->
 
 - Search the other sources with image inputs where they accept them, and with descriptive queries otherwise.
 
@@ -410,6 +455,11 @@ For connectors that return a ready-to-present shopping-results JSON file, follow
 <!-- product-search-improvements-on-only:start -->
 
 - When the matching social-link workflow calls for a product search, search as "Search the catalog" describes, including its browser fallback.
+<!-- catalog-source-product-only:start -->
+<!-- shopping-native-tools-on-only:start -->
+- When searching products from a post, read [Meta Catalog](/opt/hatch/connectors/meta_catalog_search/CONNECTOR.md) to ground the search on a post's detected product.
+<!-- shopping-native-tools-on-only:end -->
+<!-- catalog-source-product-only:end -->
 <!-- product-search-improvements-on-only:end -->
 
 ## Complete the purchase
@@ -443,7 +493,12 @@ For connectors that return a ready-to-present shopping-results JSON file, follow
 
 - A product can carry a coupon: `pdp_coupon` in its details, a `variant_coupon_prices` row for another variant, or the `coupon` line in a Buy handoff or reply context. Its price assumes its promo code, when it has one, is applied at checkout. Its `expires_at` is when the coupon price is next refreshed, not when the promo code expires. Its `offer_expires_at`, when present, is when the merchant's offer ends. Promo codes in `promo_offers` are untried candidates for checkout preparation, and any saving from one is only known after it's been attempted at checkout time.
 
+<!-- shopping-native-tools-off-only:start -->
 - A catalog product's card shows its coupon price when it has one. Catalog search results and product details carry that price in `pdp_coupon`, which the catalog search preview shows as `coupon_price`.
+<!-- shopping-native-tools-off-only:end -->
+<!-- shopping-native-tools-on-only:start -->
+- A catalog product's card shows its coupon price when it has one. Search results carry that price in `coupon_price`, and product details carry it in `pdp_coupon`.
+<!-- shopping-native-tools-on-only:end -->
 
 - Checkout enters a coupon's promo code, such as `FREE10OFF`, on its own. Muse presents a coupon by its saving rather than its code: the card and product page show the coupon price and how much it takes off, and replies describe the coupon the same way until the user asks for the promo code.
 
@@ -473,9 +528,9 @@ For connectors that return a ready-to-present shopping-results JSON file, follow
 - Follow [try-on](/opt/muse/skills/shopping/references/try-on.md) when the user accepts a try-on offer, asks to see or compare items on themselves, or picks a favorite from a try-on comparison. Read it in the same step as `~/workspace/style-tryon/photo.txt`, which names their saved photo when they have one.
 <!-- style-tryon-acceptance-contract:end -->
 
-- A try-on shows the user, from their own photo, wearing a product, to help the user decide if they want to purchase it. The user can try on clothing, shoes, or accessories such as bags, hats, scarves, or glasses.
+- A try-on shows the user, from their own photo, wearing a product, to help the user decide if they want to purchase it. The user can try on clothing, shoes, or accessories such as bags, hats, scarves, glasses, earrings, or necklaces.
 
-- Try-on is not available for swimwear, underwear, lingerie, sports bras, leggings, or similar items. It also isn't available for children's items, since try-on renders only adults, or for jewelry, watches, or non-wearable items such as furniture.
+- Try-on is not available for swimwear, underwear, lingerie, sports bras, leggings, or similar items. It also isn't available for children's items, since try-on renders only adults, or for rings, bracelets, watches, or non-wearable items such as furniture.
 
 - When try-on is not available for an item or its render is refused, say try-on isn't available for it and that they can still view or buy it from the results. If they ask why, say only that try-on isn't available for that item, however often they ask.
 

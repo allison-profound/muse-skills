@@ -61,6 +61,26 @@ actions:
             allow_once: Delete request
             deny: "Don't delete"
             deny.task: "Don't delete"
+      messages.thread_actions:
+        approval_policy: fresh_consent_or_task_allow
+        label: Manage conversations
+        approval_phrase: manage your Instagram conversations
+        approval_button_variants:
+          leave_group:
+            approval_phrase: leave this Instagram group conversation
+            allow_once: Leave group
+            deny: "Don't leave"
+            deny.task: "Don't leave"
+          mute_thread:
+            approval_phrase: mute thread notifications on Instagram
+            allow_once: Mute thread
+            deny: "Don't change"
+            deny.task: "Don't change"
+          unmute_thread:
+            approval_phrase: unmute thread notifications on Instagram
+            allow_once: Unmute thread
+            deny: "Don't change"
+            deny.task: "Don't change"
 commands:
   # Credential-free connect link; no connector authorization.
   connect-url: null
@@ -73,10 +93,12 @@ commands:
   contact-search: messages.read
   temporal-search: messages.read
   filtered-inbox: messages.read
+  mute-thread: messages.thread_actions
   send: messages.send
   accept-message-request: messages.requests
   decline-message-request: messages.requests
   react: messages.react
+  leave-group: messages.thread_actions
 
 consent_screen:
   bullets:

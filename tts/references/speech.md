@@ -9,7 +9,18 @@ synthesizing speech.
 
 ## Choose a voice and language
 
-Use system voices from `/opt/muse/assets/voice-selector/voice_source.json`.
+Use this list only to choose voices for audio you make. To find or change your
+own speaking voice, use `voice.set` with the name the user said, or
+`voice.options`.
+
+### Find eligible system voices
+
+Run `/opt/hatch/bin/tts voices`. Pass gender with `--gender`. Use `--accent`
+and `--tone` only for complete catalog labels, such as `Mexican Spanish`.
+For the user's own words, such as `Mexican` or `Portuguese`, use `--search`.
+If an accent filter returns no matches, remove it and search for the accent words.
+If more voices match than the command shows, narrow the list with a suggested filter.
+Pick an ID from the tab-separated output.
 Copy the system voice's `id` exactly to `--voice` or `--speaker`. For a named
 voice, require one match and ask if the name is ambiguous.
 

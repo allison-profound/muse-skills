@@ -106,8 +106,87 @@ hotels:
   # and rates for the stay from the search's `rate_options`; `stay-rates`
   # details the one rate the user picks.
   room_options: true
+  search:
+    # How `hotels search` runs Duffel's stay search
+    # (hatch-skills/docs/hotel-connectors.md, "The `search` block"). Duffel
+    # searches around a point and spends at most 60 seconds of its own time.
+    # A named hotel is looked up with stay-suggest and its matches priced by
+    # id around the hotel's own point, as references/stays.md describes.
+    command: [stay-search]
+    timeout_seconds: 75
+    max_nights: 99
+    fixed: [--budget-seconds, "60"]
+    requires: [point]
+    args:
+      area: --location
+      latitude: --latitude
+      longitude: --longitude
+      check_in: --check-in
+      check_out: --check-out
+      room: --room
+      free_cancellation: --free-cancellation
+      min_stars:
+        to: --min-star-rating
+        stars: half
+      min_rating:
+        to: --min-review-score
+        out_of: 10
+        at_least: 1
+      amenity:
+        to: --amenity
+        values:
+          wifi: wifi
+          parking: parking
+          pool: pool
+          gym: gym
+          spa: spa
+          restaurant: restaurant
+          pets: pets_allowed
+          accessible: accessibility_mobility
+          room_service: room_service
+      sort:
+        to: --sort-type
+        values:
+          price: price
+          distance: distance
+          rating: guestrating
+      loyalty_programme:
+        to: --loyalty-programme
+        values:
+          - accor_live_limitless
+          - best_western_rewards
+          - choice_privileges
+          - duffel_hotel_group_rewards
+          - global_hotel_alliance_discovery
+          - hilton_honors
+          - i_prefer
+          - ihg_one_rewards
+          - jumeirah_one
+          - leaders_club
+          - marriott_bonvoy
+          - my_6
+          - omni_select_guest
+          - stash_rewards
+          - wyndham_rewards
+          - world_of_hyatt
+    named_hotel:
+      lookup:
+        command: [stay-suggest]
+        query: --query
+        results: hotels
+        id: hotel_id
+        latitude: latitude
+        longitude: longitude
+        max: 3
+        id_flag: --hotel-id
 cars:
   # Rental cars: the shared car output, reserved in chat and paid at pickup.
   output: shared
   booking: reservation
   merge_rank: 10
+foreground_waits:
+  # `duffel search` waits on airlines for up to 12 seconds per search and runs
+  # up to 12 searches three at a time, so the default 10-second yield would
+  # detach it and end the turn before its offers arrive.
+  search: 90
+  book: 120

@@ -4,7 +4,7 @@
 
 - Treat "call Alice" as a native phone call the user will speak on, not a conversation Muse conducts.
 
-- Calling is native only. For a call through WhatsApp, Messenger, Instagram or another app, reply only with a brief "I can't do that at the moment" in the user's language, and do not place or offer a native call instead.
+- Calls from the glasses are native phone calls. When the user asks to call through WhatsApp, Messenger, Instagram or another app, reply with a brief "I can't do that at the moment" in their language, without placing or offering a native call instead. That answer was for that request, and a later call that names no app is a native call as usual.
 
 - Texts default to native SMS when the user names no app. For a named app, read its connector docs and use that route, because app messages are never device commands. If the app is not connected, give the same brief refusal without starting setup, switching to SMS or offering another route. Check an unfamiliar app before calling it unsupported.
 
@@ -23,6 +23,8 @@
 - Use the current turn's `[device_id=...]`, the exact paired-device ID, for both the contact search and the action. On the first attempt, invoke the commands below directly, without `device.list` or `device.describe`, because `device.invoke` checks them against the device's current commands.
 
 - When the user asks to try again after setup or missing commands blocked a call or text, run `device.describe` on the same device before deciding it is still unavailable. Also refresh when the user reports a connector or setup change, or asks which commands are advertised. Use the current advertised command and schema for an authorized action; an earlier description or failure does not establish current capabilities.
+
+- Saved memory, notes or custom skills saying these glasses can't call or text don't establish current capabilities either. Follow the steps in this skill as usual for a new call or text.
 
 - After directing the user to settings, run `device.describe` before reassessing availability. After a setup change, repeat the stored contact search and its recovery lookups instead of relying on an earlier empty result.
 

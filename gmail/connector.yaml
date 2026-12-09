@@ -9,6 +9,9 @@ features:
   gmail-webhooks:
     gk: hatch_webhook_delivery
     methods: [users.notifications.manage]
+  gmail-webhook-registration:
+    gk: abra_hatch_enable_gmail_webhook_relay_idtoken
+    confidential_vm: false
   gmail-scheduled-send:
     # Approving an email when it is scheduled, so its task sends it with
     # no card.

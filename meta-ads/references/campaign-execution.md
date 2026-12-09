@@ -31,9 +31,16 @@ An ad set with a Messenger, WhatsApp or Instagram Direct destination makes a mes
   - Call `ads_create_campaign` once and keep its campaign ID.
   - Call `ads_create_ad_set` once per ad set with that ID, and `ads_create_creative` once per creative, using the `image_hash` or `video_id` the upload returned. Only calls that don't depend on each other run in parallel.
   - Call `ads_create_ad` once per ad, after its ad set and creative exist.
+<!-- shopify-sma-only:start -->
+- For an Advantage+ catalog ad, you should pass the catalog when creating the campaign, as well as the product set from the approved plan into its creative. If the campaign's `next_actions` suggests a different product set, keep what was created paused and have the advertiser approve a new preview before using it. The fields are in [delivery compatibility](campaign-delivery-compatibility.md#match-the-setup-to-the-outcome).
+<!-- shopify-sma-only:end -->
 - Approved media is passed like this: a generated image as its returned `media_handle`, or its `local_path` as `file` when no handle came back; a generated video as its `local_path` as `file`, with a still frame as its thumbnail; another asset as its known `media_handle`; otherwise a local `file`, downloading a web link first. An existing account image hash or ready video ID is used directly.
 
 - Creation worked when every campaign, ad set and ad returns its ID with status `PAUSED`, and every creative returns its ID. Those results are the check, so a clean create isn't read back. A child's status isn't assumed from its parent.
+<!-- shopify-sma-only:start -->
+
+- A standard image or video ad should still check the saved ad with `ads_get_ad_preview`, which shows what people will see, to confirm it shows only the advertiser's image or video. Until it does, don't call the setup verified or offer to publish it. If it shows anything else, tell the advertiser and change it only with their approval.
+<!-- shopify-sma-only:end -->
 
 - An `ACTIVE` result means stop: pause it with an update, check the state and report it, and create nothing under it.
 

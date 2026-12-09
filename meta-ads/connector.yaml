@@ -30,7 +30,7 @@ features:
     gk: muse_for_business_eap
     files: [references/creative-versions.md]
   meta-ads-preview-attachments:
-    gk: hatch_internal_users
+    gk: hatch_meta_ads_preview_ui
   meta-ads-ig-boost:
     gk: hatch_ads_ig_boost_guidance
     files: [references/ig-boost.md]

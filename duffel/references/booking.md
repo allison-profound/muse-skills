@@ -148,6 +148,8 @@
 /opt/hatch/bin/duffel book --offer-id OFFER --booking-json JSON --seat 1:1:28B --seat 2:1:28C
 ```
 
+- `book` waits for the user's approval and then places the order, which takes about a minute, so it runs as its own command with no time limit of its own, such as `timeout` or a subprocess timeout. A limit cuts off only your view of it: the booking carries on and can still place the order.
+
 - `book` revalidates before any payment request. Its single approval covers the itinerary, travelers, seats and fees, fare terms, total, the first-time profile, a one-time card, 3DS and immediate ticketing. When the card shows an "Authorized up to" amount, the airline's final total may be charged up to that amount if it settles slightly above the approved total after the order is sent. Any change to the flight, fare, date, passengers, services or total before payment needs a fresh approval.
 
 <!-- traveler-profiles-only:start -->

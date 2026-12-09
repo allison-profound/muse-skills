@@ -122,16 +122,22 @@ def choose_render_pages(
 
 
 POPPLER_TOOLS = ("pdfinfo", "pdftotext", "pdfimages", "pdftoppm")
+SANDBOX = "/opt/hatch/bin/run-sandboxed"
 
 
-def poppler(*args: str) -> str:
+def poppler(*args: str, pdf: Path, output: Path | None = None) -> str:
+    declared = ["--input", str(pdf)] + (["--output", str(output)] if output else [])
     return subprocess.run(
-        args, check=True, capture_output=True, text=True, errors="replace"
+        [SANDBOX, *declared, "--", *args],
+        check=True,
+        capture_output=True,
+        text=True,
+        errors="replace",
     ).stdout
 
 
 def page_count(path: Path) -> int:
-    for line in poppler("pdfinfo", str(path)).splitlines():
+    for line in poppler("pdfinfo", str(path), pdf=path).splitlines():
         if line.startswith("Pages:"):
             return int(line.split(":", 1)[1])
     raise ValueError("pdfinfo reported no page count")
@@ -140,7 +146,7 @@ def page_count(path: Path) -> int:
 def page_texts(path: Path, count: int, layout: bool) -> list[str]:
     # pdftotext ends every page with a form feed.
     args = ["pdftotext", "-enc", "UTF-8"] + (["-layout"] if layout else []) + [str(path), "-"]
-    texts = poppler(*args).split("\f")
+    texts = poppler(*args, pdf=path).split("\f")
     return [texts[index] if index < len(texts) else "" for index in range(count)]
 
 
@@ -148,7 +154,7 @@ def image_counts(path: Path) -> dict[int, int]:
     """Images per 1-indexed page from `pdfimages -list`, leaving out the soft
     masks and stencil masks that accompany some images."""
     counts: dict[int, int] = {}
-    for line in poppler("pdfimages", "-list", str(path)).splitlines()[2:]:
+    for line in poppler("pdfimages", "-list", str(path), pdf=path).splitlines()[2:]:
         fields = line.split()
         if len(fields) > 2 and fields[0].isdigit() and fields[2] == "image":
             page = int(fields[0])
@@ -211,9 +217,9 @@ def main() -> int:
         print(f"error: input is not a PDF: {input_path}", file=sys.stderr)
         return 2
 
-    missing = [tool for tool in POPPLER_TOOLS if shutil.which(tool) is None]
+    missing = [tool for tool in (*POPPLER_TOOLS, SANDBOX) if shutil.which(tool) is None]
     if missing:
-        print(f"error: missing poppler tools: {', '.join(missing)}", file=sys.stderr)
+        print(f"error: missing tools: {', '.join(missing)}", file=sys.stderr)
         return 2
 
     try:
@@ -269,7 +275,8 @@ def main() -> int:
             page_range = ["-f", str(page_num), "-l", str(page_num)]
             try:
                 poppler("pdftoppm", "-png", "-r", str(args.dpi), "-singlefile", *page_range,
-                        str(input_path), str(out_base))
+                        str(input_path), str(out_base),
+                        pdf=input_path, output=out_base.with_name(out_base.name + ".png"))
             except subprocess.CalledProcessError as exc:
                 render_errors.append(f"pdftoppm failed on page {page_num}: {exc.stderr.strip()}")
                 continue

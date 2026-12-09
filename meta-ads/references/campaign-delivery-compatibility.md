@@ -23,6 +23,10 @@ Codes stay in arguments; replies use plain names.
 - Website visits: `OUTCOME_TRAFFIC` with `LANDING_PAGE_VIEWS` or `LINK_CLICKS`, a verified website link, and only the tracking fields that goal supports.
 
 - Website purchases or conversion value: `OUTCOME_SALES` with `OFFSITE_CONVERSIONS` or `VALUE`, a website destination, and a returned conversion source with a supported event, sent as the promoted object's `pixel_id` and `custom_event_type`.
+<!-- shopify-sma-only:start -->
+
+- Website purchases from an Advantage+ catalog ad: `OUTCOME_SALES` with the catalog in the campaign's promoted object as `product_catalog_id`, the ad set optimized for one of the dataset's events, for example Purchase, as above, and the product set on the catalog creative as `product_set_id`.
+<!-- shopify-sma-only:end -->
 
 - Website leads: `OUTCOME_LEADS` with `OFFSITE_CONVERSIONS`, a website destination, and a returned conversion source with the lead event, sent the same way.
 

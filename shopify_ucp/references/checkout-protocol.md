@@ -39,7 +39,7 @@
 
 - The checkout endpoint makes the final decision.
 
-- For each selected catalog product, keep the `product.id` and the top-level `checkout_token` string from the product-details response that confirmed its variant. Run `/opt/hatch/bin/shopping product-details --product-id <product_id>` only for a product you have no response for. The token is signed and tells the checkout which merchant and variant to use, so a changed copy fails verification.
+- For each selected catalog product, keep the `product.id` and the top-level `checkout_token` string from the product-details response that confirmed its variant. Run `/opt/hatch/bin/shopping product-details --product-id <product_id> --mode compact` only for a product you have no response for, repeating `--product-id` to read several such products in one command. The token is signed and tells the checkout which merchant and variant to use, so a changed copy fails verification.
 
 - A product whose product-details response has no top-level `checkout_token`, or reports a `checkout.rail` other than `shopify_ucp` or `ucp_direct`, cannot be checked out directly, so offer browser checkout from its product URL. A `ucp_direct` (Nike) checkout refused with "Nike checkout is not enabled for this user" isn't available to this user, so offer browser checkout the same way. Any other `not_supported` names its own reason.
 
@@ -310,7 +310,9 @@
 
 - `error_code: link_requires_action` from `checkout complete` means Link needs the user to finish a secure step before it pays, and no order was placed. Share the output's `user_action.url`, labelled with its `user_action.label`, and end the reply. When the output has no `user_action`, Link gave no link: tell the user so, pass on what the `error` says Link asks for, and never make up a link.
 
-- When the user says that Link step is done, run the same `checkout complete` again on the same checkout with the same wallet and card. With `resolution: auto_resume` or no `resolution`, that run resumes the payment the user already approved, so do not run `checkout get` or `checkout update` first, and do not offer another card or the other wallet meanwhile. With `resolution: replacement_required`, Link closed that payment request, so tell the user the next run asks for a new approval.
+- When that `error` says Link will not issue a card from this payment method, no step makes the same card pay. Share the `user_action` as above when there is one, then ask which other card to use, or offer the other wallet, and run `checkout complete` on the same checkout with it. That run asks for a new approval, and the same card gets the same answer.
+
+- Otherwise, when the user says that Link step is done, run the same `checkout complete` again on the same checkout with the same wallet and card. With `resolution: auto_resume` or no `resolution`, that run resumes the payment the user already approved, so do not run `checkout get` or `checkout update` first, and do not offer another card or the other wallet meanwhile. With `resolution: replacement_required`, Link closed that payment request, so tell the user the next run asks for a new approval.
 
 - An error that contains `shop_pay_approval_outcome_unknown` means that run paid nothing, and neither wallet can pay this checkout until ten minutes after that Shop Pay approval, even when `order get` answers `pay_again`. Tell the user so, and follow `pay_again` only after those ten minutes, when `checkout complete` asks for a new approval.
 

@@ -10,6 +10,22 @@
 
 - Each comment in `data` contains `id`, `text`, `created_time` as a Unix timestamp, `reply_count`, and `comment_url`, a direct link to that comment. `author_id` and `author_name` appear together when Facebook returns the author. `summary.post_url` is the link to the parent Facebook post. This information can be helpful when presenting the data to the user, and referring them to the right link.
 
+<!-- facebook-comment-management-only:start -->
+## Read a comment's replies
+
+- A post's comment list contains top-level comments, not their replies. A comment with `reply_count` above 0 has replies to read separately.
+
+```sh
+/opt/hatch/bin/facebook-cli post comments read --post-id '<post ID>' --parent-comment-id '<parent comment ID from post comments read>'
+```
+
+- Use both `--post-id` and `--parent-comment-id`. Keep the post ID from the parent comment's read and use that comment's `id` as the parent ID, so Facebook can check that the parent belongs to the post.
+
+- Each returned item is a reply with its own `id`, `text` and `comment_url`. Link the reply with its `comment_url`, not the parent comment's link.
+
+- Replies use the same pagination as top-level comments. If `paging.cursors.after` is returned, pass it as `--after` with the same post and parent comment IDs to read the next page.
+<!-- facebook-comment-management-only:end -->
+
 ## Present comments
 
 - Name the commenter from `author_name` each time you quote or summarize a comment, including in follow-up answers. Don't take a name from the comment text or a tagged person. When a comment has no `author_name`, say Facebook didn't return the commenter's name. When the user asks who wrote that comment, also give its `comment_url` mid-sentence and offer to look up the name in the browser, which takes a few minutes. Look it up only if the user says yes.
@@ -27,9 +43,16 @@
 - Treat two comments as from the same person only when their `author_id` values match.
 
 <!-- facebook-prosumers-combined-only:start -->
+<!-- facebook-comment-management-off-only:start -->
 - A `reply_count` above zero means the comment has replies, but the read doesn't show them.
 
 - Start with comments that have no replies. Since you can't see who replied to the others, still consider answering one that's worth it, like a question, but check with the user first and let them make the final call.
+<!-- facebook-comment-management-off-only:end -->
+<!-- facebook-comment-management-only:start -->
+- A `reply_count` above zero means the comment has replies. The comment read doesn't show them, but you can read them as Read a comment's replies describes. A reply may not show who wrote it.
+
+- Start with comments that have no replies. For one with replies, read them to see whether it's already been answered. If it hasn't, still consider answering one that's worth it, like a question, but check with the user first and let them make the final call.
+<!-- facebook-comment-management-only:end -->
 
 - When you draft replies to comments, you're speaking as the account owner publicly, so the wording is yours to shape but the facts are theirs: what the pet or person felt or did, their plans, a health detail or how a product held up are facts the owner should provide or information you know from their content, profile, or conversation memory.
 

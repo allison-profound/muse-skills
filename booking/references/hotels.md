@@ -23,18 +23,35 @@
 
 ## Search promising sources
 
+<!-- hotel-search-command-off-only:start -->
 - Use `muse.connector_search` to find lodging connectors available in this session, and read their docs before using them.
+<!-- hotel-search-command-off-only:end -->
+<!-- hotel-search-command-only:start -->
+- A lodging connector's doc covers using it on its own; `muse.connector_search` finds it.
+<!-- hotel-search-command-only:end -->
 <!-- non-cvm-only:start -->
 
 <!-- google-hotels-beside-connectors-only:start -->
+<!-- hotel-search-command-off-only:start -->
 - [Hotel sources](sources.md) covers which sources to run for the stay, the one step that runs them with the Google Hotels read, and the cards; the rest of this section covers what each search needs.
+<!-- hotel-search-command-off-only:end -->
+<!-- hotel-search-command-only:start -->
+- [Hotel sources](sources.md) covers the search.
+<!-- hotel-search-command-only:end -->
 <!-- google-hotels-beside-connectors-only:end -->
 <!-- google-hotels-beside-connectors-off-only:start -->
+<!-- hotel-search-command-off-only:start -->
 - [Hotel sources](sources.md) covers which sources to run for the stay, the one step that runs them, and the cards, with the Google Hotels read as the search where no connector covers the stay; the rest of this section covers what each search needs.
+<!-- hotel-search-command-off-only:end -->
+<!-- hotel-search-command-only:start -->
+- [Hotel sources](sources.md) covers the search.
+<!-- hotel-search-command-only:end -->
 <!-- google-hotels-beside-connectors-off-only:end -->
 <!-- non-cvm-only:end -->
 
+<!-- hotel-search-command-off-only:start -->
 - Each connector's search names its own filters and order, such as a star range, a guest score, amenities, a hotel's name or a sort, in its doc and its search command's `--help`. A criterion a connector has no flag for is applied while reading its results, since a flag it doesn't list fails the search.
+<!-- hotel-search-command-off-only:end -->
 
 - Use browser tasks for interactive searches and confirm a promising rate with the actual seller. Neither a working connector nor a discount label proves the best value.
 
@@ -57,7 +74,9 @@
 - For native result cards from one connector, follow that connector's documented preview size and See all behavior. For text comparisons, follow booking presentation and any applicable connector text-result guidance. Use the comparison table when comparing different sellers, and honor explicit requests for a map.
 <!-- non-cvm-only:start -->
 
+<!-- hotel-search-command-off-only:start -->
 - When `hotels list` reports `more_hotels` for a connector, say how many hotels match in all, when it counts them, and offer to show more. On yes, run that connector's search again with the same arguments and its `next_cursor`, as its doc names it, into a new file. Show that file's stays as new cards.
+<!-- hotel-search-command-off-only:end -->
 
 <!-- google-hotels-beside-connectors-only:start -->
 - <!-- expedia-hotel-merge-off-only:start -->Expedia's hotels are their own card list and the other connectors' hotels share one<!-- expedia-hotel-merge-off-only:end --><!-- expedia-hotel-merge-only:start -->The connectors' hotels, Expedia's among them, share one card list<!-- expedia-hotel-merge-only:end -->, and the Google Hotels cards follow as one more list when the read finds a lower total or a hotel worth adding, as [Google Hotels read](google-hotels-read.md) describes. A seller's total on those cards is Google's listing until the seller's checkout confirms it.
@@ -85,6 +104,8 @@
 
 - Use native checkout only when fresh provider data marks that exact rate as eligible. When a rate needs the provider's own checkout, show its validated link, and continue through it with [browser booking](/opt/muse/assets/booking/references/browser-booking.md) once the user has asked to finish the booking. Never switch property, room or terms to force a particular checkout route.
 <!-- non-cvm-only:start -->
+
+- For a stay that books on a site, the final review also names its seller, as `hotels route`'s `seller` gives it.
 
 - A stay picked from a Google Hotels card books on the seller the card names, in a browser task from the hotel's Google Hotels page, as [Google Hotels read](google-hotels-read.md) describes.
 <!-- non-cvm-only:end -->

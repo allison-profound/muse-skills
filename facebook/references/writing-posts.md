@@ -38,7 +38,7 @@
 
 - A Reel is a post with one video and no other media. `--message` is its caption.
 
-- PNG, JPEG and MP4 attachments are supported.
+- JPEG, PNG, still WebP and MP4 attachments are supported. WebP is converted to JPEG (or PNG if it has see-through parts) before the approval card.
 
 - On a confidential VM, a video can be at most 100 MB, and a larger one is refused before approval. Ask the user for a shorter or smaller file.
 

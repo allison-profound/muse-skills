@@ -49,6 +49,12 @@ A boost keeps the shared campaign rules for policy, targeting and writes. What c
 
 - Render the plan with `meta-ads-cli render-boost-summary` (`--help` describes each view and its fields). It computes the totals and dates, so quote its figures as they are and add your own words around them: what you're showing, one reason each for the budget and audience tied to the post or a returned finding, and a question. Offer the plan's choices as the renderer returns them.
 
+- The forecast's counts and cost per result are named by its `outcome_label`, or as impressions when they count impressions, in the plan and in every later reply.
+
+- When the forecast is `approximate`, say so wherever its counts appear, as its `approximation_reason` describes.
+
+- When counts that aren't impressions have no `outcome_label`, leave them and their cost per result out, and say the forecast doesn't name the result it estimates for this goal.
+
 - This plan is the owner's only review before the approval card.
 
 - Budgets are daily. An amount the owner calls a total is split over the days; any other amount is the daily budget, and if they didn't say which, mention that you read it as daily. When the owner takes a higher budget than the total they stated, render the plan again without `stated_total_budget`.

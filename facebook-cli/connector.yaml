@@ -80,6 +80,9 @@ features:
   facebook-guidance-error-scope:
     gk: hatch_fb_guidance_error_scope
     # The CLI adds the `error` scope to failure guidance when either feature is open.
+  facebook-comment-management:
+    gk: hatch_fb_connector_comment_management
+    methods: [comment.edit, comment.delete]
 onboarding: true
 non_confidential: true
 availability:

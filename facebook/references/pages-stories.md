@@ -25,10 +25,10 @@
 ## Post<!-- facebook-pages-tranche2-story-delete-only:start --> or delete<!-- facebook-pages-tranche2-story-delete-only:end --> a story
 
 ```sh
-/opt/hatch/bin/facebook-cli pages stories create --page-id '<page_id>' [--text '<exact story text>'] [--file '<PNG or JPEG photo>']
+/opt/hatch/bin/facebook-cli pages stories create --page-id '<page_id>' [--text '<exact story text>'] [--file '<JPEG, PNG or still WebP photo>']
 ```
 
-- `pages stories create` publishes a story as the Page with text of up to 1,024 characters, one PNG or JPEG photo, or both. Video isn't supported.
+- `pages stories create` publishes a story as the Page with text of up to 1,024 characters, one JPEG, PNG or still WebP photo, or both. Video isn't supported.
 
 <!-- facebook-pages-tranche2-story-delete-only:start -->
 ```sh

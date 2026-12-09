@@ -84,23 +84,35 @@
 
 - For "how are they doing", give the spending ads' results for a stated recent period, and say only what you read for the others: no spend today if today is all you read, or no spend in that period only if you read that period for them.
 
-- Use breakdowns such as placement, age or platform only when the user asks why something happened or wants a segment view.
+- Whenever you read how campaigns or ad sets are doing, for a review, report, improvement or health question, also make a separate read of their spend today, as described above, and don't send budget into or suggest tuning one that didn't spend today, except to restore an unwanted stop, or to relaunch a planned one when the advertiser says they want delivery to continue, as [performance analysis](/opt/muse/skills/advertising-campaigns/references/analysis.md) describes; a campaign you created in this conversation that hasn't launched yet follows [campaign handoff](campaign-handoff.md) instead. Keep the results read unfiltered so campaigns that have stopped still show their results. When one isn't delivering, look for the reason in its own data: an ad set's `end_time` or a campaign's or ad set's `stop_time` in the past, since `effective_status` stays `ACTIVE` after a schedule ends; errors from `ads_get_errors` with `entity_ids` scoped to its own ads; a budget that has run out or a campaign budget that has stopped funding it; or a paused status.
+
+- For a question about how to improve, an audit or health check, or why something performed as it did, including which campaign is doing better and why, make the targeted follow-up read that [performance analysis](/opt/muse/skills/advertising-campaigns/references/analysis.md) describes when the results show a problem but not its cause, choosing it by the bottleneck you suspect: a breakdown such as placement, age, platform or region when a segment may explain it, `ads_insights_industry_benchmark` to judge a cost or rate against peers, `ads_insights_budget_scaling_analysis` or `ads_insights_budget_liquidity_analysis` when budget caps or fragmentation may be the cause, or `ads_insights_advertiser_context` when the objective may not fit the goal. Breakdowns still serve a user who asks why something happened or wants a segment view, and report a finding only if it changes the advice.
 
 - Call `ads_get_field_context`, which takes only `field_names`, when unsure a field exists at the level, or after `additional_info` reports one unsupported. Never invent a name, and in `filtering`, every `value` is an array even for one value.
 
-- Conversion metrics differ by level. `conversions` is not an account-level field, and `cost_per_result` disappears at `ad_account` once the account has several result types, so keep `cost_per_conversion` for an account-scope conversion cost and never swap one for the other silently.
+- Conversion metrics differ by level. `conversions` is not an account-level field, and `cost_per_result` disappears at `ad_account` once the account has several result types, so keep `cost_per_conversion` for an account-scope conversion cost when actions such as contact, schedule or subscribe are the goal, and never swap one for the other silently.
 
-- For an account-wide cost per result, query at `campaign`, group rows by their returned result type, compare only within a group and say the rows are not an account rollup. `results` is the objective's outcome for an object, never an alias for every conversion metric.
+- For an account overview or performance report, as well as an account-wide cost per result, also query at `campaign`, since the account total doesn't give results by type. If the advertiser asked for an account-level figure the account read doesn't return, say in one plain line that the account total isn't available, then give the `campaign` figures labeled as campaign figures, never as the account total; in a general report or overview, leave the missing account-level figure unmentioned. When a campaign's `results` is empty, read the metric for its objective and its cost, such as leads and cost per lead for a leads campaign, purchases for sales or messaging conversations for messaging, and mention a metric that's still missing only when the question depends on it. Group rows by their returned result type, compare only within a group, and when the `campaign` rows don't add up to the account total, say why if the data shows it. `results` is the objective's outcome for an object, never an alias for every conversion metric.
 
 - `ads_get_errors` takes `entity_ids`, not `ad_account_id`, so pass an account ID as a string inside `entity_ids`.
 
+- For a question about how to improve, a health check or an audit, also read the account's errors with `ads_get_errors`, even when the question doesn't mention errors, and say there are none only if that read succeeded. For an account-wide question, errors on every campaign marked active count, not only the campaigns the answer focuses on, and a campaign's name or launch date doesn't make an active campaign old; errors on paused campaigns can get one line or be left out. For a question about one campaign or ad set, count that object's own errors, including its ads'.
+
+- Report every error type the read returned, grouped by type rather than by ad, such as how many ads have a carousel with more images than call-to-action buttons, and give each type its fix, including warnings such as a pending partnership approval and, for an account-wide question, types outside the campaign you're discussing; for a question about one campaign or ad set, other campaigns' errors get at most one line, and only when one blocks delivery. A count without the type and its fix isn't enough. Say which types stop delivery and which are only warnings, and put blocking types ahead of any optimization, presented as [performance analysis](/opt/muse/skills/advertising-campaigns/references/analysis.md) describes for a campaign or ad set that has stopped or is held back.
+
 ### Read the Opportunity Score
 
-- The score is account-level only, never a campaign's, ad set's or ad's. State it in one clause as the bare integer "out of 100", never `74/100`, `74%` or "74 points", and go straight to the fixes without explaining the score or adding reassurance.
+- The score says how closely the account follows Meta's recommended setup, never how its ads are doing. A 100 or no open recommendations doesn't make an account healthy, so answer a health or improvement question from delivery and results, and check that something is delivering before calling anything healthy. When nothing is delivering, a 100 usually means there's nothing running for Meta to make recommendations on, not that the advertiser adopted them or that the setup is optimized, so don't offer it as good news or as a reason for anything; if the advertiser asks, give the score with that explanation.
 
-- Order recommendations by `opportunity_score_lift`, highest first, calling it points rather than impact. Use `lift_estimate` for the expected benefit and `recommendation_content.body` for what to change, quoting both only as returned, and describe the benefit qualitatively when no lift is given.
+- Open a performance answer with what the results show, not the score, and mention the score only when the advertiser asks for it; then give it first, in one clause as the bare number "out of 100" (never `74/100`, `74%` or `74 points`), say what it measures, and keep any recommendations to the rules in the next bullets rather than ranking them by points. The score is account-level only, so never call it a campaign's, ad set's or ad's.
 
-- Offer a recommendation's `url` as the place to apply it, and say one with a `recommendation_signature` can be applied here under the write rules. Ground a recommendation that references objects with `ads_get_ad_entities`, and when no recommendations are open, answer the underlying question from the delivering objects' results.
+- For a question about how to improve, a health check or an audit, also read Meta's recommendations with `ads_get_opportunity_score`, even when the advertiser doesn't ask about the score. When one fixes a problem the diagnosis found, include it among your ranked fixes rather than as a separate list, say Meta suggests it, and give its benefit and apply link as the bullets below describe, without mentioning the score unless asked; leave out any that don't fit.
+
+- Pass on a recommendation only if it fixes a problem the results show. Match its `object_ids` to the objects you read with `ads_get_ad_entities`, name the campaign, ad set or ad it applies to and the result it should improve, and leave out any recommendation that doesn't connect to the problem or the question.
+
+- Take the benefit from `lift_estimate` and the change from `recommendation_content.body`, using both only as returned and adding no figures of your own, and put the benefit in the advertiser's terms, such as a lower cost per purchase or more leads; when there's no `lift_estimate`, describe the benefit in words. Never offer points as a benefit. Use `opportunity_score_lift` only to order two recommendations that fix the same problem, higher first.
+
+- Offer a recommendation's `url` as the place to apply it, and say that one with a `recommendation_signature` can be applied here under the write rules. When no recommendation fits the problem, answer from the results of the objects that are delivering, as [performance analysis](/opt/muse/skills/advertising-campaigns/references/analysis.md) describes.
 
 ## Catalogs and commerce
 
@@ -111,7 +123,14 @@
   - `ads_catalog_list_product_feeds` lists a catalog's feeds or reads one feed's settings and schedule
   - `ads_catalog_get_product_feed_upload_sessions` reads one feed's upload sessions and takes `product_feed_id`, not `entity_id`
 
+<!-- shopify-sma-off-only:start -->
 - An ad account can never scope `ads_catalog_list_catalogs`, so never pass it `ad_account_id`, `ad_account_ids` or `business_ids`.
+<!-- shopify-sma-off-only:end -->
+<!-- shopify-sma-only:start -->
+- `ads_catalog_list_catalogs` takes an ad account as its `entity_id`, the same field as a business or catalog ID, and an ad account ID returns the catalogs of that account's business.
+
+- Meta's recommended catalog for an ad account, dataset and website is the `recommended_catalog_id` that `ads_catalog_list_dpa_eligible_catalogs` returns. A product is sold when its `availability` is in stock and its `visibility` is published.
+<!-- shopify-sma-only:end -->
 
 - The old readers `ads_catalog_get_catalogs`, `ads_catalog_get_details`, `ads_catalog_get_products`, `ads_catalog_get_product_details`, `ads_catalog_get_product_sets`, `ads_catalog_get_product_set_details`, `ads_catalog_get_product_set_products`, `ads_catalog_get_product_product_sets`, `ads_catalog_get_product_feed_details` and `ads_catalog_search_product` are gone. Calling one returns a successful result saying it was removed, which says nothing about what the product can do, so retry with the matching tool above.
 
@@ -170,6 +189,8 @@
 
 <!-- data-connections-only:start -->
 - Setting up, monitoring, fixing or improving a dataset or catalog connection follows [data connections](signals-connections.md).
+
+- The domain a dataset's purchase events come from is in `ads_get_dataset_stats` with `aggregation` set to `host`.
 <!-- data-connections-only:end -->
 
 ## Audiences and Pages

@@ -26,13 +26,13 @@
 /opt/hatch/bin/slack call-tool --name <tool> --arguments-json '<json-object>'
 ```
 
-- The reviewed tools search messages, channels, people and emoji, and read channels, threads, canvases, profiles, members and reactions. They also send, schedule and draft messages, add reactions, create conversations, and create or update canvases.
+- The reviewed tools search messages, channels, people and emoji, list channels and members, and read channels, threads, canvases, lists, profiles and reactions. They also send, schedule and draft messages, add reactions, create conversations, create or update canvases, and create lists or edit list items.
 
 ## Send as the user
 
 - Resolve the channel, person or thread from current results before writing, and reply in the thread the user means.
 
-- By default, sends, scheduled messages, drafts, reactions, new conversations and canvas changes ask for approval with a preview of their arguments. Reads follow the user's connector settings.
+- By default, sends, scheduled messages, drafts, reactions, new conversations, canvas changes and list changes ask for approval with a preview of their arguments. Reads follow the user's connector settings.
 
 - A draft lets the user review and send the message from Slack themselves. Offer one when they want to check the wording there first.
 

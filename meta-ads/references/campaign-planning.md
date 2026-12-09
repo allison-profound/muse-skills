@@ -7,14 +7,21 @@ Planning turns the request into a strategy the advertiser approves.
 - A plan-only request still gets the full research; it just doesn't create anything.
 
 <!-- shopify-sma-only:start -->
-- A sales goal that optimizes for purchases on a website or app depends on purchase events reaching Meta, which can change the objective and optimization. When this conversation has not confirmed the data connection, check it first, as [data connections](signals-connections.md) describes, before asking the product brief, and when it is missing or broken, say that setting it up comes before planning the sales campaign. Sales through messaging or calls are measured on Meta and need no data connection.
+- Before asking about the offering, look at what the account already has, whatever the goal: its datasets, and its business's catalogs if it sells products.
+
+- If a connected store or commerce app says which catalog and dataset it syncs, use those, even if another catalog ranks higher or another dataset has more purchases. If something names the store's platform (a connected platform, the advertiser, or a catalog or dataset name), check the store with that platform's guide, such as [Shopify](/opt/hatch/connectors/shopify/references/meta-ads-shopify-sma.md), before comparing the account's catalogs and datasets. If the check can't confirm the store, plan with what the account has.
+
+- If a website or app sales campaign has no dataset getting purchase events, or a catalog ad has no up-to-date catalog, fix that connection first, as [data connections](signals-connections.md) explains.
+
+- Take facts about the offering from the advertiser, the catalog or another source you can check, not from the business type, the account name, old campaigns or memory. When the plan uses a catalog, the catalog is what's being advertised, so don't ask which products to feature. Fill in sensible defaults and say so: the store's website as the destination of a website sales or traffic plan, the country they named, starting once they approve, and no offer. Only ask about what would change delivery. Average order value and a target cost per purchase are nice to have, not required.
+
+- If this conversation already set up the store, carry that setup forward: the business, ad account, catalog, dataset and sales goal. Start the plan with one line restating them, and if the catalog or dataset is new, say it may still be filling in but can be used now. If you haven't looked at the ad account yet, check it as [account scope](account-scope.md) describes, and stay with it unless they ask for another. Quote only product names and prices the catalog returns, taking prices from the catalog, not from order totals.
 <!-- shopify-sma-only:end -->
 
+<!-- shopify-sma-off-only:start -->
 - Facts about the offering come from the advertiser or a verified source, not from the business category, an account name, an old campaign or memory. When some are missing, you should ask for them together before recommending a strategy.
+<!-- shopify-sma-off-only:end -->
 
-<!-- shopify-sma-only:start -->
-- When this conversation already confirmed a data connection, such as a connected catalog and dataset after a store setup, the catalog's products are what is being advertised, and the confirmed business, ad account, catalog, dataset and sales goal carry forward. Do not ask for them again, and ask only for facts that are still unknown and could change a delivery decision. When the conversation already confirmed the setup, open the plan by restating it in one line, naming the business, the ad account, the catalog, the dataset that tracks purchases and the sales goal, before asking for anything else. Carrying the setup forward never skips the ad account read: when this conversation has not read the ad account yet, read it with `ads_get_ad_accounts` before restating the setup, and when it is listed with `is_ads_mcp_write_disabled: true`, follow [manual setup](campaign-manual-setup.md) before asking for anything else. When you offer the catalog's products to feature, read them with `ads_catalog_list_products` for the connected catalog first, and quote only the names and prices it returns; never work a product's price out from order totals. The confirmed ad account is already the account choice for identity, even when the account listing shows other accounts or marks this one write-disabled, so name it and use it rather than asking which account to use; switch only when the merchant asks for a different one. When you restate the confirmed dataset and no Purchase event has arrived yet, say purchases are still pending rather than describing it as tracking purchases. In that restatement the ad account is where the ad runs, not part of the store connection, so never list it among what the store is connected to.
-<!-- shopify-sma-only:end -->
 
 - The strategy rests on what the Ads tools return. Before you recommend it, these results come back:
   1. the ad account, the Page and the Instagram account
@@ -23,6 +30,14 @@ Planning turns the request into a strategy the advertiser approves.
   4. the targeting search results for each location, interest or audience in the plan
   5. the `ads_policy_tool` result for each Special Ad Category or regulated topic in the plan
   6. the budget estimate for the final structure
+<!-- shopify-sma-only:start -->
+
+- Pick the catalog yourself. Use the one the advertiser named. If they didn't name one, use the catalog the store keeps up to date, such as the Facebook & Instagram app's catalog for a Shopify store, even while its first sync is still running, as [Shopify store setup](/opt/hatch/connectors/shopify/references/meta-ads-shopify-sma.md) covers. Otherwise [use Meta's recommended catalog for the account](tool-routing.md#catalogs-and-commerce), or the only catalog with products. Ask only if two catalogs with products are left and nothing tells them apart. Tell the advertiser which catalog you picked and why.
+
+- For the dataset, use the one the app's status names. If there isn't one, [use the dataset getting purchases from the advertiser's own domain](tool-routing.md#datasets-pixels-and-signals), even if another has more purchases. Tell them which one and why.
+
+- Put only products the store actually sells in the product set: in stock, published, and in the store's product list when its platform is connected. Keep a product's sizes together.
+<!-- shopify-sma-only:end -->
 
 ## Resolve identity
 
@@ -69,6 +84,22 @@ Where people go after tapping the ad: a website, an app, an instant form, a mess
 The objective is the campaign's business goal: awareness, traffic, engagement, leads, app promotion or sales. The optimization goal is the result each ad set asks Meta to get the most of.
 
 - Each campaign has one objective. Under a campaign budget, the optimization goal is fixed once ads run.
+<!-- shopify-sma-only:start -->
+
+- If a dataset is getting purchase events and the advertiser didn't pick a goal, suggest a sales campaign that optimizes for purchases. Do the same when they ask for new customers or more sales.
+
+- If they picked a goal, such as Traffic, plan and price that. You can mention that a sales campaign could optimize for purchases, but it doesn't replace what they asked for or hold up the plan.
+
+- If they gave no cost or results target, slow purchase events are worth mentioning, not a blocker. Keep purchase optimization, say learning will take longer, and offer add-to-cart only as an alternative.
+
+- When there's a catalog and the goal is sales, recommend an Advantage+ catalog ad, which shows each person the products they're most likely to buy. If they ask for a standard image or video ad, plan that instead.
+
+- A catalog ad's preview names the product set it will use, so the advertiser sees it before approving.
+
+- A standard image or video ad shows only the advertiser's media, with no catalog products under it.
+
+- Check the catalog's diagnostics before recommending a catalog ad. If the last upload rejected most items, or fewer than four products have images, don't default to a catalog ad: say what's wrong, and offer to fix it first or run an image or video ad in the meantime. A store catalog still on its first sync is the exception, as [Shopify store setup](/opt/hatch/connectors/shopify/references/meta-ads-shopify-sma.md) covers.
+<!-- shopify-sma-only:end -->
 
 The whole combination passes [delivery compatibility](campaign-delivery-compatibility.md) before it's priced or recommended.
 

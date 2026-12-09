@@ -37,6 +37,8 @@ cli_subcommands:
   - "post create"
   - "post edit"
   - "post comments add"
+  - "post comments edit"
+  - "post comments delete"
   - "pages list"
   - "pages info"
   - "pages followers"
@@ -184,6 +186,8 @@ cli_subcommand_aliases:
   "posts comments fetch": "post comments read"
   "posts comments add": "post comments add"
   "posts comments create": "post comments add"
+  "posts comments edit": "post comments edit"
+  "posts comments delete": "post comments delete"
   "posts reactions": "post reactions read"
   "posts reactions read": "post reactions read"
   "posts reactions add": "post reactions add"
@@ -274,6 +278,14 @@ actions:
         approval_policy: fresh_consent_only
         label: Add text comments and replies
         approval_phrase: add this Facebook comment or reply
+      comment.edit:
+        approval_policy: fresh_consent_only
+        label: Edit your comments
+        approval_phrase: edit this Facebook comment or reply
+      comment.delete:
+        approval_policy: fresh_consent_only
+        label: Delete your comments
+        approval_phrase: delete this Facebook comment or reply
       reaction.write:
         default: allow
         label: React to posts and comments
@@ -344,6 +356,8 @@ commands:
   # Group targets use groups.posts.create_and_edit.
   "post edit": post.create
   "post comments add": comment.add
+  "post comments edit": comment.edit
+  "post comments delete": comment.delete
   "post comments read": facebook.search
   "post reactions read": facebook.search
   "post reactions add": reaction.write

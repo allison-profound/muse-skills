@@ -5,7 +5,7 @@
 ## Draft, publish or schedule Posts
 
 ```sh
-/opt/hatch/bin/facebook-cli pages drafts create --page-id '<page_id>' --text '<exact text, up to 1,024 characters, no leading or trailing spaces>' [--file '<static PNG or JPEG up to 10 MiB, or MP4>' ... up to 80, in post order] [--media-caption '<1-based file index>=<caption>' ...]
+/opt/hatch/bin/facebook-cli pages drafts create --page-id '<page_id>' --text '<exact text, up to 1,024 characters, no leading or trailing spaces>' [--file '<static JPEG, PNG or WebP up to 10 MiB, or MP4>' ... up to 80, in post order] [--media-caption '<1-based file index>=<caption>' ...]
 ```
 
 - `pages drafts create` saves a new post on the Page without publishing it. Use it when the user wants to review or edit the post later, or wants another Page Admin to see it first.
@@ -35,7 +35,7 @@
 - `pages drafts delete` permanently removes a draft and its attachments. It shows the draft and all its attachments for approval.
 
 ```sh
-/opt/hatch/bin/facebook-cli pages posts create --page-id '<page_id>' --text '<exact text, up to 1,024 characters, no leading or trailing spaces>' --privacy PUBLIC [--file '<static PNG or JPEG up to 10 MiB, or MP4>' ... up to 80, in post order] [--media-caption '<1-based file index>=<caption>' ...] [--scheduled-publish-time <Unix seconds, 10 minutes to 29 days ahead>]
+/opt/hatch/bin/facebook-cli pages posts create --page-id '<page_id>' --text '<exact text, up to 1,024 characters, no leading or trailing spaces>' --privacy PUBLIC [--file '<static JPEG, PNG or WebP up to 10 MiB, or MP4>' ... up to 80, in post order] [--media-caption '<1-based file index>=<caption>' ...] [--scheduled-publish-time <Unix seconds, 10 minutes to 29 days ahead>]
 ```
 
 - `posts create` publishes a new post right away, or schedules it, without saving a draft first. It's the quickest route when the user already has the final text and media.

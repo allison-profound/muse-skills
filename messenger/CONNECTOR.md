@@ -67,11 +67,17 @@
 
 - `search` is literal substring matching over retained data, not semantic search. Quote multi-word queries and try other wording. Resolve an ambiguous conversation with `threads --search` before scoping by `--cid`, bound dates with `--after` and `--before`, and page back with `--before` set to the oldest timestamp for an exhaustive search.
 
+- To find something a person sent, search all chats (for example `search --sender`) instead of reading only the user's one-to-one chat with them, because they may have sent it in a group.
+
+- When more than one message matches what the user asked for, such as two different addresses from the same person, show each with its chat and date and ask which one they mean, or answer with the one that fits best and mention the others. Never present one match as the only one.
+
 - `message_sent_at` and `last_message_sent_at` are transport times. Never infer when an event mentioned in a message happened from them.
 
 - `call-logs` returns the latest Messenger audio and video calls. `--limit` takes 0 to 50 and defaults to 20. `--since-timestamp` is an inclusive lower bound and `--to-timestamp` an exclusive upper bound, and the lower must be less than the upper.
 
 - Report each call's time, event, audio or video type, duration, direction and missed status, without IDs. An empty result means no Messenger calls came back for that query, and says nothing about native phone calls or calls outside the retained history.
+
+- Call history does not say who a call was with: it has no caller, callee or chat. Never infer from the history who a call was with. When the user asks about calls with someone, say the history does not show who each call was with, and report the relevant calls by time and type only.
 
 - A message with a `poll` object is a poll, not a blank message, even when its text is empty. Describe it from that object: the question, each option's text with its `vote_count`, who voted for it (`voters`), and the user's own votes (`viewer_voted` per option, `viewer_has_voted` overall). Mention that several choices or new options are allowed only when the user asks how to vote.
 
@@ -148,6 +154,8 @@
 - To act on someone already in the group, take their `id` from that group's `participants` in `threads`, matched by name; never pass a guessed ID. If no member matches, run `sync threads` once and check that group's members again before telling the user they are not there. If the command refuses before its approval card because it cannot read the local threads or find the person among the group's members, nothing was sent: run `sync threads` once, resolve them again and call again; if they are still missing, tell the user. Report only the final outcome, not the resync or retry.
 
 - Messenger's own rules decide who may make a change (usually only admins can remove others or change admins), so leave that check to Messenger. Report a `*_NOT_ALLOWED` refusal as Messenger not allowing it, without guessing a more specific reason.
+
+- No Messenger command can mute a member or stop someone from sending messages in a group. When the user asks for that, say it cannot be done here and offer what can be done, such as removing the person from the group, without running that command unless the user asks for it. Taking away someone's admin role with `admins remove` is how to limit what an admin can do.
 
 - Run each command once per request. Never retry a failed call automatically or trigger approval again; report the reason once and stop. Don't work around a failure by changing the request, such as dropping a person, picking another group, or rewording the name, question or options. Any change comes from the user.
 

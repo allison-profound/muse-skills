@@ -976,8 +976,9 @@ def _generate(args, telemetry):
 
     output_path = episode_dir / f"{slug}.mp3"
 
+    paths = default_paths()
     tts_cmd = [
-        "tts",
+        str(paths["tts"]),
         "synthesize-script",
         "--script",
         str(script_dst),
@@ -991,7 +992,7 @@ def _generate(args, telemetry):
     # A speaker whose voice doesn't speak the episode's language gets a description asking it
     # to speak like a native speaker. Only the cTTS route sends it; tts reports
     # description_dropped when the episode rendered elsewhere.
-    for description in speaker_styles(args.language, args.speaker, getattr(args, "no_style", None)):
+    for description in speaker_styles(args.language, args.speaker, getattr(args, "no_style", None), paths):
         tts_cmd.extend(["--speaker-description", description])
     # Marks this as a podcast render so tts may use the podcast cTTS pilot
     # when its gate is on; other synthesize-script callers never opt in.
@@ -1005,7 +1006,7 @@ def _generate(args, telemetry):
         # next `cast` plans without it instead of failing the same way.
         refused = refused_voice_from_error(stderr)
         if refused:
-            record_refused(podcasts_dir() / REFUSED_FILENAME, refused, default_paths()["saved"])
+            record_refused(podcasts_dir() / REFUSED_FILENAME, refused, paths["saved"])
         raise RuntimeError(f"tts failed: {stderr}")
 
     tts_output = json.loads(result.stdout)

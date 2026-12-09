@@ -26,8 +26,6 @@
 
 - Before setting one up, learn what the advertiser wants to connect, such as a website or another system, and what technology runs it. That can indicate whether a partner integration can be used to maintain the connection.
 
-- For a website, find out whether it is a Shopify store by running `shopify meta-app status --website <site>` as [Shopify store setup](/opt/hatch/connectors/shopify/references/meta-ads-shopify-sma.md) describes, before asking the advertiser what it runs on.
-
 - When a partner reference covers that technology, use its instructions:
   - Shopify: [Shopify store setup](/opt/hatch/connectors/shopify/references/meta-ads-shopify-sma.md)
 
@@ -59,8 +57,6 @@
 ### Set up
 
 - A catalog connection comes from a partner integration, where the platform syncs the advertiser's items, or from a product feed that Meta fetches on a schedule.
-
-- For a website, check whether it is a Shopify store with `shopify meta-app status --website <site>` before asking what it runs on.
 
 - When a partner reference covers the advertiser's technology, use its instructions:
   - Shopify: [Shopify store setup](/opt/hatch/connectors/shopify/references/meta-ads-shopify-sma.md)

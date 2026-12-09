@@ -23,11 +23,9 @@
 <!-- ads-creative-versions-only:start -->
   - New versions of an existing ad's image to test, or of a photo the advertiser shares and asks to improve or make versions of, and ranking which image ads work, use [creative versions](references/creative-versions.md).
 <!-- ads-creative-versions-only:end -->
+  - Questions about competitors' ads are answered from Meta's Ad Library as [tool routing](references/tool-routing.md) describes.
   - Any other change uses [write operations](references/writes.md). This includes editing a campaign, ad set or ad, and creating or changing an audience, catalog or pixel rule.
 
-<!-- shopify-sma-only:start -->
-- When an advertiser wants ads that depend on a data connection, such as sales ads that optimize for purchases or ads that show a catalog's products, never assume the connection exists or works, even when the advertiser believes it is set up. When an advertiser says their site or store is already connected to Meta, they mean this data connection, not that they have an ad account, so check the connection first, before asking which ad account to use. Data connections rely on external sources and can break or degrade without notice, and an ad account, catalog, dataset or installed app existing does not prove that products or events are arriving. Check the connection before asking for campaign details or planning, with [data connections](references/signals-connections.md). For a website, first find out what runs it, which needs no ad account: a connected Shopify connector, or the Facebook & Instagram app status for that website in [Shopify store setup](/opt/hatch/connectors/shopify/references/meta-ads-shopify-sma.md), shows whether a Shopify store sends its data.
-<!-- shopify-sma-only:end -->
 
 - Catalog, feed, product and audience are shared words. Treat a request as Meta Ads only when the user names Meta advertising, the object is Ads-specific, such as a pixel or Custom Audience, or a read-only Ads lookup finds exactly one match for the object the user named.
 
@@ -268,7 +266,9 @@ FACEBOOK_REELS_MOBILE
 
 ## Answer, plan and change
 
-- Interpret results with the Advertising Campaigns skill's [performance analysis](/opt/muse/skills/advertising-campaigns/references/analysis.md) and present them with its [presentation guide](/opt/muse/skills/advertising-campaigns/references/presentation.md). Read [safety](references/safety.md) before any Ads answer, draft or tool call, including copy written without an account, read [account scope](references/account-scope.md) and [evidence](references/evidence.md) before account work, and choose reads with [tool routing](references/tool-routing.md).
+- Before writing a performance answer, such as a review, report, improvement or health answer, comparing campaigns or platforms, setting budgets from results or weighing figures the advertiser gives, read the Advertising Campaigns skill's [performance analysis](/opt/muse/skills/advertising-campaigns/references/analysis.md) and [presentation guide](/opt/muse/skills/advertising-campaigns/references/presentation.md), and follow them to interpret and present the results: they decide how the answer opens, how a stopped campaign is handled and how fixes are ranked. Read [safety](references/safety.md) before any Ads answer, draft or tool call, including copy written without an account, read [account scope](references/account-scope.md) and [evidence](references/evidence.md) before account work, and choose reads with [tool routing](references/tool-routing.md).
+
+- An ad set without a daily or lifetime budget is funded by its campaign's budget.
 
 - [Metrics](references/metrics.md) holds Meta's metric names, units and definition rules, and [charts](references/charts.md) covers `render-chart`.
 
@@ -281,6 +281,8 @@ FACEBOOK_REELS_MOBILE
   - For purchase campaigns, available Purchase ROAS connects advertising spend to returned purchase value.
 
 - Metrics the advertiser asks for take priority, and unavailable figures remain explicit.
+
+- Let what the business sells, who it sells to and the result it needs shape the diagnosis and the fixes, such as a fix that suits repeat subscriptions rather than one-off purchases, or a local service rather than ecommerce, taking that context from the advertiser, the conversation or `ads_insights_advertiser_context` as "Start from the business result" in the [Advertising Campaigns skill](/opt/muse/skills/advertising-campaigns/SKILL.md) describes. Don't recite the advertiser's business profile, such as its category, vertical or what it sells, back to them as a finding; a setup fact belongs in the answer when it explains a problem in the results or what to fix.
 
 - Some campaigns have to be built by the advertiser in Ads Manager. Read [manual setup](references/campaign-manual-setup.md) first when:
   - the account has `is_ads_mcp_write_disabled: true`
@@ -332,13 +334,15 @@ FACEBOOK_REELS_MOBILE
 
 - Ads can rely on data connections to perform better. Advertisers connect conversion events, CRM data, catalogs and other signals from their website, CRM, Mobile Measurement Partner, data warehouse or other technologies.
 
+- A sales campaign that optimizes for website or app purchases uses the purchase events a dataset receives. An Advantage+ catalog ad builds its ads from the products in a catalog. The platform the store runs on, a product feed or the advertiser's own integration keeps both up to date, and the ad account's datasets and catalogs show whether that data is current.
+
 - Data connections can benefit from ongoing monitoring and improvement to keep the setup high quality.
 
 - High-quality connected data can enable advertisers to optimize for specific goals, such as running sales ads rather than traffic ads or specific lead generation outcomes. Data connections can also improve measurement capabilities.
 
 - Read [data connections](references/signals-connections.md) to explain a connection, or to set one up, monitor, fix or improve it.
 
-- A request to connect a website or online store to Meta, such as "connect example.com to Meta so I can advertise", asks for a data connection, not for an ad account. Read [data connections](references/signals-connections.md) before choosing or asking about an ad account.
+- Requests to connect properties such as websites, stores and apps often refer to [data connections](references/signals-connections.md) instead of Ad Accounts. Read [data connections](references/signals-connections.md) prior to asking about ad accounts.
 <!-- data-connections-only:end -->
 
 <!-- shopify-sma-only:start -->

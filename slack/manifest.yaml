@@ -55,6 +55,9 @@ actions:
       canvases.read:
         label: Read canvases
         approval_phrase: read canvases in Slack
+      lists.read:
+        label: Read lists
+        approval_phrase: read lists in Slack
       emoji.read:
         label: Search custom emoji
         approval_phrase: search custom emoji in Slack
@@ -88,6 +91,13 @@ actions:
       canvases.update:
         label: Update canvases
         approval_phrase: update this canvas in Slack
+      lists.write:
+        label: Create lists and edit items
+        approval_phrase: create a list or change list items in Slack
+      lists.comment:
+        consent_policy: [eu_approve_each_send]
+        label: Comment on lists
+        approval_phrase: post or edit this comment on a Slack list item
 commands:
   status: null
   authorize-url: null

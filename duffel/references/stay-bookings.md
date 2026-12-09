@@ -8,7 +8,7 @@
 
 ## Unclear bookings
 
-- After `booking_outcome_unknown`, or `supplier_confirmed_details_pending` without a reference, Duffel can take hours to confirm or fail the booking, and sending it again could book the stay twice. `stay-booking --quote-id quo_...`, with the quote `book` used, checks what came of it, in this turn or a later one.
+- After `booking_outcome_unknown`, or `supplier_confirmed_details_pending` without a reference, Duffel can take hours to confirm or fail the booking, and sending it again could book the stay twice. `stay-booking --quote-id quo_...`, with the `quote_id` that result carries, checks what came of it, in this turn or a later one. Once set up, the [stay monitor](stay-monitoring.md) runs the same check in the background and tells the user when Duffel decides. A result you report yourself while it runs is recorded as its [own section](stay-monitoring.md#when-you-report-the-result-yourself) describes, so the monitor doesn't report it again.
 
 - Its `outcome` says what it found. `booked` and `cancelled` carry the booking, and later commands use its `booking_id`. `pending` carries a booking Duffel hasn't confirmed yet, which may still be confirmed and charged or fail, so it stays unclear until a later check. `not_found_yet` means Duffel doesn't list it yet, so it may still be confirmed and charged, and checking again later can settle it. `several_matches` lists the bookings it could be, when there are several or another unclear booking of the same stay could own the one listed. `lookup_unavailable` means it can't be checked from this device; support can check with the quote and Duffel request IDs.
 

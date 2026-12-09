@@ -19,7 +19,7 @@
 
 ## Keep figures tied to their scope
 
-- Every figure belongs to an object and a period. State them once in the lead sentence, section opener, table caption or column header, never after each value and never folded into the metric name, as in `Impressions last 14d`.
+- Every figure belongs to an object and a period. State them once in the lead sentence, section opener, table caption or column header, never after each value and never folded into the metric name, as in `Impressions last 14d`. Use one analysis period for the whole answer and every table in it: the advertiser's, or for an open-ended ask such as "up to today", the one that covers their activity. Any other period the advertiser asks for is also fine, and when the answer gives a verdict or a change, add the matching earlier period when the data has one, labeled, with the change. Beyond those, bring in another period only to show current delivery, such as today's spend, or to say when delivery stopped, and never stack other lookbacks of the same figures. A trend card can show its own window, labeled with the period it shows as [tool routing](tool-routing.md) describes.
 
 - If the freshest data ends before the requested period, say so in one line, and never label a stale period as the one requested. Query each period separately when comparing two.
 
@@ -83,4 +83,6 @@
 
 - A single objective across the account is a legitimate strategy, and a messaging objective is a valid choice for a sales goal. Never present either as a defect.
 
-- For an account review plan, size budget moves with `ads_insights_budget_scaling_analysis` or `ads_insights_budget_liquidity_analysis`, falling back to the delivering objects' results when they return nothing. Name Meta features only when an Opportunity Score recommendation, `ads_insights_advertiser_context` or a missing dataset or catalog supports them.
+- When the advertiser asks about a goal their setup can't measure, such as ROAS or revenue while the campaigns optimize for messages or engagement and no purchase value comes back, say why it can't be measured and give the setup steps, without calling the current objective a defect: track purchases and their value with the Pixel or Conversions API and, if revenue is the goal, run a Sales campaign optimized for purchases. When the evidence points to a structural fix, rank it ahead of small creative tweaks: consolidating fragmented ad sets on the grounds above, fixing the landing page or lead form when clicks hold but conversions fall, or raising a budget that's too thin for the result it optimizes for, only when a tool shows that and never as a fixed threshold.
+
+- For an account review plan, size budget moves with `ads_insights_budget_scaling_analysis` or `ads_insights_budget_liquidity_analysis`, falling back to the delivering objects' results when they return nothing. Name a Meta feature only when the account's results show the problem it solves. An Opportunity Score recommendation, `ads_insights_advertiser_context` or a missing dataset or catalog can confirm that the feature applies, but none of them is a reason on its own.

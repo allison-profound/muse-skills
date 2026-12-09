@@ -19,8 +19,9 @@ request_quota:
   mode: enforce
   workers:
     - philips-hue
-  queries_per_minute: 300
+  queries_per_minute: 60
   burst: 50
+  queries_per_day: 2000
 actions:
   read:
     default: allow

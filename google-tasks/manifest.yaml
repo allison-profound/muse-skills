@@ -14,10 +14,15 @@ request_quota:
   mode: enforce
   workers:
     - hatch-gws-cli-fully-isolated
-  queries_per_minute: 30
-  burst: 20
-  queries_per_hour: 200
-  queries_per_day: 1000
+  limits:
+    total:
+      global: { per_minute: 30, burst: 20, per_hour: 200, per_day: 1000 }
+    read:
+      scheduled: { per_hour: 30, per_day: 200, mode: shadow }
+      sync: { per_hour: 20, per_day: 50, mode: shadow }
+    write:
+      scheduled: { per_hour: 100, per_day: 200, mode: shadow }
+      sync: { per_hour: 20, per_day: 50, mode: shadow }
 cli:
   binary: hatch_gws_cli
   skill: google_tasks

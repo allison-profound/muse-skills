@@ -22,6 +22,10 @@ A boost skips this stage, because the post is the creative.
 
 - The media fits where the ad runs: 4:5 for Feed, 9:16 for Stories and Reels. When one image or video runs in all placements, the plan says once that Meta may crop or resize it. Different media for different placements needs a supported setup. An existing post can be reused where that's supported. A message ad has no website link; its button opens a chat, so chat links stay out of the copy.
 
+<!-- shopify-sma-only:start -->
+- An Advantage+ catalog ad uses the catalog's product images, so only text is required. The review should include a few of the products and variants it may show.
+
+<!-- shopify-sma-only:end -->
 - The plan has to be buildable: the formats and media work with the current tools, and the Page, destination and tracking support them.
 
 - Copy is in the advertiser's language unless they ask for another, one language per ad, and checked for mistakes. When generation isn't available, the copy is their own words, as [creative generation](campaign-creative-generation.md) explains. Claims, logos and people in the copy or media are checked as [safety](safety.md) explains.

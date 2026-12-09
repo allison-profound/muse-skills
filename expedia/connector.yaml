@@ -34,6 +34,16 @@ features:
     # under the chosen stay; and this doc's search-first rule. Declared here
     # because a skill feature carries no gate; the gate is read per owner,
     # whatever connectors the session has, so it covers every session.
+  hotel-search-command:
+    gk: hatch_hotel_search_command
+    # Hotel Booking's one-command stay search: the sources guide runs
+    # `hotels search` for a stay instead of a connector lookup, each lodging
+    # connector's doc and a hand-written exec. The skill's and the docs'
+    # blocks of this name carry both wordings; `hotels search` itself reads no
+    # gate. Declared here because a skill feature carries no gate; the gate is
+    # read per owner, whatever connectors the session has. The `hotels` CLI
+    # doesn't ship on a confidential VM, so the feature stays closed there.
+    confidential_vm: false
   hotel-pre-search-ask:
     gk: hatch_hotel_pre_search_ask
     # One message before the first hotel search: the Hotel Booking skill's
@@ -67,5 +77,59 @@ hotels:
   merge_rank: 90
   partner: true
   merge_feature: expedia-hotel-merge
+  search:
+    # How `hotels search` runs this connector's stay search
+    # (hatch-skills/docs/hotel-connectors.md, "The `search` block"). A named
+    # hotel is searched by name with its area, as the doc's search describes.
+    # The area's search runs around a point only when the stay places one
+    # the user named (--near, a given point, or the named hotel); a bare area
+    # is searched by its name, since a city's or region's center draws a
+    # circle that can miss it.
+    command: [search]
+    timeout_seconds: 45
+    candidates:
+      # The places an ambiguous destination matches (`reason:
+      # ambiguous_location`).
+      list: location_options
+      name: name
+      id: region_id
+      terms: [address, type]
+    max_nights: 28
+    notes: [prices_may_change_message]
+    named_hotel: place
+    args:
+      area: --location
+      latitude: --latitude
+      longitude: --longitude
+      check_in: --check-in
+      check_out: --check-out
+      room: --room
+      free_cancellation: --free-cancellation
+      min_stars:
+        to: --min-star-rating
+        stars: half
+      amenity:
+        to: --amenity
+        values:
+          wifi: WifiIncluded
+          parking: Parking
+          pool: Pool
+          gym: Gym
+          spa: Spa
+          restaurant: Restaurant
+          bar: Bar
+          pets: PetFriendly
+          kitchen: Kitchen
+          air_conditioning: AirConditioned
+          hot_tub: HotTub
+          airport_shuttle: AirportShuttleIncluded
+          ev_charging: ElectricCarChargingStation
+          washer_dryer: WasherAndDryer
+      sort:
+        to: --sort-type
+        values:
+          price: totalpricewithfees
+          distance: distance
+          rating: guestrating
 auth:
   authorize: cli

@@ -6,6 +6,12 @@
 
 ## Search
 
+<!-- non-cvm-only:start -->
+<!-- hotel-search-command-only:start -->
+- A stay search runs through `hotels search` ([sources guide](/opt/muse/skills/hotel-booking/references/sources.md)); the commands below are for this connector alone.
+
+<!-- hotel-search-command-only:end -->
+<!-- non-cvm-only:end -->
 - Get the destination's coordinates from `map.geocode`, after loading the `map` namespace with `tool_search.load_tool_namespace`. Pass the destination as the user named it in `--location`.
 
 ```sh
@@ -80,7 +86,9 @@ mkdir -p ~/workspace/travel/duffel
 - To show the hotels as cards, pass the search file unchanged to `travel.create_hotel_results_widget`, with up to four `hotel_id` values in `hotel_ids`. The cards read the hotels, prices and photos from it.
 <!-- non-cvm-only:start -->
 
+<!-- hotel-search-command-off-only:start -->
 - When another lodging connector returned hotels for the same stay, or this connector's hotels for it are in several files, the files merge into one card list with `hotels merge`, as Hotel Booking's [sources guide](/opt/muse/skills/hotel-booking/references/sources.md) describes, and the cards come from the merged file: the stays that book here beside the other connector's, each card booking with its own connector.
+<!-- hotel-search-command-off-only:end -->
 
 - The same file is a `hotels compare --shown duffel=FILE` source when the Google Hotels read reports, as Hotel Booking's [Google Hotels read](/opt/muse/skills/hotel-booking/references/google-hotels-read.md) describes.
 <!-- non-cvm-only:end -->
@@ -109,7 +117,7 @@ mkdir -p ~/workspace/travel/duffel
 
 - `ok: false` without a `code` means the quote request failed, not that the rate is gone. `retriable: true` means quoting again is safe.
 
-- A quote can be booked for up to 30 minutes. After that, `book` stops. When the quote never reached an approval, its stop says so, and `stay-quote` with the same `--search-result` and `--rate` gives a new quote to book.
+- A quote can be booked for up to 30 minutes. After that, when no earlier `book` used the quote, `book` quotes the same rate again itself. When the total went up by at least $5 and by 2% or $25, or came back in another currency, it stops before any approval with `quote_price_increased` and the old and new totals, since the user picked the hotel at the old price; with their go-ahead, `book` again goes on to the approval. Otherwise the approval card says when the price or terms changed, so the user approves the price Duffel sells at now. Its result's `requoted` names the new `quote_id`, which later commands for this stay take. When the hotel no longer sells that room on those terms, `book` stops with `offer_unavailable` and the hotel's `current_rates`, as `stay-quote` does. A quote an earlier `book` already used, such as one that stopped for Link setup, stops with `duffel_quote_expired` instead, and its `error` says what to do.
 <!-- duffel-link-at-approval-off-only:start -->
 
 - The quote also checks whether Link can pay. `payment_setup_required` means `book` would stop for Link setup. Share its `next_action.markdown` unchanged at the end of the message that shows the price and asks for guest details, so the user sets up Link while answering and the quote is still good when they're done. Keep the quote and follow its `resume`. The user doesn't pick the hotel again.
@@ -170,7 +178,7 @@ mkdir -p ~/workspace/travel/duffel
 - After the booking, save a detail the user typed with one tap. For a lead guest with no saved profile, run `/opt/hatch/bin/duffel traveler-request --purpose profile` with one `--prefill FIELD=VALUE` per detail used, from `given_name`, `family_name`, `email`, `phone` and `relationship`. For a saved guest whose missing detail `--booking-json` stated, run it with `--traveler ID` and that detail alone, and skip it when the booking only replaced a saved value for this stay.
 <!-- traveler-profiles-only:end -->
 
-- `booking_outcome_unknown` means the booking may exist. Booking the same quote or stay again could book it twice. [Hotel bookings after checkout](stay-bookings.md) describes how to check what came of it.
+- `booking_outcome_unknown` means the booking may exist. Booking the same quote or stay again could book it twice. Setting up the [stay monitor](stay-monitoring.md) has it checked in the background until Duffel decides, and [hotel bookings after checkout](stay-bookings.md) describes checking it by hand.
 
 - `booking_rejected` and `booking_not_sent` mean nothing was booked. Their `next_action` says what can happen next.
 
