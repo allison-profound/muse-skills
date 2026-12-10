@@ -72,6 +72,22 @@ auth:
       - create_shared_thread_comment
       - share_thread
       - invite_teammate
+      calendar.read:
+      - get_calendar_event
+      - list_calendar_events
+      - list_calendars
+      settings.read:
+      - get_settings
+      tool_delete_event:
+      - delete_event
+      tool_remove_attachment:
+      - remove_attachment
+      tool_set_rsvp_event:
+      - set_rsvp_event
+      tool_update_settings:
+      - update_settings
+      tool_upload_attachment:
+      - upload_attachment
 surrogation:
   name: superhuman
   schema: oauth
@@ -97,6 +113,12 @@ actions:
         label: Read email, accounts, calendar, snippets and shared threads
       mail.attachments:
         label: Download email attachments
+      calendar.read:
+        label: Read calendars and events
+        response_guard: disabled
+      settings.read:
+        label: Read mail settings
+        response_guard: disabled
   write:
     default: ask
     label: Write permissions
@@ -106,6 +128,19 @@ actions:
         approval_policy: fresh_consent_only
       mail.send:
         label: Send email and calendar invitations, and share threads
+        approval_policy: fresh_consent_only
+      tool_delete_event:
+        label: Delete calendar events
+        approval_policy: fresh_consent_only
+      tool_remove_attachment:
+        label: Remove attachments from drafts
+      tool_set_rsvp_event:
+        label: RSVP to calendar invitations
+        approval_policy: fresh_consent_or_task_allow
+      tool_update_settings:
+        label: Change mail settings
+      tool_upload_attachment:
+        label: Attach files to drafts
         approval_policy: fresh_consent_only
 consent_screen:
   bullets:

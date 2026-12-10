@@ -25,7 +25,7 @@ mkdir -p ~/workspace/travel/duffel
 - With a `--browser-reader` address, run that search with `background: true`, as **Run the sources at once** in [flight comparison](/opt/muse/skills/flight-booking/references/flights.md) says: the one list waits for the runtime's report in any case.
 <!-- gflights-one-list-only:end -->
 
-- Write the browser's trips with the `currency` `duffel gflights-url` printed, then merge them as Flight Booking's [Merge the sources](/opt/muse/skills/flight-booking/references/merge.md) describes, with Duffel's file under `--duffel` and the connector files of the first merge.
+- Take the browser's trips as Flight Booking's [Read Google Flights](/opt/muse/skills/flight-booking/references/google-flights-read.md) describes: the file a read the runtime took names in its report, as it is, or, for a browser model's read, the trips written with the `currency` `duffel gflights-url` printed. Then merge them as [Merge the sources](/opt/muse/skills/flight-booking/references/merge.md) describes, with Duffel's file under `--duffel` and the connector files of the first merge.
 
 ## Duffel and the browser's trips
 
@@ -38,7 +38,7 @@ mkdir -p ~/workspace/travel/duffel
 - Pass `--device-browser` to `flights merge` and `flights route` when the browser status lists a device browser (the Chrome extension or the in-app browser) for this message. An airline the policy books in the traveler's own browser, such as United, then routes to `airline_site` with `decision.browser` set to `device` instead of a hand-off. Follow `decision.instructions` for it.
 <!-- duffel-link-at-approval-only:start -->
 
-- Pass `--without-duffel` to `flights route`, or to `duffel route --carriers`, when the traveler would rather not pay through Link, which Duffel's checkout needs: the trip routes among the airline's cash routes without Duffel, and the decision's `reason` reads `link_declined`.
+- Pass `--without-duffel` to `flights route`, or to `duffel route --carriers`, only when Duffel's `book` stopped for Link and the traveler would rather not connect it: a trip Duffel would have booked is handed off to the airline's link (`handoff_link`), or booked in a browser on the traveler's device when one is available, and the decision's `reason` reads `link_declined`. Another trip routes among the airline's cash routes without Duffel.
 <!-- duffel-link-at-approval-only:end -->
 
 - `duffel route` is not part of Flight Booking's flows: `flights merge` decides every trip, browser trips included, and `flights route` decides a tapped one again. The command remains only as the older form of the same routing for a browser-only search file.

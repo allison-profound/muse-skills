@@ -137,6 +137,7 @@ cli:
   binary: hatch_gws_cli
   skill: gmail
   service: gmail
+peer_connection_default: ask
 declarable_scopes:
   - https://www.googleapis.com/auth/gmail.readonly
   - https://www.googleapis.com/auth/gmail.compose
@@ -395,7 +396,7 @@ webhooks:
       cagi_audience: hatch-webhook-relay:gmail
   sources:
     mailbox_changes:
-      label: Gmail mailbox changes (test)
+      label: New Gmail messages
       guidance:
         - id: hold_only
           when: ready

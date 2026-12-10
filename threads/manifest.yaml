@@ -59,6 +59,18 @@ actions:
             allow_always: Always allow on all your posts
             deny: "Don't unhide"
             deny.task: "Don't unhide"
+      quotes.remove:
+        label: Remove your posts from quotes
+        approval_phrase: remove your posts from quotes on Threads
+        # No approval_policy: like replies.hide, the card offers Always allow,
+        # which covers quotes of every one of the user's posts. A removal
+        # cannot be undone. WWW lets only the quoted post's author remove a
+        # quote and caps removals per day.
+        approval_buttons:
+          allow_once: Remove
+          allow_always: Always allow on all your posts
+          deny: "Don't remove"
+          deny.task: "Don't remove"
 commands:
   # Credential-free URL helpers handled by the binary before clap parsing.
   connect-url: null
@@ -94,6 +106,7 @@ commands:
   publish-post: content.post
   hide-reply: replies.hide
   review-pending-reply: content.post
+  remove-quote: quotes.remove
 
 # The daemon sends this screen only on a confidential VM, the only place
 # Threads needs consent (auth.confidential_vm_consent in connector.yaml).

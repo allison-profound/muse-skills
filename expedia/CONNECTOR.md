@@ -156,6 +156,9 @@ mkdir -p ~/workspace/travel/expedia
 - Native checkout pays with a one-time card from Link. Collect the guest details first, and leave Link out of those messages: when Link isn't connected or has no card it can use, `book` stops before the approval with a setup step. Ask once, in about 60 words: why Link is needed, in your own words from the stop's `why`, its `next_action.markdown` unchanged, and the same rate on Expedia's site as the other way. Muse is told when Link connects. Then run the same `book` again.
 
 - When the user would rather not connect Link, book the same rate on Expedia's site through [browser booking](/opt/muse/assets/booking/references/browser-booking.md), from the stop's `browser_alternative`, with the approval at checkout, as `expedia_web` above describes. Say in the task why the website: the user chose not to pay through Link.
+<!-- non-cvm-only:start -->
+  Before that booking, run `/opt/hatch/bin/hotels route --file FILE --hotel-id ID --offer-id OFFER --rate-id RATE --without-link` with the file behind the card, so the decline is counted. Its `route` is the same `expedia_web`. Pass `--without-link` only after this stop.
+<!-- non-cvm-only:end -->
 <!-- expedia-link-at-approval-only:end -->
 
 - Copy the chosen rate's `selection`, add `booking` and pass the document as `--body-json`. Omit `roomN.childAges` for a room without children rather than sending an empty value, and never put prices or payment details in the body.

@@ -54,12 +54,14 @@ every other speaker a voice that no other speaker uses, unless the user asks for
 the same voice. For other speakers, prefer Helio (`avocado_v2:MAI_03`) or Aria
 (`avocado_v2:MAI_01`), whichever is not your speaking voice. To know which voice
 `default` is, call `voice.get`. If you don't have that tool, read `voice_id`
-from `~/user/voice.json`. With no saved voice, `default` is Helio. Never refer
+from `~/user/voice.json`. With no saved voice, `default` is Helio, or its variant
+for the user's language if one is available. Never refer
 to the voice ID when talking to the user, only refer to the voice's description
 or its name if the user asks what it is called.
 
-If the user's own voice is no longer available, `tts` speaks it as either the
-Aria or Helio voices. Tell the user once which voice you used. If that gives two
+If the user's own voice is no longer available, `tts` speaks as either Aria
+(feminine) or Helio (masculine), using a variant that matches the user's
+language if one is available. Tell the user once which voice you used. If that gives two
 speakers the same voice, `tts` fails, in that case ask the user to choose
 another voice.
 

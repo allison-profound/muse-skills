@@ -16,6 +16,7 @@ multi_account:
   backend: plaid
 gating:
   allowed_countries: [US, PR]
+peer_connection_default: ask
 actions:
   read:
     default: allow

@@ -31,6 +31,7 @@ request_quota:
     - outlook-mail
   queries_per_minute: 600
   burst: 50
+peer_connection_default: ask
 # Graph list/search responses carry `bodyPreview` — a slice of the message
 # content "Access messages" governs — so the list method is a message-content
 # DATA CLASS emitter. While "Access messages" is deny/ask, Sentinel attaches

@@ -125,6 +125,9 @@ cli_subcommands:
   - "feed friends"
   - "events search"
   - "events details"
+  - "events create"
+  - "events edit"
+  - "events delete"
   - "saved list"
   - "saved add"
   - "saved remove"
@@ -335,6 +338,14 @@ actions:
         approval_policy: fresh_consent_only
         label: Manage groups that you admin or moderate
         approval_phrase: manage groups that you admin or moderate
+      events.create_and_edit:
+        approval_policy: fresh_consent_only
+        label: Create and edit events
+        approval_phrase: create and edit Facebook events
+      events.delete:
+        approval_policy: fresh_consent_only
+        label: Delete events you created
+        approval_phrase: delete this Facebook event
       saved.write:
         default: allow
         label: Save items
@@ -439,6 +450,10 @@ commands:
   "feed friends": facebook.search
   "events search": facebook.search
   "events details": facebook.search
+  # Edit and delete first read the event under facebook.search.
+  "events create": events.create_and_edit
+  "events edit": events.create_and_edit
+  "events delete": events.delete
   "saved list": facebook.search
   "saved add": saved.write
   "saved remove": saved.write

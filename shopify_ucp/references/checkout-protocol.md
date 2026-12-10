@@ -71,8 +71,8 @@
 
 - Otherwise, use a connected wallet without asking the user:
   - For a `ucp_direct` (Nike) checkout, create the checkout before offering any wallet setup: a user outside Nike checkout is refused at creation and gets browser checkout without being asked to set one up. Skip Shop Pay: Nike takes card credentials only, so use Link.
-  - Call `wallet.list_payment_methods` with `provider: "shop-pay"` and `purchase: true`. Use Shop Pay when its `status` is `connected` and it lists a usable card.
-  - Otherwise, do not share Shop Pay's `next_action.markdown` or send its card page yet. Call `wallet.list_payment_methods` with `provider: "stripe-link"` and `purchase: true`, and use Link when its `status` is `connected` and it lists a usable payment method.
+  - Call `wallet.list_payment_methods` with `provider: "shop-pay"`. Use Shop Pay when its `status` is `connected` and it lists a usable card.
+  - Otherwise, do not share Shop Pay's `next_action.markdown` or send its card page yet. Call `wallet.list_payment_methods` with `provider: "stripe-link"`, and use Link when its `status` is `connected` and it lists a usable payment method.
   - When neither lists a usable method but one is connected, choose that wallet, Shop Pay when both are connected, and add a card as its connector docs describe.
   - When neither wallet is connected, offer to set up Shop Pay: share its `next_action.markdown`, as its connector docs describe.
 

@@ -32,7 +32,7 @@
 
 - Present flights with the [planning action](/opt/muse/skills/flight-booking/references/flights.md) for the flight list, so a selection adds the itinerary to the plan.
 
-- Before starting bookings for a multi-part trip, show its current shape and unresolved dependencies. When the dates hinge on both the stay and the transport, compare both before recommending either purchase. Offer a choice between continuing to plan and starting bookings with `muse.create_options`. After a flight is selected during planning, offer "Keep planning and book later" and "Book this flight now".
+- Before starting bookings for a multi-part trip, show its current shape and unresolved dependencies. When the dates hinge on both the stay and the transport, compare both before recommending either purchase. Offer a choice between continuing to plan and starting bookings with `muse.create_options`. After a flight is selected during planning, offer choices to keep planning and book it later, or to book this flight now.
 
 - Each options widget serves one decision. After it is answered or the decision changes, never reuse its `embed_token` in a later itinerary or summary.
 

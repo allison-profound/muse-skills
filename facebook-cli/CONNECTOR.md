@@ -211,6 +211,9 @@
 <!-- facebook-reactions-only:start -->
   - Reactions on posts, comments, and replies, made as the user's linked personal profile.
 <!-- facebook-reactions-only:end -->
+<!-- facebook-events-write-only:start -->
+  - creating and publishing events, editing and deleting events the user created.
+<!-- facebook-events-write-only:end -->
 
 - Reactions<!-- facebook-reactions-only:start --> on anything not listed above<!-- facebook-reactions-only:end --> and edits of <!-- facebook-post-editing-off-only:start -->posts or <!-- facebook-post-editing-off-only:end -->comments aren't available. Deletions of posts or comments<!-- facebook-group-moderation-only:start --> outside a Group's spam queue<!-- facebook-group-moderation-batch2-only:start -->, reported-content queue or moderation alerts<!-- facebook-group-moderation-batch2-only:end --><!-- facebook-group-moderation-only:end --> aren't available<!-- facebook-pages-tranche2-only:start -->, except deleting comments on posts of Pages the user manages, listed above<!-- facebook-pages-tranche2-only:end -->, so suggest only the writes above.
 
@@ -219,6 +222,12 @@
 <!-- facebook-comment-management-only:end -->
 
 - Personal<!-- facebook-group-posts-only:start --> and Group<!-- facebook-group-posts-only:end --> posts, comments, Page writes<!-- facebook-group-moderation-only:start -->, Group moderation<!-- facebook-group-moderation-only:end --> and Marketplace publishes, edits and deletes<!-- marketplace-availability-only:start -->, and `listing set-availability`<!-- marketplace-availability-only:end --> each show the user an approval card. Creating a draft listing uses the normal permission prompt, and saved-item changes are allowed by default.
+
+<!-- facebook-events-write-only:start -->
+- Event creates, edits and deletes show the user an approval card too.
+
+- RSVPs and other Event writes aren't available.
+<!-- facebook-events-write-only:end -->
 
 <!-- facebook-prosumers-combined-only:start -->
 ## Write, plan and analyze posts
@@ -279,6 +288,9 @@
 <!-- facebook-photo-stories-only:end -->
 
 - [Groups](/opt/hatch/connectors/facebook_cli/references/groups.md) (`groups search`, `groups details`, `groups posts`) and [events](/opt/hatch/connectors/facebook_cli/references/events.md) (`events search`, `events details`).
+<!-- facebook-events-write-only:start -->
+  - The events guide also covers `events create`, `events edit` and `events delete`.
+<!-- facebook-events-write-only:end -->
 
 <!-- facebook-group-moderation-only:start -->
 - [Group moderation](/opt/hatch/connectors/facebook_cli/references/groups-moderation.md) (`groups pending-posts`, `groups pending-membership-requests`, `groups pending-participation-requests`, `groups spam`<!-- facebook-group-moderation-batch2-only:start -->, `groups reported-content`<!-- facebook-group-moderation-batch2-only:end --><!-- facebook-group-moderation-batch2-only:start -->, `groups alerted-content`<!-- facebook-group-moderation-batch2-only:end -->). Read it before listing or moderating a Group's queue.

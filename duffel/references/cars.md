@@ -111,7 +111,7 @@ mkdir -p ~/workspace/travel/duffel
 
 - On confirmed success, report the supplier's confirmation reference, the vehicle, pickup and drop-off details, the amount and currency due at the counter and any next deadline.
 
-- `confirmation_pending` means the reservation was submitted before the final booking was ready. Report it as submitted, keep the request id for support and run `car-booking-status` to reconcile it, and ask the user to watch for the supplier's confirmation email if it stays pending. After a pending, unknown or already-submitted result, reconcile instead of running `car-book` again for that quote.
+- `confirmation_pending` means the reservation was submitted before the final booking was ready. Report it as submitted, keep the request id for support, and before the final reply set up the [car monitor](car-monitoring.md) with the result's `monitor_hook_id`: it runs `car-booking-status --quote-id` for a day and tells the user here when Duffel lists the reservation or when the day passes without it. Until then, if the user asks, the reservation is submitted and the confirmation is still being gathered; ask them to watch for the supplier's confirmation email too. After a pending, unknown or already-submitted result, reconcile instead of running `car-book` again for that quote, and reserve another quote of the same rate only when the user, told it could make a second reservation, asks for it.
 
 ## Recover
 
@@ -130,6 +130,8 @@ mkdir -p ~/workspace/travel/duffel
 - Read the current reservation before describing or cancelling it. Without an id, `car-booking-status` recovers the reservations made here: it looks up only the exact quotes this device submitted, checks each result belongs to this user and records the matches as confirmed. A booking made elsewhere is not visible.
 
 - A `confirmation_pending` or `submitted_unknown` claim, a `skipped_bookings` entry or `failed_reads` mean a reservation may exist even when `data` is empty. Treat them as unresolved rather than as an empty history; the status read may be repeated later. When a reservation cannot be resolved, report the uncertainty and the contact-support next step.
+
+- `car-booking-status --quote-id QUOTE_ID` reads one reservation this device submitted, by the quote `car-book` used, and carries its `monitor_hook_id`. `reservation_status: confirmed` has the confirmed booking in `data`; `booking_unconfirmed` means a booking is listed but not confirmed yet, which is still pending; `cancelled` is a listed booking that was cancelled; `confirmation_pending` or `submitted_unknown` means Duffel lists no booking for the quote yet, which doesn't show there is none; `no_claim` means no `car-book` of that quote reached Duffel from here; `several_bookings` needs support. It is the read the [car monitor](car-monitoring.md) repeats.
 
 - Cancel only when the user asks. `car-cancel` reads the current status and supplier terms before its single approval, which shows the supplier, vehicle, rental period, safe reference and returned cancellation terms. Report a cancellation fee or refund only as the returned terms state it.
 

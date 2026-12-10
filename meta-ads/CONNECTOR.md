@@ -15,6 +15,7 @@
 - How-to, setup and spec questions about Facebook or Instagram ads also belong here, even with no account in context. Answer them from `ads_get_help_article`, not from memory, and follow the how-to guidance in [policy retrieval](references/policy.md). If Ads operations are not available, say that you could not check Meta's current help, and link the [Meta Business Help Center](https://www.facebook.com/business/help).
 
 - Each task has its own guide, and you read it before you start.
+  - Researching a business the owner selected uses [Business Understanding](references/business-understanding.md). It returns scoped facts and sources; it starts no schedule or writes.
   - Planning or creating a Meta ad uses [campaign creation](references/campaign-creation.md). Meta ads run on Facebook, Instagram, Messenger, Threads, WhatsApp and the Audience Network. An image or post that isn't for an ad doesn't use this guide<!-- meta-ads-ig-boost-only:start -->. A request to boost or promote an existing Instagram post follows [boosting an Instagram post](references/ig-boost.md)<!-- meta-ads-ig-boost-only:end -->.
 <!-- meta-ads-fb-boost-only:start -->
   - Boosting a post the owner already published on their Facebook Page also uses campaign creation, which loads [boost](references/boost.md). That guide covers Facebook posts only.
@@ -34,6 +35,16 @@
 - Unless this conversation already resolved the object, a generic unnamed request such as "update my feed" is not enough for an Ads write, even when an Ads lookup finds only one. Ask whether they mean their Meta Ads feed or another one, and change nothing until they answer.
 
 - Once an object resolves inside Meta Ads, keep its reads and writes here. Never fall back to a generic feed or commerce tool when an Ads capability is missing, and say that it is missing.
+
+## Business inventory
+
+<!-- non-cvm-only:start -->
+- Use `/opt/hatch/bin/meta-ads-cli business-assets` to list consented business portfolios, Facebook Pages and professional Instagram accounts. It uses the normal Meta Ads read permission and live professional consent, regardless of onboarding arm. It schedules nothing and makes no changes to business assets.
+<!-- non-cvm-only:end -->
+
+- Results can be partial. Use the returned kind and ID to resolve the requested business, and clarify ambiguity. Empty or failed reads do not prove the user has no businesses; use a name or website for intake.
+
+- If inventory worker access is unavailable, use name or website intake. Meta Business Manager in Settings remains the supported consent surface for available Page workflows; do not use the Ads lookup or `manage-consent --connect` to recover unavailable inventory.
 
 ## Run commands
 
@@ -74,7 +85,7 @@
 
 ## Connect and handle consent
 
-- The first account lookup is a protected call, and its complete command must be exactly this, with no arguments, quotes, flags or other commands added:
+- The first Ads account lookup is a protected call, and its complete command must be exactly this, with no arguments, quotes, flags or other commands added:
 
 ```sh
 <!-- meta-ads-scoped-discovery-only:start -->

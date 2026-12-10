@@ -103,7 +103,7 @@ workspace/user/media_library/image/<xx>/<hash>.jpg
   - Size, skipped for one-size items. Use their given or saved size and check it is in stock, through the Shopping skill's variant steps or, for a browser product, the merchant's page via `browser.open`. If you don't know it, ask with a `muse.create_options` row of in-stock sizes and end the reply there, continuing after they pick.
   - Fit, from the listing's fit notes or size chart for their size. The render is a preview and can't show fit.
   - Price and stock in their size, and the return policy if stated.
-  - A `muse.create_options` row in the user's language with only these options: buy in their size (or just buy, for one-size items), add to cart only when the Shopping skill allows a cart for that product, and hold off for now. Buying follows the Shopping skill.
+  - A `muse.create_options` row in the user's language with the next steps that fit, including one that buys it in their size (or just buys it, for one-size items). Offer adding to cart only when the Shopping skill allows a cart for that product. Buying follows the Shopping skill.
 
 - If the user holds off, briefly ask what would help them decide, and say they can also just tell you.
 

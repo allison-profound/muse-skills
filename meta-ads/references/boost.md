@@ -47,7 +47,7 @@ A boost keeps the shared campaign rules for policy, targeting and writes. What c
 
 - `ads_create_plan` in `recommend` mode, once for the chosen goal and with `include_payment_summary: true`, gives the budget, length, audience and forecast. Pass only the budget or length the owner stated, and a post's deadline goes to the renderer as `latest_end_date`.
 
-- Render the plan with `meta-ads-cli render-boost-summary` (`--help` describes each view and its fields). It computes the totals and dates, so quote its figures as they are and add your own words around them: what you're showing, one reason each for the budget and audience tied to the post or a returned finding, and a question. Offer the plan's choices as the renderer returns them.
+- Render the plan with `meta-ads-cli render-boost-summary` (`--help` describes each view and its fields). It computes the totals and dates, so quote its figures as they are and add your own words around them: what you're showing, one reason each for the budget and audience tied to the post or a returned finding, and a question. Offer the plan's choices as buttons in the owner's language, each worded yourself from what the renderer says it does.
 
 - The forecast's counts and cost per result are named by its `outcome_label`, or as impressions when they count impressions, in the plan and in every later reply.
 

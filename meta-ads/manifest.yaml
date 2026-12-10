@@ -20,6 +20,7 @@ cli:
   binary: meta-ads-cli
   skill: meta_ads
 cli_subcommands:
+  - business-assets
   - scope
   - status
   - manage-consent

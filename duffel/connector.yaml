@@ -69,6 +69,14 @@ features:
     # link: the airline booking policy's UA routes for this feature. The
     # `flights` and `duffel route` CLIs read the gate themselves, so no text
     # switches on it. No command of its own.
+  fare-watch:
+    gk: hatch_flight_fare_watch
+    # Route fare watches run through `flights fare-watch`, which reads a plan
+    # file, prices a bounded number of its date combinations through `duffel
+    # search` on a cadence set by the departure distance, and prints one
+    # decision. The `flights` CLI reads the gate itself and declines the
+    # command while it is closed, so the watch's job keeps its own body. No
+    # command of its own.
   flight-best-fare:
     gk: hatch_flight_best_fare_wins
     # The best fare wins the merged flight list: a Duffel offer on a trip's
@@ -82,7 +90,8 @@ features:
     # approval, with why it's needed and the same trip or stay for a seller's
     # website when the user would rather not connect it; validate-booking and
     # stay-quote then say nothing about Link. Checked in the worker, since
-    # `book` has no connector method. The same gate as Expedia's feature.
+    # `book` has no connector method. Expedia's `expedia-link-at-approval`
+    # has its own gate, so the two ramp apart.
 non_confidential: true
 availability:
   # Duffel's rollout gate, read per VM owner. Its country groups decide

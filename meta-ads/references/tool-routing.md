@@ -201,6 +201,10 @@
 
 - Use `ads_get_ad_account_pages` for Pages connected to an ad account, `ads_get_pages_for_business` with `business_id` for a business's Pages, and `ads_get_user_pages`, which takes no ID, for the current user's Pages.
 
+- When distinguishing a standalone Page from a portfolio-owned Page, use `ads_get_pages_for_business` for the relevant portfolio. Follow each `next_cursor` as `cursor` until exhausted before drawing a conclusion from an absent Page. A failed or incomplete read leaves ownership unknown. This lookup is unavailable on confidential VMs.
+
+- To check Ads eligibility, use `ads_get_ad_accounts`. The portfolios it returns are limited to those with ad accounts; their absence does not rule out a portfolio without ads.
+
 - `ads_get_ig_media` needs an `ig_account_id` resolved with `ads_get_ig_accounts`, and the `ad_account_id` it also accepts is no substitute. These tools cover paid and ad-linked Instagram content, while organic posts, engagement and account management belong to the [Instagram connector](/opt/hatch/connectors/instagram/CONNECTOR.md).
 <!-- meta-ads-ig-boost-only:start -->
 

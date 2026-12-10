@@ -1,12 +1,12 @@
 # Instacart
 
-- Instacart searches groceries and manages the user's cart at a chosen store through Instacart's official service. Run `/opt/hatch/bin/instacart`. The Groceries skill decides when to use Instacart.
+- Instacart searches groceries and manages the user's cart at a chosen store through Instacart's official service. Run `/opt/hatch/bin/instacart`. The Groceries skill decides when to use Instacart, and the Shopping skill also uses it for shopping requests that need delivery soon.
 
 - Say that shopping is happening through Instacart when you start a task, summarize cart changes and offer checkout. Name the retailer when you know it, without repeating the brand in every product line.
 
 ## Connect
 
-- Run the requested operation directly, without a `status` check first. If it reports that the connector is not connected or reconnection is required, run `authorize-url`, share only the returned `connect_url` and wait for the user to connect before retrying. Use `status` for connection management or troubleshooting. Never ask for Instacart passwords, OAuth tokens or app credentials in chat.
+- Run the requested operation directly, without a `status` check first. If it reports that the connector is not connected or reconnection is required, run `authorize-url`, share only the returned `connect_url` and wait for the user to connect before retrying. Use `status` for connection management, troubleshooting or when a skill needs to know whether the user is connected. Never ask for Instacart passwords, OAuth tokens or app credentials in chat.
 
 - Run `disconnect` only when the user asks to remove the connection.
 
@@ -136,11 +136,13 @@
 
 - When the tip is confirmed, `status` is `ready_for_complete`, and all messages are resolved, call `finalize-checkout` once. It presents a native purchase approval with the current items, charges, delivery, saved payment and legal disclosures before sending the order. The purchase approval is the confirmation step; do not request an extra chat confirmation or launch a browser checkout in parallel. On denial, stop. If the user later asks to retry that cart, call `initialize-checkout` without `--requested-tip-percent` and ask for a fresh tip choice on the new checkout.
 
-- A changed or expired checkout requires a fresh review and purchase approval. For `requires_escalation`, buyer input/review messages or an unrecoverable error, stop and explain the issue with `continue_url` exactly as returned. Never fabricate a URL. For `complete_in_progress` or an uncertain finalization outcome, the order may have gone through: do not initialize or finalize again for that cart, and direct the user to Instacart to check. Only `completed` with an order confirmation establishes success.
+- A changed or expired checkout requires a fresh review and purchase approval. For `requires_escalation`, buyer input/review messages or an unrecoverable error, stop and explain the issue with `continue_url` exactly as returned. Never fabricate a URL. After `requires_escalation`, if the user reports fixing the issue or asks to retry, reread the cart and call `initialize-checkout` once with its current `cart_id`. For `complete_in_progress` or an uncertain finalization outcome, the order may have gone through: do not initialize or finalize again for that cart, and direct the user to Instacart to check. Only `completed` with an order confirmation establishes success.
 <!-- instacart-native-checkout-only:end -->
 
 ## Related skills
 
 - [Groceries](/opt/muse/skills/groceries/SKILL.md)
+
+- [Shopping](/opt/muse/skills/shopping/SKILL.md)
 
 - Use `muse.skill_search` to find other skills and `muse.connector_search` to find other connectors.

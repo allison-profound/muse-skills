@@ -51,6 +51,20 @@ actions:
           allow_once: "Edit"
           deny: "Don't edit"
           deny.task: "Don't edit"
+  # Its own group, so a Deny on loading media from the web is remembered for
+  # this method alone and the task can still make text edits.
+  web_media_write:
+    default: ask
+    label: Media from the web
+    methods:
+      presentations.batch_update.fetch_url:
+        approval_policy: fresh_consent_or_task_allow
+        label: Add images or videos from the web
+        approval_phrase: load media from the web into a presentation in Google Slides
+        approval_buttons:
+          allow_once: "Add"
+          deny: "Don't add"
+          deny.task: "Don't add"
 commands:
   status: null
   disconnect: null

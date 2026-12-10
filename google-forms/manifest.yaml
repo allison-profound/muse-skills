@@ -45,6 +45,20 @@ actions:
       forms.batch_update.shared:
         label: Edit shared or published forms
         approval_phrase: edit shared or published forms, or change form publishing settings, in Google Forms
+  # Its own group, so a Deny on loading media from the web is remembered for
+  # this method alone and the task can still make text edits.
+  web_media_write:
+    default: ask
+    label: Media from the web
+    methods:
+      forms.batch_update.fetch_url:
+        approval_policy: fresh_consent_or_task_allow
+        label: Add images or videos from the web
+        approval_phrase: load media from the web into a form in Google Forms
+        approval_buttons:
+          allow_once: "Add"
+          deny: "Don't add"
+          deny.task: "Don't add"
 commands:
   status: null
   disconnect: null

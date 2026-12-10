@@ -4,12 +4,20 @@ For a native call to a public business that still needs a phone number,
 finish the applicable searches below. Before the business lookup, run
 `device.describe` on the selected device. If it does not advertise
 `wearables.comms.provider.call`, do not continue to business lookup or
-confirmation. Say calling is unavailable on the selected device,
-even if texting is available, and give the setup steps from "Calling and
-texting commands are unavailable". Otherwise, when the searches find no saved
-contact with a usable number, use the business lookup in the main skill
+confirmation. Say calling is unavailable on the selected device right now,
+even if texting is available, and follow "Check Muse's setup first".
+Otherwise, when the searches find no saved contact with a
+usable number, use the business lookup in the main skill
 instead of asking for the number or offering contact-sync setup.
 This exception applies only to calls; texts keep the normal recovery.
+
+## Check Muse's setup first
+
+- When a contact search on the selected glasses comes back empty or reports `contacts_never_synced: true`, or their fresh description lacks the command needed for the requested call or text, and no call, text or setup check was tried in this request, run `device.invoke` on those glasses with `wearables.comms.check_setup` and `params_json` set to `{}` once, before searching other devices or giving the steps below. Muse answers the check itself, so it works while the glasses are offline.
+
+- If setup blocks it, stop. Say why nothing was sent. Point to the button in their Muse chat when the result says one is there. Otherwise give the step it names, if any. Skip the remaining searches and the contact, Phone and Bluetooth steps.
+
+- If a fresh description shows that the requested command is missing, follow "Missing call or text command" below. The selected glasses' description reports `calls_and_messages_setup: "muse"` only while Muse can set up their calls and texts, and the steps below follow it. When a step below says to give Muse's setup step, it is the Muse app, Settings, then Devices, then their phone, then Calls and messages. If Calls and messages isn't on that phone's page, they open it from another paired phone whose page shows it; if none does, they update Muse and check again.
 
 ## Stored contacts find no one
 
@@ -27,11 +35,11 @@ This exception applies only to calls; texts keep the normal recovery.
 
 - When every stored search is complete and empty, read the selected device's description. Refresh it after a setup change or a requested retry as the main skill requires. If it advertises `contacts.search`, run that live search on the selected device only, never on a fallback.
 
-- If every search is complete and found no one, and the selected device's search did not report `contacts_never_synced: true`, say the name wasn't found among the contacts shared with Muse and that nothing was sent, and ask for the number or the name the person is saved under. When the selected device's `platform` is `ios`, add that if they are saved on the iPhone, the app that shares them may have access to only some contacts. When that search reported `scope: "all_devices"`, that app is Muse: in iPhone Settings, open Apps, then Muse, then Contacts, and choose Full Access. When it reported `scope: "device"`, it is Meta AI: in iPhone Settings, open Apps, then Meta AI, then Contacts, and choose Full Access. Do not say the person isn't on the phone, and skip the Phone setup.
+- If every search is complete and found no one, and the selected device's search did not report `contacts_never_synced: true`, say the name wasn't found among the contacts shared with Muse and that nothing was sent, and ask for the number or the name the person is saved under. When the selected device's `platform` is `ios`, add that if they are saved on the iPhone, the app that shares them may have access to only some contacts. With `calls_and_messages_setup: "muse"` and `scope: "all_devices"`, that app is Muse. Follow "iPhone Contacts card" below. With `muse` and `scope: "device"` on `ios` glasses, the glasses aren't reading Muse's contacts yet, so give Muse's setup step above instead of a contacts setting. Without `muse`, the search's `scope` names that app: for `all_devices` it is Muse, so in iPhone Settings, open Apps, then Muse, then Contacts, and choose Full Access; for `device` it is Meta AI, so in iPhone Settings, open Apps, then Meta AI, then Contacts, and choose Full Access. Keep to what the search shows rather than saying the person isn't on the phone, and skip the Phone setup.
 
 ## Contacts have not synced
 
-- When "Calling and texting commands are unavailable" below applies, follow it instead. The missing command, not the contacts, is why it failed.
+- When "Missing call or text command" below applies, follow it instead.
 
 - Use this when the selected device's search reports `contacts_never_synced: true` and every stored and live search still found no one. The flag means no contacts are stored for that device. It does not show that the user skipped setup, so never say they did.
 
@@ -41,9 +49,19 @@ This exception applies only to calls; texts keep the normal recovery.
 
 - Offer setup only when all completed searches found no matches and every searched device reports `contacts_never_synced: true`.
 
-- Then give the setup steps briefly. When the selected device's search reported `scope: "all_devices"`, on the iPhone, open Settings, then Apps, then Muse, then Contacts, and choose Full Access, then open Muse once so it syncs. When it reported `scope: "device"`, the glasses read the contacts the Meta AI app shares: in the Meta AI app, open Settings, then Apps, Communicate hands-free, choose the glasses if the user has more than one pair, then Phone, and check that it is connected with every permission it asks for, including contacts.
+- Then give the setup steps briefly. With `calls_and_messages_setup: "muse"` and `scope: "all_devices"` on `ios` glasses, follow "iPhone Contacts card" below. With `muse` on `android` glasses, the contacts come from the Meta AI app on their Android phone: open the phone's Settings, then Apps, then Meta AI, then Permissions, then Contacts, and choose Allow, then open the Meta AI app with the glasses connected so it syncs. With `muse` and `scope: "device"` on `ios` glasses, the glasses aren't reading Muse's contacts yet, so give Muse's setup step above. Without `muse`, when the search reported `scope: "all_devices"`, on the iPhone, open Settings, then Apps, then Muse, then Contacts, and choose Full Access, then open Muse once so it syncs. Otherwise stop after saying the contacts have not synced.
 
 - Keep the reply brief and easy to follow by ear, and do not call or text from these empty results.
+
+## iPhone Contacts card
+
+- Run `device.invoke` on the selected glasses with `wearables.comms.contacts_card` and `params_json` set to `{}` once. If it succeeds, say the Contacts card in their main Muse chat lets Muse read the iPhone's contacts, and stop there.
+
+- For `wearables_comms_disconnected`, `wearables_connector_not_set_up` or `wearables_comms_state_unreadable`, relay only the card command's setup refusal as in "Check Muse's setup first", then stop.
+
+- If the card command says no Contacts card applies, setup may have changed while the request waited. Run `wearables.comms.check_setup` once more on the same glasses. If it is refused, relay its setup guidance and stop. If admitted, refresh `device.describe` on those glasses. If it no longer reports `calls_and_messages_setup: "muse"`, follow the original contact problem's steps without `muse`. If it still does, use the Settings steps below.
+
+- With `calls_and_messages_setup: "muse"`, if Muse already has contacts access, no card applies, or posting failed or timed out, use the iPhone's Settings app. Open Apps, then Muse, then Contacts. Choose Limited Access and select the people to share in the contact picker and confirm, or choose Full Access to share everyone, then open Muse once so it syncs.
 
 ## iPhone messaging is off
 
@@ -73,16 +91,14 @@ This exception applies only to calls; texts keep the normal recovery.
 
 - For `rate_limited` and `no_service`, offer to send it again once that is sorted, and wait for them to ask.
 
-## Calling and texting commands are unavailable
+## Missing call or text command
 
-- Use this when a requested call or text was not dispatched and a fresh `device.describe` of the selected device advertises neither calling nor texting commands. A timeout or a disconnected device does not establish that commands are unavailable, and absent commands alone do not establish why.
+- Use this for a setup question or an undispatched call or text when a fresh `device.describe` of the selected device lacks a command the user asked about. A timeout or a disconnected device does not establish that commands are unavailable, and absent commands alone do not establish why.
 
-- Say that calling and texting are unavailable on the selected device, using its name, and that the requested action did not happen. Show where to check setup: the Muse app, Settings, then Devices, then their phone, then Calls and messages; for a call, this page is the setup step to give; the platform settings in the next bullet are for texts. If Calls and messages isn't on that phone's page, they open it from another paired phone whose page shows it; if none does, they update Muse and check again.
+- Name the selected device and say the requested operation is unavailable right now. Say both calling and texting are unavailable only when both commands are absent. If they asked you to call or text, say it did not go through. Without `calls_and_messages_setup: "muse"`, say Muse can't do that on these glasses right now, and stop there. With `muse`, calls and messages are set up in Muse, so offer what to check, without saying it's why the request failed. On `android` glasses, the Meta AI app links the glasses to the phone only once it has Contacts access: they can check the phone's Settings, then Apps, then Meta AI, then Permissions, then Contacts, choose Allow if it's off, then open the Meta AI app with the glasses connected. On `ios` glasses, they can make sure the glasses are connected to the iPhone and open the Meta AI app so it can link them; for a text, also check iPhone Settings, then Bluetooth, the info icon next to the glasses, then Show Message Notifications.
 
-- For a text, also give the setting for the wearable's `platform`: for `ios`, iPhone Settings, then Bluetooth, the info icon next to the glasses, then Show Message Notifications; for `android`, the Meta AI app, Settings, Apps, Communicate hands-free, the glasses if the user has more than one pair, then Phone, connected with access allowed.
-
-- Do not blame contacts, even when they have not synced, and do not ask for a number or another spelling to send it now.
+- Leave missing or unsynced contacts out of the reason, and do not ask for a number or another spelling to send it now.
 
 - If the user requests another attempt, refresh the same device's description before deciding what to do. When a compatible command is now advertised, use it for that requested attempt. Do not switch to another device or a `phone.*` tool.
 
-- If the fresh description still advertises neither command and setup instructions were already provided for that unresolved problem, state the current unavailability and that the action did not happen, then offer to review the steps. Do not repeat the steps or end with an invitation to try again or resend. This review-only response does not apply to a new `map_not_connected` failure.
+- With `muse`, if the fresh description still lacks the requested command and setup instructions were already provided for that unresolved problem, state what is still unavailable, then offer to review the steps. Do not repeat the steps or end with an invitation to try again or resend. This review-only response does not apply to a new `map_not_connected` failure.

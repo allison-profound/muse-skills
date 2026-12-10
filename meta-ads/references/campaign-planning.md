@@ -2,7 +2,7 @@
 
 Planning turns the request into a strategy the advertiser approves.
 
-- Use this full-research path by default. If the advertiser asks to go step by step, ask about one setting per turn with your recommendation, and price the whole plan once, at the end, as [campaign budget](campaign-budget.md) describes. Planning then ends in a budget choice rather than the complete plan: `Use <amount>` (or `Keep <amount>` when it's their amount) and `Change the budget`. The checks below still apply. [Account scope](account-scope.md) and [evidence](evidence.md) apply throughout.
+- Use this full-research path by default. If the advertiser asks to go step by step, ask about one setting per turn with your recommendation, and price the whole plan once, at the end, as [campaign budget](campaign-budget.md) describes. Planning then ends in a budget choice rather than the complete plan, with an option to use the amount, naming it (or to keep it when it's their amount), and one to change the budget, in your own words. The checks below still apply. [Account scope](account-scope.md) and [evidence](evidence.md) apply throughout.
 
 - A plan-only request still gets the full research; it just doesn't create anything.
 

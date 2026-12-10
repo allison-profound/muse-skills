@@ -17,13 +17,13 @@
 ## Change flights
 
 ```sh
-/opt/hatch/bin/duffel change-quote ORDER_ID --remove-slice SLICE_ID --add SFO,JFK,2026-12-03 --cabin-class economy
+/opt/hatch/bin/duffel change-quote ORDER_ID --remove-slice SLICE_ID --add SFO,JFK,2026-12-03
 /opt/hatch/bin/duffel change-booking OFFER_ID
 ```
 
 - Try Duffel first for a booking made here when the traveler wants different dates or times on the same route or a nearby one. It is quicker and more reliable than the airline's website.
 
-- `change-quote` changes nothing. Pass one `--remove-slice` for each flight that changes, using the `data.slices[].id` from `booking-status ORDER_ID`, and one `--add ORIGIN,DESTINATION,YYYY-MM-DD` for each replacement, with the booking's cabin in `--cabin-class` unless the traveler asked for another. The other slices stay as booked.
+- `change-quote` changes nothing. Pass one `--remove-slice` for each flight that changes, using the `data.slices[].id` from `booking-status ORDER_ID`, and one `--add ORIGIN,DESTINATION,YYYY-MM-DD` for each replacement. Leave out `--cabin-class` to keep the booking's cabin; `change-quote` refuses another cabin, and a cabin change goes to the airline's website. The other slices stay as booked.
 
 - Each offer has its change total (negative is a refund), the airline penalty, where a refund goes, its expiry and its new flights. Show the options with those facts.
 

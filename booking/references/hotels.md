@@ -105,19 +105,13 @@
 - Use native checkout only when fresh provider data marks that exact rate as eligible. When a rate needs the provider's own checkout, show its validated link, and continue through it with [browser booking](/opt/muse/assets/booking/references/browser-booking.md) once the user has asked to finish the booking. Never switch property, room or terms to force a particular checkout route.
 <!-- non-cvm-only:start -->
 
-- For a stay that books on a site, the final review also names its seller, as `hotels route`'s `seller` gives it.
+- For a stay that books on a site, the final review also names its seller, as `hotels route`'s `seller` gives it, or, when that is null (`hotel_site`), the seller the research task found.
 
 - A stay picked from a Google Hotels card books on the seller the card names, in a browser task from the hotel's Google Hotels page, as [Google Hotels read](google-hotels-read.md) describes.
 <!-- non-cvm-only:end -->
 
-<!-- expedia-link-at-approval-off-only:start -->
-- When native checkout will charge the stay to Link, the connector's validation also checks whether Link can pay, after the guest details, as its docs describe. When it can't, share the setup step it returns before booking. Once Link is ready, continue the same booking from where it stopped, keeping the room and rate the user chose.
+- When native checkout will charge the stay to Link, the connector's docs say when Link is checked and asked for, whether at validation with the guest details or when `book` stops before the approval, and what a user who would rather not connect Link does instead. Follow them, and keep the room and rate the user chose when the same booking continues.
 
-<!-- expedia-link-at-approval-off-only:end -->
-<!-- expedia-link-at-approval-only:start -->
-- When native checkout will charge the stay to Link, collect the guest details first. The connector's `book` stops before the approval when Link can't pay and asks once, with why and the seller's website as the other way, as its docs describe. A user who would rather not connect Link books the same stay on the seller's website, with the approval at checkout.
-
-<!-- expedia-link-at-approval-only:end -->
 - When the seller refuses the card or billing details in native checkout, offer the recovery options the connector returns, or the same property and dates on the seller's website through [browser booking](/opt/muse/assets/booking/references/browser-booking.md).
 
 - When a browser task books the stay, say in its assignment why that website rather than a connector: a member rate, points or status; a better price there; available lodging connectors do not sell the chosen rate; no lodging booking connector is available; a connector booking that failed; or the user asked for that site.

@@ -6,6 +6,14 @@ connector: ticketmaster
 display_name: Ticketmaster
 icon: ticketmaster
 description: Find events and manage tickets
+request_quota:
+  mode: enforce
+  workers: [ticketmaster]
+  limits:
+    total:
+      global: { per_day: 30 }
+      scheduled: { per_day: 12 }
+      sync: { per_day: 2 }
 cli:
   binary: ticketmaster
   skill: ticketmaster

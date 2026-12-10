@@ -167,7 +167,10 @@ mkdir -p ~/workspace/travel/duffel
 <!-- duffel-link-at-approval-only:start -->
 - `book` pays with [Link by Stripe](/opt/hatch/connectors/stripe-link/CONNECTOR.md). When Link isn't connected or has no card it can use, `book` stops before the approval with a setup step, once the guest details are in. Ask once, in about 60 words: why Link is needed, in your own words from the stop's `why`, its `next_action.markdown` unchanged, and the website booking as the other way. Muse is told when Link connects. Then run the same `book` command again.
 
-- When the user would rather not connect Link, book the same stay on a seller's website through [browser booking](/opt/muse/assets/booking/references/browser-booking.md), with the approval at checkout, as the stop's `browser_alternative` describes: the other connector's offer under `also` when `hotels route` listed one, else the hotel's own site or Booking.com. Say in the task why the website: the user chose not to pay through Link.
+- When the user would rather not connect Link, book the same stay on a seller's website through [browser booking](/opt/muse/assets/booking/references/browser-booking.md), with the approval at checkout, as the stop's `browser_alternative` describes: the hotel's own site or Booking.com found with a research task. Say in the task why the website: the user chose not to pay through Link.
+<!-- non-cvm-only:start -->
+  Before that booking, run `/opt/hatch/bin/hotels route --file FILE --hotel-id ID --without-link` with the file behind the stay's card and the rate's `--offer-id` and `--rate-id`, so the decline is counted, and book where its `route` says: another connector's offer of the hotel on its site from `booking_url`, else `hotel_site`, the website above. Pass `--without-link` only after this stop.
+<!-- non-cvm-only:end -->
 <!-- duffel-link-at-approval-only:end -->
 
 - `book` asks the user to approve, then books with their Link card. A pay-now rate is charged at booking. A guarantee rate charges nothing at booking. The guest pays at the hotel, and the card guarantees the booking, so the hotel can charge it as the rate's terms allow. The approval shows the hotel, dates, rooms, guests, room, amounts and cancellation terms.

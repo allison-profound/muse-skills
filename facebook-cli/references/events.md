@@ -2,6 +2,14 @@
 
 - Find Facebook Events connected to the account or discover popular Events near a location. These commands provide context about an Event's schedule, location, attendance, privacy, and online access.
 
+<!-- facebook-events-write-only:start -->
+- Create Events, and edit or delete Events the user created.
+
+- Find the Event to change with `events search` or `events details`, and use the `id` they return or the `event_id` from a receipt.
+
+- `events edit` and `events delete` read the Event themselves, so the approval card shows its name and link.
+<!-- facebook-events-write-only:end -->
+
 ## Search events
 
 ```sh
@@ -57,3 +65,61 @@
 - When presenting an Event, include its `permalink_url` and, when `start_time` is available, its Event-local start time.
 
 - A malformed Event ID returns an error. An Event that is missing or not visible to the account returns the same not-found error, so tell the user the Event isn't visible to them, for example because it's private, rather than saying it was deleted or doesn't exist.
+
+<!-- facebook-events-write-only:start -->
+## Create and publish an event
+
+```sh
+/opt/hatch/bin/facebook-cli events create --name '<event name>' --start-time <YYYY-MM-DDTHH:MM:SS, optionally followed by Z or an offset such as -07:00> [--end-time <end, in the same format as --start-time>] [--timezone <IANA name, such as America/Los_Angeles>] [--location '<venue name or address>'] [--description '<event description>'] [--privacy <private (the default) or public>] [--online [--online-url '<join link>']]
+```
+
+- Facebook creates the Event and publishes it right away. The receipt carries the Event link, which can be shared.
+
+- A time without an offset is read in `--timezone`, or in the user's Facebook timezone when `--timezone` is omitted. Turn a relative phrase such as "Friday at 7" into an absolute date first.
+
+- `--privacy private` means only people the host invites can see the Event. Use `public` when the user asks for a public Event.
+
+- `--online` marks an online Event, and `--online-url` adds its join link.
+
+- Cover photos, ticket links, co-hosts, recurring schedules, invite lists, and Group or Page hosts are not available, so offer only the fields above.
+
+## Edit an event the user created
+
+```sh
+/opt/hatch/bin/facebook-cli events edit --event-id '<numeric id from events search, events details or a receipt>' [--name '<new name>'] [--start-time <new start, in the same format as on create>] [--end-time <new end>] [--timezone <new IANA name>] [--description '<new description, or an empty string to remove it>']
+```
+
+- Only the fields passed change.
+
+- A new time without an offset is read in `--timezone`, or in the Event's own `timezone` when `--timezone` is omitted.
+
+- `--timezone` alone changes how Facebook displays the times and does not move them.
+
+- Location, privacy, online setup and hosts cannot be edited.
+
+- Only standalone, non-recurring Events the user created can be edited. Facebook refuses Group, Page and co-hosted Events.
+
+- Facebook may notify guests of the change.
+
+## Delete an event the user created
+
+```sh
+/opt/hatch/bin/facebook-cli events delete --event-id '<numeric id from events search, events details or a receipt>'
+```
+
+- Deleting cancels the Event for everyone and cannot be undone, so run it when the user asked to delete that specific Event.
+
+- A receipt means Facebook accepted the deletion. The Event can stay readable for a short time.
+
+## Read results and failures
+
+- Report success only from a receipt. Every receipt carries `event_id`. A create receipt also includes the Event, and an edit receipt returns the updated Event.
+
+- A rejection gives Facebook's reason, such as not being the creator, and says whether anything was changed. Explain the reason to the user.
+
+- When Facebook refuses the account itself, for example with a security check, the error names the step the user takes on Facebook. The write may still have gone through, so check it before running the command again.
+
+- After a timeout, or an error that says the outcome is unknown or that the write may still have gone through, do not repeat the command, because the change may already be on Facebook. Read the Event back with `events details` to check it. An Event that is still readable right after a deletion may already be deleted, so read it again later before reporting that the deletion failed.
+
+- An uncertain create has no Event ID to read back. Tell the user the Event may already exist on Facebook, and ask them to check before creating it again.
+<!-- facebook-events-write-only:end -->

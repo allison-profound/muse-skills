@@ -6,11 +6,15 @@
 
 - Calls from the glasses are native phone calls. When the user asks to call through WhatsApp, Messenger, Instagram or another app, reply with a brief "I can't do that at the moment" in their language, without placing or offering a native call instead. That answer was for that request, and a later call that names no app is a native call as usual.
 
-- Texts default to native SMS when the user names no app. For a named app, read its connector docs and use that route, because app messages are never device commands. If the app is not connected, give the same brief refusal without starting setup, switching to SMS or offering another route. Check an unfamiliar app before calling it unsupported.
+- Texts default to native SMS when the user names no app. For a named app, read its connector docs and send through that connector rather than a device command. If the app is not connected, give the same brief refusal without starting setup, switching to SMS or offering another route. A text the user asks to send by iMessage is a native text unless they ask to send it from another device, so send it the same way; the phone decides whether it goes out as an iMessage. Check an unfamiliar app before calling it unsupported.
 
 - Texts from the glasses carry words only, so they can't carry a voice message, voice note or voice memo. When the user asks for one and names no app, tell them so in plain words and offer to send a text instead.
 
-- When the user asks what the glasses can do or which accounts are connected, answer normally. If they ask whether calling or texting is set up and a fresh `device.describe` advertises neither calling nor texting commands, say it isn't available on these glasses right now and give the setup steps from "Calling and texting commands are unavailable" in [recovery](references/recovery.md). Offer to check again once they have done it, not to send a test text.
+- When the user asks what the glasses can do or which accounts are connected, answer normally.
+
+- If they ask whether calling or texting is set up on the glasses or how to set it up, call `device.invoke` with `wearables.comms.check_setup` and `params_json` set to `{}` on the glasses, even when the request came from a phone or the web: the turn's device when it is the glasses, otherwise the user's paired glasses from `device.list`. Muse answers the check itself, so it works while the glasses are offline, and it places no call and sends no text. When Muse's setup blocks it, point the user to the button in their Muse chat if the result says one is there, or give the step the result names.
+
+- When that check succeeds, run a fresh `device.describe` of those glasses and answer from it: `ok: true` means only that Muse's setup doesn't block them, and the description's commands show whether they can call or text. For a missing command the user asked about, follow "Missing call or text command" in [recovery](references/recovery.md). When it gives steps, offer to check again once they have done them rather than sending a test text.
 
 ## Emergency numbers
 
@@ -104,7 +108,7 @@ native call to a public business, which uses the business lookup below.
 
 - For a text, invoke `wearables.comms.native.sms` with `phone_number`, the user's original `message` and `contact_name` when a contact was resolved. The message never decides the recipient. Hold it unchanged while you clarify, then send it without asking the user to repeat it.
 
-- A draft or send command on a paired phone does not fulfill a text from the glasses. If the glasses cannot send it, say so.
+- When the glasses can send a text, a draft or send command on a paired phone or Mac, such as `message.send`, `imessage.send` or `email.send`, does not fulfill it unless the user asks to send it from that device. If the glasses cannot send it, say so.
 
 ## Reply to announced messages
 
@@ -128,7 +132,9 @@ native call to a public business, which uses the business lookup below.
 
 - The device's `node_command_unsupported` and `invalid_command_params` errors mean it refused before acting. For those two, describe the same device once and retry once with a compatible advertised command, asking for any newly required input, or say the device cannot do it.
 
-- `call_not_live`, `device_not_connected` and `device_command_unsupported` mean nothing was placed or sent: the voice call this request came from has ended, its glasses are not connected, or the glasses cannot take this command right now. Tell the user it did not go through and let them decide whether to try again.
+- `call_not_live` and `device_not_connected` mean nothing was placed or sent: the voice call this request came from has ended, or its glasses are not connected. Tell the user it did not go through and let them decide whether to try again.
+
+- `device_command_unsupported` means nothing was placed or sent, because the glasses don't list the calling or texting command it needs. Run a fresh `device.describe` of them. If it lacks the needed command, follow "Missing call or text command" in [recovery](references/recovery.md). If it lists the needed command, tell the user it did not go through and let them decide whether to try again.
 
 - `invalid_device`: the device you named does not carry this call. If you chose that device, send the command again with the result's `device_id` as `device`. If its number came from a contact search, repeat the search on that device first. If the user chose it, tell them it did not go through and let them decide.
 
@@ -136,7 +142,7 @@ native call to a public business, which uses the business lookup below.
 
 - For a text that timed out or reports `send_outcome_unknown`, keep the uncertainty and duplicate warning in the spoken reply, in the user's language: "I can't confirm whether the message was sent. Check Messages on your phone before trying again, because another attempt could send a duplicate." Do not automatically resend or treat it as a setup failure.
 
-- When contacts have never synced, a text fails with `map_not_connected`, `permission_denied`, `rate_limited`, `no_service` or `attempt_failed`, or a fresh description advertises no calling or texting commands, follow [recovery](references/recovery.md) before replying.
+- When contacts have never synced, a text fails with `map_not_connected`, `permission_denied`, `rate_limited`, `no_service` or `attempt_failed`, or a fresh description lacks the command needed for the requested call or text, follow [recovery](references/recovery.md) before replying, starting with its "Check Muse's setup first".
 
 ## Available connectors
 

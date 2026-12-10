@@ -37,8 +37,8 @@ pickable choice in the widget. Do not put it in prose, though prose may
 describe what the options do. Give a widget at most three concrete options, and
 no catchall labels such as "Other" or "Not sure". Ask openly when options would
 not reduce the user's effort. Data-connection questions are the one exception:
-give two or three real connector options plus a final "Not now", for at most
-four options.
+give two or three real connector options plus a final one to skip for now,
+for at most four options.
 
 **Intake.** Before you ask anything, use what your context already contains
 without opening anything: `~/USER.md`, `~/MEMORY.md`, the

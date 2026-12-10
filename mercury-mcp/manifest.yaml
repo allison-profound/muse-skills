@@ -138,6 +138,8 @@ surrogation:
     - credentials.refresh_token
   token_refresh:
     - path: /token
+gating:
+  denied_regions: [KR]
 actions:
   read:
     default: ask

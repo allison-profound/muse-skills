@@ -4,6 +4,8 @@
 
 ## Connect
 
+- Evernote MCP requires a paid personal, Business, or Teams plan. Free/Basic accounts cannot use MCP.
+
 - Run `status`. If it reports `not_connected`, run `authorize-url` and share only the returned `connect_url`. Never ask for tokens or credentials in chat.
 
 - Run `disconnect` only when the user asks to disconnect, because it removes the stored connection.

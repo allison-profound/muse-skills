@@ -1,6 +1,6 @@
 # Threads
 
-- `/opt/hatch/bin/threads-cli` works with the Threads accounts the user links through Meta Accounts Center. It reads profiles, posts, replies, feeds, activity, insights, trends and search results, publishes posts, hides replies, approves or ignores replies that wait for approval and sends feed-ranking feedback.
+- `/opt/hatch/bin/threads-cli` works with the Threads accounts the user links through Meta Accounts Center. It reads profiles, posts, replies, feeds, activity, insights, trends and search results, publishes posts, hides replies, approves or ignores replies that wait for approval, removes the user's posts from quotes and sends feed-ranking feedback.
 
 - Inboxes and message threads use the separate [Threads Messages](/opt/hatch/connectors/threads_messages/CONNECTOR.md) connector and its own connection.
 
@@ -44,7 +44,7 @@
 
 - Page sizes (`--first`, `--limit`, `--count`) accept 1 to 50, and `--reactor-id` accepts at most 50 IDs per call. The CLI rejects invalid values before calling Threads.
 
-- `--retries N` retries network errors and 5xx responses and defaults to 0. `publish-post`, `hide-reply`, `review-pending-reply` and `dear-algo-whisper` reject any other value because a retry could repeat the change.
+- `--retries N` retries network errors and 5xx responses and defaults to 0. `publish-post`, `hide-reply`, `review-pending-reply`, `remove-quote` and `dear-algo-whisper` reject any other value because a retry could repeat the change.
 
 - If `insights-overview` reports an account-binding failure, run `accounts` again and pass one of the returned IDs rather than retrying another way.
 
@@ -54,7 +54,7 @@
 
 - Fetch another page with `--after` only when the request needs more results, never by default.
 
-- A 429 is final and is never retried. `Threads Request Rate Limit Reached` means scraping protection is limiting the account, so stop calling Threads for now and tell the user. `Threads Write Rate Limit Reached` is the daily limit for the kind of write that hit it. Publishing, hiding replies, and approving or ignoring replies each have their own limit, so stop only that kind of write until the next day.
+- A 429 is final and is never retried. `Threads Request Rate Limit Reached` means scraping protection is limiting the account, so stop calling Threads for now and tell the user. `Threads Write Rate Limit Reached` is the daily limit for the kind of write that hit it. Publishing, hiding replies, approving or ignoring replies, and removing quotes each have their own limit, so stop only that kind of write until the next day.
 
 - Never set up frequent polling of the same posts, comments or insights. Scheduled work must not fetch unchanged content again on every run, because scraping protection blocks accounts that poll this way. Pass the previous run's time as `--since` on the reads that accept it (see [Read commands](references/read-commands.md)).
 
@@ -169,6 +169,28 @@
 - `--action approve` on a reply that is already published succeeds with `changed: false`; tell the user it is already visible and do not hide it. An error saying the reply is not waiting for approval comes from `--action ignore` on a reply that is already published or never needed approval: to take it down, offer `hide-reply --action hide`. Other refusals explain why nothing changed. Do not retry them.
 
 - `Threads Write Rate Limit Reached` here is the daily limit for approving and ignoring replies, so do not approve or ignore more replies until the next day. It does not limit publishing or hiding replies.
+
+## Remove a post from a quote
+
+- `remove-quote` gives the choice the Threads app offers as "Remove quote" on a post that quotes one of the user's posts. It takes the user's post out of that quote post, which stays up and shows the quoted post as unavailable.
+
+- `--post-id` is the quote post's numeric post ID, such as a `quote_post_id` from `fetch-post-quotes`. Only the author of the quoted post can remove it.
+
+```sh
+/opt/hatch/bin/threads-cli remove-quote --account-id <account_id> --post-id <quote_post_id>
+```
+
+- The user approves each run on a card that names the action, its result, the account and the quote post's author and text, or chooses Always allow on all your posts, after which removals go through without a card. With no card to catch a mistake, the user's request decides which quotes change. The command is sent once with zero retries.
+
+- A removal cannot be undone: the Threads app has no way to put the post back into the quote.
+
+- Success prints exactly `{"post_id":"<id>","removed":true}`.
+
+- A repeat on the same quote post is refused, because once the quote is removed Threads cannot tell it from a post that never quoted the account. A post that shows the user's post inside an interactive carousel is refused too, and the user can remove that one in the Threads app. These refusals, and the ones for a post the account cannot see or wrote itself, explain why and end with "Nothing was changed." Do not retry them.
+
+- An error saying Threads could not confirm that the quote was removed leaves the outcome unknown. Read the quote post before trying again.
+
+- `Threads Write Rate Limit Reached` here is the daily limit for removing quotes, so do not remove more quotes until the next day. It does not limit publishing, hiding replies or reviewing replies.
 
 ## Tune the feed
 

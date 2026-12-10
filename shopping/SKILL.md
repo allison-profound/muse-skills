@@ -6,11 +6,17 @@
 
 For connectors that return a ready-to-present shopping-results JSON file, follow that connector's widget instructions and pass that file as `path` to `shopping.create_shopping_results_widget`. This presents the native shopping card directly. Do not run restaurant or menu-item IDs through the retail product resolver or substitute an HTML widget when native presentation fails.
 
-## Search with a retailer's connector
+## Shop with connectors
 
 - When the user asks to search or shop at a specific retailer, check whether this session has a connector for it, under "When available" or with `muse.connector_search`. When that connector's doc gives its own search steps, follow them in place of this skill's `browser.search` context gathering, its Meta Catalog, Marketplace and browser product searches, and the `browser.open` page checks and review research in its verification section. Still read the shopping profile, resolve the required attributes and ask any clarifying questions as "Understand what the user needs" describes. After the search, filter and rank the results as the verification section describes, then resolve and present them as "Resolve and cite products" and "Present the results" describe.
 
 - When a request names several stores, such as a price comparison, search each store that has a connector through it at the same time, and give a browser task only the stores without one.
+
+- When the user needs something soon, such as today, tonight or by tomorrow, and connectors under "When available" offer same or next day delivery windows, run each one's `status` at the same time before any search to see which the user has connected. For a gift, ask gift planning's opening questions first.
+  - When any are connected, search through those connectors first in parallel, without asking which to use, and present what they found. Run this skill's other product searches only if there are no good search results from those connectors or the user asks.
+  - When none are connected, run this skill's usual product searches. With the first results you present, including an early update, suggest the connectors that sell that kind of item, each with the `connect_url` from its `authorize-url` command: as more delivery windows to choose from when a result already arrives in time, or as a way to get it sooner when none does. Guest searches for relevant connectors don't return accurate delivery windows for the user's address, so suggest those connectors even if they provide guest searches. Don't suggest them again if the user passes.
+  - Either way, still read the shopping profile, resolve the required attributes and ask any clarifying questions as "Understand what the user needs" describes, then filter, rank and present the results as the rest of this skill or the corresponding connector doc (which takes priority) describes.
+  - Only claim an order will arrive in time once a connector shows a delivery window for those items at the user's desired delivery address.
 
 ## Understand what the user needs
 
@@ -582,9 +588,13 @@ Follow the instructions in [Muse Charm](~/docs/devices/charm.md) for product loo
 - [AfterShip](/opt/hatch/connectors/aftership/CONNECTOR.md) for carrier tracking after a purchase.
 
 <!-- walmart-connector-only:start -->
-- [Walmart](/opt/hatch/connectors/walmart/CONNECTOR.md) for Walmart US product search, product details, cart, checkout and order questions. Use it exclusively for every request that mentions Walmart when available.
+- [Walmart](/opt/hatch/connectors/walmart/CONNECTOR.md) for Walmart US product search, product details, cart, checkout and order questions. It offers same or next day delivery windows for many items, shown once the user signs in. Use it exclusively for every request that mentions Walmart when available.
 
 <!-- walmart-connector-only:end -->
+- [Instacart](/opt/hatch/connectors/instacart/CONNECTOR.md) for household essentials, groceries and other items local stores sell. It offers same or next day delivery windows, often within hours, or pickup.
+
+- [DoorDash](/opt/hatch/connectors/doordash_mcp/CONNECTOR.md) for household essentials, groceries and retail items from nearby stores. It offers same or next day delivery, including express delivery or a scheduled time, or pickup.
+
 - [Uber Courier](/opt/hatch/connectors/uber_courier/CONNECTOR.md) for collecting an already purchased item from a local store that accepts courier pickup.
 
 ## Websites

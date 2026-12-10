@@ -11,3 +11,7 @@ features:
     gk: hatch_flight_preflight_brief
     # The check-in notice and the departure brief the status job sends before a
     # flight; the Flight Tracking skill's preflight-brief blocks describe them.
+  next-leg-reads:
+    gk: hatch_flightaware_next_leg_reads
+    # Status-job runs read the next active leg and legs within two days;
+    # a leg more than two days out is read weekly, on daily runs.

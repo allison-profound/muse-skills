@@ -98,6 +98,10 @@
 
 - Set the schedule by the next active leg's departure. Run daily while it is more than 48 hours away, hourly from 48 hours to 4 hours before departure, and every 15 minutes from 4 hours before departure through landing. Create the job at the band that applies now.
 
+<!-- next-leg-reads-only:start -->
+- Each run reads the next active leg, and any later leg within two days of departure, which `flight` serves. A later leg more than two days out is read on a daily-band run only, and only when the state file shows no read of it in the past 7 days that returned the leg. Record the time of each read that returned a leg under that leg. Reading every far-out leg on every run spends the shared quota on schedules that rarely change.
+<!-- next-leg-reads-only:end -->
+
 - Give the daily band no time of day of your own, on `cron.add` and on every `cron.update` back to it: let the runtime place the check, the way the cron tool's schedule fields describe. A leg days away needs no time of day, and the runtime spreads the fleet's daily checks over the day instead of starting them together at the top of an hour, which exhausts the shared FlightAware quota. When the user asked for a time or a part of the day, pin an exact time inside it: a flight check's window is treated as your own pick and placed anew.
 
 - At the start of each run, compare the job's schedule with the current band. When they differ, update the same job with `cron.update` before any FlightAware call. Never keep a frequent schedule that relies on the state file to skip calls.

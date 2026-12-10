@@ -69,6 +69,11 @@ features:
   marketplace-listing-renew:
     gk: hatch_fb_connector_marketplace_test
     methods: [marketplace.listing.renew]
+  facebook-events-write:
+    gk: hatch_fb_connector_events_write_test
+    methods:
+      - events.create_and_edit
+      - events.delete
   # Same gate as Instagram's catalog-source-product feature.
   catalog-source-product-facebook:
     gk: hatch_catalog_search_source_product
