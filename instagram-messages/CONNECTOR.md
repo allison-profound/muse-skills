@@ -47,6 +47,10 @@
 
 - Read results keep raw provider timestamps and add `message_sent_at` and `last_message_sent_at` in UTC and the user's local time. These are transport times, never the time of an event a message describes.
 
+## Edit the inbox
+
+- `mark-unread --thread-fbid ID` marks one conversation unread. Reuse its `thread_fbid` from `inbox`. A successful result has `unread: true`. After an error, check `is_unread` in `inbox`.
+
 ## Manage message requests
 
 - Accept or delete a pending request only at the user's explicit request. Use

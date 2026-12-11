@@ -33,7 +33,9 @@ A boost keeps the shared campaign rules for policy, targeting and writes. What c
 
 - `ads_get_post_context` checks the post and returns whether it can be boosted, why not, and the goals it supports. A post it rejects stops there with its reason; offer another post.
 
-- If the post's event or offer has passed, or it doesn't fit what the owner wants, say so before planning and offer another post. A post with a deadline runs no later than that day.
+- Judge whether each post you'd boost is still current, right after checking it, from its creation time, its exact wording, its `event_end_time` or `offer_expiration_time` when set, and today's date; relative words such as "this month", "this week" or a weekday, and a named holiday or season, count from the day it was posted. A post whose event, offer, deadline, season or moment has passed has expired even when the business carries on, one whose date, holiday or season is still ahead is current, and time-limited wording with no usable cutoff is unresolved; age alone doesn't make a post stale.
+
+- When the post has expired or doesn't fit what the owner wants, say so before planning and offer another post; if the owner keeps an expired post, don't describe its passed action as still open. Unresolved timing stays visible as a risk without a detour, and a current post with a deadline runs no later than that day.
 
 - The ad account comes from `ads_get_ad_accounts`. Confirm the account unless this ask already settled it, and don't switch accounts silently: name each usable account in the message with its `ads.resolve_entities` marker and offer one neutral choice per account, with no names or IDs in the choices, so a single usable account is confirmed with one choice. Accounts that are write-disabled, read-only or can't run ads aren't offered; when none can, point to the post's **Boost post** button, which also sets up an account.
 
@@ -41,19 +43,29 @@ A boost keeps the shared campaign rules for policy, targeting and writes. What c
 
 ## Agree the goal
 
-- Goals come from the options the post check returned. When the owner already named a goal the post supports, use it rather than asking again; otherwise recommend the one that fits the post and the owner's aim in a sentence, shown with the renderer's `goal` view, and let them confirm or see the other goals. Their choice sets the objective, destination and button.
+- Goals come from the options the post check returned. When the owner already named a goal the post supports, use it rather than asking again; otherwise recommend the one that fits the post and the owner's aim in a sentence, shown with the renderer's `goal` view, and let them confirm or see the other goals. Say why it fits, and when the post supports other goals, why it beats the strongest of them and one limitation the returned facts show. Their choice sets the objective, destination and button.
 
 ## Show one plan
 
-- `ads_create_plan` in `recommend` mode, once for the chosen goal and with `include_payment_summary: true`, gives the budget, length, audience and forecast. Pass only the budget or length the owner stated, and a post's deadline goes to the renderer as `latest_end_date`.
+- `ads_create_plan` in `recommend` mode, once for the chosen goal and with `include_payment_summary: true`, gives the budget, length, audience and forecast. Pass only the budget or length the owner stated, and a post's deadline that's still ahead goes to the renderer as `latest_end_date`.
 
-- Render the plan with `meta-ads-cli render-boost-summary` (`--help` describes each view and its fields). It computes the totals and dates, so quote its figures as they are and add your own words around them: what you're showing, one reason each for the budget and audience tied to the post or a returned finding, and a question. Offer the plan's choices as buttons in the owner's language, each worded yourself from what the renderer says it does.
+- Render the plan with `meta-ads-cli render-boost-summary` (`--help` describes each view and its fields). It computes the totals and dates, so quote its figures as they are and add your own words around them: why the plan serves the owner's aim, one reason each for the budget and audience tied to the post or a returned finding, and a question. Offer the plan's choices as buttons in the owner's language, each worded yourself from what the renderer says it does.
 
 - The forecast's counts and cost per result are named by its `outcome_label`, or as impressions when they count impressions, in the plan and in every later reply.
 
 - When the forecast is `approximate`, say so wherever its counts appear, as its `approximation_reason` describes.
 
 - When counts that aren't impressions have no `outcome_label`, leave them and their cost per result out, and say the forecast doesn't name the result it estimates for this goal.
+
+- Reasons come from the plan's returned `reason` for the budget, duration and audience, in plain words, rather than reasons of your own.
+
+- The audience reason says why the location fits the post. The rendered plan shows Advantage+ Audience without explaining it, so the reply explains it. With it on, the location, the ages shown, language and exclusions stay fixed, while an age range the owner asked for, gender, interests and custom audiences are suggestions Meta can go beyond.
+
+- After the rendered plan and before your question, add a **Budget:** paragraph with what helps the owner decide: the estimate as returned and whether it's daily or for the whole run, why this budget and length fit the returned evidence, the main tradeoff of a shorter or longer run, and the result the owner will review before changing spend. When the evidence is thin, as with a budget from similar advertisers or Meta's default, one grounded reason and that tradeoff are enough. Quote the forecast's figures rather than recomputing them, taking a midpoint or working out a cost per 1,000 impressions. Tie the length to a date or period in the post only after the owner confirms it, even when a returned reason cites one. `budget_why` keeps its one short reason.
+
+- When the budget comes from the account's past ads, use `recommendation.daily_budget.reason` to name up to two ad sets and say how many others informed the budget, when provided.
+
+- When the estimate's `basis` is `similar_advertisers`, its cost per result comes from similar advertisers, not the owner's own ads, even when the budget comes from past ads.
 
 - This plan is the owner's only review before the approval card.
 

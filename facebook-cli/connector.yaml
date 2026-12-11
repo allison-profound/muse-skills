@@ -1,6 +1,6 @@
 id: facebook_cli
 title: "Facebook"
-description: "Read the user's Facebook friends, profiles, timelines, posts, comments, reactions, feeds, stories, groups, events and saved items, post and comment as the user, including in their Groups, approve or decline pending posts, membership requests and participation requests, and approve or delete spam in Groups they administer or moderate, report insights and publish or schedule posts on Facebook Pages they manage, with posting ideas, stories, followers, earnings and payouts, moderation and Facebook's creator and Page policies, buy and sell on Marketplace, and shop products shown in Reels."
+description: "Read the user's Facebook friends, profiles, timelines, posts, comments, reactions, feeds, stories, groups, events and saved items, post and comment as the user, including in their Groups, create events and edit or delete events they created, approve or decline pending posts, membership requests and participation requests, and approve or delete spam in Groups they administer or moderate, report insights and publish or schedule posts on Facebook Pages they manage, with posting ideas, stories, followers, earnings and payouts, moderation and Facebook's creator and Page policies, create new Facebook Pages, read a creator's or Page's goals, audience and voice, read the user's past chats with Facebook's Creator or Page Assistant, buy and sell on Marketplace, read the user's own Professional Mode profile and post analytics, and shop products shown in Reels."
 aliases: [facebook-cli, facebook_cli, facebook-marketplace, facebook_marketplace]
 wire_id: facebook
 include_in_prompt: true
@@ -54,6 +54,11 @@ features:
     description_phrase: "earnings and payouts,"
     files: [references/pages-monetization.md]
     methods: [pages.monetization.read]
+  facebook-creators-pro-tools:
+    gk: muse_fb_cli_creators_pro_tools_metrics_expansion
+    description_phrase: "read the user's own Professional Mode profile and post analytics,"
+    files: [references/pro-tools.md]
+    methods: [pro_tools.insights.read, pro_tools.monetization.read]
   facebook-pages-tranche2-story-delete:
     gk: hatch_fb_connector_pages_tranche2_story_delete
   marketplace-needs-attention:
@@ -71,9 +76,25 @@ features:
     methods: [marketplace.listing.renew]
   facebook-events-write:
     gk: hatch_fb_connector_events_write_test
+    description_phrase: ", create events and edit or delete events they created"
     methods:
       - events.create_and_edit
       - events.delete
+  facebook-page-creation:
+    gk: hatch_fb_connector_page_create_update
+    description_phrase: ", create new Facebook Pages"
+    files: [references/pages-creation.md]
+    methods: [pages.create]
+  creator-profile:
+    gk: hatch_fb_connector_creator_context
+    description_phrase: "read a creator's or Page's goals, audience and voice,"
+    files: [references/reading-creator-profile.md]
+    methods: [creator.profile.read]
+  creator-assistant-history:
+    gk: hatch_fb_connector_creator_context
+    description_phrase: "read the user's past chats with Facebook's Creator or Page Assistant,"
+    files: [references/creator-assistant.md]
+    methods: [creator_assistant.history.read]
   # Same gate as Instagram's catalog-source-product feature.
   catalog-source-product-facebook:
     gk: hatch_catalog_search_source_product

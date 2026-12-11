@@ -110,6 +110,12 @@
 <!-- podcast-voice-feature-only:end -->
 - When that error names a voice the cast plan picked for a host (a `saved`, `library` or `current` host), not one the user asked for, don't ask: run `cast` again with the same arguments plus `--exclude-voice VOICE_ID`, generate with the new plan, and say once in the reply which host's voice changed and why. The helper also remembers the refused voice, so later plans skip it.
 
+<!-- podcast-voice-feature-only:start -->
+<!-- podcast-voice-design-only:start -->
+- When the voice behind that error is a host you designed with `voice.design` for this episode, not one the user chose, don't ask: generate again with that host's `fallback_voice_id` from the cast plan and tell the user the audio may sound a little accented.
+
+<!-- podcast-voice-design-only:end -->
+<!-- podcast-voice-feature-only:end -->
 <!-- podcast-designed-voices-only:end -->
 - A `not allowed to use voiceID` error does not clear on retry, because that voice is not permitted. For a newly chosen cast, select another permitted voice from [Podcast preferred voices](podcast_preferred_voices.json), avoiding IDs already assigned to other speakers. Consult the full catalog only for a user-requested voice or voice characteristics, or when the shortlist has run out of distinct voices. If the rejected voice was explicitly requested or belongs to an established series' cast, explain the problem and ask before changing it. Fix an authentication failure or an invalid request rather than retrying it. [The speech reference](/opt/muse/skills/spoken-audio/references/speech.md) explains how to check voice IDs after an opaque HTTP 500.
 

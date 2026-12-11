@@ -20,10 +20,8 @@ For connectors that return a ready-to-present shopping-results JSON file, follow
 
 ## Understand what the user needs
 
-<!-- deal-search-on-only:start -->
 - A specific product search looks for a product the user names, such as "Panasonic NN-SN686S microwave". A product recommendation looks for the best of a kind of product, such as "best microwave".
 
-<!-- deal-search-on-only:end -->
 <!-- product-search-improvements-off-only:start -->
 - Establish whether the user wants a specific product or a recommendation, who it is for and whether used or refurbished is acceptable.
 
@@ -58,7 +56,7 @@ For connectors that return a ready-to-present shopping-results JSON file, follow
 
 - Search without asking when the product type, required attributes and relevant known preferences are enough for a useful search. Missing recipient or acceptable-condition information is not a separate prerequisite: ask about it only when it is a required attribute or a soft preference whose answer would improve the search.
 
-- Ask with one `muse.create_options` question when a single required attribute with a known set of answers is missing, or when you can't run a useful search until you know the product type within the category (a coffee maker could be a drip coffee maker or an espresso machine).<!-- deal-search-on-only:start --> While a deal search is still running, a variant question can wait for the final results, since a store's sale can cover only one variant.<!-- deal-search-on-only:end --> Style, fit, material, and occasion are types of soft preferences.
+- Ask with one `muse.create_options` question when a single required attribute with a known set of answers is missing, or when you can't run a useful search until you know the product type within the category (a coffee maker could be a drip coffee maker or an espresso machine). While a deal search is still running, a variant question can wait for the final results, since a store's sale can cover only one variant. Style, fit, material, and occasion are types of soft preferences.
 
 - When several required attributes are open, ask for them together in one plain-text message: two `option` widgets in one message render as a stray, unanswerable list beside the one the user is answering.
 
@@ -86,11 +84,16 @@ For connectors that return a ready-to-present shopping-results JSON file, follow
   - Meta Catalog, adding the flags the [Meta Catalog](/opt/hatch/connectors/meta_catalog_search/CONNECTOR.md) docs give for categories, gender, brands, sellers, prices and images.
   - A browser product search with `browser.browse` and `task_id: "new"`, briefed as below. Always run it, especially for home goods, unless the user asked only for Facebook Marketplace.
   - Facebook Marketplace with `/opt/hatch/bin/facebook-cli marketplace search` for used, local, pickup or tight-budget requests, following the Facebook connector's [Marketplace guide](/opt/hatch/connectors/facebook_cli/references/marketplace.md).
-<!-- walmart-disable-browser-only:start -->
+<!-- non-cvm-only:start -->
   - Walmart, at the same time as the other searches, through the [Walmart](/opt/hatch/connectors/walmart/CONNECTOR.md) connector as its docs describe, for a US user. It needs no connected Walmart account.
-<!-- walmart-disable-browser-only:end -->
+<!-- non-cvm-only:end -->
 
-- Cover the brand's official store and a few established retailers, such as Walmart, Target or Best Buy in the US, plus a specialist or local shop when the item calls for one.<!-- walmart-disable-browser-only:start --> For a US user, Walmart results come from the Walmart connector and Meta Catalog, so leave Walmart out of the browser search.<!-- walmart-disable-browser-only:end --> Leave out Amazon unless the user asks for it.
+<!-- non-cvm-only:start -->
+- Cover the brand's official store and a few established retailers, such as Walmart, Target or Best Buy in the US, plus a specialist or local shop when the item calls for one. For a US user, Walmart results come from the Walmart connector and Meta Catalog, so leave Walmart out of the browser search. Leave out Amazon unless the user asks for it.
+<!-- non-cvm-only:end -->
+<!-- cvm-only:start -->
+- Cover the brand's official store and a few established retailers, such as Walmart, Target or Best Buy in the US, plus a specialist or local shop when the item calls for one. Leave out Amazon unless the user asks for it.
+<!-- cvm-only:end -->
 <!-- product-search-improvements-off-only:end -->
 <!-- product-search-improvements-on-only:start -->
 ## Search strategies
@@ -134,9 +137,9 @@ For connectors that return a ready-to-present shopping-results JSON file, follow
   - `shopping.search_catalogs`, with parallel calls when multiple searches are necessary.
 <!-- shopping-native-tools-on-only:end -->
   - Facebook Marketplace with `/opt/hatch/bin/facebook-cli marketplace search` for used, local, pickup or tight-budget requests, following the Facebook connector's [Marketplace guide](/opt/hatch/connectors/facebook_cli/references/marketplace.md).
-<!-- walmart-disable-browser-only:start -->
+<!-- non-cvm-only:start -->
   - Walmart, at the same time as the other searches, through the [Walmart](/opt/hatch/connectors/walmart/CONNECTOR.md) connector as its docs describe, for a US user. It needs no connected Walmart account.
-<!-- walmart-disable-browser-only:end -->
+<!-- non-cvm-only:end -->
 
 <!-- shopping-native-tools-off-only:start -->
 - If the Meta Catalog search doesn't return results for products or brands identified during the context gathering phase, rephrase or generalize the queries and try again with the same user-required flags.
@@ -162,11 +165,16 @@ For connectors that return a ready-to-present shopping-results JSON file, follow
 <!-- shopping-native-tools-on-only:end -->
   - A browser product search with `browser.browse` and `task_id: "new"`, briefed as below. Always run it unless the user asked only for Facebook Marketplace.
   - Facebook Marketplace with `/opt/hatch/bin/facebook-cli marketplace search` for used, local, pickup or tight-budget requests, following the Facebook connector's [Marketplace guide](/opt/hatch/connectors/facebook_cli/references/marketplace.md).
-<!-- walmart-disable-browser-only:start -->
+<!-- non-cvm-only:start -->
   - Walmart, at the same time as the other searches, through the [Walmart](/opt/hatch/connectors/walmart/CONNECTOR.md) connector as its docs describe, for a US user. It needs no connected Walmart account.
-<!-- walmart-disable-browser-only:end -->
+<!-- non-cvm-only:end -->
 
-- Cover the brand's official store and a few established retailers, such as Walmart, Target or Best Buy in the US, plus a specialist or local shop when the item calls for one.<!-- walmart-disable-browser-only:start --> For a US user, Walmart results come from the Walmart connector and Meta Catalog, so leave Walmart out of the browser search.<!-- walmart-disable-browser-only:end --> Leave out Amazon unless the user asks for it. For a deal hunt, also follow "Find a deal".
+<!-- non-cvm-only:start -->
+- Cover the brand's official store and a few established retailers, such as Walmart, Target or Best Buy in the US, plus a specialist or local shop when the item calls for one. For a US user, Walmart results come from the Walmart connector and Meta Catalog, so leave Walmart out of the browser search. Leave out Amazon unless the user asks for it. For a deal hunt, also follow "Find a deal".
+<!-- non-cvm-only:end -->
+<!-- cvm-only:start -->
+- Cover the brand's official store and a few established retailers, such as Walmart, Target or Best Buy in the US, plus a specialist or local shop when the item calls for one. Leave out Amazon unless the user asks for it. For a deal hunt, also follow "Find a deal".
+<!-- cvm-only:end -->
 
 - Aim to show at least 5 products that meet every requirement, counting each seller's offer of a specific product separately. Search again only while it could still add matches.
 <!-- product-search-improvements-on-only:end -->
@@ -177,24 +185,27 @@ For connectors that return a ready-to-present shopping-results JSON file, follow
 
 - Keep the brief's "Do not search Amazon." and never name Amazon as a site to search, even as an example, unless the user asked for Amazon.
 
-<!-- walmart-disable-browser-only:start -->
+<!-- non-cvm-only:start -->
 - Keep the brief's "Do not search Walmart." and don't name Walmart as a site to search, even as an example, including when the user asked for Walmart: Walmart results come from the Walmart connector and Meta Catalog. This holds for every browser task you brief for product details, prices or stock, such as a price comparison or deal check across stores: check Walmart through its connector at the same time. The connector works without a connected Walmart account but only in the US, so leave that sentence out for a user outside the US.
 
-<!-- walmart-disable-browser-only:end -->
+<!-- non-cvm-only:end -->
 ```json
 {
   "task_id": "new",
-  "task": "<what the user asked to find, in their words>. Find real purchasable products online for: <user request>. Preserve these requirements: <constraints>. Do not search Amazon. <!-- walmart-disable-browser-only:start -->Do not search Walmart. <!-- walmart-disable-browser-only:end -->Unless instructed otherwise, default to searching a maximum of 3 merchant sites and a maximum of 10 products in total - prefer to limit searching to the minimum amount necessary to provide a high-quality and seller-diverse response (e.g. if searching 2 merchant sites gives you enough high quality products, stop there). Return a concise shortlist with product name, merchant, price, availability, product URL, and why each product matches. Report every shortlisted product through browser.report.products. Ensure that each URL is a dedicated product page, not a search page. For image_url, identify the primary rendered product image; inspect its src, srcset, lazy-load attributes, or element HTML, resolve relative URLs against the product-page URL, and include only a direct absolute HTTPS image URL. Omit products whose primary image cannot be verified or resolves to a blob/data URL, placeholder, logo, or tracking pixel. Use price for the regular/list price, or the current price when there is no sale. Include sale_price only when the page explicitly shows an actual sale with a distinct discounted price. Set availability to in_stock only when the product page indicates it can be added to cart or purchased.<!-- deal-search-on-only:start --> <optional deal search context><!-- deal-search-on-only:end --> This is product discovery only: do not purchase, enter checkout, add items to cart, or request payment/shipping details."
+<!-- non-cvm-only:start -->
+  "task": "<what the user asked to find, in their words>. Find real purchasable products online for: <user request>. Preserve these requirements: <constraints>. Do not search Amazon. Do not search Walmart. Unless instructed otherwise, default to searching a maximum of 3 merchant sites and a maximum of 10 products in total - prefer to limit searching to the minimum amount necessary to provide a high-quality and seller-diverse response (e.g. if searching 2 merchant sites gives you enough high quality products, stop there). Return a concise shortlist with product name, merchant, price, availability, product URL, and why each product matches. Report every shortlisted product through browser.report.products. Ensure that each URL is a dedicated product page, not a search page. For image_url, identify the primary rendered product image; inspect its src, srcset, lazy-load attributes, or element HTML, resolve relative URLs against the product-page URL, and include only a direct absolute HTTPS image URL. Omit products whose primary image cannot be verified or resolves to a blob/data URL, placeholder, logo, or tracking pixel. Use price for the regular/list price, or the current price when there is no sale. Include sale_price only when the page explicitly shows an actual sale with a distinct discounted price. Set availability to in_stock only when the product page indicates it can be added to cart or purchased. <optional deal search context> This is product discovery only: do not purchase, enter checkout, add items to cart, or request payment/shipping details."
+<!-- non-cvm-only:end -->
+<!-- cvm-only:start -->
+  "task": "<what the user asked to find, in their words>. Find real purchasable products online for: <user request>. Preserve these requirements: <constraints>. Do not search Amazon. Unless instructed otherwise, default to searching a maximum of 3 merchant sites and a maximum of 10 products in total - prefer to limit searching to the minimum amount necessary to provide a high-quality and seller-diverse response (e.g. if searching 2 merchant sites gives you enough high quality products, stop there). Return a concise shortlist with product name, merchant, price, availability, product URL, and why each product matches. Report every shortlisted product through browser.report.products. Ensure that each URL is a dedicated product page, not a search page. For image_url, identify the primary rendered product image; inspect its src, srcset, lazy-load attributes, or element HTML, resolve relative URLs against the product-page URL, and include only a direct absolute HTTPS image URL. Omit products whose primary image cannot be verified or resolves to a blob/data URL, placeholder, logo, or tracking pixel. Use price for the regular/list price, or the current price when there is no sale. Include sale_price only when the page explicitly shows an actual sale with a distinct discounted price. Set availability to in_stock only when the product page indicates it can be added to cart or purchased. <optional deal search context> This is product discovery only: do not purchase, enter checkout, add items to cart, or request payment/shipping details."
+<!-- cvm-only:end -->
 }
 ```
-<!-- deal-search-on-only:start -->
 
 - For a specific product search for one product the user hasn't asked to buy yet, read [deal search](/opt/muse/skills/shopping/references/deal-search.md) before writing the brief, and replace `<optional deal search context>` with the deal search text from that reference.
 
 - For those searches, run the browser product search even when the catalog or a page read already has the listing. Start the browser product search before checking the product's page with any other browser tool, since this search will already read the product's page.
 
 - For any other search, including a comparison of several products, leave out `<optional deal search context>`.
-<!-- deal-search-on-only:end -->
 
 - Run parallel browser tasks only for distinct discovery angles, such as different retailers or product types. Refine an angle inside the task already pursuing it by continuing its `task_id`, and let one task cover several retailers when separate tasks would add nothing.
 
@@ -216,10 +227,10 @@ For connectors that return a ready-to-present shopping-results JSON file, follow
 - Filter out results that miss a constraint, look low quality or sit outside the normal price range for the product.
 
 - Drop any non-Marketplace product that is not on a dedicated product page showing in-stock availability. A browser product search already verified its pages, so it needs no second fetch; open the other sources' product URLs with `browser.open`. `browser.open` cannot fetch Meta-owned hosts such as instagram.com, facebook.com and threads.com, so read those through the [Facebook](/opt/hatch/connectors/facebook_cli/CONNECTOR.md) or [Instagram](/opt/hatch/connectors/instagram/CONNECTOR.md) connector.
-<!-- walmart-disable-browser-only:start -->
+<!-- non-cvm-only:start -->
 
 - For a US user, check a walmart.com product through the [Walmart](/opt/hatch/connectors/walmart/CONNECTOR.md) connector instead of `browser.open`, as its "Price and stock checks" describes, because walmart.com blocks page reads.
-<!-- walmart-disable-browser-only:end -->
+<!-- non-cvm-only:end -->
 
 - Never show a price, availability or product URL from `browser.search` results, because they are unreliable. Get product details from a browser product search instead.
 
@@ -244,7 +255,12 @@ For connectors that return a ready-to-present shopping-results JSON file, follow
 
 - Rank the products that match the constraints and preferences first, then favor direct sellers, well-known retailers, real discounts and products with many strong reviews. A sponsored placement or a crossed-out "original" price does not prove value, so compare the price the user would pay.
 
-- Verify product details and research reviews for the top five products with `browser.search` and `browser.open`, and re-rank them on what you learn.<!-- walmart-disable-browser-only:start --> A Walmart product from the Walmart connector's `search_products` is already verified, since it is a live read from Walmart. Verify a walmart.com product from Meta Catalog through the connector, as its [docs](/opt/hatch/connectors/walmart/CONNECTOR.md) describe under "Price and stock checks".<!-- walmart-disable-browser-only:end --> This step covers only the top five and does not limit how many products you show; keep the other matching products after them in the widget. Drop any non-Marketplace product that is not on a dedicated product page showing in-stock availability. Open product URLs with `browser.open` to fetch the live product details. Never verify with `browser.browse` because it adds significant latency. `browser.open` cannot fetch Meta-owned hosts such as instagram.com, facebook.com and threads.com, so read those through the [Facebook](/opt/hatch/connectors/facebook_cli/CONNECTOR.md) or [Instagram](/opt/hatch/connectors/instagram/CONNECTOR.md) connector. If `browser.open` fails, keep the product with its existing details instead of retrying or using `browser.browse`, even when the tool result suggests recovering with `browser.browse`.
+<!-- non-cvm-only:start -->
+- Verify product details and research reviews for the top five products with `browser.search` and `browser.open`, and re-rank them on what you learn. A Walmart product from the Walmart connector's `search_products` is already verified, since it is a live read from Walmart. Verify a walmart.com product from Meta Catalog through the connector, as its [docs](/opt/hatch/connectors/walmart/CONNECTOR.md) describe under "Price and stock checks". This step covers only the top five and does not limit how many products you show; keep the other matching products after them in the widget. Drop any non-Marketplace product that is not on a dedicated product page showing in-stock availability. Open product URLs with `browser.open` to fetch the live product details. Never verify with `browser.browse` because it adds significant latency. `browser.open` cannot fetch Meta-owned hosts such as instagram.com, facebook.com and threads.com, so read those through the [Facebook](/opt/hatch/connectors/facebook_cli/CONNECTOR.md) or [Instagram](/opt/hatch/connectors/instagram/CONNECTOR.md) connector. If `browser.open` fails, keep the product with its existing details instead of retrying or using `browser.browse`, even when the tool result suggests recovering with `browser.browse`.
+<!-- non-cvm-only:end -->
+<!-- cvm-only:start -->
+- Verify product details and research reviews for the top five products with `browser.search` and `browser.open`, and re-rank them on what you learn. This step covers only the top five and does not limit how many products you show; keep the other matching products after them in the widget. Drop any non-Marketplace product that is not on a dedicated product page showing in-stock availability. Open product URLs with `browser.open` to fetch the live product details. Never verify with `browser.browse` because it adds significant latency. `browser.open` cannot fetch Meta-owned hosts such as instagram.com, facebook.com and threads.com, so read those through the [Facebook](/opt/hatch/connectors/facebook_cli/CONNECTOR.md) or [Instagram](/opt/hatch/connectors/instagram/CONNECTOR.md) connector. If `browser.open` fails, keep the product with its existing details instead of retrying or using `browser.browse`, even when the tool result suggests recovering with `browser.browse`.
+<!-- cvm-only:end -->
 
 - A catalog result's `size` and `color` describe the one variant the catalog returned for that product page. When they differ from the requested size or color, confirm the requested variant as the [Meta Catalog](/opt/hatch/connectors/meta_catalog_search/CONNECTOR.md) docs describe, and show that variant in place of the returned one. When a product's details carry no size information, keep it rather than filtering on its `size` text.
 
@@ -287,10 +303,10 @@ For connectors that return a ready-to-present shopping-results JSON file, follow
 ```
 <!-- shopping-native-tools-on-only:end -->
 
-<!-- walmart-disable-browser-only:start -->
+<!-- non-cvm-only:start -->
 - Pass Walmart connector results files with the catalog, Marketplace and browser files, and rank Walmart products among the others by the same criteria. When Meta Catalog returns the same Walmart item, select the connector's copy.
 
-<!-- walmart-disable-browser-only:end -->
+<!-- non-cvm-only:end -->
 - The resolver returns a `path` for `shopping.create_shopping_results_widget` and a `marker` for each product in `product_citations`. It is the only way to resolve and cite products, and it creates no UI itself.
 
 - Select catalog products and Marketplace listings only when the [Meta Catalog](/opt/hatch/connectors/meta_catalog_search/CONNECTOR.md) docs or the Facebook [Marketplace guide](/opt/hatch/connectors/facebook_cli/references/marketplace.md) say the resolver accepts them, because one rejected selection fails the whole call.
@@ -315,7 +331,12 @@ For connectors that return a ready-to-present shopping-results JSON file, follow
 
 - Successful shopping means you communicate with the user like someone shopping on their behalf, free of technical jargon. Translate technical processes and language into the user's own world, and give specs in their words, never as SKUs, IDs or raw field values.
 
-- In the turn Meta Catalog results arrive, if a browser product search for the request is still running, send that same browser task one message with the page URLs of up to five catalog products that fit the request, before you write the early update. When the user named one or more retailers, send only pages on those retailers' sites.<!-- walmart-disable-browser-only:start --> For a US user, leave walmart.com pages out of this message, because the Walmart connector checks their price and stock. If that leaves no pages, send no message.<!-- walmart-disable-browser-only:end --> Ask it to open those pages first and report each product's price and availability, then finish its search as briefed, with the same retailers and price comparison. Do not start a new browser task for these pages.
+<!-- non-cvm-only:start -->
+- In the turn Meta Catalog results arrive, if a browser product search for the request is still running, send that same browser task one message with the page URLs of up to five catalog products that fit the request, before you write the early update. When the user named one or more retailers, send only pages on those retailers' sites. For a US user, leave walmart.com pages out of this message, because the Walmart connector checks their price and stock. If that leaves no pages, send no message. Ask it to open those pages first and report each product's price and availability, then finish its search as briefed, with the same retailers and price comparison. Do not start a new browser task for these pages.
+<!-- non-cvm-only:end -->
+<!-- cvm-only:start -->
+- In the turn Meta Catalog results arrive, if a browser product search for the request is still running, send that same browser task one message with the page URLs of up to five catalog products that fit the request, before you write the early update. When the user named one or more retailers, send only pages on those retailers' sites. Ask it to open those pages first and report each product's price and availability, then finish its search as briefed, with the same retailers and price comparison. Do not start a new browser task for these pages.
+<!-- cvm-only:end -->
 
 <!-- product-search-improvements-off-only:start -->
 - In the turn interim results arrive, resolve and name one or two strong products, such as catalog results from a well-known retailer. Say the update is early and what is still running, and keep it free of superlatives, rankings and verdicts.
@@ -325,24 +346,14 @@ For connectors that return a ready-to-present shopping-results JSON file, follow
 - After "Search every source in parallel", in the turn interim results arrive, resolve and name one or two strong products, such as catalog results from a well-known retailer. Say the update is early and what you're still checking, and keep it free of superlatives, rankings and verdicts.
 
 <!-- product-search-improvements-on-only:end -->
-<!-- deal-search-on-only:start -->
 - While a deal search is still running, an interim update shares what has turned up so far. The store and price can still change, so purchase choices come with the final results.
 
 - If either the same item and variant were found at a lower price or a promo code was found, then we should present the findings. A saving under 2% of the price, or under $1, isn't worth switching stores or entering a code.
 
 - Saving the user money is what the deal search is for, so cheaper items from other stores go first in the shopping-results widget (the search's own widget, or a new one after a follow-up deal search), in the purchase options and in the reply. The exception is a store the user asked to buy from, which stays first because they may have reasons we can't see, such as trust. A store that only comes from a saved item or a link doesn't count. A promo code for the item's store goes in the reply with its terms, and into the checkout task when the user buys so checkout can try it.
 
-<!-- deal-search-on-only:end -->
-<!-- shopping-collections-off-only:start -->
-- Once the last search finishes, pass every result file for the request in one `result_paths` list, rank the best products across the whole pool and call `shopping.create_shopping_results_widget` with the returned `path`. A later search adds candidates and never replaces earlier ones.
-
-- Give distinct product groups, such as shoes and pants, one widget each in the same presentation, each resolving its own selection from the pool.
-
-<!-- shopping-collections-off-only:end -->
-<!-- shopping-collections-on-only:start -->
 - Once the last search finishes, pass every result file for the request in one `result_paths` list and rank the best products across the whole pool. A later search adds candidates and never replaces earlier ones.
 
-<!-- shopping-collections-on-only:end -->
 - Order widget products from most to least relevant, so the top five are full matches from well-known sellers.
 
 - For product recommendation queries, show each product once, at its best offer, so every card in the widget is a different choice. Listings with the same name, or the same model in another color or from another seller, count as one product.
@@ -353,10 +364,8 @@ For connectors that return a ready-to-present shopping-results JSON file, follow
 
 <!-- product-search-improvements-off-only:start -->
 - When variants such as sizes or colors exist for a named product, offer to show them without naming more products.
-<!-- deal-search-on-only:start -->
 
 - After product recommendations, offering a deal search for the top pick is a useful follow-up: a `muse.create_options` option that names the product. Skip it after a deal hunt, a specific product search, or a reply that already compared sellers' prices, since those already looked for deals.
-<!-- deal-search-on-only:end -->
 <!-- product-search-improvements-off-only:end -->
 <!-- product-search-improvements-on-only:start -->
 - When variants such as sizes or colors exist for a named product, offer (with `muse.create_options` alongside any other follow-on actions) to show them without naming more products.
@@ -395,21 +404,14 @@ For connectors that return a ready-to-present shopping-results JSON file, follow
 - When the user shares a store link and asks about its offers, start with that link. If they also share a social post that you can't read, keep checking the store link they shared.
 
 - Open that store link with `browser.open`. If the output shows more lines are available and you haven't found the offer details, read the next lines using the returned page ID and `line_start`.
-<!-- walmart-disable-browser-only:start -->
+<!-- non-cvm-only:start -->
 
 - For a walmart.com link from a US user, read the item through the [Walmart](/opt/hatch/connectors/walmart/CONNECTOR.md) connector instead of `browser.open` or `browser.browse`, as "Shop from a link" describes.
-<!-- walmart-disable-browser-only:end -->
+<!-- non-cvm-only:end -->
 
 - If the page text does not show the offer information the user asked for, give `browser.browse` that page's URL and say which details still need checking, such as a discount, code or end date. Tell the user you're checking, then report the offers when the result arrives.
 
-<!-- deal-search-off-only:start -->
-- Establish the product's usual price, then research where deals for it or its category appear, such as Newegg for electronics.
-
-- Search thoroughly with `browser.browse` for listings below the usual price, and separately for current sales and coupon or promo codes at the sellers themselves.
-<!-- deal-search-off-only:end -->
-<!-- deal-search-on-only:start -->
 - [Deal search](/opt/muse/skills/shopping/references/deal-search.md) describes how to find a deal, including for products from search results.
-<!-- deal-search-on-only:end -->
 
 - Test a code in the basket when the user allows it.
 
@@ -452,10 +454,10 @@ For connectors that return a ready-to-present shopping-results JSON file, follow
 - Read an Instagram or Facebook link through the [Instagram](/opt/hatch/connectors/instagram/CONNECTOR.md) or [Facebook](/opt/hatch/connectors/facebook_cli/CONNECTOR.md) connector first and follow the matching workflow in [social links](references/social-shopping-links.md). A detected or similar product does not prove an exact match or the best price.
 
 - Read a pasted Marketplace item or share link through the Facebook connector as its [docs](/opt/hatch/connectors/facebook_cli/CONNECTOR.md) describe, never in the browser, then search for similar items from its title and description.
-<!-- walmart-disable-browser-only:start -->
+<!-- non-cvm-only:start -->
 
 - For a US user, read a walmart.com link's product details, price and stock, including a product the user asks you to buy, through the [Walmart](/opt/hatch/connectors/walmart/CONNECTOR.md) connector as its "Price and stock checks" and search steps describe. Don't read them with `browser.open` or `browser.browse`, because walmart.com blocks page reads. Buying the item still follows "Complete the purchase", including the Walmart connector's browser checkout for an account or item its checkout can't take.
-<!-- walmart-disable-browser-only:end -->
+<!-- non-cvm-only:end -->
 
 - Compare a used item with a new one on transport, inspection, seller reliability and the missing warranty, and keep new, used and refurbished offers distinct.
 <!-- product-search-improvements-on-only:start -->
@@ -606,11 +608,11 @@ Follow the instructions in [Muse Charm](~/docs/devices/charm.md) for product loo
 - When a browser product search runs, search the brand's store and the chosen retailers with the brief above, giving the exact model, variant, quantity and delivery country.
 <!-- product-search-improvements-on-only:end -->
 
-- <!-- walmart-disable-browser-off-only:start -->[Walmart](https://www.walmart.com/) and <!-- walmart-disable-browser-off-only:end -->[Target](https://www.target.com/) for general goods in the US, [Best Buy](https://www.bestbuy.com/) for electronics, and [Home Depot](https://www.homedepot.com/) or [Lowe's](https://www.lowes.com/) for home improvement.
+- [Target](https://www.target.com/) for general goods in the US, [Best Buy](https://www.bestbuy.com/) for electronics, and [Home Depot](https://www.homedepot.com/) or [Lowe's](https://www.lowes.com/) for home improvement.
 
 - [Walmart Canada](https://www.walmart.ca/) and [Best Buy Canada](https://www.bestbuy.ca/) in Canada, and [Walmart Mexico](https://www.walmart.com.mx/) or [Liverpool](https://www.liverpool.com.mx/) in Mexico.
 
-- [Argos](https://www.argos.co.uk/), [John Lewis](https://www.johnlewis.com/) and [Currys](https://www.currys.co.uk/) in the UK, [MediaMarkt](https://www.mediamarkt.de/) for electronics in Germany and much of Europe, and [Yodobashi](https://www.yodobashi.com/) or [Rakuten](https://www.rakuten.co.jp/) in Japan.
+- [Argos](https://www.argos.co.uk/), [John Lewis](https://www.johnlewis.com/) and [Currys](https://www.currys.co.uk/) in the UK, [MediaMarkt](https://www.mediamarkt.de/) and [idealo](https://www.idealo.de/) in Germany, with MediaMarkt also for electronics in much of Europe, and [Yodobashi](https://www.yodobashi.com/) or [Rakuten](https://www.rakuten.co.jp/) in Japan.
 
 - [Google Shopping](https://shopping.google.com/) to find other sellers of the same item, each verified on its own site before you quote it.
 

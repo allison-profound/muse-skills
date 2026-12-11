@@ -60,7 +60,12 @@ the shared guidance in this skill without reading a category scaffold.
 
 - [Health Connect](/opt/hatch/connectors/google_health_connect/CONNECTOR.md) for the same health signals on an Android device.
 
+<!-- plaid-us-products-only:start -->
 - [Finances (Plaid)](/opt/hatch/connectors/plaid/CONNECTOR.md) for bank, card and investment activity behind money goals.
+<!-- plaid-us-products-only:end -->
+<!-- plaid-us-products-off-only:start -->
+- [Finances (Plaid)](/opt/hatch/connectors/plaid/CONNECTOR.md) for bank and card activity behind money goals.
+<!-- plaid-us-products-off-only:end -->
 
 - Use `muse.connector_search` to find other connectors and `muse.skill_search` to find related skills.
 

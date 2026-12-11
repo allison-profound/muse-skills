@@ -32,6 +32,7 @@ data_classes:
     emitted_by:
       - search.read
       - reactions.read
+peer_connection_default: ask
 actions:
   read:
     default: allow

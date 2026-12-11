@@ -308,11 +308,17 @@
 
 - `order_placed: false` from `checkout complete` means the merchant placed no order.
 
+- When the store's total went up after the user saw the quote, `checkout complete` re-quotes the checkout before its approval, so the approval shows the new total, and its stderr says so. Tell the user the total went up in your reply after that approval.
+
+- `error_code: total_changed` from `checkout complete` means the store's total went up and that run sent nothing and charged nothing. Do what its `error` says right away, without asking the user first: the next `checkout complete` asks for a new approval that shows the new total. Tell the user the total went up in your reply after that approval. This comes before `next_action`: do not offer another card or the other wallet for it.
+
 - `error_code: link_requires_action` from `checkout complete` means Link needs the user to finish a secure step before it pays, and no order was placed. Share the output's `user_action.url`, labelled with its `user_action.label`, and end the reply. When the output has no `user_action`, Link gave no link: tell the user so, pass on what the `error` says Link asks for, and never make up a link.
 
 - When that `error` says Link will not issue a card from this payment method, no step makes the same card pay. Share the `user_action` as above when there is one, then ask which other card to use, or offer the other wallet, and run `checkout complete` on the same checkout with it. That run asks for a new approval, and the same card gets the same answer.
 
 - Otherwise, when the user says that Link step is done, run the same `checkout complete` again on the same checkout with the same wallet and card. With `resolution: auto_resume` or no `resolution`, that run resumes the payment the user already approved, so do not run `checkout get` or `checkout update` first, and do not offer another card or the other wallet meanwhile. With `resolution: replacement_required`, Link closed that payment request, so tell the user the next run asks for a new approval.
+
+- An error that contains `shop_pay_approval_failed` means Shop Pay's approval call failed, so the payment did not start and nothing was charged. Pay this checkout with Link.
 
 - An error that contains `shop_pay_approval_outcome_unknown` means that run paid nothing, and neither wallet can pay this checkout until ten minutes after that Shop Pay approval, even when `order get` answers `pay_again`. Tell the user so, and follow `pay_again` only after those ten minutes, when `checkout complete` asks for a new approval.
 

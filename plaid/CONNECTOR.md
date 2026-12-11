@@ -36,11 +36,13 @@
 
   - `transactions-recurring` for recurring inflows such as pay in `body.inflow_streams` and outflows such as bills and subscriptions in `body.outflow_streams`.
 
+<!-- plaid-us-products-only:start -->
   - `liabilities` for card, student-loan and mortgage balances, rates, minimum payments and due dates under `body.liabilities`.
 
   - `investments-holdings` for positions and securities, priced as of `institution_price_as_of`.
 
   - `investments-transactions --start-date YYYY-MM-DD --end-date YYYY-MM-DD` for buys, sells and dividends in the period.
+<!-- plaid-us-products-only:end -->
 
 ## Read transactions
 
@@ -62,11 +64,13 @@
 
 - `--days-requested`, from 1 to 730, only hints how much history to collect at first and cannot be combined with a cursor. It does not filter transactions to a range, so use `transactions-get` for a period report.
 
+<!-- plaid-us-products-only:start -->
 ## Read investments
 
 - Check `accounts` for an account of type `investment` before reading holdings. If none is linked, skip the read, which would return nothing, and say the linked accounts include no brokerage.
 
 - Page `investments-transactions` with `--offset` and `--count`, which defaults to 100 and allows up to 500, until the fetched count reaches `body.total_investment_transactions`.
+<!-- plaid-us-products-only:end -->
 
 ## Interpret what you read
 
@@ -74,15 +78,19 @@
 
 - When a balance or recent charge looks stale or missing, say the data may not be up to date rather than calling it wrong or complete.
 
-- Keep date-only values as dates. Sync, recurring and investment reads add `transaction_posted_at` and `transaction_authorized_at` when real timestamps exist.
+- Keep date-only values as dates. Sync and recurring reads add `transaction_posted_at` and `transaction_authorized_at` when real timestamps exist.
 
 - In recurring streams, `average_amount` and `last_amount` are objects with `amount` and `iso_currency_code`, so read `.amount` and keep its currency. Keep `is_active` and `last_date` when you parse streams. Exclude streams whose `is_active` is false from current bills, and check recent transactions before quoting a monthly cost, because `average_amount` can include one-off payments.
 
+<!-- plaid-us-products-only:start -->
+- Investment reads add the same two fields.
+
 - A card's `last_statement_balance` is the amount billed on `last_statement_issue_date`. Payments before that date are already in the bill, payments after it reduce what is still owed, and a null value means the statement amount is unavailable.
+<!-- plaid-us-products-only:end -->
 
 - Say a card charges interest only when its transactions show interest charges or the user says so.
 
-- A missing account type, such as a loan the bank does not share through Plaid, is not an error. Say it is unavailable rather than treating it as zero.
+- A missing account type, such as one the bank does not share through Plaid, is not an error. Say it is unavailable rather than treating it as zero.
 
 ## Report in plain language
 

@@ -214,6 +214,9 @@
 <!-- facebook-events-write-only:start -->
   - creating and publishing events, editing and deleting events the user created.
 <!-- facebook-events-write-only:end -->
+<!-- facebook-page-creation-only:start -->
+  - new Pages
+<!-- facebook-page-creation-only:end -->
 
 - Reactions<!-- facebook-reactions-only:start --> on anything not listed above<!-- facebook-reactions-only:end --> and edits of <!-- facebook-post-editing-off-only:start -->posts or <!-- facebook-post-editing-off-only:end -->comments aren't available. Deletions of posts or comments<!-- facebook-group-moderation-only:start --> outside a Group's spam queue<!-- facebook-group-moderation-batch2-only:start -->, reported-content queue or moderation alerts<!-- facebook-group-moderation-batch2-only:end --><!-- facebook-group-moderation-only:end --> aren't available<!-- facebook-pages-tranche2-only:start -->, except deleting comments on posts of Pages the user manages, listed above<!-- facebook-pages-tranche2-only:end -->, so suggest only the writes above.
 
@@ -304,6 +307,14 @@
 
 - [Facebook Pages](/opt/hatch/connectors/facebook_cli/references/pages.md) (`pages list`<!-- facebook-pages-tranche2-only:start -->, `pages info`<!-- facebook-pages-tranche2-only:end -->) before any `pages` command, then [Page insights](/opt/hatch/connectors/facebook_cli/references/pages-insights.md) (`pages account-insights`, `pages posts list`, `pages posts get`) or [Page publishing](/opt/hatch/connectors/facebook_cli/references/pages-publishing.md) (`pages drafts`, `pages posts create`, `pages posts reschedule`, `pages posts cancel-schedule`) for the task. `pages list` returns the Pages the user manages, not the Pages they follow.
 
+<!-- facebook-page-creation-only:start -->
+- [Page creation](/opt/hatch/connectors/facebook_cli/references/pages-creation.md) (`pages categories search`, `pages create`) before suggesting categories for a new Page or creating one.
+<!-- facebook-page-creation-only:end -->
+
+<!-- facebook-creators-pro-tools-only:start -->
+- Read [Facebook Professional Tools insights](/opt/hatch/connectors/facebook_cli/references/pro-tools.md) for the user's own Professional Mode profile and posts on that profile. Use `pro-tools profile-get`, `pro-tools post-list`, and `pro-tools post-get`.
+<!-- facebook-creators-pro-tools-only:end -->
+
 - [Marketplace](/opt/hatch/connectors/facebook_cli/references/marketplace.md) before any `marketplace` command, then [Marketplace buying](/opt/hatch/connectors/facebook_cli/references/marketplace-buying.md) (`marketplace search`, `marketplace listing details`, `marketplace seller-info`, `marketplace saved`) or [Marketplace selling](/opt/hatch/connectors/facebook_cli/references/marketplace-selling.md) (`marketplace my-listings`, `marketplace listing create`, `edit`, `publish`<!-- marketplace-listing-renew-only:start -->, [`renew`](/opt/hatch/connectors/facebook_cli/references/marketplace-selling.md#renew-a-listing)<!-- marketplace-listing-renew-only:end --> and `delete`<!-- marketplace-availability-only:start -->, `listing set-availability`<!-- marketplace-availability-only:end -->) for the task.
 
 - [Shopping from Facebook posts](/opt/hatch/connectors/facebook_cli/references/shopping-links.md) (`post read`) for products in an ad's `ad_info` or products shown in an organic Reel or video post.
@@ -326,6 +337,16 @@
 - [Page comment moderation](/opt/hatch/connectors/facebook_cli/references/pages-comments.md) (`pages comments reply`, `hide`, `delete`) for replying to, hiding and deleting comments on a managed Page's posts.
 
 <!-- facebook-pages-tranche2-only:end -->
+
+<!-- creator-profile-only:start -->
+- The [creator profile](/opt/hatch/connectors/facebook_cli/references/reading-creator-profile.md) (`creator profile read`) holds a creator's or Page's goals, audience and voice, and whether Facebook is limiting or recommending their content. Read it when you start drafting posts, captions or comment replies, or coming up with content ideas or plans, for the user's own professional profile or any Page they manage, including one that isn't their main business. It's also what the user means by what Creator Assistant or Page Assistant knows or remembers about them or their Page.
+
+<!-- creator-profile-only:end -->
+<!-- creator-assistant-history-only:start -->
+- [Creator Assistant conversations](/opt/hatch/connectors/facebook_cli/references/creator-assistant.md) (`creator-assistant conversations list`, `creator-assistant history read`) for the user's earlier chats with Creator Assistant, the assistant in the Facebook app that creators chat with about their content (called Page Assistant for a Page).
+
+<!-- creator-assistant-history-only:end -->
+
 ## Suggest Facebook tasks
 
 - When the user asks what they can do with Facebook, offer three to five read-only tasks that combine commands, phrased as outcomes, such as "See which of your Marketplace listings still have no photos." Fit them to the user's interests, the time of year and the conversation, and offer to walk through any of them.

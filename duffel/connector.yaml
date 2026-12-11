@@ -74,9 +74,10 @@ features:
     # Route fare watches run through `flights fare-watch`, which reads a plan
     # file, prices a bounded number of its date combinations through `duffel
     # search` on a cadence set by the departure distance, and prints one
-    # decision. The `flights` CLI reads the gate itself and declines the
-    # command while it is closed, so the watch's job keeps its own body. No
-    # command of its own.
+    # decision with the job's next step. The `flights` CLI reads the gate
+    # itself: while it is closed the command searches nothing, records in the
+    # plan that the watch is paused and has the job tell the user once; the
+    # job keeps checking until the gate opens. No command of its own.
   flight-best-fare:
     gk: hatch_flight_best_fare_wins
     # The best fare wins the merged flight list: a Duffel offer on a trip's
@@ -124,6 +125,10 @@ hotels:
     command: [stay-search]
     timeout_seconds: 75
     max_nights: 99
+    # CAGI limits each user's Duffel requests; a turn's sixth and later runs
+    # came back rate-limited or with a failed lookup three times as often as
+    # its first five.
+    runs_per_turn: 5
     fixed: [--budget-seconds, "60"]
     requires: [point]
     args:

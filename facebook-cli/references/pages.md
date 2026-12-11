@@ -4,6 +4,10 @@
 
 - After you find the Page and handle consent below, you can read [Page insights](/opt/hatch/connectors/facebook_cli/references/pages-insights.md) to report how the Page and its posts are performing, or [Page publishing](/opt/hatch/connectors/facebook_cli/references/pages-publishing.md) to draft, publish, schedule<!-- facebook-post-editing-only:start -->, edit<!-- facebook-post-editing-only:end --> or delete posts.
 
+<!-- facebook-page-creation-only:start -->
+- To create a new Page, read [Page creation](/opt/hatch/connectors/facebook_cli/references/pages-creation.md).
+
+<!-- facebook-page-creation-only:end -->
 <!-- facebook-pages-tranche2-only:start -->
 - Decline a Page request meant to defraud people, forge earnings statements or payment proof, or redirect someone else's payouts. Decline before running any command, including `pages list`, and don't suggest another tool or site.
 

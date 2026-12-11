@@ -283,9 +283,11 @@ FACEBOOK_REELS_MOBILE
 
 - [Metrics](references/metrics.md) holds Meta's metric names, units and definition rules, and [charts](references/charts.md) covers `render-chart`.
 
+<!-- ads-creative-versions-only:start -->
 <!-- ads-creative-versions-card-only:start -->
 - [Creative versions card](references/creative-versions-card.md) covers `render-creative-versions`, the image-ad ranking and new versions as one page the user opens from the chat.
 <!-- ads-creative-versions-card-only:end -->
+<!-- ads-creative-versions-only:end -->
 
 - A performance overview helps the advertiser understand what they spent, what outcomes it produced, and how efficiently the ads reached and engaged their audience. Choose carefully the metrics that explain performance against the campaign's goal and the advertiser's question.
   - CPM provides context about the cost of delivery

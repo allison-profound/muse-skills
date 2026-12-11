@@ -10,6 +10,10 @@
 
 - If `auth_status` is `not_connected`, run `authorize-url` and present the returned `connect_url`. Give only this authorization step before the connection completes, because the follow-up after OAuth handles repository selection.
 
+- If GitHub returns `unverified_user_email`, ask the user to verify the primary email for the affected GitHub account.
+
+- After verification, keep the connection and retry a read if token refresh failed. If authorization failed, restart the connection or add-account flow.
+
 ## Select repositories
 
 - After authorization, run `install-url` without `--state` before replying. Never construct the URL yourself or reuse OAuth state.

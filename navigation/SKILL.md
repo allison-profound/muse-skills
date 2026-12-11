@@ -37,7 +37,14 @@
 
 ## Trains and buses
 
+<!-- transport-list-on-only:start -->
+- [Trains and buses](references/trains-and-buses.md) covers a live train, long-distance bus or ferry search and its booking: one search reads the operators' and resellers' sites for the country the journey runs in and shows their departures as one list to compare and book from.
+
+- Note when a seat reservation is required or advance fares rise as departure nears.
+<!-- transport-list-on-only:end -->
+<!-- transport-list-off-only:start -->
 - Check the national operator for live times and fares, and note when a seat reservation is required or advance fares rise as departure nears.
+<!-- transport-list-off-only:end -->
 
 - Compare a rail pass with point-to-point tickets for the actual journeys before recommending it. Passes pay off only for some itineraries.
 
@@ -68,6 +75,10 @@
 - Book through the source that showed the live option, whether a connector, the operator's own site or a reseller. Follow [checkout](/opt/muse/assets/booking/references/checkout.md) for the final refresh, worse terms, approval, an uncertain result and cancellation.
 
 - A connector's pay-at-pickup rental-car reservation (a `reservation` route from `cars route`) charges no card, so it follows its connector doc's reservation and approval steps and the [rental-car guide](references/rental-cars.md)'s worse-terms recheck instead of checkout. A rate that charges now (an `in_chat` route) follows checkout with the connector's own payment approval.
+
+<!-- transport-list-on-only:start -->
+- A departure chosen from the transport list books on the site `transport route` names, as the [trains and buses guide](references/trains-and-buses.md) says, with [browser booking](/opt/muse/assets/booking/references/browser-booking.md) and checkout.
+<!-- transport-list-on-only:end -->
 
 - When the trip has a plan, write the result back to it through [Trip Planning](/opt/muse/skills/trip-planning/SKILL.md), keeping proposed, selected and booked options distinct.
 
@@ -117,9 +128,14 @@
 
 - [Rome2Rio](https://www.rome2rio.com/) and [The Man in Seat 61](https://www.seat61.com/) suggest ways to combine trains, buses, ferries and flights. Verify live departures and fares with the operator.
 
+<!-- transport-list-on-only:start -->
+- The train, bus and ferry sites for a journey come from `transport sites`, by the country the journey runs in ([trains and buses](references/trains-and-buses.md)). [Eurail](https://www.eurail.com/) sells European rail passes, outside that search. A ferry route whose vehicle space or reservation the operator alone sells, such as the ones below, is read and booked on the operator's site with `browser.browse`.
+<!-- transport-list-on-only:end -->
+<!-- transport-list-off-only:start -->
 - Check rail with the national operator, such as [National Rail](https://www.nationalrail.co.uk/) in Britain, [SNCF Connect](https://www.sncf-connect.com/) in France, [Deutsche Bahn](https://int.bahn.de/en) in Germany, [Trenitalia](https://www.trenitalia.com/) in Italy, [Renfe](https://www.renfe.com/) in Spain, [Amtrak](https://www.amtrak.com/) in the US, [VIA Rail](https://www.viarail.ca/) in Canada and [SmartEX](https://smart-ex.jp/en/) for the Tokaido, Sanyo and Kyushu Shinkansen in Japan. [Trainline](https://www.thetrainline.com/) sells tickets across Britain and Europe, and [Eurail](https://www.eurail.com/) sells European rail passes.
 
 - For buses, check [FlixBus](https://www.flixbus.com/) in Europe and the US, [National Express](https://www.nationalexpress.com/) in Britain and [Greyhound](https://www.greyhound.com/) in North America.
+<!-- transport-list-off-only:end -->
 
 - For ferries, [Direct Ferries](https://www.directferries.com/) compares many routes and [Ferryhopper](https://www.ferryhopper.com/) covers Greece and the Mediterranean. Book reservation-heavy routes with the operator, such as [BC Ferries](https://www.bcferries.com/) or [Washington State Ferries](https://wsdot.wa.gov/travel/washington-state-ferries).
 

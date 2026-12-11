@@ -8,6 +8,10 @@
 
 - Run `status`. If it reports `not_connected`, run `authorize-url` and share only the returned `connect_url`. The user signs in through HighLevel, so never ask for credentials in chat.
 
+- Operation commands renew expired tokens automatically. Do not add unconditional `refresh` calls before operations or schedule them in Spaces or crons. If `refresh` asks the user to disconnect and connect again, pause the job and ask them to do that in Settings. For a connection request with `connect_url`, share that URL and pause the job until the user signs in.
+
+- Connection-required failures from `refresh` and operation commands print `ok: false` and exit nonzero. Stop the current job on that result; do not catch it and continue with dependent operations. Follow the returned Settings repair instructions or `connect_url` before running the job again.
+
 ```text
 /opt/hatch/bin/ghl status
 /opt/hatch/bin/ghl authorize-url

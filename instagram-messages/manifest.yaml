@@ -13,6 +13,7 @@ restricted_clients: [whatsapp]
 display_name: Instagram Messages
 description: Catch up on messages and manage your inbox
 icon: instagram
+peer_connection_default: ask
 actions:
   read:
     default: allow
@@ -81,6 +82,11 @@ actions:
             allow_once: Unmute thread
             deny: "Don't change"
             deny.task: "Don't change"
+          mark_unread:
+            approval_phrase: mark this Instagram chat as unread
+            allow_once: Mark as unread
+            deny: "Don't change"
+            deny.task: "Don't change"
 commands:
   # Credential-free connect link; no connector authorization.
   connect-url: null
@@ -93,6 +99,7 @@ commands:
   contact-search: messages.read
   temporal-search: messages.read
   filtered-inbox: messages.read
+  mark-unread: messages.thread_actions
   mute-thread: messages.thread_actions
   send: messages.send
   accept-message-request: messages.requests

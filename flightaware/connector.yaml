@@ -14,4 +14,5 @@ features:
   next-leg-reads:
     gk: hatch_flightaware_next_leg_reads
     # Status-job runs read the next active leg and legs within two days;
-    # a leg more than two days out is read weekly, on daily runs.
+    # a leg more than two days out is read on every weekly run and at most
+    # weekly on daily runs.

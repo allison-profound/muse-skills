@@ -39,8 +39,7 @@ first one.
 
 <!-- image-gen-tool-only:start -->
 A search returns locators only: it does not download, upload, or turn an
-image into a Muse media reference. An image you pass to `media.image_gen`
-or `media.generate_video` needs to be staged so its provenance is tracked.
+image into a Muse media reference. An image you pass to `media.image_gen` or use as a video reference needs to be staged so its provenance is tracked.
 A Feed may use a suitable remote image URL.
 <!-- image-gen-tool-only:end -->
 <!-- legacy-image-tool-only:start -->

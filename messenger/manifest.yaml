@@ -61,6 +61,7 @@ cli_subcommand_aliases:
   "read-thread": "messages"
   "search-messages": "search"
   "sync": "sync messages"
+peer_connection_default: ask
 actions:
   read:
     default: allow

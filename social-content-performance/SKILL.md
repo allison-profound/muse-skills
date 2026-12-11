@@ -9,7 +9,14 @@
 
 <!-- social-skill-improvements-nov-2026-only:end -->
 
+<!-- creator-profile-off-only:start -->
 - Otherwise, for a caption or hashtag request with no analysis question, write from the user's brief and the material they supply, return the draft and stop. Do not fetch account data or establish a reporting period for this branch. The remaining analysis steps apply only to performance questions.
+
+<!-- creator-profile-off-only:end -->
+<!-- creator-profile-only:start -->
+- Otherwise, for a caption or hashtag request with no analysis question, write from the user's brief and the material they supply, plus the Facebook [creator profile](/opt/hatch/connectors/facebook_cli/references/reading-creator-profile.md) when the caption is for their Facebook profile or a Page they manage, return the draft and stop. Do not fetch other account data or establish a reporting period for this branch. The remaining analysis steps apply only to performance questions.
+
+<!-- creator-profile-only:end -->
 
 ## Scope the question
 
@@ -95,6 +102,10 @@
 
 - [Facebook](/opt/hatch/connectors/facebook_cli/CONNECTOR.md) for reactions and comments on personal posts, Page post metrics and managed Page insights<!-- facebook-pages-tranche2-only:start -->, best time to post, content ideas and trends in its niche<!-- facebook-pages-tranche2-only:end -->.
 
+<!-- creator-profile-only:start -->
+- The Facebook [creator profile](/opt/hatch/connectors/facebook_cli/references/reading-creator-profile.md) for content ideas and growth plans.
+
+<!-- creator-profile-only:end -->
 - [Threads](/opt/hatch/connectors/threads/CONNECTOR.md) for the user's posts, post insights, top posts and account insights.
 
 - Use `muse.connector_search` to find other connectors and `muse.skill_search` to find related skills.

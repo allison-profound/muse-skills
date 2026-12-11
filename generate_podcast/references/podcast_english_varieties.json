@@ -1085,6 +1085,86 @@
         "id": "avocado_v2:vg_sg_f711",
         "name": "Reflective Locket",
         "gender": "F"
+      },
+      {
+        "id": "avocado_v2:MAI_01_en_sg_399807c7",
+        "name": "Assured Cushion",
+        "gender": "F"
+      },
+      {
+        "id": "avocado_v2:vdc_11859_en_sg_a065574d",
+        "name": "Exultant Hibiscus",
+        "gender": "F"
+      },
+      {
+        "id": "avocado_v2:vdc_6534_en_sg_43a555a3",
+        "name": "Contented Shawl",
+        "gender": "F"
+      },
+      {
+        "id": "avocado_v2:vdc_NOID21_en_sg_3e4414d5",
+        "name": "Articulate Stencil",
+        "gender": "F"
+      },
+      {
+        "id": "avocado_v2:vdc_NOID59_en_sg_ffc49c29",
+        "name": "Enquiring Canopy",
+        "gender": "F"
+      },
+      {
+        "id": "avocado_v2:vdc_21408_en_sg_6fd0685f",
+        "name": "Bolstering Skylight",
+        "gender": "F"
+      },
+      {
+        "id": "avocado_v2:vdc_2783_en_sg_bc9c753d",
+        "name": "Sparkling Cymbal",
+        "gender": "F"
+      },
+      {
+        "id": "avocado_v2:vdc_NOID15_en_sg_e4d2a9dd",
+        "name": "Cherishing Awning",
+        "gender": "M"
+      },
+      {
+        "id": "avocado_v2:vdc_13210_en_sg_53e48097",
+        "name": "Bantering Canal",
+        "gender": "M"
+      },
+      {
+        "id": "avocado_v2:MAI_03_en_sg_d7f2c8d0",
+        "name": "Benign Pavilion",
+        "gender": "M"
+      },
+      {
+        "id": "avocado_v2:vdc_12430_en_sg_d8a6eaab",
+        "name": "Comforting Gazebo",
+        "gender": "M"
+      },
+      {
+        "id": "avocado_v2:vdc_3756_en_sg_eecd6c78",
+        "name": "Careful Slide",
+        "gender": "M"
+      },
+      {
+        "id": "avocado_v2:vdc_5723_en_sg_5b75de62",
+        "name": "Commanding Cork",
+        "gender": "M"
+      },
+      {
+        "id": "avocado_v2:vdc_NOID19_en_sg_25f3daca",
+        "name": "Awestruck Chime",
+        "gender": "M"
+      },
+      {
+        "id": "avocado_v2:vdc_2561_en_sg_477822ab",
+        "name": "Cradling Sunshade",
+        "gender": "M"
+      },
+      {
+        "id": "avocado_v2:vdc_31875_en_sg_6c6fa587",
+        "name": "Amusing Scooter",
+        "gender": "M"
       }
     ]
   },

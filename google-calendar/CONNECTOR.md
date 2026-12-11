@@ -107,13 +107,13 @@ events delete --params '{"calendarId":"<calendar-id>","eventId":"<event-id>","se
 
 - Creating, deleting, clearing, unsubscribing from or transferring a whole calendar also needs confirmation first. Name the calendar and the effect, such as `calendars clear` erasing every event on it.
 
-- Creating an event with guests, and any change that notifies guests or sends an attendee list, normally also asks the user on an approval card. Settings cannot grant a standing Allow for these, though a card that names a single guest can let the user always allow that guest. Deleting an event raises no card by default, so your confirmation is the only check before guests get a cancellation.
+- Creating an event with guests, and any change to an event that has guests, whether or not it notifies them, normally also asks the user on an approval card. So do adding or changing an event on a calendar other than the user's main one that someone else owns or can see, changing an event someone else organizes, moving an event to another calendar (`events move`), importing one, and creating an out-of-office, focus-time, working-location or public event. Settings cannot grant a standing Allow for these. A card that names a single guest can let the user always allow that guest, but a write that also matches one of the other cases still asks. Deleting an event raises no card by default, so your confirmation is the only check before guests get a cancellation.
 
 - After a write, read the event back and report its final local time and guests. If the result is uncertain, read the calendar before trying again so you never create a duplicate.
 
 ## Request limits
 
-- Calendar calls share a per-minute request quota. A result with `kind: connector_rate_limited` and `terminal_for_attempt: true` ends calendar work for this attempt, so report partial progress and leave the rest for a later run.
+- Calendar calls share per-minute and rolling 24-hour request budgets. A result with `kind: connector_rate_limited` and `terminal_for_attempt: true` ends calendar work for this attempt, so report partial progress and leave the rest for a later run.
 
 ## Report results
 

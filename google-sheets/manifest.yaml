@@ -16,7 +16,7 @@ request_quota:
     - hatch-gws-cli-fully-isolated
   limits:
     total:
-      global: { per_minute: 60, burst: 20 }
+      global: { per_minute: 60, burst: 20, per_day: 3500 }
     read:
       scheduled: { per_minute: 3, mode: shadow }
     write:

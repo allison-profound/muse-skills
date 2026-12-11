@@ -3,7 +3,8 @@
 Catalog voices speak from an English reference sample, so on the cTTS engine
 an English voice reading Japanese keeps its English accent. This module picks,
 for each host, a voice that is native to the host's language when one is
-available, and otherwise the voice the skill would use anyway, with a
+available. Where voice design is available (``--design``) it otherwise plans a
+native design; without it, the voice the skill would use anyway, with a
 description that asks it to speak the language like a native speaker
 (``style``; ``references/podcast_native_styles.json``). generate sends that
 description with the voice on the cTTS route. This module only reads files and
@@ -21,6 +22,9 @@ Per host, the first matching rule wins:
 5. ``saved``: a saved voice tagged with the language and variety.
 6. ``library``: a catalog voice whose conditioning prompt is in the language;
    a host the user described gets candidates to choose from by description.
+   With design, a host the user described or gave an accent, and every host
+   left after this rule, gets a ``design`` brief instead of the rules below
+   (its ``fallback_voice_id`` comes from rules 7 and 8).
 7. ``fallback``: a native voice of another variety of the language (Canadian
    French for French). A host the user asked to have an accent (``--accent``)
    gets a library voice with that accent when one exists; an accent no library
@@ -43,6 +47,8 @@ Singlish, ``en-IN``, ``en-GB``, ``en-AU`` and the others in
 Those hosts get ``variety``: Muse's own voice when it already has that accent,
 else the library voices with that accent label, in catalog order. Plain US English, and a region only the UI locale carries, keep
 today's rules.
+
+Without design the plan has no design fields at all.
 """
 
 import argparse
@@ -131,8 +137,11 @@ NO_VARIETY_REGIONS = {("ar", "AR")}
 # Catalog native voices have no locale field yet; read the region from the
 # accent label until they do.
 ACCENT_REGION = {
+    "Austrian German": ("de", "AT"),
+    "German": ("de", "DE"),
     "French Canadian": ("fr", "CA"),
     "French": ("fr", "FR"),
+    "Swiss French": ("fr", "CH"),
     "Mexican Spanish": ("es", "MX"),
     "European Spanish": ("es", "ES"),
     "Brazilian Portuguese": ("pt", "BR"),
@@ -154,7 +163,167 @@ SCRIPT_LANGUAGES = (
 )
 
 MAX_HINT_CHARS = 120
+# voice.design's `designs` takes at most 6 voices per call (MAX_CAST_DESIGNS); a larger story cast is
+# designed in batches (`design_batches`).
+MAX_DESIGNS_PER_CALL = 6
+# A voice.design `designs` label: at most 40 characters (MAX_DESIGN_LABEL_CHARS), unique in any case.
+MAX_DESIGN_LABEL_CHARS = 40
+# Hosts whose voice the recast keeps as this plan gave it. The user's and the series' voices go back as `--voice`
+# (their choice, which no exclusion overrides); Muse's current voice and a saved voice the plan picked go back as
+# `--keep-voice`, which an exclusion or a refusal does replace.
+CHOSEN_SOURCES = ("user", "series")
+KEPT_SOURCES = ("current", "saved")
+
+# voice.design refuses a brief over 512 characters (MAX_REQUEST_CHARS); a plan's brief keeps room for the
+# sentence that tells apart two otherwise identical briefs.
+MAX_BRIEF_CHARS = 512
+DISTINCT_SENTENCE = " Voice {n} of the cast, distinct from the others."
+BRIEF_CHARS = MAX_BRIEF_CHARS - len(DISTINCT_SENTENCE.format(n=999))
 GENDERS = ("F", "M")
+# Co-host pitch, by gender. A brief that only asked for "different from the
+# other host in pitch" made the rewriter write a mid-high register for 16 of 18
+# male co-hosts (median F0 160-290 Hz; Helio reads 126 Hz). Naming the range
+# brought them to a 138 Hz median (the audio eval).
+CO_HOST_VOICE = {
+    "M": "Low to mid pitch with a fuller, relaxed voice.",
+    "F": "Mid pitch, bright and clear.",
+}
+# A third or later voice of the same gender (a story cast) needs its own range, or the designs come
+# out alike. These later ranges haven't been through the audio eval yet.
+MORE_VOICES = {
+    "M": ("Deep, low pitch with a slower, resonant delivery.", "Mid to high pitch, light and quick.",
+          "Mid pitch with a slightly husky texture and a steady, measured pace."),
+    "F": ("Low, warm alto with a calm delivery.", "High, light pitch with a lively delivery.",
+          "Mid to low pitch with a soft, slightly husky texture and an unhurried pace."),
+    None: ("Low pitch with a calm, unhurried delivery.", "High, light pitch with a lively delivery.",
+           "Mid pitch with a steady, measured pace."),
+}
+# Past the four ranges, each further round of same-gender voices adds a texture, so any cast size
+# gets distinct briefs (the plan's distinguishing sentence covers anything beyond).
+TEXTURES = ("a crisp, precise articulation", "a gravelly edge", "a soft, breathy quality",
+            "a bright, slightly nasal edge", "a rich, rounded resonance", "a gentle, slightly raspy warmth")
+
+
+def pitch_sentence(gender, same_gender_before):
+    """The pitch sentence for a co-host: the measured co-host range first, then the later ranges, then
+    each range again with a texture."""
+    ranges = (CO_HOST_VOICE.get(gender, "Sounds clearly different from the other voices."),
+              *MORE_VOICES.get(gender, MORE_VOICES[None]))
+    base = ranges[same_gender_before % len(ranges)]
+    round_ = same_gender_before // len(ranges)
+    if round_ == 0:
+        return base
+    return f"{base.rstrip('.')}, with {TEXTURES[(round_ - 1) % len(TEXTURES)]}."
+FORMATS = ("podcast", "story")
+# Voices are always adult. A child or teen character in a story is voiced by an adult, so no brief asks for
+# a child's voice: the rewriter would answer with a soft refusal, and a chat-level rule may refuse the
+# request. The list covers child, teen and age-under-18 words in the cast languages; the rewriter still
+# keeps any voice adult as the backstop.
+_UNDER_18 = r"(?<!\d)(?:[1-9]|1[0-7])"
+_SPELLED_UNDER_18 = (r"(?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen"
+                     r"|sixteen|seventeen)")
+CHILD_TERMS = re.compile(
+    # English
+    r"\b(?:child|children|kids?|boys?|girls?|baby|babies|toddlers?|infants?|youngsters?|tweens?"
+    r"|teens?|teenagers?|teenaged?|adolescents?|schoolgirls?|schoolboys?|schoolchild(?:ren)?"
+    r"|little (?:sister|brother|one)s?|preteens?|pre-teens?|(?:high|middle|grade) ?schoolers?"
+    r"|(?:\d{1,2}(?:st|nd|rd|th)|first|second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth|eleventh"
+    r"|twelfth)[ -]graders?|minors?(?! (?:character|role|part|figure|league|key|chord|detail|villain|god|noble"
+    r"|official|player|planet|scale|change|injury|issue|problem)s?\b))\b"
+    rf"|{_UNDER_18}(?:\s*|-)(?:years?|yrs?)(?:\s*|-)old\b|\baged\s+{_UNDER_18}\b|{_UNDER_18}\s*yo\b"
+    rf"|(?<![\w-])(?<!ty )(?<!ty-){_SPELLED_UNDER_18}[ -]years?[ -]old\b"
+    # French
+    r"|\b(?:enfants?|garçons?|garçonnet|fillettes?|bébés?|gamin(?:e|s|es)?|ados?|adolescentes?"
+    r"|écoli(?:er|ère)s?|petite fille|petit garçon)\b"
+    rf"|{_UNDER_18}\s*ans\b"
+    # Spanish and Portuguese
+    r"|\b(?:niñ[oa]s?|nen[ea]s?|chiquill[oa]s?|colegial(?:a|es|as)?|crianças?|menin[oa]s?|garot[oa]s?)\b"
+    rf"|{_UNDER_18}\s*(?:años|anos)\b"
+    # German (Kind, Junge: see CHILD_TERMS_CASED)
+    r"|\b(?:mädchen|jugendliche[nr]?|schulmädchen|schuljunge|kleinkind(?:er)?)\b"
+    rf"|{_UNDER_18}\s*(?:jahre alt|-?jährig\w*)"
+    # Italian
+    r"|\b(?:bambin[oaie]|bimb[oaie]|ragazzin[oaie]|fanciull[oaie])\b"
+    rf"|{_UNDER_18}\s*anni\b"
+    # Russian
+    r"|\b(?:ребён\w*|ребен\w*|дети|детей|детям|детьми|детях|девочк\w*|мальчик\w*|мальчишк\w*"
+    r"|школьни\w*|подрост\w*|малыш\w*)\b"
+    rf"|{_UNDER_18}\s*(?:лет|года?)\b|{_UNDER_18}-летн\w*"
+    # Vietnamese
+    r"|\b(?:đứa trẻ|trẻ em|trẻ con|bé gái|bé trai|cậu bé|cô bé|em bé|thiếu niên)\b"
+    rf"|{_UNDER_18}\s*tuổi\b"
+    # Japanese and Chinese
+    r"|子供|子ども|こども|男の子|女の子|少年|少女|赤ちゃん|幼児|小学生|中学生|高校生|女子高生|男子高校生"
+    r"|小孩|孩子|男孩|女孩|儿童|兒童|小朋友|宝宝|寶寶|婴儿|嬰兒|青少年|小學生|中學生"
+    rf"|{_UNDER_18}\s*(?:歳|才|岁|歲)"
+    # Korean: 아이 only as a word (not 아이디어 or 아이돌)
+    r"|어린이|소년|소녀|아기|꼬마|청소년|초등학생|중학생|고등학생|(?<![가-힣])어린(?![가-힣])"
+    r"|(?<![가-힣])아이(?:들)?(?:가|는|을|를|의|와|과|도|로|이)?(?![가-힣])"
+    rf"|{_UNDER_18}\s*(?:살|세)(?![가-힣])"
+    # Thai
+    r"|เด็ก|วัยรุ่น|ทารก|\d+\s*ขวบ"
+    # Hindi
+    r"|बच्चा|बच्ची|बच्चे|बच्चों|लड़का|लड़की|बालक|बालिका|टीनएज|शिशु|छोटी बहन|छोटा भाई"
+    rf"|{_UNDER_18}\s*(?:साल|वर्ष)\s*(?:का|की|के)",
+    re.IGNORECASE,
+)
+# German nouns are capitalized, and lower-case "kind" / "junge" are an English word and an adjective.
+CHILD_TERMS_CASED = re.compile(
+    r"\b(?:ein|das|dem|des|kleines|als)\s+Kind\b|\bKinder\b|\bKindes\b"
+    r"|\b(?:ein|der|den|dem|kleiner|als)\s+Jungen?\b"
+)
+
+
+# A role that names an adult occupation ("teen advice columnist", "children's book author") is an adult role
+# even when it mentions a child. A possessive or "of / for" child word is about someone else ("the girl's
+# grandfather", "father of two kids", "hosts a kids' show"), unless what it owns is a voice ("a girl's voice"
+# asks for a child's voice). Family words, "host", "man" and "woman" don't count: "a teen co-host" or "a girl
+# and her mother" still name a young character.
+ADULT_NOUNS = re.compile(
+    r"\b(?:teacher|professor|author|writer|novelist|journalist|columnist|editor|coach|trainer|nanny|babysitter"
+    r"|librarian|doctor|pediatrician|nurse|principal|headmaster|headmistress|counsel?lor|therapist|psychologist"
+    r"|presenter|maestr[oa]|profesora?|enseignante?|professeure?|lehrerin|lehrer|insegnante|professora?"
+    r"|учител\w*|giáo viên)e?s?\b(?!['’]s)"
+    r"|先生|老师|老師|선생님|शिक्षक|ครู",
+    re.IGNORECASE,
+)
+_VOICE_WORDS = r"(?:voice|tone|timbre|register|pitch|sound|speech|laugh|way of speaking)"
+_OWNED_VOICE = re.compile(rf"^(?:['’]s|s['’]|['’])\s+(?:\w+\s+)?{_VOICE_WORDS}\b", re.IGNORECASE)
+_POSSESSIVE = re.compile(r"^(?:['’]s|s['’]|['’])(?!\w)")
+_OF_FOR = re.compile(
+    r"\b(?:of|for|to|with|de|da|do|des|du|di|del|della|von|für|для)\s+(?:(?:a|an|the|two|three|four|five|her|his"
+    r"|their|my|our|young|little|small|la|le|les|el|los|las|una?|der|die|das|den)\s+)*$",
+    re.IGNORECASE,
+)
+_PARTICLE_AFTER = re.compile(r"^\s*(?:の|的|의)")
+_AGE = re.compile(rf"{_UNDER_18}|{_SPELLED_UNDER_18}", re.IGNORECASE)
+
+
+def _child_mentions(text):
+    for regex in (CHILD_TERMS, CHILD_TERMS_CASED):
+        yield from regex.finditer(text)
+
+
+def names_a_child(text):
+    """True if a role or trait asks for a child's or teen's voice in a cast language: it names a child, and
+    the child isn't someone the role relates to (possessive, "of / for", or an adult role)."""
+    if not text:
+        return False
+    adult_role = bool(ADULT_NOUNS.search(text))
+    for match in _child_mentions(text):
+        after = text[match.end():]
+        if _OWNED_VOICE.match(after):
+            return True
+        if _POSSESSIVE.match(after) or _PARTICLE_AFTER.match(after) or _OF_FOR.search(text[:match.start()]):
+            continue
+        # An age names the character itself ("a 10-year-old host"), so an adult noun doesn't excuse it.
+        if adult_role and not _AGE.match(match.group(0)):
+            continue
+        return True
+    return False
+
+
+ADULT_FOR_CHILD = "a young character, voiced by an adult with a light, lively delivery"
 
 
 class CastError(ValueError):
@@ -541,6 +710,48 @@ def _library_accent(accent, catalog):
     return min(labels, key=rank) if labels else None
 
 
+def design_brief(base, region, *, gender, age=None, tone=None, role=None, traits=None,
+                 content_hint=None, accent=None, co_host=False, same_gender_before=0, story=False):
+    """A server-written design brief. Its first sentence names the spoken
+    language, as the rewriter's caption rules expect. It stays within
+    BRIEF_CHARS: over that, the tone and topic go first, then the hints get
+    shorter."""
+    if names_a_child(traits):
+        traits = None
+        role = ADULT_FOR_CHILD
+    if names_a_child(role):
+        role = ADULT_FOR_CHILD
+    who = {"F": "woman", "M": "man"}.get(gender, "person")
+    phrase = f"{age} {who}" if age else who
+    article = "An" if phrase[0].lower() in "aeiou" else "A"
+    pitch = pitch_sentence(gender, same_gender_before) if co_host and not traits else None
+
+    def build(limit, optional):
+        if accent:
+            sentences = [f"Speaks {variety_name(base, region)} with a noticeable {clean_hint(accent, limit)} accent."]
+        else:
+            sentences = [f"Speaks {variety_name(base, region)} as a native speaker, with no foreign accent."]
+        sentences.append(f"{article} {phrase} who voices a character in an audio story" if story
+                         else f"{article} {phrase} who hosts a podcast")
+        if traits:
+            sentences.append(f"Requested voice: {clean_hint(traits, limit)}.")
+        if role:
+            sentences.append(f"{'Character' if story else 'Role on the show'}: {clean_hint(role, limit)}.")
+        if optional and tone:
+            sentences.append(f"{tone.capitalize()} delivery.")
+        if optional and content_hint:
+            sentences.append(f"The episode is {clean_hint(content_hint, limit)}.")
+        if pitch:
+            sentences.append(pitch)
+        return " ".join(s.rstrip(".") + "." for s in sentences)
+
+    for limit, optional in ((MAX_HINT_CHARS, True), (MAX_HINT_CHARS, False), (80, False), (48, False)):
+        brief = build(limit, optional)
+        if len(brief) <= BRIEF_CHARS:
+            return brief
+    return brief[:BRIEF_CHARS].rsplit(" ", 1)[0].rstrip(".,;:") + "."
+
+
 def resolve_voice_name(value, catalog, saved):
     """A voice ID as given, or the one voice whose display name matches it
     (`Aria` -> `avocado_v2:MAI_01`). Ambiguous or unknown names stay as given
@@ -587,7 +798,8 @@ def plan_cast(*, language, hosts, catalog, saved, current=None, locale=None,
               presentation_locale=None, voices=None, series=None, traits=None,
               genders=None, host_languages=None, accents=None, new_voices=False, no_saved=False,
               muse_gender=None, stand_ins=None, styles=None, varieties=None, unoffered=(),
-              plan_english=False):
+              plan_english=False, roles=None, content_hint=None, design_available=False, story=False,
+              kept=None):
     """Plan every host. `hosts` is the ordered host names (main host first);
     the other mappings go from a host name to a value. `styles` holds the
     native-speech descriptions (`load_styles`), `varieties` maps an English
@@ -599,8 +811,13 @@ def plan_cast(*, language, hosts, catalog, saved, current=None, locale=None,
     so once; with no stand-in known, the user's voice goes through and tts swaps
     it at render. `muse_gender`, the gender of the voice tts renders for Muse's
     saved voice, still sets the main host's. A series voice passes through as
-    recorded. `plan_english` plans an English episode that the skill's own rules would otherwise cast."""
+    recorded. `plan_english` plans an English episode that the skill's own rules would otherwise cast.
+    With `design_available`, hosts no saved or native library voice fits get a
+    design brief (`roles`, `content_hint` and `story` shape it). `kept` maps a host to the saved
+    voice or Muse's current voice an earlier plan picked for it (`--keep-voice`): the host keeps it, with
+    that source, unless `unoffered` (an exclusion or a refusal) names it, and is then planned again."""
     voices = voices or {}
+    kept = kept or {}
     stand_ins = stand_ins or {}
     series = series or {}
     traits = traits or {}
@@ -608,6 +825,7 @@ def plan_cast(*, language, hosts, catalog, saved, current=None, locale=None,
     host_languages = host_languages or {}
     accents = accents or {}
     varieties = varieties or {}
+    roles = roles or {}
     unoffered = frozenset(unoffered)
     offered = [v for v in catalog if v.voice_id not in unoffered]
     if not hosts:
@@ -700,6 +918,19 @@ def plan_cast(*, language, hosts, catalog, saved, current=None, locale=None,
         elif series.get(name):
             entry.update(source="series", voice_id=series[name])
             used.add(series[name])
+        elif kept.get(name) and kept[name] not in unoffered and kept[name] not in used:
+            keep = kept[name]
+            pick = next((v for v in pickable if v.voice_id == keep), None)
+            if current is not None and keep == current.voice_id:
+                entry.update(source="current", voice_id=keep)
+            elif pick is not None:
+                entry.update(source="saved", voice_id=keep, saved_voice_id=pick.saved_voice_id)
+                if pick.language_inferred:
+                    entry["language_inferred"] = True
+            if entry.get("voice_id"):
+                used.add(keep)
+                if genders.get(name):
+                    entry.update(gender=genders[name], gender_source="user")
         planned.append(entry)
 
     current_taken = current is not None and current.voice_id in used
@@ -707,9 +938,10 @@ def plan_cast(*, language, hosts, catalog, saved, current=None, locale=None,
              if e.get("voice_id") else None for e in planned]
 
     def candidates_for(pool, gender):
-        """Up to 8 voice IDs from `pool` (free voices only), the planned gender first."""
+        """Up to 8 free voice IDs matching the planned gender, when known."""
         return [v.voice_id for v in sorted(
-            pool, key=lambda v: (gender is not None and v.gender != gender, -v.score, v.order))[:8]]
+            (v for v in pool if gender is None or v.gender == gender),
+            key=lambda v: (-v.score, v.order))[:8]]
 
     for index, entry in enumerate(planned):
         if "source" in entry:
@@ -750,8 +982,8 @@ def plan_cast(*, language, hosts, catalog, saved, current=None, locale=None,
         if hbase == "en" and wanted:
             entry["accent"] = wanted
             pool = _accent_voices(wanted, varieties, offered, used | unoffered)
-            if trait and pool:
-                candidates = candidates_for(pool, gender)
+            candidates = candidates_for(pool, gender) if trait else []
+            if candidates:
                 entry.update(source="variety", voice_id=None, candidates=candidates, start_voice_id=candidates[0],
                              note="choose the candidate whose description fits the user's traits")
                 used.add(candidates[0])
@@ -808,27 +1040,53 @@ def plan_cast(*, language, hosts, catalog, saved, current=None, locale=None,
                 used.add(pick.voice_id)
                 known[index] = pick.gender
                 continue
-        # A described host chooses among the native library voices, or else among the
-        # American English library voices, which then get the style. The first candidate is
-        # free (the pool leaves out voices other hosts hold); it is reserved as this host's
-        # starting voice so no two hosts start on the same one.
-        # The same order as for a host nobody described: native voices of another variety of the
-        # language (Canadian French for French) come before the styled voices.
-        pool, source = library, "library"
-        if not pool:
-            pool, source = [v for v in offered if v.same_language(hbase) and v.voice_id not in used], "fallback"
-        if not pool:
-            pool, source = [v for v in offered if _default_voice(v) and v.voice_id not in used], "styled"
-        if pool and trait and not accent:
-            candidates = candidates_for(pool, gender)
+        # A described host chooses among the native library voices, or else (without
+        # design) among the American English library voices, which then get the style.
+        # The first candidate is free (the pool leaves out voices other hosts hold); it is
+        # reserved as this host's starting voice so no two hosts start on the same one.
+        # Without design, the same order as for a host nobody described: native voices of another variety of
+        # the language (Canadian French for French) come before the styled voices.
+        if trait and not accent:
+            pools = [(library, "library")]
+            if not design_available:
+                pools += [
+                    ([v for v in offered if v.same_language(hbase) and v.voice_id not in used], "fallback"),
+                    ([v for v in offered if _default_voice(v) and v.voice_id not in used], "styled"),
+                ]
+            for pool, source in pools:
+                candidates = candidates_for(pool, gender)
+                if candidates:
+                    entry.update(
+                        source=source,
+                        voice_id=None,
+                        candidates=candidates,
+                        start_voice_id=candidates[0],
+                        note="choose the candidate whose description fits the user's traits",
+                    )
+                    used.add(candidates[0])
+                    break
+            if entry.get("candidates"):
+                continue
+        if design_available:
             entry.update(
-                source=source,
+                source="design",
                 voice_id=None,
-                candidates=candidates,
-                start_voice_id=candidates[0],
-                note="choose the candidate whose description fits the user's traits",
+                design_brief=design_brief(
+                    hbase, hregion,
+                    gender=gender,
+                    age=twin.age if twin else None,
+                    tone=twin.tone if twin else None,
+                    role=roles.get(name),
+                    traits=trait,
+                    accent=accents.get(name),
+                    content_hint=content_hint,
+                    co_host=index > 0,
+                    same_gender_before=sum(1 for e in planned[1:index] if e.get("gender") == gender),
+                    story=story,
+                ),
             )
-            used.add(candidates[0])
+            if twin is not None:
+                entry["twin_of"] = twin.voice_id
             continue
         entry.update(source="fallback", voice_id=None)
 
@@ -868,7 +1126,11 @@ def plan_cast(*, language, hosts, catalog, saved, current=None, locale=None,
         return None, "fallback"
 
     for index, entry in enumerate(planned):
-        if entry.get("source") == "fallback" and not entry.get("candidates"):
+        if entry.get("source") == "design":
+            entry["fallback_voice_id"], _ = closest(index, entry)
+            if entry["fallback_voice_id"]:
+                used.add(entry["fallback_voice_id"])
+        elif entry.get("source") == "fallback" and not entry.get("candidates"):
             entry["voice_id"], entry["source"] = closest(index, entry)
             if entry["voice_id"]:
                 used.add(entry["voice_id"])
@@ -882,6 +1144,10 @@ def plan_cast(*, language, hosts, catalog, saved, current=None, locale=None,
         hbase, hregion = host_locales[entry["name"]]
         voice = _find(entry.get("voice_id") or entry.get("start_voice_id"), catalog, saved)
         accented_host = bool(_library_accent(accents.get(entry["name"]), catalog))
+        if entry.get("source") == "design" and accents.get(entry["name"]):
+            # A design with an accent the user asked for, or its fallback voice: never styled.
+            no_style.append(entry["name"])
+            continue
         other_language = (hbase, hregion) != (base, region)
         if needs_style(voice, hbase) and not accented_host and not other_language:
             text = style_text(hbase, hregion, styles)
@@ -889,6 +1155,17 @@ def plan_cast(*, language, hosts, catalog, saved, current=None, locale=None,
                 entry["style"] = text
         elif needs_style(voice, base) and (accented_host or other_language):
             no_style.append(entry["name"])
+
+    # Two hosts designed from one brief would sound alike, so no two briefs in a plan are alike. Pitch ranges and textures keep same-gender voices apart; this
+    # covers hosts given the same traits.
+    seen = set()
+    for index, entry in enumerate(planned):
+        brief = entry.get("design_brief")
+        if not brief:
+            continue
+        if brief in seen:
+            entry["design_brief"] = brief + DISTINCT_SENTENCE.format(n=index + 1)
+        seen.add(entry["design_brief"])
 
     result["hosts"] = planned
     if withheld_swaps:
@@ -916,7 +1193,69 @@ def plan_cast(*, language, hosts, catalog, saved, current=None, locale=None,
         result["choose"] = [{"name": e["name"], "traits": traits.get(e["name"]),
                              "candidates": [{"voice_id": c, "description": _short(described_by_id.get(c, ""))}
                                             for c in e["candidates"]]} for e in choices]
+    if design_available:
+        # `next` says whether to design first; `design` lists the hosts to design, each with its
+        # brief, the label its voice.design entry and result carry, and the voice to use if its
+        # design fails.
+        designs = [e for e in planned if e["source"] == "design"]
+        result["next"] = "design" if designs else "generate"
+        if designs:
+            # The skill passes these to one voice.design call as `designs`, and maps each result's
+            # label back to its host by this list.
+            labels = design_labels([e["name"] for e in designs])
+            result["design"] = [{"name": e["name"], "label": label, "brief": e["design_brief"],
+                                 "fallback_voice_id": e.get("fallback_voice_id")}
+                                for e, label in zip(designs, labels)]
+            batches = design_batches([e["name"] for e in designs])
+            if len(batches) > 1:
+                result["design_batches"] = batches
+            result["recast_args"] = recast_args(planned)
     return result
+
+
+def recast_args(hosts):
+    """`cast` arguments the recast adds so it keeps what this plan settled: each host's gender, `--voice` for a
+    host in CHOSEN_SOURCES and `--keep-voice` for one in KEPT_SOURCES. A designed voice has no known gender, so
+    without them the recast could plan the other hosts differently, such as moving a co-host off the saved voice
+    this plan gave it. A kept voice that generate refuses is replaced by the rerun with `--exclude-voice`."""
+    return ([arg for e in hosts if e.get("gender") in GENDERS for arg in ("--gender", f"{e['name']}={e['gender']}")]
+            + [arg for e in hosts if e.get("voice_id") and e.get("source") in CHOSEN_SOURCES + KEPT_SOURCES
+               for arg in ("--voice" if e["source"] in CHOSEN_SOURCES else "--keep-voice",
+                           f"{e['name']}={e['voice_id']}")])
+
+
+def design_labels(names):
+    """One voice.design label per host name, in order: the name with its spaces collapsed, cut to
+    MAX_DESIGN_LABEL_CHARS, and numbered (`Alex 2`) when an earlier label already has it in any case,
+    so a long name or two names that differ only in case still make one valid call."""
+    labels, taken = [], set()
+    for name in names:
+        base = " ".join(str(name).split())[:MAX_DESIGN_LABEL_CHARS].rstrip() or "Host"
+        label, number = base, 2
+        while label.casefold() in taken:
+            suffix = f" {number}"
+            label = base[:MAX_DESIGN_LABEL_CHARS - len(suffix)].rstrip() + suffix
+            number += 1
+        taken.add(label.casefold())
+        labels.append(label)
+    return labels
+
+
+def design_batches(names, limit=None):
+    """`names` split into voice.design calls of at most `limit` designs each (MAX_DESIGNS_PER_CALL), in
+    order and as even as possible, so a 7-character story makes calls of 4 and 3, not 6 and 1."""
+    limit = limit or MAX_DESIGNS_PER_CALL
+    names = list(names)
+    if len(names) <= limit:
+        return [names]
+    count = -(-len(names) // limit)
+    size, extra = divmod(len(names), count)
+    batches, start = [], 0
+    for index in range(count):
+        end = start + size + (1 if index < extra else 0)
+        batches.append(names[start:end])
+        start = end
+    return batches
 
 
 def _short(text, limit=160):
@@ -1070,8 +1409,12 @@ def voice_status(tts, voice_ids):
 
 
 def cmd_cast(args):
-    """Entry point for `podcast-helper cast`; prints the plan as JSON."""
+    """Entry point for `podcast-helper cast`; prints the plan as JSON.
+    A host design is planned only with `--design`, which the skill adds where
+    `voice.design` can make podcast hosts (text chat, voice design gates
+    open)."""
     paths = default_paths()
+    host_design = bool(getattr(args, "design", False))
     try:
         catalog = load_catalog(paths["catalog"], paths["shortlist"])
         saved = load_saved(paths["saved"])
@@ -1115,6 +1458,7 @@ def cmd_cast(args):
             current=current,
             voices=parse_mapping(args.voice, "--voice"),
             series=parse_mapping(args.series_voice, "--series-voice"),
+            kept=parse_mapping(args.keep_voice, "--keep-voice"),
             traits=parse_mapping(args.traits, "--traits"),
             genders={k: v.upper() for k, v in parse_mapping(args.gender, "--gender").items()},
             host_languages=parse_mapping(args.host_language, "--host-language"),
@@ -1127,10 +1471,16 @@ def cmd_cast(args):
             varieties=load_varieties(paths["varieties"], catalog),
             unoffered=unlisted | excluded,
             plan_english=tiers_unchecked,
+            roles=parse_mapping(args.role, "--role"),
+            content_hint=args.content_hint,
+            design_available=host_design and not args.no_design,
+            story=args.format == "story",
         )
         if tiers_unchecked:
+            # A host to design is covered by its fallback, which comes from the shortlist too.
             missing_hosts = [host["name"] for host in plan["hosts"]
-                             if not (host.get("voice_id") or host.get("start_voice_id"))]
+                             if not (host.get("voice_id") or host.get("start_voice_id")
+                                     or host.get("fallback_voice_id"))]
             if missing_hosts:
                 raise CastError("voice_shortlist_exhausted", "The preferred shortlist cannot cover every host.",
                                 missing_hosts=missing_hosts)
@@ -1188,6 +1538,9 @@ def add_cast_parser(subparsers):
                     help="A voice the user chose for this host; VOICE_ID 'current' is Muse's voice")
     sp.add_argument("--series-voice", action="append", metavar="NAME=VOICE_ID",
                     help="The series' established voice for this host")
+    sp.add_argument("--keep-voice", action="append", metavar="NAME=VOICE_ID",
+                    help="A saved or current voice an earlier plan picked for this host (from recast_args): kept "
+                         "unless --exclude-voice or a refusal names it")
     sp.add_argument("--traits", action="append", metavar="NAME=TEXT",
                     help="Voice traits the user described for this host")
     sp.add_argument("--gender", action="append", metavar="NAME=F|M",
@@ -1196,9 +1549,17 @@ def add_cast_parser(subparsers):
                     help="This host speaks another language, as in a bilingual show")
     sp.add_argument("--accent", action="append", metavar="NAME=ACCENT",
                     help="The user wants this host to speak with this accent, such as 'American'")
+    sp.add_argument("--role", action="append", metavar="NAME=TEXT",
+                    help="The host's role, such as 'explains' or 'asks the listener's questions' (shapes a design)")
+    sp.add_argument("--content-hint", help="Genre and register in a few words, no names, such as 'a lively tech news briefing'")
+    sp.add_argument("--format", choices=FORMATS, default="podcast",
+                    help="'story' for an audio story or drama: each --host is a character and its --role says who")
     sp.add_argument("--new-voices", action="store_true", help="The user asked for new voices: don't reuse saved ones")
     # Plans as if saved designs can't speak (tests); tts still names Muse's stand-in.
     sp.add_argument("--no-saved-voices", action="store_true", help=argparse.SUPPRESS)
+    sp.add_argument("--design", action="store_true",
+                    help="voice.design can make hosts here: plan a design where no saved or library voice fits")
+    sp.add_argument("--no-design", action="store_true", help="Design is unavailable or failed: plan without it")
     sp.add_argument("--exclude-voice", action="append", metavar="VOICE_ID",
                     help="A voice the podcast voice service refused: plan without it (repeat)")
     return sp

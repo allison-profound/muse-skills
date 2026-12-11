@@ -14,7 +14,7 @@
 
 - Pages use `--size` (default 10, up to 200) and a zero-based `--page`. `--sort` takes values such as `date,asc` or `relevance,desc`.
 
-- Results are raw Discovery objects under `_embedded.events[]`, with paging in `page` and no `ok` wrapper. A failed command instead returns `ok: false` with an `error`, or with `status: 429` when the request is rate limited. Use each event's `id` for `event-details --event-id ID` and for seat reads.
+- Results are raw Discovery objects under `_embedded.events[]`, with paging in `page` and no `ok` wrapper. A failed command exits with an error message instead of results. If the message says the request is rate limited, do not retry it right away. Use each event's `id` for `event-details --event-id ID` and for seat reads.
 
 - Read each event's title in `name`, its public page in `url`, its timing in `dates.start` and `dates.timezone`, its status in `dates.status.code` and its venue in `_embedded.venues[0]`. Say when an event is cancelled, postponed or rescheduled.
 

@@ -103,6 +103,7 @@ surrogation:
     - credentials.refresh_token
   token_refresh:
     - path: /oauth2/token
+peer_connection_default: ask
 actions:
   read:
     default: ask

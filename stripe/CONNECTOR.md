@@ -6,6 +6,10 @@
 
 - Run `status`. If it reports `not_connected`, run `authorize-url` and share only the returned `connect_url`.
 
+- Stripe ends each sign-in 14 days after the user connects. Then `status` reports `not_connected` and says the sign-in has expired. Run `authorize-url` and share its `connect_url` so the user can sign in again.
+
+- If any other command returns `connection_required`, share its `connect_url` so the user can sign in again.
+
 - The sign-in flow handles OAuth without any shared credential, so never ask for API keys, tokens or app credentials in chat.
 
 ## Find and call a tool

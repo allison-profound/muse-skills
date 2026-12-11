@@ -26,9 +26,14 @@ features:
     # `render-creative-versions` is local rendering with no connector method,
     # so the gate hides only its reference and the text that uses it.
     files: [references/creative-versions-card.md]
+  # The flow's own gate, apart from the multi-feature `muse_for_business_eap`.
+  # The card follows the flow, so it also lists the card's reference, and the
+  # card's blocks sit in this feature's file or blocks: the card shows only
+  # while both gates pass, and can close alone while the flow shows rankings
+  # and versions in the chat.
   ads-creative-versions:
-    gk: muse_for_business_eap
-    files: [references/creative-versions.md]
+    gk: hatch_ads_creative_versions
+    files: [references/creative-versions.md, references/creative-versions-card.md]
   meta-ads-preview-attachments:
     gk: hatch_meta_ads_preview_ui
   meta-ads-ig-boost:

@@ -27,7 +27,13 @@ icon: facebook
 # handled by the binary entrypoint before clap parsing.
 cli_subcommands:
   - "guidance"
+  - "pro-tools profile-get"
+  - "pro-tools post-list"
+  - "pro-tools post-get"
   - "me"
+  - "creator profile read"
+  - "creator-assistant conversations list"
+  - "creator-assistant history read"
   - "me friends"
   - "me followers"
   - "me following"
@@ -37,6 +43,8 @@ cli_subcommands:
   - "post create"
   - "post edit"
   - "post comments add"
+  - "pages create"
+  - "pages categories search"
   - "post comments edit"
   - "post comments delete"
   - "pages list"
@@ -239,6 +247,17 @@ actions:
         label: Read your account status
         approval_phrase: read your account status
         response_guard: disabled
+      # Two keys because the data differs materially: the profile is creator and
+      # Page facts like other Page reads, history is verbatim chat transcripts.
+      creator.profile.read:
+        label: Read your creator profile and your Pages' profiles
+        approval_phrase: read your creator profile and your Pages' profiles
+        response_guard: disabled
+      creator_assistant.history.read:
+        default: ask
+        label: Read your Creator Assistant conversations
+        approval_phrase: read your Creator Assistant conversations
+        response_guard: disabled
       pages.read:
         label: Read posts and analytics from your Pages
         approval_phrase: read posts and analytics from your Facebook Pages
@@ -262,6 +281,15 @@ actions:
       facebook.search:
         label: Search
         approval_phrase: search Facebook
+      pro_tools.insights.read:
+        label: Read insights with Facebook Professional Tools
+        approval_phrase: read insights with Facebook Professional Tools
+        response_guard: disabled
+      pro_tools.monetization.read:
+        default: ask
+        label: Read earnings with Facebook Professional Tools
+        approval_phrase: read earnings with Facebook Professional Tools
+        response_guard: disabled
   write:
     default: ask
     label: Write and delete permissions
@@ -293,6 +321,10 @@ actions:
         default: allow
         label: React to posts and comments
         approval_phrase: add, change, or remove your reaction on this Facebook post or comment
+      pages.create:
+        approval_policy: fresh_consent_only
+        label: Create Facebook Pages
+        approval_phrase: create this Facebook Page
       pages.posts.write:
         approval_policy: fresh_consent_only
         label: Draft, publish, edit, or schedule page posts
@@ -354,6 +386,9 @@ commands:
   connect-url: null
   disconnect-url: null
   guidance: guidance
+  "creator profile read": creator.profile.read
+  "creator-assistant conversations list": creator_assistant.history.read
+  "creator-assistant history read": creator_assistant.history.read
   # Bare `me` is the identity / account-linking probe and is not policy-gated.
   me: null
   "me friends": facebook.search
@@ -373,6 +408,8 @@ commands:
   "post reactions read": facebook.search
   "post reactions add": reaction.write
   "post reactions remove": reaction.write
+  "pages create": pages.create
+  "pages categories search": pages.read
   "pages list": pages.read
   "pages info": pages.creator.read
   "pages followers": pages.creator.read
@@ -459,6 +496,9 @@ commands:
   "saved remove": saved.write
   "saved collections list": facebook.search
   "saved collections create": saved.write
+  "pro-tools profile-get": pro_tools.insights.read
+  "pro-tools post-list": pro_tools.insights.read
+  "pro-tools post-get": pro_tools.insights.read
 
 # The daemon sends this screen only on a confidential VM, the only place
 # Facebook needs consent (auth.confidential_vm_consent in connector.yaml).

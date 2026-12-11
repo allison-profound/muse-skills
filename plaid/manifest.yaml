@@ -15,7 +15,9 @@ icon: plaid
 multi_account:
   backend: plaid
 gating:
-  allowed_countries: [US, PR]
+  allowed_countries:
+    default: [US, PR]
+    exempt_vm_channels: [internal-test, external-connectors-test]
 peer_connection_default: ask
 actions:
   read:

@@ -13,6 +13,7 @@ restricted_clients: [whatsapp]
 display_name: Threads Messages
 description: Catch up on your Threads messages
 icon: threads
+peer_connection_default: ask
 actions:
   read:
     default: allow
