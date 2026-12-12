@@ -37,6 +37,8 @@ cli_subcommands:
   - "me friends"
   - "me followers"
   - "me following"
+  - "me follow"
+  - "me unfollow"
   - "post read"
   - "post audiences"
   - "post crossposting"
@@ -51,6 +53,8 @@ cli_subcommands:
   - "pages info"
   - "pages followers"
   - "pages following"
+  - "pages follow"
+  - "pages unfollow"
   - "pages inspiration best-time"
   - "pages inspiration content-ideas"
   - "pages inspiration trending-topics"
@@ -381,6 +385,10 @@ actions:
       saved.write:
         default: allow
         label: Save items
+      follows.write:
+        approval_policy: fresh_consent_only
+        label: Follow and unfollow people and Pages
+        approval_phrase: follow or unfollow this Facebook account
 commands:
   # Credential-free URL helpers handled by the binary before clap parsing.
   connect-url: null
@@ -394,6 +402,8 @@ commands:
   "me friends": facebook.search
   "me followers": pages.creator.read
   "me following": pages.creator.read
+  "me follow": follows.write
+  "me unfollow": follows.write
   "post read": facebook.search
   "post audiences": post.audiences.read
   "post crossposting": post.crossposting.read
@@ -414,6 +424,8 @@ commands:
   "pages info": pages.creator.read
   "pages followers": pages.creator.read
   "pages following": pages.creator.read
+  "pages follow": follows.write
+  "pages unfollow": follows.write
   "pages inspiration best-time": pages.creator.read
   "pages inspiration content-ideas": pages.creator.read
   "pages inspiration trending-topics": pages.creator.read

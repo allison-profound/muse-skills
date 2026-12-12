@@ -16,7 +16,7 @@ This guide covers ranking an advertiser's image ads, making new versions of an a
   - Otherwise describe the request and ask before generating.
   - When no version shows a change the user asked for, make it without asking again, as in "Review and explain". Beyond the one top-up call, don't call `ads_creative_create_image_variations` again without a go-ahead, since every call counts against the account's image quota.
 
-- Save a shared photo: Upload it to the account's image library only after the user agrees in this conversation. Asking for versions is not that agreement. When the user declines or wants to keep the photo local, don't upload it.
+- Save a shared photo: Upload it to the account's image library only after the user agrees in this conversation. Asking for versions is not that agreement. When the user declines or wants to keep the photo local, don't upload it. When making versions from the local file fails, say so; neither the failure nor a request to see versions is agreement to save the photo.
 
 - Save a version: Picking a version or saying they like it is not agreement to save. Upload a version made with `creative generate-image` only after the user asks to save or keep it. Saving an accepted version is not agreement to create ads.
 
@@ -29,7 +29,8 @@ This guide covers ranking an advertiser's image ads, making new versions of an a
 
 - Put it live: "Put it live" also turns on the ads it names. It does not start a test, change a budget, turn on a paused ad set or campaign, extend an ad set's schedule or touch other ads; each of those is a separate change that needs its own agreement, as [write operations](writes.md) describes.
 
-- Start a test: Before starting a test, the user must have seen its cells, dates and share of the budget; if they haven't, list them and ask, even when they asked to set up the test. Once they have, a yes to creating the ads and starting the test, or a message such as "set up the test" or "yes, start the test", covers both: in the same response, create the ads paused, run the eligibility check and create the test only when it passes, as in "Run the test".
+- Start a test: Before starting a test, the user must have seen its cells, dates and share of the budget, and the link each new ad sends people to, or that it opens a chat for a message ad; if they haven't, list them and ask, even when they asked to set up the test. Once they have, a yes to creating the ads and starting the test, or a message such as "set up the test" or "yes, start the test", covers both: in the same response, create the ads paused, run the eligibility check and create the test only when it passes, as in "Run the test".
+  - That go-ahead covers the ads and cells the user saw. When their message changes them, such as testing more versions than the plan listed, or a question you asked about those ads, such as their destination link, is still open, list the revised ads, cells, dates and share of the budget with the open question, and ask for a yes. Don't word the question so that answering it starts the test. A reply that only answers it, such as a link or a pick of versions, is not that yes: list the plan with the answer and ask again.
 
 - Other changes: Start, change or end a test, change a budget, bid strategy, schedule or targeting, or change the status of a campaign, ad set or ad, such as pausing it or turning it on, only after the user explicitly agrees to that change in this conversation.
 
@@ -170,7 +171,7 @@ This guide covers ranking an advertiser's image ads, making new versions of an a
 
 - When the variations call rejects the seed image, do not try other IDs as the seed. Say why, and ask for a product photo. When it says the tool isn't available for this account, don't call it again in this conversation.
 
-- For an explicit change, make the image with `creative generate-image` from the seed: a shared image, an earlier version or a past ad's image. When a past ad's image can't be downloaded, say so and ask the user to share the image file. Make one image per instruction unless the user names a number, up to four. Use these tools rather than `media.generate_image` for ad images, since they start from the seed and keep its product, logo and text.
+- For an explicit change, make the image with `creative generate-image` from the seed: a shared image, an earlier version or a past ad's image. When a past ad's image can't be downloaded, say so and ask the user to share the image file. Make one image per instruction unless the user names a number, up to four. When that call fails, say so and ask how to go on; don't try another seed or switch to `ads_creative_create_image_variations`. Use these tools rather than `media.generate_image` for ad images, since they start from the seed and keep its product, logo and text.
 
 ## Review and explain
 
@@ -213,6 +214,8 @@ This guide covers ranking an advertiser's image ads, making new versions of an a
 - For a new campaign, follow [Advertising Campaigns](/opt/muse/skills/advertising-campaigns/SKILL.md) for the structure, budget and approval, and put all test versions in the same ad set.
 
 - Create one creative and one ad per version from its saved image, with the AI-use choice that covers that ad, as in "Tool steps".
+
+- Each new creative keeps the seed ad's destination. When the seed's ad set has a Messenger, WhatsApp or Instagram Direct destination, use that channel's button and link from [message ads](campaign-execution.md#message-ads) and don't ask for a website link. Otherwise use the seed creative's website link; when it has none, ask for the link in the message that lists the ads. A link the user sends answers that question and is not agreement to create the ads: create them only once the user agrees, as in "Create ads".
 
 - "Put it live" means create the ad in the seed ad's ad set and turn it on, since ads are created paused. Before turning it on, check the seed ad set's status and end time:
   - running and not past its end time: state the daily budget the ad will spend from, as [write operations](writes.md) describes

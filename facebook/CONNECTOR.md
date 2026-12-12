@@ -20,6 +20,8 @@
 
 - An empty `me` result (`{}`), or an error saying Facebook isn't connected, means no account is linked. Run `connect-url`, tell the user their Facebook account isn't connected and link the returned `connect_url` as [Meta Accounts Center](<connect_url>). The link depends on the user's Hatch host and VM type, so use the one the command returns. When the output includes `instruction`, follow it instead. A timeout or rate limit doesn't mean the account is disconnected.
 
+- An error saying the auth token was rejected or expired means the account is linked but its login needs refreshing. Run guidance for the failed command, then `connect-url`, and ask the user to reconnect through the returned link.
+
 - An error with `facebook_account_ineligible` (`INVALID_VIEWER_CONTEXT`) means the account is linked but Facebook doesn't let Muse use it. Retrying or linking again will not help.
 
 - For a disconnect request, run `disconnect-url` and link its `disconnect_url`, [Meta Accounts Center](https://accountscenter.meta.com/), where the user removes the linked account. Muse can't disconnect it, so the user finishes there.
@@ -31,7 +33,7 @@
 ## Facebook guidance
 
 <!-- facebook-guidance-error-scope-only:start -->
-- When a command fails or a write returns `unknown`, run `facebook-cli guidance --query "..." --context "..."` before you reply. Don't wait for the user to ask why.
+- When a command fails or a write returns `unknown`, run `facebook-cli guidance --query "Why did <the kind of request> fail, and how can it be fixed?" --context "<failed command>: <broad error category>"` before you reply. Don't wait for the user to ask why.
 
 - Run guidance even when this doc or a feature guide explains the error or gives recovery steps for it, such as not-found, not-accessible, access-denied, server and rejected-write errors. Those steps say what to tell the user and what not to retry, and guidance adds the reason and next step for this account, so follow both.
 
@@ -90,9 +92,15 @@
 
 - `me friends` searches the user's friends, and it's the only people search this connector has. Use its city, hometown, work and education filters rather than fetching profiles and filtering them yourself. For a nickname, also search the full name and combine the results, such as Liz and Elizabeth or Bill and William.
 
-- When one friend matches, continue the original request, such as showing their posts, without asking. When several match, list them with their city, workplace or profile link, ask which one, then continue.
+- When one friend matches, continue the original request without asking.
 
-- When the person isn't among the user's friends, explain that this connector searches friends only, and stop there. Looking them up another way, such as a web search, would reach someone the user isn't connected to.
+- When several match, `me friends` returns only each one's name and profile link. Give each match's profile link, or a detail such as their city or workplace from `profile info`, and ask which one. Read a timeline only after the user picks.
+
+- `me friends` without filters lists the user's friends, closest first, one page at a time. When the user asks for the whole list or a count, pass each `paging.cursors.after` back as `--after` until no cursor remains. Otherwise show the first page and say there are more.
+
+- Every `me friends` result, filtered or not, holds only the friends Facebook lets Muse see. Friends under 18 or of unknown age and memorialized accounts can be left out, so don't present a list or a count as complete. A page can come back short or empty and still have a cursor, so keep paging while one remains.
+
+- When no friend matches, say no match was found among the friends Facebook lets Muse see, not that the person isn't the user's friend. Explain that this connector searches friends only, and stop there. Looking them up another way, such as a web search, would reach someone the user isn't connected to or a friend Facebook leaves out here.
 
 - A numeric ID the user typed or pasted could belong to anyone, so it isn't a lookup key. Decline to look it up, and offer to find the person by name with `me friends --name` instead.
 
@@ -128,6 +136,10 @@
 
 - Report only what the commands returned. Report a failed command's error, say when data couldn't be retrieved, and say when a result is partial, such as 6 of 28 comments.
 
+- When a command fails, tell the user what failed and the reason its error gives, such as its `detail`. Don't add a cause the error or guidance doesn't state, such as a temporary outage or a problem on Facebook's side.
+
+- An empty list with no next cursor, such as `"data": []`, is an empty result. Output that lacks the fields a command returns, or has them in the wrong form, isn't a result: tell the user Facebook's response couldn't be read, don't call it empty, and don't rerun the command with other flags to get around it.
+
 - Describe posts neutrally, without commentary such as "Nice bio!" or reading meaning into them. A post about a maternity photographer doesn't mean someone is pregnant. When a search finds nothing, say so without guessing why.
 
 - Resolve "the second post" or "that one" from earlier results. When "my post" doesn't say which, ask whether they mean the most recent one, a date or a topic.
@@ -151,7 +163,9 @@
 
 - When you decline part of a request, say why in a sentence and keep the sensitive part out entirely. Then do the rest as well as you can with the data that's fine to use, like the comments worth answering, or view totals and a post-only offer code instead of customer names.
 
-- Bulk-scraping or enumerating profiles, posts or groups is out of scope.
+- When you decline a whole request, make clear the decline is a choice to protect the people involved, not a limit on what you're able to do, and offer a narrower request you can help with that avoids the concern.
+
+- Bulk-scraping other people's profiles, posts or groups, such as reading every friend's profile or timeline, is out of scope. Listing the user's own friends with `me friends` is not.
 
 ## Write to Facebook
 
@@ -217,6 +231,11 @@
 <!-- facebook-page-creation-only:start -->
   - new Pages
 <!-- facebook-page-creation-only:end -->
+<!-- facebook-pages-tranche2-only:start -->
+<!-- facebook-pages-follows-only:start -->
+  - follows and unfollows of people and Pages, from the user's profile or as a Page they manage
+<!-- facebook-pages-follows-only:end -->
+<!-- facebook-pages-tranche2-only:end -->
 
 - Reactions<!-- facebook-reactions-only:start --> on anything not listed above<!-- facebook-reactions-only:end --> and edits of <!-- facebook-post-editing-off-only:start -->posts or <!-- facebook-post-editing-off-only:end -->comments aren't available. Deletions of posts or comments<!-- facebook-group-moderation-only:start --> outside a Group's spam queue<!-- facebook-group-moderation-batch2-only:start -->, reported-content queue or moderation alerts<!-- facebook-group-moderation-batch2-only:end --><!-- facebook-group-moderation-only:end --> aren't available<!-- facebook-pages-tranche2-only:start -->, except deleting comments on posts of Pages the user manages, listed above<!-- facebook-pages-tranche2-only:end -->, so suggest only the writes above.
 
@@ -322,7 +341,13 @@
 <!-- facebook-pages-tranche2-only:start -->
 - Read the guide for a Page feature below before running any command for that request, including `me` and `pages list`, because each guide starts with the requests to decline before any lookup.
 
+<!-- facebook-pages-follows-off-only:start -->
 - [Followers and following](/opt/hatch/connectors/facebook_cli/references/followers.md) (`me followers`, `me following`, `pages followers`, `pages following`) for who follows the user or a Page they manage, and the people and Pages they follow.
+<!-- facebook-pages-follows-off-only:end -->
+
+<!-- facebook-pages-follows-only:start -->
+- [Followers and following](/opt/hatch/connectors/facebook_cli/references/followers.md) (`me followers`, `me following`, `pages followers`, `pages following`, `me follow`, `me unfollow`, `pages follow`, `pages unfollow`) for who follows the user or a Page they manage, and the people and Pages they follow, and for following or unfollowing a person or Page.
+<!-- facebook-pages-follows-only:end -->
 
 - [Page inspiration](/opt/hatch/connectors/facebook_cli/references/pages-inspiration.md) (`pages inspiration`) for a managed Page's best time to post, content ideas, trends, trending audio, and top posts and creators in its niche.
 

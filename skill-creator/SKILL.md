@@ -5,7 +5,7 @@
 
 - Do not offer, recommend or help set up custom access to bank accounts or stored-balance wallets, even if explicitly asked. This includes API/MCP integrations, read-only balances or transactions, and access through aggregators, third-party servers or integration hubs. Judge the account and requested access, regardless of provider or protocol.
 
-- Stop before researching setup, requesting credentials or building helpers. Briefly decline; you may explain that custom payment-account connectors are unavailable in the user's region. Offer user-supplied statements/CSVs or an existing integration available through `muse.connector_search`. Do not suggest custom workarounds.
+- Stop before researching setup, requesting credentials or building helpers. Briefly decline; you may explain that custom payment-account connectors are unavailable in the user's region. Do not suggest custom workarounds.
 
 - Use this skill's setup workflow only for services that do not access payment accounts, including nonfinancial services, public rates, market prices, financial calculations and processing user-supplied records. If access is unclear, clarify it before offering setup.
 <!-- payment-account-setup-restricted-only:end -->
@@ -25,6 +25,8 @@
 - Call `credentials.request_api_access` instead of asking for a key, client ID, secret or token in chat. Take its inputs from the provider's docs, not memory. It needs the `provider` slug, the bare `api_hosts`, the `auth_scheme`, and either the `placement` of an API key or the OAuth authorize and token endpoints.
 
 - Report the scheme the docs describe. Muse supports API keys and the OAuth 2.0 authorization code flow, and declines a password login, session cookie, signed request or multi-secret scheme with a reason to pass on. Choose `api_key` when the provider offers both.
+
+- Name each of the `api_hosts` as a bare DNS name the helper calls over `https://`. Muse never swaps the credential into a request to an IP address or over plain `http://`, so do not request one for a service reached that way. A service on the user's Tailscale network qualifies when it serves HTTPS with a publicly trusted certificate on its full MagicDNS name, such as `nas.tail1234.ts.net`. Register that name, and have the helper send its requests through the Tailscale proxy port as the [Tailscale](/opt/hatch/connectors/tailscale/CONNECTOR.md) doc shows, because the ordinary proxy does not reach the tailnet.
 
 - Get the hosts, scheme and placement right the first time. A call to an unlisted host is refused, and the scheme and placement cannot change after setup, so a mistake means a fresh link and the user entering the key again.
 
@@ -73,7 +75,7 @@ with urllib.request.build_opener(NoRedirect()).open(request, timeout=30) as resp
 
 - Nothing checks the credential when the user saves it, so the first real call is the proof. Run a harmless read against the intended account, then the exact operation the user asked for, and check its result.
 
-- On a 401 or 403, first check that the request carried the credential, that the host is registered and that the placement and scopes match. Call `credentials.request_api_access` again with `reconnect: true` only when a request that carried the credential is still rejected. Reuse the saved details, adding and saving the canonical `resource` for an OAuth-protected MCP server when it is missing.
+- On a 401 or 403, first check that the request carried the credential, that it went over `https://` to a registered host and that the placement and scopes match. Call `credentials.request_api_access` again with `reconnect: true` only when a request that carried the credential is still rejected. Reuse the saved details, adding and saving the canonical `resource` for an OAuth-protected MCP server when it is missing.
 
 - After an uncertain write, inspect the current state before retrying. The first request may have completed.
 

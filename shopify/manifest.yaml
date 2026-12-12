@@ -8,6 +8,64 @@ auth:
   client_id: "9f0495eb5319a794a7f080445a095ca6"
   provider: shopify
   required: true
+  mcp:
+    endpoint: https://setup.shopify.com/mcp
+    protocol_version: "2025-03-26"
+    oauth:
+      type: oauth
+      authorization_url: https://setup.shopify.com/oauth/authorize
+      token_url: https://setup.shopify.com/oauth/token
+      scope: read_all_orders read_analytics read_apps read_companies read_legal_policies read_reports write_checkout_branding_settings write_checkouts write_collective.access write_content write_customers write_digital_products_product write_discounts write_draft_orders write_files write_fulfillments write_inventory write_locales write_locations write_marketing_events write_markets write_merchant_managed_fulfillment_orders write_metaobject_definitions write_metaobjects write_online_store_navigation write_order_edits write_orders write_price_rules write_products write_publications write_returns write_shipping write_themes write_translations write_validations
+      token_endpoint_auth_method: none
+    guest:
+      tools:
+      - search_docs_chunks
+      - validate_graphql_codeblocks
+      - find-mock-shop-catalogs
+      - generate-domain-names
+      - generate-business-names
+    tool_names:
+      shopify_sma.read: []
+      shopify_sma.write: []
+      shopify_sma.onboard: []
+      documentation.read:
+      - search_docs_chunks
+      - validate_graphql_codeblocks
+      planning.read:
+      - find-mock-shop-catalogs
+      - generate-domain-names
+      - generate-business-names
+      catalog.read:
+      - get-shop-info
+      - search_products
+      - get-product
+      - get-inventory-levels
+      - search_collections
+      - get-collection
+      orders.read:
+      - list-orders
+      - get-order
+      - list-customers
+      admin.read:
+      - run-analytics-query
+      - graphql_schema
+      - graphql_query
+      catalog.manage:
+      - create-product
+      - update-product
+      - bulk-update-product-status
+      - set-inventory
+      - add-to-collection
+      - create-collection
+      - update-collection
+      catalog.import:
+      - import-mock-shop-catalog
+      discounts.manage:
+      - create-discount
+      store.switch:
+      - switch-shop
+      admin.manage:
+      - graphql_mutation
 connector: shopify
 category: business
 display_name: Shopify
@@ -97,7 +155,7 @@ commands:
   authorize-url: null
   exchange-code: null
   disconnect: null
-  list-tools: documentation.read
+  list-tools: null
   # The CLI classifies every reviewed Shopify tool at runtime. Unknown or
   # newly advertised tools remain unavailable until explicitly mapped.
   call-tool: null

@@ -28,9 +28,19 @@
 
 - Make a revised plan instead of broadening the cleanup when the situation has materially changed or there is no safe way to clean up one place.
 
+<!-- self-improvement-jobs-off-only:start -->
 - For shopping preferences, check `~/memory/shopping/PROFILE.md` directly and edit or remove the matching entries. Verify that no staged, queued, running or scheduled shopping-profile run can restore them.
+<!-- self-improvement-jobs-off-only:end -->
+<!-- self-improvement-jobs-on-only:start -->
+- For shopping preferences, check `~/memory/shopping/PROFILE.md` directly and edit or remove the matching entries. Verify that no queued, running or scheduled shopping job can restore them.
+<!-- self-improvement-jobs-on-only:end -->
 
+<!-- self-improvement-jobs-off-only:start -->
 - For travel preferences, do the same with `~/memory/travel/PROFILE.md` and travel-profile runs. For past trips or bookings, edit or remove the matching lines in `~/memory/travel/HISTORY.md` directly and verify the file from fresh state.
+<!-- self-improvement-jobs-off-only:end -->
+<!-- self-improvement-jobs-on-only:start -->
+- For travel preferences, do the same with `~/memory/travel/PROFILE.md` and the travel job. For past trips or bookings, edit or remove the matching lines in `~/memory/travel/HISTORY.md` directly and verify the file from fresh state.
+<!-- self-improvement-jobs-on-only:end -->
 
 - Do not send approved cleanup targets to recoverable trash. Stage approved generated media for removal as described below. Remove other exact standalone files with `rm -- <exact-path>` through `muse.exec`, revalidating the path immediately before removal.
 
@@ -40,7 +50,12 @@
 
 - Perform the cleanup directly instead of delegating it to another subagent. If delegated work is still settling when you finish, Muse reports the cleanup as incomplete so later changes cannot outrun the memory refresh.
 
+<!-- self-improvement-jobs-off-only:start -->
 - Before finishing, write `~/workspace/memory/forget/pending.json` with `claims`, `citations` and `generated_media` arrays. Write empty arrays when a category has no targets. List the claim IDs you saw in `muse.memory_explain` or `muse.memory_search` metadata and the exact `MEMORY.md#L<line>` or `memory/<date>.md#L<line>` locators you removed or rewrote.
+<!-- self-improvement-jobs-off-only:end -->
+<!-- self-improvement-jobs-on-only:start -->
+- Before finishing, write `~/workspace/memory/forget/pending.json` with `claims`, `citations` and `generated_media` arrays. Write empty arrays when a category has no targets. List the claim IDs you saw in `muse.memory_explain` or `muse.memory_search` metadata and the exact `MEMORY.md#L<line>`, `memory/<date>.md#L<line>` or `memory/topics/<file>.md#L<line>` locators you removed or rewrote.
+<!-- self-improvement-jobs-on-only:end -->
 
 - For each approved generated item, put its `blob:<uuid>` in `generated_media`. When only a real file is known, stage `{"path":"workspace/...","sha256":"<64 hex digits>","bytes_len":123}` using the exact home-relative path, digest and size you just verified. Leave the file in place for Muse to remove and verify both stored copies.
 

@@ -38,7 +38,7 @@ search '<query>' [--folder <folder>] [--page-size 10]
 get <message-id>
 ```
 
-- Use `search` for a targeted lookup, `list` for browsing newest first and `get` only when you need one message's full body. Both `list` and `search` read the inbox unless `--folder` names another, such as `sentitems`, `drafts`, `junkemail` or `deleteditems`.
+- Use `search` for a targeted lookup, `list` for browsing newest first and `get` only when you need one message's full body. Both `list` and `search` read the inbox unless `--folder` names another: a well-known folder such as `sentitems`, `drafts`, `junkemail` or `deleteditems`, or the folder's name as the user sees it, such as a folder they made. Names are found at the top level and directly under the inbox.
 
 - `list` pages with `next_page_token`, which you pass back as `--page-token`. `search` returns a single page of up to `--page-size` results, so narrow the query instead of paging.
 

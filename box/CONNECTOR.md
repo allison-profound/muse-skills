@@ -88,7 +88,7 @@
 
 ## Verify the result
 
-- Results other than downloads appear under `result`, and `ok: false` means the operation failed. Downloads and changes ask for approval by default.
+- Successful tool calls other than downloads appear under `result`. A failed Box request exits with an error. Downloads and changes ask for approval by default.
 
 - REST commands make one attempt. HTTP 202 on a download means the file is not ready, so try again later, and HTTP 401 calls for `refresh` before a retry.
 

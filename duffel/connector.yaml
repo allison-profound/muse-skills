@@ -193,6 +193,11 @@ hotels:
         longitude: longitude
         max: 3
         id_flag: --hotel-id
+flights:
+  # Duffel's own offers file, which `flights merge` reads as its Duffel
+  # source; a matched trip books in chat with Muse.
+  output: duffel
+  booking: in_chat
 cars:
   # Rental cars: the shared car output, reserved in chat and paid at pickup.
   output: shared

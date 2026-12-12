@@ -69,6 +69,8 @@ Where people go after tapping the ad: a website, an app, an instant form, a mess
 
 - What it needs exists for this account: a verified URL, a Page that accepted lead terms, a connected Instagram or WhatsApp account, a phone number, or the app ID and store link. Tools: `ads_get_ad_account_pages`, `ads_get_ig_accounts`.
 
+- Before you shortlist catalog products, [check the status of each product](tool-routing.md#product-status).
+
 - Messaging can span several apps.
 
 #### Signals and tracking

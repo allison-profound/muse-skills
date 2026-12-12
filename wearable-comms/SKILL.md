@@ -132,7 +132,7 @@ native call to a public business, which uses the business lookup below.
 
 - The device's `node_command_unsupported` and `invalid_command_params` errors mean it refused before acting. For those two, describe the same device once and retry once with a compatible advertised command, asking for any newly required input, or say the device cannot do it.
 
-- `call_not_live` and `device_not_connected` mean nothing was placed or sent: the voice call this request came from has ended, or its glasses are not connected. Tell the user it did not go through and let them decide whether to try again.
+- `device_not_connected` means nothing was placed or sent: the glasses on the voice call this request came from are not connected. Tell the user it did not go through and let them decide whether to try again.
 
 - `device_command_unsupported` means nothing was placed or sent, because the glasses don't list the calling or texting command it needs. Run a fresh `device.describe` of them. If it lacks the needed command, follow "Missing call or text command" in [recovery](references/recovery.md). If it lists the needed command, tell the user it did not go through and let them decide whether to try again.
 

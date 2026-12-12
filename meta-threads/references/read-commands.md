@@ -24,7 +24,7 @@
 
 ## Insights
 
-- `insights-overview` reads account insights, such as views, likes, quotes, replies, reposts, traffic sources, demographics and clicks on the links in the user's bio. It requires `--start-date` and `--end-date` in YYYY-MM-DD. `--sections` takes a comma-separated subset of `summary`, `views`, `interactions`, `followers`, `demographics`, `profile_links`, `featured_link` and `all`.
+- `insights-overview` reads account insights, such as views, likes, quotes, replies, reposts, traffic sources, demographics and clicks on the links in the user's bio. `--start-date` and `--end-date` take YYYY-MM-DD and go together. `--sections` takes a comma-separated subset of `summary`, `views`, `interactions`, `followers`, `demographics`, `profile_links`, `featured_link` and `all`.
 
 - `insights-overview` returns `featured_link_insights`, the clicks on the podcast, podcast episode or newsletter featured on the user's profile. Threads returns it only for a profile that features exactly one of them.
 
@@ -34,9 +34,11 @@
 
 - `post-insights --include-ai-summary` adds `ai_summary`, the Meta AI summary of the post's performance that the Threads app shows. It can take around ten seconds. Threads has no summary for some posts, such as those under 100 views, and the result then has no `ai_summary`.
 
-- `top-posts` returns the most-viewed posts and the service's top three most-liked posts between the required `--start-date` and `--end-date`. `--count` sets how many most-viewed posts come back and defaults to 10.
+- `top-posts` returns the most-viewed posts and the service's top three most-liked posts between `--start-date` and `--end-date`. `--count` sets how many most-viewed posts come back and defaults to 10.
 
-- When the user names no period for `insights-overview` or `top-posts`, use the last 7 days.
+- `insights-overview`, `post-insights` and `top-posts` can return `metric_definitions`, a list in which each row describes one metric of the result. A row's `fields` are the paths to the metric's figures from the top of the result, with keys joined by dots: `key[]` means every item of a list, and `key[field=value]` the items whose `field` is `value`. The row's `display_name` and `definition` come from Meta's metric catalog. When the catalog has no name for the metric, `display_name` is null and `official_name` is false.
+
+- Without the two dates, `insights-overview` covers the last 7 completed days and `top-posts` the last 7 days, today included.
 
 - `insights-overview --time-zone-id` and `top-posts --time-zone-name` default to `America/Los_Angeles`. Pass the user's IANA time zone, such as `Europe/London`, when the dates should follow their calendar.
 
@@ -58,7 +60,7 @@
 
 - With `--since`, a reply inside the range keeps the post it answers even when that post is older, and an older pinned post on the first page is left out without ending the page.
 
-- `followers` and `following` with `--user-id` read another user's lists. `following` defaults to 20 accounts per page.
+- `followers` and `following` read only the account's own lists: Threads refuses a `--user-id` that names another user. `following` defaults to 20 accounts per page.
 
 - `followers` and `following` accept `--since` and `--until`, as unix seconds or a date, only for the account's own lists. Each row then carries `followed_at` in unix seconds.
 
@@ -70,7 +72,6 @@
 /opt/hatch/bin/threads-cli user-profile --account-id <account_id> --user-id <user_id>
 /opt/hatch/bin/threads-cli user-profile --account-id <account_id> --username <username>
 /opt/hatch/bin/threads-cli profile-threads --account-id <account_id> --user-id <user_id> --first 10 --after <cursor>
-/opt/hatch/bin/threads-cli followers --account-id <account_id> --user-id <user_id> --first 10
 /opt/hatch/bin/threads-cli followers --account-id <account_id> --since 2026-11-18
 ```
 
@@ -136,12 +137,12 @@
 
 - `search --query TEXT` searches Threads by keyword and returns the Top tab. `--recent 1` returns the Recent tab instead, `--trend-fbid` digs into a trend from `trends`, and `--first` (default 20) with `--after` pages the results.
 
-- `feed` reads the For You feed, and `feed --variant following` the Following feed, with `--first` (default 20) and `--after`. `--sort-by top` or `--sort-by recent` applies only to Following.
+- `feed` reads the For You feed, and `feed --variant following` the Following feed, with `--first` (default 20) and `--after`. `--sort-by top` or `--sort-by recent` applies only to Following. For the next page, pass the result's `next_cursor` as `--after`.
 
 ```sh
 /opt/hatch/bin/threads-cli trends --account-id <account_id> --first 10
 /opt/hatch/bin/threads-cli search --account-id <account_id> --query "AI news" --recent 1
 /opt/hatch/bin/threads-cli search --account-id <account_id> --query "<trend name>" --trend-fbid <trend_fbid>
 /opt/hatch/bin/threads-cli feed --account-id <account_id> --variant following --sort-by recent
-/opt/hatch/bin/threads-cli feed --account-id <account_id> --after <cursor>
+/opt/hatch/bin/threads-cli feed --account-id <account_id> --after <next_cursor>
 ```

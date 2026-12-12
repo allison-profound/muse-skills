@@ -3,10 +3,9 @@ title: "Expedia"
 description: "Search Expedia hotels and other lodging, inspect room rates, book pay-now rates and recover uncertain bookings."
 aliases: [expedia]
 # The site this connector covers: a new browser task that names it is
-# refused once with this doc's path (hatch_browser_connector_doc_first), so
-# a plain Expedia search or booking reaches the connector and Hotel Booking
-# first; a task started after reading the doc, such as an expedia_web
-# booking, goes through.
+# refused once with this doc's path, so a plain Expedia search or booking
+# reaches the connector and Hotel Booking first; a task started after reading
+# the doc, such as an expedia_web booking, goes through.
 sites: [expedia.com]
 include_in_prompt: true
 require_auth: false

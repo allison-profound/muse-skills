@@ -32,7 +32,7 @@
 
 - Reads and writes follow the user's connector settings. Manage and delete operations ask for approval by default.
 
-- Check both the CLI exit status and the provider result for errors, including `isError: true`; an outer `ok: true` does not guarantee provider success. When wrapping CLI calls in a shell, preserve their exit status.
+- A failed MCP tool call exits nonzero with its diagnostic. When wrapping CLI calls in a shell, preserve their exit status.
 
 - After a failed or timed-out write, verify the provider state before retrying; its side effect may have completed.
 

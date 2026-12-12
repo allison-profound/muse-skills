@@ -28,7 +28,7 @@
 
 - Authenticated commands refresh an expired token automatically, so do not ask the user to reconnect for ordinary expiry. If a result reports a revoked grant or needs reauthorization, run `authorize-url`, and ask for a disconnect only when the result says it is necessary.
 
-- Run `disconnect` only when the user asks. Never run `exchange-code`, which belongs to the sign-in flow.
+- When the user asks to disconnect, run `disconnect` and share the returned `disconnect_url` as a link. The connection stays active until the user opens that link and confirms. Never run `exchange-code`, which belongs to the sign-in flow.
 <!-- shopify-sma-only:start -->
 
 - When the merchant wants more sales or customers, [Advertising Campaigns](/opt/muse/skills/advertising-campaigns/SKILL.md) can bring more shoppers to the store. For Meta ads, a high-quality data connection of the store's Purchase events and catalog lets sales ads optimize for purchases instead of clicks. Connecting the store to Facebook and Instagram, its catalog or its Purchase events uses Meta's Facebook & Instagram app: set it up with `shopify meta-app`, following [Shopify store setup](references/meta-ads-shopify-sma.md). A connected Shopify store here says nothing about that app.

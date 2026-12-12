@@ -2,7 +2,7 @@
 
 - Calendly holds the user's own booking links, event types and booked meetings. Use `/opt/hatch/bin/calendly`, which reaches the account the user connects through Muse.
 
-- Commands below omit the `/opt/hatch/bin/calendly` prefix. Every command prints JSON with a top-level `ok`.
+- Commands below omit the `/opt/hatch/bin/calendly` prefix.
 
 ## Connect
 
@@ -22,7 +22,7 @@ event-types --user-uri <user-uri> [--active true] [--count 20] [--page-token <to
 list-events --user-uri <user-uri> [--status active] [--min-start-time <UTC time>] [--max-start-time <UTC time>] [--count 20] [--page-token <token>]
 ```
 
-- `me`, `event-types`, `list-events` and `request` return `ok`, the HTTP `status` and Calendly's `body`. A failed call still prints JSON, so check `ok` before using the body.
+- Successful `me`, `event-types`, `list-events` and `request` calls return JSON with `ok`, the HTTP `status` and Calendly's `body`. An HTTP failure exits nonzero and reports its status and diagnostic on stderr; use that diagnostic to correct the request or explain the failure.
 
 - Lists sit in `body.collection`. Pass `body.pagination.next_page_token` as `--page-token` until it is null, with `--count` from 1 to 100.
 

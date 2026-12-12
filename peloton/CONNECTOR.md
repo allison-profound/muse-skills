@@ -2,6 +2,8 @@
 
 - Run `/opt/hatch/bin/peloton` to search Peloton's class catalog and manage the classes on the user's Peloton schedule. It cannot read the user's completed workouts or performance history.
 
+- Peloton works only in supported regions. Elsewhere every command except `disconnect` fails with `connector_country_not_allowed`, which is not a connection problem.
+
 ## Connect
 
 ```text

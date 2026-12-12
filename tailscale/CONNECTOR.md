@@ -45,7 +45,13 @@ curl --proxy "$tunnel_proxy" --fail-with-body "http://<tailnet-address>:<port>/<
 
 - Requests fail rather than fall back to the public internet when this VM is not joined or the address is outside the tailnet. Check `status` when that happens.
 
-- Never put credentials in a command.
+- Never put credentials in a command. A service that needs an API key or token can use one only through [Custom Connectors and MCPs](/opt/muse/skills/custom-connector-setup/SKILL.md), and Muse swaps in the saved credential only on `https://` requests to the machine's full MagicDNS name, such as `nas.tail1234.ts.net`, registered as the connector's host. The service's certificate for that name must be publicly trusted, like the one `tailscale serve` sets up on the user's machine; a self-signed certificate fails.
+
+- A helper reaches that name only through this proxy, never the ordinary one, so build its opener with `urllib.request.ProxyHandler({"https": os.environ["HTTPS_PROXY"].rsplit(":", 1)[0] + ":3130"})` beside its redirect handler.
+
+- A request to a tailnet IP, a short name or a plain `http://` address never carries the credential, so the service rejects it, often with 401. Every Muse proxy port behaves this way, so do not report it as a tunnel fault.
+
+- When a service that needs a credential has no HTTPS with a publicly trusted certificate on its MagicDNS name, such as Home Assistant at `http://<tailnet-address>:8123`, say Muse cannot use a saved credential with it until it serves HTTPS on that name. Do not request the credential again or ask for it in chat.
 
 ## Check addresses and DNS
 

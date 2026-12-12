@@ -79,7 +79,7 @@
 
 ## Send or react
 
-- A send delivers a real direct message to another person and cannot be undone. Require the exact content and destination from the user, and for a reply, a concrete source message and the exact text. Never invent a recipient, thread, content or reaction, or send on a vague instruction.
+- A send delivers a real direct message to another person. Require the exact content and destination from the user, and for a reply, a concrete source message and the exact text. Never invent a recipient, thread, content or reaction, or send on a vague instruction.
 
 - Muse asks the user to approve each send and each reaction unless they allowed that action for the current task. The send approval shows the recipient or thread, the text, any media and any reply target.
 
@@ -101,6 +101,16 @@
 - `react --thread-fbid ID --message-id 'ID' --emoji 'EMOJI'` needs a message you have read and the exact emoji the user confirmed. Take both IDs from an inbox, thread or filtered-inbox result.
 
 - Use IDs only in commands, and single-quote message IDs, which contain `$`. In replies, name people by username or display name, and never show FBIDs, cursors, unix timestamps or other internal fields.
+
+## Unsend a message
+
+- Unsend one message for everyone only when the user explicitly requests it. Use `thread` on the selected connected account to identify the exact message. Pass the returned `thread_fbid` and the row’s `message_id` only if its `sender_fbid` matches the account’s `user_fbid`. Ask the user to identify the target if several messages match.
+
+```sh
+/opt/hatch/bin/instagram-messages-cli unsend-message --account-id ACCOUNT_ID --thread-fbid THREAD_ID --message-id 'MESSAGE_ID'
+```
+
+- Report success only when `unsent: true` is returned. If the outcome is uncertain, check the thread before taking another action.
 
 ## Keep history private
 

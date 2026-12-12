@@ -244,6 +244,12 @@ mkdir -p ~/workspace/travel/expedia
 - When another lodging connector returned hotels for the same stay, or this connector's hotels for it are in several files, the files merge into one card list with `hotels merge`, as Hotel Booking's [sources guide](/opt/muse/skills/hotel-booking/references/sources.md) describes, and the cards come from the merged file: Expedia's stays beside the other connector's, each card booking with its own connector.
 <!-- hotel-search-command-off-only:end -->
 <!-- expedia-hotel-merge-only:end -->
+<!-- expedia-hotel-merge-off-only:start -->
+
+<!-- hotel-search-command-off-only:start -->
+- While this gate is closed, Expedia's hotels are their own card list from this file and its file is not a `hotels merge` source.
+<!-- hotel-search-command-off-only:end -->
+<!-- expedia-hotel-merge-off-only:end -->
 
 - When the Google Hotels read runs beside this search, its cards follow in one more list, as Hotel Booking's [Google Hotels read](/opt/muse/skills/hotel-booking/references/google-hotels-read.md) describes. `hotels compare --shown expedia=FILE` reads this search's unchanged file.
 <!-- non-cvm-only:end -->

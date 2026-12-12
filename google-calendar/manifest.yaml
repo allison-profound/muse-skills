@@ -33,6 +33,7 @@ multi_account:
     - content.googleapis.com
     - www.googleapis.com
 request_quota:
+  fleet_background_pause_pct: 90
   mode: enforce
   workers:
     - hatch-gws-cli-fully-isolated
@@ -119,22 +120,12 @@ actions:
           - https://www.googleapis.com/auth/calendar
       events.update_with_notifications:
         approval_policy: fresh_consent_or_task_allow
-        label: Update events with guests
-        approval_phrase: update this event on its guests' calendars in Google Calendar
+        label: Update events and notify guests
+        approval_phrase: update this event and notify guests in Google Calendar
         approval_buttons:
           allow_once: "Update"
           deny: "Don't update"
           deny.task: "Don't update"
-        requires_scopes:
-          - https://www.googleapis.com/auth/calendar
-      events.shared_write:
-        approval_policy: fresh_consent_or_task_allow
-        label: Change events others may see
-        approval_phrase: save this event where other people may see it in Google Calendar
-        approval_buttons:
-          allow_once: "Save"
-          deny: "Don't save"
-          deny.task: "Don't save"
         requires_scopes:
           - https://www.googleapis.com/auth/calendar
       events.delete:

@@ -61,6 +61,9 @@ features:
     methods: [pro_tools.insights.read, pro_tools.monetization.read]
   facebook-pages-tranche2-story-delete:
     gk: hatch_fb_connector_pages_tranche2_story_delete
+  facebook-pages-follows:
+    gk: hatch_fb_connector_pages_follows
+    methods: [follows.write]
   marketplace-needs-attention:
     gk: hatch_fb_connector_marketplace_test
   marketplace-group-posting:

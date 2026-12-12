@@ -48,6 +48,7 @@ A boost keeps the shared campaign rules for policy, targeting and writes. What c
 ## Show one plan
 
 - `ads_create_plan` in `recommend` mode, once for the chosen goal and with `include_payment_summary: true`, gives the budget, length, audience and forecast. Pass only the budget or length the owner stated, and a post's deadline that's still ahead goes to the renderer as `latest_end_date`.
+  - When the owner has named places or interests, resolve them as [targeting](campaign-targeting.md) describes and forecast that audience in `forecast` mode before the plan shows, so the plan and your words keep them.
 
 - Render the plan with `meta-ads-cli render-boost-summary` (`--help` describes each view and its fields). It computes the totals and dates, so quote its figures as they are and add your own words around them: why the plan serves the owner's aim, one reason each for the budget and audience tied to the post or a returned finding, and a question. Offer the plan's choices as buttons in the owner's language, each worded yourself from what the renderer says it does.
 
@@ -69,16 +70,20 @@ A boost keeps the shared campaign rules for policy, targeting and writes. What c
 
 - This plan is the owner's only review before the approval card.
 
+- The approved set is the confirmed goal and the rendered plan the owner accepted. A returned edit is only a proposal until you show the rendered update and the owner accepts it. If planning or rendering the edit fails, keep the last accepted plan. If the owner asks to publish the original, use that plan. Check every create against the approved set.
+
 - Budgets are daily. An amount the owner calls a total is split over the days; any other amount is the daily budget, and if they didn't say which, mention that you read it as daily. When the owner takes a higher budget than the total they stated, render the plan again without `stated_total_budget`.
 
-- The owner edits by chatting. Each change goes through `ads_create_plan` in `forecast` mode with their exact settings and `include_payment_summary: true`, then the updated plan shows again after one line on what changed and any tradeoff. A new place is resolved with `ads_targeting_search`.
+- The owner edits by chatting. Each change goes through `ads_create_plan` in `forecast` mode with their exact settings and `include_payment_summary: true`, then the updated plan shows again after one line on what changed and any tradeoff.
 
 - If the owner describes a housing, employment, financial or political ad, or asks which category fits, suggest the likely category and let them pick. The forecast with that category decides the audience, and only a declared category goes to `special_ad_categories`.
 
 ## Publish
 
 - When the owner chooses to publish, create the campaign, ad set and ad with `ads_create_campaign`, `ads_create_ad_set` and `ads_create_ad`, once each, rather than `ads_create_ads`. These usually come back as `DRAFT`: staged correctly, with nothing spending yet.
+  - Before the first create, check the arguments of all three against the approved set, in the tool's units. When the schema can't express a setting or an argument would differ, show a corrected plan instead of substituting a value.
   - The ad set takes the plan's daily budget in minor units and `plan.ad_set_targeting` unchanged, with dates from the rendered plan's totals: a later start runs from `start_date` to 00:00 on `stop_date`, and a start of today runs from publishing for `duration_days` × 24 hours.
+  - The ad set's schedule is set when it's created; publishing doesn't add one. Send `end_time`.
   - The ad's creative is the post as `object_story_id` with `is_boost: true`. A goal whose call to action is fixed keeps the post's own button, so the button fields stay out; otherwise set the button type and value, such as a link from `destination_candidates`, and the account field its `promoted_object_fields` names.
 
 - When the campaign comes back `PAUSED`, drafts aren't available for that account. Create the ad set and ad paused too, and finish the way any paused campaign does, as [handoff](campaign-handoff.md) describes: say it's created and paused with nothing spending, and offer to publish it, which turns each level on with its own approval.

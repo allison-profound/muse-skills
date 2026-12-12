@@ -13,7 +13,7 @@
 
 - Filter with `--name` (or `-n`), `--city` for the current city, `--hometown`, `--work` for an employer or job title and `--education` for a school. Each is a case-insensitive substring match.
 
-- Without filters, the command returns close friends first.
+- Without filters, the command lists the user's friends, closest first, one page at a time. Every result, filtered or not, holds only the friends Facebook lets Muse see: friends under 18 or of unknown age and memorialized accounts can be left out, and a page can be short or empty and still have a cursor.
 
 - Friends who hide their birthday are excluded, so the result is not a complete birthday calendar.
 

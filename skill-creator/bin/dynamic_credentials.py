@@ -94,7 +94,13 @@ def dynamic_credential_entry(
 
 
 def ensure_allowed_url(url: str, allowed_hosts: Iterable[str]) -> None:
-    host = (urllib.parse.urlparse(url).hostname or "").lower()
+    parsed = urllib.parse.urlparse(url)
+    if parsed.scheme != "https":
+        raise DynamicCredentialError(
+            f"refusing authenticated request over {parsed.scheme or '<missing scheme>'}; "
+            "Muse swaps in the credential only on https:// requests"
+        )
+    host = (parsed.hostname or "").lower()
     allowed = {item.strip().lower() for item in allowed_hosts if item.strip()}
     if not host or host not in allowed:
         allowed_display = ", ".join(sorted(allowed)) or "<none>"

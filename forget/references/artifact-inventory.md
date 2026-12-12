@@ -69,10 +69,17 @@
     JSON file per list. Memory search skips the JSON files, so search their
     contents and list names for the subject
 
+<!-- self-improvement-jobs-off-only:start -->
   - the travel booking history at `~/memory/travel/HISTORY.md`, written once
     by the travel email bootstrap from past booking mail (a bootstrap search
     that found too few bookings repeats after 90 days, but writes the profile
     only, no history), user-editable, and read directly by travel turns
+<!-- self-improvement-jobs-off-only:end -->
+<!-- self-improvement-jobs-on-only:start -->
+  - the travel booking history at `~/memory/travel/HISTORY.md`, written by the
+    travel job from a year of the user's mail and kept up to date by its later
+    runs, user-editable, and read directly by travel turns
+<!-- self-improvement-jobs-on-only:end -->
 
   - `~/HEARTBEAT.md`, `~/AGENTS.md`, and `~/TOOLS.md` when the information
     became an instruction, standing check, or environment note
@@ -116,13 +123,27 @@
   `runtime.search_documents`, and `memory.embeddings`.
 
 - Beside the index sits the claim spine, the `memory.claims` table. It holds one row per
+<!-- self-improvement-jobs-off-only:start -->
   verified claim, carrying its id, the quote and conversation handles that
   grounded it, its status, and the supersession links between an older belief
   and the claim that replaced it.
+<!-- self-improvement-jobs-off-only:end -->
+<!-- self-improvement-jobs-on-only:start -->
+  verified claim, carrying its id, the quote and the sources that grounded it, its
+  status, and the supersession links between an older belief and the claim that
+  replaced it. A source is a conversation message, an email thread, a calendar event,
+  a tracked item, a chat, or a few words naming where the claim came from.
+<!-- self-improvement-jobs-on-only:end -->
 
 - `muse.memory_explain` shows the row behind a claim id, a `memory://` uri, or a
   `path#L<line>` citation, and `muse.memory_search` results carry the claim id in
   their metadata.
+<!-- self-improvement-jobs-on-only:start -->
+
+- Each claim's `sources:` line in a daily memory file names its sources, a message as
+  `message:<id>` and a record with its IDs. Search those lines for a source's ID to
+  find every claim that rests on it.
+<!-- self-improvement-jobs-on-only:end -->
 
 - Retracting a claim must reach every claim linked to it on that chain, so
   record the ids and exact line locators of what you remove. The executor stages
@@ -130,8 +151,10 @@
   chain before the reindex.
 
 - Derived memory also includes:
+<!-- self-improvement-jobs-off-only:start -->
 
   - `~/memory/bank/{world,experience,opinions}.md`
+<!-- self-improvement-jobs-off-only:end -->
 
   - person and group pages and indexes
 
@@ -160,35 +183,95 @@
 
 ## 4. Self-improvement outputs
 
+<!-- self-improvement-jobs-off-only:start -->
 - Leave `~/workspace/self_improvement/migrations/` intact, including
   `copy_first_objective_workspace_v1.json`. These files are platform migration
   bookkeeping, not personal memory or objective output. Sharing a parent
   directory with personal content does not make them cleanup targets.
+<!-- self-improvement-jobs-off-only:end -->
+<!-- self-improvement-jobs-on-only:start -->
+- Review each place below that a self-improvement job keeps, and any queued or
+  running job that could write the subject back to it.
+<!-- self-improvement-jobs-on-only:end -->
 
+<!-- self-improvement-jobs-off-only:start -->
 - Review both finished and in-flight runs whose evidence window included the
   subject:
+<!-- self-improvement-jobs-off-only:end -->
+<!-- self-improvement-jobs-on-only:start -->
+  - The memory job's facts in the daily memory files and their claims,
+    `~/MEMORY.md`, `~/USER.md` or `~/GROUP.md`, and the topic files in
+    `~/memory/topics/`
+<!-- self-improvement-jobs-on-only:end -->
 
+<!-- self-improvement-jobs-off-only:start -->
   - Memory claims, reconciliation staging, demotions, receipts, run/step state,
     and files under `~/workspace/memory/`
+<!-- self-improvement-jobs-off-only:end -->
+<!-- self-improvement-jobs-on-only:start -->
+  - The relationships job's person and group pages and any detail folder
+    beside a page. Code renders each folder's `INDEX.md` again from the pages,
+    so edit the pages and leave the index to it
+<!-- self-improvement-jobs-on-only:end -->
 
+<!-- self-improvement-jobs-off-only:start -->
   - Relationships pages, rankings, and relationship run records
+<!-- self-improvement-jobs-off-only:end -->
+<!-- self-improvement-jobs-on-only:start -->
+  - The alignment job's synthesis at
+    `~/dreams/alignment/derived/ALIGNMENT_SYNTHESIS.md`, its `## Open repairs`
+    section included, and its detail files in `~/dreams/alignment/topics/`
+<!-- self-improvement-jobs-on-only:end -->
 
+<!-- self-improvement-jobs-off-only:start -->
   - Alignment state, synthesis, progression history, repair threads, evidence,
     archive, and daily dreams under `~/dreams/`
+<!-- self-improvement-jobs-off-only:end -->
+<!-- self-improvement-jobs-on-only:start -->
+  - The goals job's tracked items and their entries
+<!-- self-improvement-jobs-on-only:end -->
 
+<!-- self-improvement-jobs-off-only:start -->
   - Goals bookkeeping proposals and applied tracking changes
+<!-- self-improvement-jobs-off-only:end -->
+<!-- self-improvement-jobs-on-only:start -->
+  - The shopping job's `~/memory/shopping/PROFILE.md` and the detail files in
+    `~/memory/shopping/`
+<!-- self-improvement-jobs-on-only:end -->
 
+<!-- self-improvement-jobs-off-only:start -->
   - Shopping-profile runs, staged `shopping/PROFILE.md` files, receipts, queued
     or running profile writers, and the durable profile at
     `~/memory/shopping/PROFILE.md`
+<!-- self-improvement-jobs-off-only:end -->
+<!-- self-improvement-jobs-on-only:start -->
+  - The travel job's `~/memory/travel/PROFILE.md`,
+    `~/memory/travel/HISTORY.md` and the detail files in `~/memory/travel/`
+<!-- self-improvement-jobs-on-only:end -->
 
+<!-- self-improvement-jobs-off-only:start -->
   - Travel-profile runs, staged `travel/PROFILE.md` files, receipts, queued or
     running profile writers, and the durable profile at
     `~/memory/travel/PROFILE.md`; the travel email bootstrap and the booking
     history it writes at `~/memory/travel/HISTORY.md`
+<!-- self-improvement-jobs-off-only:end -->
+<!-- self-improvement-jobs-on-only:start -->
+  - The skill improvement job's learned skills and connector docs in
+    `~/workspace/custom-skills/` and `~/workspace/custom-connectors/`
+<!-- self-improvement-jobs-on-only:end -->
 
+<!-- self-improvement-jobs-off-only:start -->
   - Studying plans, goal briefs, suggestions, momentum, and
     `~/workspace/objectives/goals/STUDYING.md`
+<!-- self-improvement-jobs-off-only:end -->
+<!-- self-improvement-jobs-on-only:start -->
+  - Each job's `~/workspace/self_improvement/<job>/NOTES.md`, which may name
+    the subject. Edit the lines that do
+
+  - Each job's input snapshots in `~/workspace/self_improvement/hidden_files/`,
+    copies of conversations, mail and other sources kept for 24 hours. The
+    runtime deletes them after a confirmed forget, so leave them to it
+<!-- self-improvement-jobs-on-only:end -->
 
   - Ideas, idea sources, embeddings, cards, accepted builds, and Feed prompts or
     units derived from them
@@ -199,15 +282,23 @@
   - Discovery Pool or other community cards and previews published from those
     Ideas
 
+<!-- self-improvement-jobs-off-only:start -->
   - Skill-improvement proposals, staged artifacts, installed user skill changes,
     learnings, and follow-ups
 
+<!-- self-improvement-jobs-off-only:end -->
   - Conversational-follow-up attempts, persisted selector decisions and
     `feedback_note` values, and selected candidates derived from recent public
     chat or `~/FEEDBACK.md`
 
+<!-- self-improvement-jobs-off-only:start -->
   - fleet-learning and Feed publication outboxes, centrally published lessons,
     receipts, and unconsumed remote records derived from the information
+<!-- self-improvement-jobs-off-only:end -->
+<!-- self-improvement-jobs-on-only:start -->
+  - fleet-learning and Feed publication outboxes, receipts, and unconsumed
+    remote records derived from the information
+<!-- self-improvement-jobs-on-only:end -->
 
 - Feed concludes its derived claims about the user from repeated connector
   evidence rather than from anything the user said. The per-run signal
@@ -230,8 +321,14 @@
   resets the interests your feed learned from your email and calendar, and they
   rebuild only as new mail arrives." The final report says it happened.
 
+<!-- self-improvement-jobs-off-only:start -->
 - Removing only a final projection is insufficient when an objective run or its
   staging artifact can reapply it.
+<!-- self-improvement-jobs-off-only:end -->
+<!-- self-improvement-jobs-on-only:start -->
+- Removing only a final projection is insufficient when a queued or running job
+  can write it back.
+<!-- self-improvement-jobs-on-only:end -->
 
 - Claim retraction plus reindex does not reach the remembered product lists
   under `~/memory/products/`. Clean them with their owning CLI,

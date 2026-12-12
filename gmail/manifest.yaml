@@ -33,6 +33,7 @@ multi_account:
     - content.googleapis.com
     - www.googleapis.com
 request_quota:
+  fleet_background_pause_pct: 90
   mode: enforce
   workers:
     - hatch-gws-cli-fully-isolated

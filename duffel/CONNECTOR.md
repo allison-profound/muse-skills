@@ -12,7 +12,7 @@
 
 - It also adds paid bags to a flight booking with `bag-options` and `--bag`, as [Booking](references/booking.md) describes.
 
-- A flight search also reads Google Flights in a browser task, with `gflights-url` and `route`, as [Google Flights](references/google-flights.md) describes.
+- A flight search also reads Google Flights in a browser task: `duffel gflights-url` builds its address in place of `flights gflights-url`, keeping only the airlines Duffel leaves to the browser, as [Google Flights](references/google-flights.md) describes.
 
 <!-- duffel-stays-only:start -->
 - It also books hotel stays with `stay-suggest`, `stay-search`, `stay-rates`, `stay-quote` and `book --quote-id`. Read [hotel stays](references/stays.md) before any hotel command. The flight sections below don't apply to hotels.
@@ -35,7 +35,7 @@
 
 - `stay-cancel --booking-id bok_...` cancels a hotel booking made here. Read [cancelling a hotel stay](references/stay-cancel.md) before using it.
 
-- Before a user-facing search, read [Flight Booking](/opt/muse/skills/flight-booking/SKILL.md), which compares flight sources and builds the flight list: a Duffel search file joins `flights merge` as `--duffel FILE`, and a trip another source shows that Duffel sells at about the same price books with Muse. Read [checkout](/opt/muse/assets/booking/references/checkout.md) once the user picks a flight to book, not before searching. [Flight Tracking](/opt/muse/skills/flight-tracking/SKILL.md) uses Duffel only for the fare check on a booked trip. Duffel does not report live flight status.
+- Before a user-facing search, read [Flight Booking](/opt/muse/skills/flight-booking/SKILL.md), which compares flight sources and builds the flight list: a Duffel search file joins `flights merge` as `--source duffel=FILE`, its shortlist's offers become trips, and a trip another source shows that Duffel sells at about the same price books with Muse, as [Merge the sources](/opt/muse/skills/flight-booking/references/merge.md) describes. Read [checkout](/opt/muse/assets/booking/references/checkout.md) once the user picks a flight to book, not before searching. [Flight Tracking](/opt/muse/skills/flight-tracking/SKILL.md) uses Duffel only for the fare check on a booked trip. Duffel does not report live flight status.
 
 ## Search a complete trip
 

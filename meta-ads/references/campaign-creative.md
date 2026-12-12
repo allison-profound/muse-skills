@@ -34,6 +34,11 @@ A boost skips this stage, because the post is the creative.
 
 ## Approve and hand off
 
+<!-- shopify-sma-only:start -->
+- If the accepted plan uses an existing photo of a selected catalog product, get the photo as the [catalog tool reference](tool-routing.md#selected-product-photo) explains. At creative review, show the product's real photo. If the advertiser asked to see the original, show it unchanged. Label any crop as a placement preview. This review is not approval to upload the photo or create the ad.
+
+- If you cannot get or show the photo, explain why and ask the advertiser for a photo. Do not generate a replacement.
+<!-- shopify-sma-only:end -->
 - For every ad, whether you made the media or the advertiser supplied it, you should ask in its own message whether it includes media created or edited with AI, with a short note on how Meta labels AI content. The question comes before you show media you made, or before the advertiser's media moves on from this stage.
 
 - The media review should be one short sentence saying the media is ready, then the media, then `Approve this creative` (or `Approve these creatives`) and `Tell me what to change`, with nothing after. If something failed, say what's blocking it.

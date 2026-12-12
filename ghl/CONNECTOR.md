@@ -71,9 +71,9 @@
 
 - Results add readable time fields such as `created_at`, `starts_at`, `due_at` and `last_message_at`, each with a `user_local` form, plus `retrieved_at`. Present times from `user_local`.
 
-- A provider error returns `ok: false` with HighLevel's result, even though the command itself ran.
+- Check `ok` before using a result. A failed provider call returns `ok: false` with HighLevel's diagnostic under `result` or `error`, so use it to correct the request or explain the failure.
 
-- Reads retry transient failures on their own, up to three attempts within about 30 seconds. Writes never retry, and a failed write reports `mutation_outcome` as `unconfirmed`.
+- Reads retry transient failures on their own, up to three attempts within about 30 seconds. Writes never retry. If a write request fails without a tool result, its receipt reports `mutation_outcome` as `unconfirmed`.
 
 - After an unconfirmed write, read the record or its status before trying again, and keep the same idempotency key for the same change. A new key can create a second change.
 

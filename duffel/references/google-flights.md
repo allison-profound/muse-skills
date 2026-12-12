@@ -25,7 +25,7 @@ mkdir -p ~/workspace/travel/duffel
 - With a `--browser-reader` address, run that search with `background: true`, as **Run the sources at once** in [flight comparison](/opt/muse/skills/flight-booking/references/flights.md) says: the one list waits for the runtime's report in any case.
 <!-- gflights-one-list-only:end -->
 
-- Take the browser's trips as Flight Booking's [Read Google Flights](/opt/muse/skills/flight-booking/references/google-flights-read.md) describes: the file a read the runtime took names in its report, as it is, or, for a browser model's read, the trips written with the `currency` `duffel gflights-url` printed. Then merge them as [Merge the sources](/opt/muse/skills/flight-booking/references/merge.md) describes, with Duffel's file under `--duffel` and the connector files of the first merge.
+- Take the browser's trips as Flight Booking's [Read Google Flights](/opt/muse/skills/flight-booking/references/google-flights-read.md) describes: the file a read the runtime took names in its report, as it is, or, for a browser model's read, the trips written with the `currency` `duffel gflights-url` printed. Then merge them as [Merge the sources](/opt/muse/skills/flight-booking/references/merge.md) describes, with Duffel's file as `--source duffel=FILE` and the connector files of the first merge.
 
 ## Duffel and the browser's trips
 

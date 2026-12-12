@@ -90,7 +90,7 @@
 
 - `alt_text`, when supplied, must be nonempty, at most 1,024 characters and free of control characters, and it is kept exactly. Give media files descriptive names, because the approval shows a numeric, digest-like or ID-like name as `Threads image` or `Threads video`.
 
-- `--reply-to-post-fbid` replies to an exact post you have already read, by its numeric FBID. `--reply-control` accepts exactly `everyone`, `accounts_you_follow`, `mentioned_only`, `parent_post_author_only` or `followers_only`. The older spellings `following`, `mentioned` and `followers` are invalid, so never translate them silently.
+- `--reply-to-post-fbid` replies to an exact post you have already read, by its numeric FBID. Take it from `posts[].post_id` in `feed` or `post` output, from `posts[].media_id` in `profile-threads` or `profile-replies` output, or from a `comment_id` in `fetch-post-comments` output. `user_id`, `author_id` and `profile_id` identify a user, not a post. `--reply-control` accepts exactly `everyone`, `accounts_you_follow`, `mentioned_only`, `parent_post_author_only` or `followers_only`. The older spellings `following`, `mentioned` and `followers` are invalid, so never translate them silently.
 
 - `--enable-reply-approvals` turns on the app's "Review and approve replies" for the new post: new replies wait for the user's approval before anyone else sees them, and the user approves or ignores them later with `review-pending-reply`. Use it only when the user asks for it; replies are open by default.
 
@@ -148,12 +148,16 @@
 
 - When reply approvals are on for one of the user's posts, new replies wait for the user before anyone else sees them, and the Threads app offers "Approve" and "Ignore" on each one, in the post's pending replies list and in the notification about it.
 
-- `pending-replies --post-id <post_id>` lists the replies waiting on that post, newest first, with each reply's `post_id`, `text`, `author_username` and `created_at`. `--status ignored` lists the ones the user ignored instead. Page with `--limit` (1 to 50, default 20) and `--after <page_info.end_cursor>`. It works only on the user's own posts that have reply approvals turned on.
+- `pending-replies --post-id <post_id>` lists the replies waiting on that post, newest first, with each reply's `post_id`, `text`, `author_username` and `created_at`. `--status ignored` lists the ones the user ignored instead. Page with `--limit` (1 to 50, default 20) and `--after <page_info.end_cursor>`. It works only on the user's own posts.
 
 ```sh
 /opt/hatch/bin/threads-cli pending-replies --account-id <account_id> --post-id <post_id>
 /opt/hatch/bin/threads-cli pending-replies --account-id <account_id> --post-id <post_id> --status ignored
 ```
+
+- The result's `reply_approvals_enabled` says whether that post has reply approvals turned on. When it is `false`, `replies` is empty: replies to that post do not wait for approval, and `fetch-post-comments` lists them.
+
+- An error saying `post_id` must be one of this account's posts with reply approvals turned on means the post is not the account's or could not be read, not that reply approvals are off.
 
 - `review-pending-reply --post-id <reply_post_id> --action approve` publishes the reply, like "Approve", and Threads tells its author it was approved. `--action ignore` keeps it hidden from everyone but the user, like "Ignore". An ignored reply can still be approved later.
 
@@ -203,6 +207,8 @@
 ## Present results
 
 - Never show account, user, post, reply or creation IDs, cursors or local paths to the user. Use usernames, display names, post links and plain descriptions.
+
+- Report a Threads metric under the `display_name` that `metric_definitions` gives for it, and explain what it counts only from its `definition`. Where `official_name` is false or a figure has no row, the result gives no official name for it: describe the figure plainly, and never invent a name or a definition for it.
 
 ## Related skills
 

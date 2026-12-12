@@ -8,7 +8,7 @@
 /opt/hatch/bin/tessie-api authorize-url
 ```
 
-- Run `vehicles` when the connection is unknown. A not-connected error, or `"status": 401` or `403` in its output, means the user needs to connect.
+- Run `vehicles` when the connection is unknown. A not-connected error or an HTTP 401 or 403 diagnostic means the user needs to connect.
 
 - Run `authorize-url` and share its `connect_url` as a Connect Tessie link, where the user enters their token. They can create one in [Tessie's API settings](https://dash.tessie.com/settings/api).
 
@@ -54,7 +54,7 @@
 
 ## Check the result
 
-- Read `ok`, `status` and `body`. Common `body` fields include `results[]`, `battery_level`, `battery_range`, `status` and the provider's `result`.
+- Successful calls return JSON with `ok`, `status` and `body`. Common `body` fields include `results[]`, `battery_level`, `battery_range`, `status` and the provider's `result`. An HTTP failure exits nonzero and reports its status and diagnostic on stderr.
 
 - A 401 means the token is invalid. A 408 or 503 can leave a command's outcome uncertain, so read the vehicle's state before retrying.
 

@@ -134,6 +134,18 @@
 
 - The old readers `ads_catalog_get_catalogs`, `ads_catalog_get_details`, `ads_catalog_get_products`, `ads_catalog_get_product_details`, `ads_catalog_get_product_sets`, `ads_catalog_get_product_set_details`, `ads_catalog_get_product_set_products`, `ads_catalog_get_product_product_sets`, `ads_catalog_get_product_feed_details` and `ads_catalog_search_product` are gone. Calling one returns a successful result saying it was removed, which says nothing about what the product can do, so retry with the matching tool above.
 
+### Product status
+
+- When you list or shortlist catalog products, show the status of each product. If you pass a `fields` list, include `name`, `visibility`, `availability`, `eligibility_status` and `issues`. The tool returns only the fields you request. Pass field names in `fields`, not their values. Show visibility and stock separately.
+
+- A product is not live if `visibility` is `staging` or `hidden`, or if `eligibility_status` is `hidden`. Label the product as hidden. Do not shortlist it for ads.
+
+- An `eligibility_status` value of `hidden_in_shops` applies to Shops. It does not prevent the product from appearing in ads. A `visibility` value of `published` does not by itself confirm stock or ad delivery. Even if the product is in stock, `published` does not tell you which storefront sells it.
+
+- If you request `visibility` and get `null`, the product uses the legacy default. Buyers can see it, and ads can use it, just as with `published`. If you did not request `visibility`, say that visibility is unknown. If `visibility` is `whitelist_only`, label the product as restricted, not live. Ads can use it only if Meta manually approved the item. If `visibility` is `staging` or `hidden`, buyers cannot see the product. If another status has no value and no default applies, say that it is unknown.
+
+- These fields describe only the Meta catalog. Ask the advertiser where customers can buy the product if you need that information. Do not infer which storefronts or retail partners sell it.
+
 ### Health, diagnostics and event sources
 
 - Pick among these closely named tools by scope:
@@ -157,6 +169,23 @@
 
 - Start from a SKU with `ads_catalog_list_products` using the catalog ID and `filter={"retailer_id":{"eq":"ABC-001"}}`, then use the returned numeric `product_id`. Do both steps rather than handing the user the lookup.
 
+### Products and their variants
+
+- To see what the catalog sells or which options a product has, use `ads_catalog_list_products`. Use the default `items` view. Request `name`, `retailer_product_group_id` and the [product status](#product-status) fields. For options, request only the fields you need from this list: `color`, `size`, `material`, `pattern` and `gender`. The default fields do not include the group ID or the option fields. Without them, variants of one product can look like duplicate rows.
+
+- Items with the same `retailer_product_group_id` are variants of one product. Name the product once. List each variant by the options that differ. Show the [status](#product-status) of each variant.
+
+- To count products, use the `product_groups` view. In this view, `page_info.total_count` counts product groups and items with no group. To count variants, use the `items` view. In this view, `page_info.total_count` counts item variants. On large catalogs, the tool reports an estimate. For an exact catalog count, you can count the rows yourself after you read every page in the correct view. This is an exception to the connector rule on reported figures. If you cannot read every page in full, or a page reports `metadata.status` as `partial` or `unavailable`, label the tool's count as approximate. The `product_groups` view returns one variant per product. Use the `items` view to list variants.
+
+- Each page returns up to `limit` items. The default is 20, and the maximum is 100. While `page_info.has_next_page` is true, pass `page_info.after_cursor` as `cursor` to get the next page. If you stop before the last page, say how many products you read and that more remain.
+
+- If the items have neither a group ID nor option values, say that the catalog lists them separately. Do not say that the product has no variants.
+
+<!-- shopify-sma-only:start -->
+### Selected product photo
+
+- To get the photo of a selected catalog product, read the product with `ads_catalog_list_products`. Include `main_image` in `fields`. The default fields do not include it. Save the photo from `main_image.url` to the workspace without changes.
+<!-- shopify-sma-only:end -->
 ### Arguments
 
 - The `ads_catalog_list_*` readers take `entity_id` plus `limit` and `cursor`, never `catalog_id`, `product_set_id`, `after_cursor` or `cursor_after`. Pass back the exact returned cursor as `cursor`, because a hand-built or renamed one is rejected.

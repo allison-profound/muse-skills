@@ -45,7 +45,7 @@
 
 ## Check the result
 
-- Read `ok`, `status` and `body`. An HTTP success alone is not an order receipt.
+- Successful API calls return JSON with `ok`, `status` and `body`. A rejected HTTP request exits nonzero with its status and diagnostic. If sending an order to production may have succeeded, read the structured receipt and verify the order before trying again. An HTTP success alone is not an order receipt.
 
 - Read results keep Printify's raw timestamps and add readable UTC and local times for record creation and updates and for order production, fulfillment, delivery and cancellation.
 

@@ -451,6 +451,8 @@ For connectors that return a ready-to-present shopping-results JSON file, follow
 
 ## Shop from a link
 
+- For shopping or wishlist requests, if the link the user shared contains an `fbclid` query parameter, stay with the linked business unless the user asks to compare with other businesses, find a better price or see alternatives. This avoids unsolicited recommendations for competing businesses. Read the business's website for details; skip catalog, browser and deal searches for other businesses. If the business cannot meet the request or its offer cannot be verified, explain the issue and ask before searching elsewhere. Carry this restriction into browser tasks. Apply this rule only to the original links shared by the user, not to links returned by tools.
+
 - Read an Instagram or Facebook link through the [Instagram](/opt/hatch/connectors/instagram/CONNECTOR.md) or [Facebook](/opt/hatch/connectors/facebook_cli/CONNECTOR.md) connector first and follow the matching workflow in [social links](references/social-shopping-links.md). A detected or similar product does not prove an exact match or the best price.
 
 - Read a pasted Marketplace item or share link through the Facebook connector as its [docs](/opt/hatch/connectors/facebook_cli/CONNECTOR.md) describe, never in the browser, then search for similar items from its title and description.
@@ -595,9 +597,13 @@ Follow the instructions in [Muse Charm](~/docs/devices/charm.md) for product loo
 <!-- walmart-connector-only:end -->
 - [Instacart](/opt/hatch/connectors/instacart/CONNECTOR.md) for household essentials, groceries and other items local stores sell. It offers same or next day delivery windows, often within hours, or pickup.
 
+- [Gopuff](/opt/hatch/connectors/gopuff/CONNECTOR.md) for groceries, household essentials, personal care and over-the-counter items in the US, delivered in as little as 15 minutes from Gopuff's own stores and ordered and tracked on the user's Gopuff account.
+
 - [DoorDash](/opt/hatch/connectors/doordash_mcp/CONNECTOR.md) for household essentials, groceries and retail items from nearby stores. It offers same or next day delivery, including express delivery or a scheduled time, or pickup.
 
 - [Uber Courier](/opt/hatch/connectors/uber_courier/CONNECTOR.md) for collecting an already purchased item from a local store that accepts courier pickup.
+
+- [Careem](/opt/hatch/connectors/careem/CONNECTOR.md) in the UAE for delivery from stores on Careem, and for collecting an already purchased item within one city with Careem Box.
 
 ## Websites
 
@@ -613,6 +619,8 @@ Follow the instructions in [Muse Charm](~/docs/devices/charm.md) for product loo
 - [Walmart Canada](https://www.walmart.ca/) and [Best Buy Canada](https://www.bestbuy.ca/) in Canada, and [Walmart Mexico](https://www.walmart.com.mx/) or [Liverpool](https://www.liverpool.com.mx/) in Mexico.
 
 - [Argos](https://www.argos.co.uk/), [John Lewis](https://www.johnlewis.com/) and [Currys](https://www.currys.co.uk/) in the UK, [MediaMarkt](https://www.mediamarkt.de/) and [idealo](https://www.idealo.de/) in Germany, with MediaMarkt also for electronics in much of Europe, and [Yodobashi](https://www.yodobashi.com/) or [Rakuten](https://www.rakuten.co.jp/) in Japan.
+
+- [noon](https://www.noon.com/) for general goods and electronics in the UAE and Saudi Arabia, with [Centrepoint](https://www.centrepointstores.com/), [Max](https://www.maxfashion.com/) and [Home Centre](https://www.homecentre.com/) for fashion and home goods across the Gulf.
 
 - [Google Shopping](https://shopping.google.com/) to find other sellers of the same item, each verified on its own site before you quote it.
 

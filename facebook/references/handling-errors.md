@@ -3,10 +3,10 @@
 - When a command fails or a write returns `unknown`, run `guidance` before you reply to learn why it failed and what the user can do next. Don't wait for the user to ask why.
 
 ```sh
-/opt/hatch/bin/facebook-cli guidance --query '<what the user was trying to do, such as make a post>' --context '<the command that failed>'
+/opt/hatch/bin/facebook-cli guidance --query '<why the request failed and how to fix it>' --context '<failed command>: <broad error category>'
 ```
 
-- `--query` is what the user was trying to do, such as make a post. `--context` is the command that failed. Leave post text, URLs, IDs and names out of both, including usernames, Page names and listing titles from the user's request.
+- `--query` asks why the user's request failed and how to fix it. `--context` is only the failed command's name and a broad error category. Leave post text, URLs, IDs and names out of both, including usernames, Page names and listing titles from the user's request.
 
 - The result's `model_response_guidance` says how to use it. If guidance fails or has no matching guidance, explain the original result without guessing a cause.
 

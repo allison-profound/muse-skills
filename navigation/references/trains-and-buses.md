@@ -53,4 +53,8 @@ mkdir -p ~/workspace/travel/tokyo-osaka
 
 - The booking runs on the routed site with [browser booking](/opt/muse/assets/booking/references/browser-booking.md) from the routed `booking_url`, with the exact departure in the assignment: operator, service, stops, local date and times, class and travelers. [Checkout](/opt/muse/assets/booking/references/checkout.md) covers the final refresh, worse terms, approval, an uncertain result and cancellation.
 
+- A routed site with `device_browser` books in the browser on the traveler's device when the browser status lists one: start its booking task with `browser` set to `device`, with no question about which browser to use. Without one, it books in the cloud browser as usual.
+
+- When the routed site's `account` is `required` and no saved login for it exists, say so in one line before the booking starts, and offer the other listed operator that sells the same departure or the site's link to book themselves; book where the traveler chooses.
+
 - When the site's price, departure, class or terms differ from the list, the difference and the strong alternatives from the merged list go back to the user before paying. The report names the confirmation number, the ticket delivery, the departure stop and local time, and the change and refund deadline.
