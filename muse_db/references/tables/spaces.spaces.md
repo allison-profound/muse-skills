@@ -170,6 +170,12 @@ Artifact inventory, names, source locations and session associations.
 
   True once artifact.add_builtin finished installing builtin_id at builtin_build_id.
 
+- `icon_displays` uses `boolean` and is nullable.
+
+- `icon_byte_len` uses `bigint` and is nullable.
+
+- `icon_mtime_ns` uses `bigint` and is nullable.
+
 ## Keys and relationships
 
 - PRIMARY KEY `spaces_pkey` covers `space_slug`.

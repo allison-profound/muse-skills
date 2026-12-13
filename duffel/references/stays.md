@@ -8,7 +8,7 @@
 
 <!-- non-cvm-only:start -->
 <!-- hotel-search-command-only:start -->
-- A stay search runs through `hotels search` ([sources guide](/opt/muse/skills/hotel-booking/references/sources.md)); the commands below are for this connector alone.
+- A stay search runs through `hotels search` ([sources guide](/opt/muse/skills/hotel-booking/references/sources.md)). The commands below are for this connector alone.
 
 <!-- hotel-search-command-only:end -->
 <!-- non-cvm-only:end -->

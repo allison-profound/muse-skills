@@ -16,6 +16,9 @@
 
 <!-- duffel-stays-only:start -->
 - It also books hotel stays with `stay-suggest`, `stay-search`, `stay-rates`, `stay-quote` and `book --quote-id`. Read [hotel stays](references/stays.md) before any hotel command. The flight sections below don't apply to hotels.
+<!-- hotel-search-command-only:start -->
+- A stay search runs it through `hotels search` ([sources guide](/opt/muse/skills/hotel-booking/references/sources.md)).
+<!-- hotel-search-command-only:end -->
 <!-- duffel-stays-only:end -->
 
 <!-- traveler-profiles-only:start -->

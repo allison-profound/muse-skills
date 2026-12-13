@@ -12,7 +12,7 @@
 
 ## Choose a reservation route
 
-- For a named restaurant, start with its official reservation link or the service that handled the user's last reservation there.
+- If the user names a specific restaurant, first check whether a reservation connector lists it, then the restaurant's official reservation link or the service that handled the user's last reservation there.
 
 - Pick the platforms used in the restaurant's country. A miss, an error or an unavailable connector ends only that route. Continue to the restaurant's own site, another platform and then a call when the phone tools are available, without asking whether to try the next one.
 

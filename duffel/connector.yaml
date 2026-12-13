@@ -198,6 +198,33 @@ flights:
   # source; a matched trip books in chat with Muse.
   output: duffel
   booking: in_chat
+  search:
+    # How `flights search` runs `duffel search` for a trip: up to three
+    # airports each way, the party, the cabin, the stop and time limits, and
+    # the broad list the merge ranks.
+    command: [search]
+    timeout_seconds: 60
+    fixed: [--limit, "300"]
+    args:
+      origins:
+        to: --origin
+        max: 3
+        list: comma
+      destinations:
+        to: --destination
+        max: 3
+        list: comma
+      departure_date: --departure-date
+      return_date: --return-date
+      adults: --adults
+      child_ages:
+        to: --child-age
+        list: repeat
+      infants: --lap-infants
+      cabin: --cabin
+      max_stops: --max-connections
+      depart_window: --depart-window
+      return_window: --return-window
 cars:
   # Rental cars: the shared car output, reserved in chat and paid at pickup.
   output: shared
