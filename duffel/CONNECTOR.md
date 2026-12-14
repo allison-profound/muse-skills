@@ -42,10 +42,20 @@
 
 ## Search a complete trip
 
+<!-- flight-search-command-off-only:start -->
 ```sh
 mkdir -p ~/workspace/travel/duffel
 /opt/hatch/bin/duffel search --origin SFO --destination JFK --departure-date 2026-10-14 --return-date 2026-10-18 --adults 1 --cabin economy --limit 300 > ~/workspace/travel/duffel/sfo-jfk-flights.json
 ```
+<!-- flight-search-command-off-only:end -->
+<!-- flight-search-command-only:start -->
+- Flight Booking's `flights search` runs this search for a flight request, with the trip's airports, dates, party, cabin and stop limit; run `duffel search` yourself only for a request the command doesn't take, such as a multi-city trip, or for `--airlines` and the arrival windows, as below.
+
+```sh
+mkdir -p ~/workspace/travel/duffel
+/opt/hatch/bin/duffel search --origin SFO --destination JFK --departure-date 2026-10-14 --return-date 2026-10-18 --adults 1 --cabin economy --limit 300 > ~/workspace/travel/duffel/sfo-jfk-flights.json
+```
+<!-- flight-search-command-only:end -->
 
 - The full result goes to the file, which the flight list and booking read in later turns, so it lives under `~/workspace/travel/` rather than `/tmp`. The ranked options print on stderr as lettered lines with their row pointers, plus any coverage note or failure, so they show in the command's output as long as stderr is not redirected. Those lines are usually all you need to choose and present.
 

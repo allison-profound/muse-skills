@@ -196,7 +196,7 @@ users threads get --params '{"userId":"me","id":"<thread_id>","format":"full"}'
 
 - The approval card lists the selected senders, and the results name unsupported messages. Report that each sender's endpoint accepted the request, not that the unsubscription is confirmed.
 
-- Never retry automatically or fall back to the browser, the shell, a `mailto:` link, a filter or a mailbox action.
+- Never retry or fall back automatically.
 
 ## Request limits
 

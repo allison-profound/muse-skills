@@ -11,6 +11,14 @@ features:
     # reads the same gate at admission, and the Flight Booking skill's
     # gflights-one-list blocks hold the flight list for that report, so the
     # traveler sees one list. No command of its own.
+  flight-search-command:
+    gk: hatch_flight_search_command
+    # Flight Booking's one-command connector search: the comparison guide runs
+    # `flights search` for a trip instead of each flight connector's doc and
+    # a hand-written exec. The skill's and the docs' blocks of this name carry
+    # both wordings; `flights search` itself reads no gate. Declared here
+    # because a skill feature carries no gate; the gate is read per owner,
+    # whatever connectors the session has.
   flight-loyalty-sign-in:
     gk: hatch_flight_loyalty_sign_in
     # The one-line question in the trip message when the traveler has an
@@ -205,6 +213,7 @@ flights:
     command: [search]
     timeout_seconds: 60
     fixed: [--limit, "300"]
+    coverage: search_coverage.complete
     args:
       origins:
         to: --origin
