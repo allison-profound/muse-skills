@@ -2,9 +2,6 @@
 
 ## Establish the records
 
-<!-- uk-eu-pj-only:start -->
-- UK and EU/EEA regulations on information from payment accounts apply to this user. Read them in `~/docs/regulations/uk-eu.md` with `muse.read` before you read or use bank balances, transactions or statements for this user.
-<!-- uk-eu-pj-only:end -->
 <!-- korea-pj-only:start -->
 - South Korea's regulations on information from financial accounts apply to this user. Read them in `~/docs/regulations/korea.md` with `muse.read` before you read or use bank balances, transactions or statements for this user.
 <!-- korea-pj-only:end -->

@@ -27,11 +27,22 @@
 - Use `documents batchUpdate` for a targeted change to an existing document, and `+write` only to append plain text:
 
 ```sh
-/opt/hatch/bin/hatch_gws_cli docs documents batchUpdate --params '{"documentId":"<document_id>"}' --json '{"requests":[{"insertText":{"location":{"index":1},"text":"Hello, world!"}}]}'
+cat > docs-edit-request.json <<'JSON'
+{"writeControl":{"requiredRevisionId":"<revision_id_from_get>"},"requests":[{"insertText":{"location":{"index":1},"text":"Hello, world!"}},{"updateTextStyle":{"range":{"startIndex":1,"endIndex":14},"textStyle":{"bold":true},"fields":"bold"}}]}
+JSON
+/opt/hatch/bin/hatch_gws_cli docs documents batchUpdate --params '{"documentId":"<document_id>"}' --json "$(cat docs-edit-request.json)"
 /opt/hatch/bin/hatch_gws_cli docs +write --document <document_id> --text 'Hello, world!'
 ```
 
 - Creating a document, or editing one that only the user owns, can proceed from a clear request. Confirm before editing a shared document, because other people can see or are affected by the change.
+
+- Group related edits to the same document into one `requests` array: a replacement's deletion, insertion and styling can share a `batchUpdate`. Google applies the requests in order, atomically, and charges one write request for the batch. Join consecutive plain-text appends before calling `+write`.
+
+- Plan the edits from one current `documents get` result, comparing both text and requested formatting to skip changes already present. In generated or reused scripts, accumulate requests outside the CLI call and submit after the loop; reuse the snapshot for cell and paragraph lookups, then read back to verify the completed batch.
+
+- Compute positions in UTF-16 code units. For independent replacements in the same tab and segment, process higher offsets first and keep each deletion, insertion and styling together. Set `writeControl.requiredRevisionId` from the snapshot; if Google rejects a stale revision, read again and rebuild the edit plan.
+
+- Split batches when a later edit needs a returned ID or a fresh structural read, such as after creating a tab or table. Include the target tab's `tabId` in locations and ranges for tab-specific edits; read tabs with `documents get --params '{"documentId":"<document_id>","includeTabsContent":true}'`.
 
 ## Write a whole document
 

@@ -5,6 +5,10 @@ aliases: [google-calendar, google_calendar]
 include_in_prompt: true
 onboarding: true
 domain: calendar
+features:
+  google-calendar-webhook-registration:
+    gk: hatch_google_calendar_webhook_registration
+    confidential_vm: false
 availability:
   confidential_vm: true
 auth:

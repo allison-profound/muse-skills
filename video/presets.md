@@ -28,4 +28,4 @@ Check what the request and its files already give you, so one question covers ev
 3. Make the references the file asks for: a reference sheet for each subject it names, and an opening still if it calls for one. Check each against the supplied pictures.
 4. Render the clips in order. For each clip after the first, pass the previous clip in `previous_video`, along with the same references and the next part of the file's timing.
 5. Check each take against the file's quality gates. Don't retry a take that fails. Join the clips that pass.
-6. Report to your parent the playable MP4 path, any take that failed and the gate it missed, and anything the user must decide. Leave out the checks that passed and your settings.
+6. Report to your parent the playable MP4 path, any take that failed and the gate it missed, and anything the user must decide. Leave out the checks that passed and your settings. End the report with the preset's file name, such as drop-it.md.

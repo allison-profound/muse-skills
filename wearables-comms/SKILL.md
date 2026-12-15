@@ -65,7 +65,7 @@
 - Settle the line after the person. Ask when `requires_phone_clarification` is true, unless the user already picked a numbered line you read out. If `requested_label_match_count` is zero, say no saved number has that label and offer the lines there are. If `distinct_usable_phone_count` is zero, ask for a number, except on a
 native call to a public business, which uses the business lookup below.
 
-- Never pick the first or preferred number yourself, and never act on an incomplete search, a weak match or an unsettled line. Stored forms grouped into one option are one destination. When only one offered line is left, the user's confirmation selects it.
+- Ask rather than picking the first or preferred number yourself, confirm rather than acting on a weak match or an unsettled line, and narrow and search again when `selection_evidence.plausible_matches_complete` is false. Stored forms grouped into one option are one destination. When only one offered line is left, the user's confirmation selects it.
 
 - When a complete stored search finds no one, follow [recovery](references/recovery.md) before giving up.
 
@@ -74,8 +74,9 @@ native call to a public business, which uses the business lookup below.
   any branch, street or city they gave. Call a settled match with
   `wearables.comms.provider.call` and the number you found.
 
-- For a native call to a public business, if a complete search finds an
-  unambiguous business contact with no usable phone number, use the web
+- For a native call to a public business, if a search with
+  `selection_evidence.plausible_matches_complete` true finds an
+  unambiguous plausible business contact with no usable phone number, use the web
   lookup here instead of asking for a number or searching other devices.
   Also use it on such a call when the applicable searches here and in
   recovery find no saved contact with a usable number, including when
@@ -96,7 +97,7 @@ native call to a public business, which uses the business lookup below.
 
 - Put commas between spelled letters and digits so they are spoken one at a time, and end with "Which one should I call?" or "Which one should I message?". For example: "1, Sean, spelled S, E, A, N, mobile. 2, Shawn, spelled S, H, A, W, N, work. Which one should I call?"
 
-- With more than five choices or an incomplete search, ask one narrowing question, such as a last name, organization, line label or final digits, and search again.
+- With more than five choices, when `selection_evidence.plausible_matches_complete` is false, or when offering weaker matches while `search_complete` is false, ask one narrowing question, such as a last name, organization, line label or final digits, and search again.
 
 - An ordinal selects only from a list you read out in full. A name, spelling, organization or label selects only when it matches exactly one option, and a repeated bare name settles neither a spoken-name collision nor a line. Keep your options in the order you gave them.
 

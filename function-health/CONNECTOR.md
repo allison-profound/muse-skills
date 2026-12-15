@@ -2,7 +2,7 @@
 
 - Run `/opt/hatch/bin/function-health` to read lab biomarker observations and clinician consultation notes from Function Health's FHIR API. It only reads, and reads run without asking by default.
 
-- Function Health works only in supported regions. Elsewhere every command except `disconnect` fails with "This connector is not available in your region", which is not a connection problem.
+- Function Health works only in supported regions. Elsewhere every command except `disconnect` fails with `connector_country_not_allowed`, which is not a connection problem.
 
 ## Connect
 

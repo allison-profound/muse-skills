@@ -2,7 +2,7 @@
 
 - HealthEx gathers the user's records from their healthcare providers. Run `/opt/hatch/bin/healthex`, which calls the HealthEx MCP server with read-only access.
 
-- HealthEx works only in supported regions. Elsewhere every command except `disconnect` fails with "This connector is not available in your region", which is not a connection problem.
+- HealthEx works only in supported regions. Elsewhere every command except `disconnect` fails with `connector_country_not_allowed`, which is not a connection problem.
 
 - HealthEx is only for the user's own records. Another person's health, general health information and help logging in to a patient portal the user already uses are not HealthEx requests: answer without HealthEx, and do not run `authorize-url` or offer or suggest connecting.
 

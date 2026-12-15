@@ -29,7 +29,7 @@ This exception applies only to calls; texts keep the normal recovery.
 
 - A search that reports `scope: "all_devices"` already includes the paired Muse phones' stored contacts, so skip the per-device fallback searches above.
 
-- Finish every search before choosing, and treat all results as one set under the main resolution rules. If any search is incomplete or the set does not settle one person and line, ask.
+- Finish every search before choosing, and treat all results as one set under the main resolution rules. When a search has `selection_evidence.plausible_matches_complete` false or offers weaker matches while `search_complete` is false, ask a narrowing question and search again. When the set does not settle one person and line, ask.
 
 - Offer a single fallback match as one numbered option, say it came from another paired device, and use it only after the user confirms. The call or text still goes from the selected device, never from the fallback.
 

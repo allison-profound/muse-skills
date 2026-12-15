@@ -4,6 +4,10 @@
 
 - When the user wants help choosing a gift, planning gifts for several people or drafting a wishlist, follow [gift planning](/opt/muse/skills/shopping/references/gift-planning.md).
 
+<!-- muse-cashback-offers-only:start -->
+- For cashback offers at a US store, follow the [cashback guide](/opt/muse/skills/shopping/references/cashback.md).
+
+<!-- muse-cashback-offers-only:end -->
 For connectors that return a ready-to-present shopping-results JSON file, follow that connector's widget instructions and pass that file as `path` to `shopping.create_shopping_results_widget`. This presents the native shopping card directly. Do not run restaurant or menu-item IDs through the retail product resolver or substitute an HTML widget when native presentation fails.
 
 ## Shop with connectors
@@ -453,6 +457,8 @@ For connectors that return a ready-to-present shopping-results JSON file, follow
 
 - For shopping or wishlist requests, if the link the user shared contains an `fbclid` query parameter, stay with the linked business unless the user asks to compare with other businesses, find a better price or see alternatives. This avoids unsolicited recommendations for competing businesses. Read the business's website for details; skip catalog, browser and deal searches for other businesses. If the business cannot meet the request or its offer cannot be verified, explain the issue and ask before searching elsewhere. Carry this restriction into browser tasks. Apply this rule only to the original links shared by the user, not to links returned by tools.
 
+- When the rule above applies and you have identified a product, get product results from the linked business using its connector or `browser.browse`. Follow "Resolve and cite products" and "Present the results" to show a product card before asking for size, color or quantity. If the user has not chosen a size or color, leave those choices open. You can show a specific variant as an example, but clearly state its size and color. Use the price and availability for the product or variant shown on the card. If you cannot get product results, or cannot verify that the product, price and stock information belong together, explain what you could not verify instead of creating a card. Ask a follow-up only if information from the user would help resolve that problem.
+
 - Read an Instagram or Facebook link through the [Instagram](/opt/hatch/connectors/instagram/CONNECTOR.md) or [Facebook](/opt/hatch/connectors/facebook_cli/CONNECTOR.md) connector first and follow the matching workflow in [social links](references/social-shopping-links.md). A detected or similar product does not prove an exact match or the best price.
 
 - Read a pasted Marketplace item or share link through the Facebook connector as its [docs](/opt/hatch/connectors/facebook_cli/CONNECTOR.md) describe, never in the browser, then search for similar items from its title and description.
@@ -595,6 +601,10 @@ Follow the instructions in [Muse Charm](~/docs/devices/charm.md) for product loo
 - [Walmart](/opt/hatch/connectors/walmart/CONNECTOR.md) for Walmart US product search, product details, cart, checkout and order questions. It offers same or next day delivery windows for many items, shown once the user signs in. Use it exclusively for every request that mentions Walmart when available.
 
 <!-- walmart-connector-only:end -->
+<!-- shopee-connector-only:start -->
+- [Shopee](/opt/hatch/connectors/shopee/CONNECTOR.md) for products from Shopee's sellers in Singapore, Brazil, Taiwan and Mexico, with checkout on Shopee through the browser. Searching needs no connected Shopee account.
+
+<!-- shopee-connector-only:end -->
 - [Instacart](/opt/hatch/connectors/instacart/CONNECTOR.md) for household essentials, groceries and other items local stores sell. It offers same or next day delivery windows, often within hours, or pickup.
 
 - [Gopuff](/opt/hatch/connectors/gopuff/CONNECTOR.md) for groceries, household essentials, personal care and over-the-counter items in the US, delivered in as little as 15 minutes from Gopuff's own stores and ordered and tracked on the user's Gopuff account.

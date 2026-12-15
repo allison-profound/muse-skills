@@ -26,8 +26,6 @@
 
 - `anchor_kind` resolves in [ideas.idea_anchors.anchor_kind](/opt/muse/skills/muse_db/references/tables/ideas.idea_anchors.md).
 
-- `anchored_idea_ids` resolves in [ideas.ideas.idea_id](/opt/muse/skills/muse_db/references/tables/ideas.ideas.md).
-
 - `asset_id` resolves in [ideas.idea_install_assets.asset_id](/opt/muse/skills/muse_db/references/tables/ideas.idea_install_assets.md).
 
 - `assigned_browser_task_id` resolves in [runtime.browser_tasks.task_id](/opt/muse/skills/muse_db/references/tables/runtime.browser_tasks.md).
@@ -38,19 +36,11 @@
 
 - `attempt` resolves in [feed.run_steps.attempt](/opt/muse/skills/muse_db/references/tables/feed.run_steps.md).
 
-- `audit_id` resolves in [self_improvement.connector_read_audit.audit_id](/opt/muse/skills/muse_db/references/tables/self_improvement.connector_read_audit.md).
-
-- `backfill_day_run_id` resolves in [self_improvement.backfill_day_runs.backfill_day_run_id](/opt/muse/skills/muse_db/references/tables/self_improvement.backfill_day_runs.md).
-
 - `batch_id` resolves in [device.media_upload_batches.batch_id](/opt/muse/skills/muse_db/references/tables/device.media_upload_batches.md).
 
 - `binding_id` resolves in [chat.message_bindings.binding_id](/opt/muse/skills/muse_db/references/tables/chat.message_bindings.md).
 
-- `brief_id` resolves in [self_improvement.relationship_briefs.brief_id](/opt/muse/skills/muse_db/references/tables/self_improvement.relationship_briefs.md).
-
 - `briefing_id` resolves in [goals.briefings.briefing_id](/opt/muse/skills/muse_db/references/tables/goals.briefings.md).
-
-- `calibration_id` resolves in [self_improvement.calibration_records.calibration_id](/opt/muse/skills/muse_db/references/tables/self_improvement.calibration_records.md).
 
 - `call_id` resolves in [runtime.workflow_agent_calls.call_id](/opt/muse/skills/muse_db/references/tables/runtime.workflow_agent_calls.md).
 
@@ -88,8 +78,6 @@
 
 - `contact_phone_id` resolves in [device.contact_phones.contact_phone_id](/opt/muse/skills/muse_db/references/tables/device.contact_phones.md).
 
-- `content_hash` resolves in [self_improvement.handoff_dedupe.content_hash](/opt/muse/skills/muse_db/references/tables/self_improvement.handoff_dedupe.md).
-
 - `context_item_field_id` resolves in [agent.context_item_fields.context_item_field_id](/opt/muse/skills/muse_db/references/tables/agent.context_item_fields.md).
 
 - `context_item_id` resolves in [agent.context_item_derived_write_backlog.context_item_id](/opt/muse/skills/muse_db/references/tables/agent.context_item_derived_write_backlog.md), [agent.context_items.context_item_id](/opt/muse/skills/muse_db/references/tables/agent.context_items.md).
@@ -121,8 +109,6 @@
 - `descendant_id` resolves in [agent.agent_ancestors.descendant_id](/opt/muse/skills/muse_db/references/tables/agent.agent_ancestors.md).
 
 - `descriptions_digest` resolves in [ideas.icon_embeddings.descriptions_digest](/opt/muse/skills/muse_db/references/tables/ideas.icon_embeddings.md).
-
-- `device_node_id` resolves in [device.nodes.node_id](/opt/muse/skills/muse_db/references/tables/device.nodes.md).
 
 - `domain` resolves in [ideas.bandit_arm_state.domain](/opt/muse/skills/muse_db/references/tables/ideas.bandit_arm_state.md).
 
@@ -156,15 +142,13 @@
 
 - `health_event_id` resolves in [health.events.health_event_id](/opt/muse/skills/muse_db/references/tables/health.events.md).
 
-- `history_id` resolves in [goals.momentum_history.history_id](/opt/muse/skills/muse_db/references/tables/goals.momentum_history.md).
-
 - `history_source_agent_id` resolves in [agent.agents.agent_id](/opt/muse/skills/muse_db/references/tables/agent.agents.md).
 
 - `hook_id` resolves in [runtime.event_hook_space_owners.hook_id](/opt/muse/skills/muse_db/references/tables/runtime.event_hook_space_owners.md).
 
 - `icon_key` resolves in [ideas.icon_embeddings.icon_key](/opt/muse/skills/muse_db/references/tables/ideas.icon_embeddings.md).
 
-- `id` resolves in [agent.agent_compactions.id](/opt/muse/skills/muse_db/references/tables/agent.agent_compactions.md), [agent.chat_preferences.id](/opt/muse/skills/muse_db/references/tables/agent.chat_preferences.md), [runtime.summaries.id](/opt/muse/skills/muse_db/references/tables/runtime.summaries.md), [self_improvement.learning_adoption_events.id](/opt/muse/skills/muse_db/references/tables/self_improvement.learning_adoption_events.md).
+- `id` resolves in [agent.agent_compactions.id](/opt/muse/skills/muse_db/references/tables/agent.agent_compactions.md), [agent.chat_preferences.id](/opt/muse/skills/muse_db/references/tables/agent.chat_preferences.md), [runtime.summaries.id](/opt/muse/skills/muse_db/references/tables/runtime.summaries.md).
 
 - `idea_card_id` resolves in [ideas.ideas.idea_id](/opt/muse/skills/muse_db/references/tables/ideas.ideas.md).
 
@@ -204,7 +188,7 @@
 
 - `launching_tool_call_id` resolves in [runtime.tool_calls.tool_call_id](/opt/muse/skills/muse_db/references/tables/runtime.tool_calls.md).
 
-- `lease_key` resolves in [self_improvement.leases.lease_key](/opt/muse/skills/muse_db/references/tables/self_improvement.leases.md).
+- `lease_key` resolves in [ideas.pipeline_leases.lease_key](/opt/muse/skills/muse_db/references/tables/ideas.pipeline_leases.md).
 
 - `link_seq` resolves in [activity.activity_monitor_carrier_user_messages.link_seq](/opt/muse/skills/muse_db/references/tables/activity.activity_monitor_carrier_user_messages.md).
 
@@ -230,7 +214,7 @@
 
 - `node_id` resolves in [device.nodes.node_id](/opt/muse/skills/muse_db/references/tables/device.nodes.md).
 
-- `objective_id` resolves in [self_improvement.handoff_dedupe.objective_id](/opt/muse/skills/muse_db/references/tables/self_improvement.handoff_dedupe.md), [self_improvement.objective_markers.objective_id](/opt/muse/skills/muse_db/references/tables/self_improvement.objective_markers.md), [self_improvement.objective_state.objective_id](/opt/muse/skills/muse_db/references/tables/self_improvement.objective_state.md).
+- `objective_id` resolves in [self_improvement.objective_markers.objective_id](/opt/muse/skills/muse_db/references/tables/self_improvement.objective_markers.md), [self_improvement.objective_state.objective_id](/opt/muse/skills/muse_db/references/tables/self_improvement.objective_state.md).
 
 - `occurrence` resolves in [self_improvement.conversation_follow_up_attempts.occurrence](/opt/muse/skills/muse_db/references/tables/self_improvement.conversation_follow_up_attempts.md).
 
@@ -286,8 +270,6 @@
 
 - `relocating_to` resolves in [device.nodes.node_id](/opt/muse/skills/muse_db/references/tables/device.nodes.md).
 
-- `replay_id` resolves in [self_improvement.calculation_records.replay_id](/opt/muse/skills/muse_db/references/tables/self_improvement.calculation_records.md).
-
 - `reply_target_message_id` resolves in [runtime.messages.message_id](/opt/muse/skills/muse_db/references/tables/runtime.messages.md).
 
 - `reply_to_message_id` resolves in [runtime.messages.message_id](/opt/muse/skills/muse_db/references/tables/runtime.messages.md).
@@ -316,7 +298,7 @@
 
 - `root_work_id` resolves in [runtime.work_items.work_id](/opt/muse/skills/muse_db/references/tables/runtime.work_items.md).
 
-- `run_id` resolves in [feed.run_steps.run_id](/opt/muse/skills/muse_db/references/tables/feed.run_steps.md), [feed.runs.run_id](/opt/muse/skills/muse_db/references/tables/feed.runs.md), [runtime.execute_resolve_runs.run_id](/opt/muse/skills/muse_db/references/tables/runtime.execute_resolve_runs.md), [runtime.workflow_runs.run_id](/opt/muse/skills/muse_db/references/tables/runtime.workflow_runs.md), [scheduler.doctor_run_plans.run_id](/opt/muse/skills/muse_db/references/tables/scheduler.doctor_run_plans.md), [scheduler.job_runs.run_id](/opt/muse/skills/muse_db/references/tables/scheduler.job_runs.md), [scheduler.terminal_signals.run_id](/opt/muse/skills/muse_db/references/tables/scheduler.terminal_signals.md), [self_improvement.runs.run_id](/opt/muse/skills/muse_db/references/tables/self_improvement.runs.md).
+- `run_id` resolves in [feed.run_steps.run_id](/opt/muse/skills/muse_db/references/tables/feed.run_steps.md), [feed.runs.run_id](/opt/muse/skills/muse_db/references/tables/feed.runs.md), [ideas.pipeline_runs.run_id](/opt/muse/skills/muse_db/references/tables/ideas.pipeline_runs.md), [runtime.execute_resolve_runs.run_id](/opt/muse/skills/muse_db/references/tables/runtime.execute_resolve_runs.md), [runtime.workflow_runs.run_id](/opt/muse/skills/muse_db/references/tables/runtime.workflow_runs.md), [scheduler.doctor_run_plans.run_id](/opt/muse/skills/muse_db/references/tables/scheduler.doctor_run_plans.md), [scheduler.job_runs.run_id](/opt/muse/skills/muse_db/references/tables/scheduler.job_runs.md), [scheduler.terminal_signals.run_id](/opt/muse/skills/muse_db/references/tables/scheduler.terminal_signals.md).
 
 - `sample_id` resolves in [health.samples.sample_id](/opt/muse/skills/muse_db/references/tables/health.samples.md).
 

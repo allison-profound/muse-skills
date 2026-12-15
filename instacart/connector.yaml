@@ -2,6 +2,8 @@ id: instacart
 title: "Instacart"
 description: "Find groceries at the user's chosen store, build and update their Instacart cart for delivery or pickup, and provide a checkout link."
 aliases: [instacart]
+search_terms: [grocery]
+sites: [instacart.com]
 include_in_prompt: true
 require_auth: false
 availability:

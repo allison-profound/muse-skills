@@ -283,8 +283,8 @@ actions:
         approval_phrase: read where your Facebook posts are also shared
         response_guard: disabled
       facebook.search:
-        label: Search
-        approval_phrase: search Facebook
+        label: Read info about people, Pages, groups, posts, events and Marketplace listings
+        approval_phrase: read info about people, Pages, groups, posts, events and Marketplace listings on Facebook
       pro_tools.insights.read:
         label: Read insights with Facebook Professional Tools
         approval_phrase: read insights with Facebook Professional Tools

@@ -2,6 +2,7 @@ id: plaid
 title: "Finances (Plaid)"
 description: "Read linked bank, card, loan and investment accounts through Plaid, including balances, transactions and spending, recurring bills and subscriptions, liabilities and holdings."
 aliases: [plaid]
+search_terms: [banking, budgeting, spending]
 include_in_prompt: true
 non_confidential: true
 features:

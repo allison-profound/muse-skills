@@ -17,7 +17,7 @@ auth:
 connector: outlook_mail
 category: productivity
 display_name: Outlook Mail
-description: Manage and organize your inbox
+description: Read, send and organize email in your inbox
 icon: outlook_mail
 multi_account:
   backend: oauth

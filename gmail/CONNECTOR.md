@@ -94,6 +94,8 @@ users threads get --params '{"userId":"me","id":"<thread_id>","format":"full"}'
 
 - When the user wants an email to keep or edit, save a real Gmail draft rather than only showing text in chat. Drafting needs no extra confirmation.
 
+- For a reply or follow-up in an existing conversation, use `+draft --reply` or `+draft --reply-all` with the source message ID and the same account. Plain `+draft --to` creates a new message.
+
 ```text
 +draft --to <addresses> --subject '<subject>' --body '<body>'
 +draft --reply --message-id <id> --body '<body>'
@@ -107,10 +109,14 @@ users threads get --params '{"userId":"me","id":"<thread_id>","format":"full"}'
 
 ## Send, reply and forward
 
+- For a reply, response or follow-up to an existing email, use `+reply --message-id <id>` or `+reply-all --message-id <id>`. Read the conversation first, resolve the source message and intended recipients, and keep the same `--account`. Pass the source message ID, not its thread ID. This also applies when following up on the user's own sent message.
+
+- Use `+send` only to start a new conversation. Copying a subject or adding `Re:` does not make it a reply: the reply commands set the source `threadId`, `In-Reply-To` and `References` for you. If you cannot identify the source message, resolve it before sending instead of substituting `+send`.
+
 ```text
-+send --to <addresses> --subject '<subject>' --body '<body>'
 +reply --message-id <id> --body '<body>'
 +reply-all --message-id <id> --body '<body>'
++send --to <addresses> --subject '<subject>' --body '<body>'
 +forward --message-id <id> --to <addresses> [--body '<body>']
 ```
 
@@ -168,6 +174,8 @@ users threads get --params '{"userId":"me","id":"<thread_id>","format":"full"}'
 - Never resubmit your original text through `+send` or the raw send API on your own. A raw send the user explicitly asks for is still fine.
 
 - When a send's outcome is uncertain, check the sent mail before proposing another attempt. Never repeat a write just to find out whether it worked.
+
+- After a reply, compare the returned `threadId` with the source conversation before saying it was sent in that thread. If they differ, report that it went out as a separate message and do not resend without the user's direction.
 
 ## Organize mail
 

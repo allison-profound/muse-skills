@@ -14,7 +14,7 @@ auth:
 connector: gmail
 category: productivity
 display_name: Gmail
-description: You can give read-only or read and write access
+description: Search, read and send email in your inbox
 icon: gmail
 multi_account:
   backend: oauth
@@ -39,12 +39,12 @@ request_quota:
     - hatch-gws-cli-fully-isolated
   limits:
     total:
-      global: { per_minute: 6000, per_day: 10000 }
+      global: { per_minute: 6000, per_day: 25000 }
     read:
-      scheduled: { per_minute: 4000, mode: shadow }
-      sync: { per_minute: 1400, mode: shadow }
+      scheduled: { per_minute: 4000, mode: enforce }
+      sync: { per_minute: 1400, per_day: 10000, mode: enforce }
     write:
-      scheduled: { per_minute: 1200, mode: shadow }
+      scheduled: { per_minute: 1200, mode: enforce }
   # Each call charges the caps its method's Gmail quota units. Gmail prices
   # drafts.get, messages.get and threads.get by format: a key without a suffix is
   # the full price (the default format), and gws names .metadata or .minimal reads.

@@ -10,7 +10,7 @@
 
 - Connecting is the user's step. Never open the sign-in yourself, drive a browser to it, point the user to Settings or a Google account page, or ask for credentials.
 
-- To disconnect, run `drive disconnect` and post `[Disconnect Google Drive](<disconnect_url>)` only when it returns that URL. If status stays connected afterward, post the same link again and let the user finish in the browser, without sending them to a Google account, security or third-party access page or looping on status.
+- To disconnect, run `drive disconnect` and post `[Disconnect Google Drive](<disconnect_url>)` only when it returns that URL. If status stays connected afterward, run `drive disconnect` again, post the link it returns and let the user finish in the browser, without sending them to a Google account, security or third-party access page or looping on status.
 
 - If disconnect returns no link, run status once and report its state without inventing a link.
 

@@ -10,7 +10,7 @@ cli:
 connector: opentable
 category: social
 display_name: OpenTable
-description: Find and book restaurants with OpenTable
+description: Find restaurants and book reservations with OpenTable
 icon: opentable
 request_quota:
   mode: enforce

@@ -3,6 +3,7 @@ title: "Instagram Messages"
 description: "Read, send, and manage the user's Instagram messages and message requests."
 aliases: [instagram-messages, instagram_messages]
 include_in_prompt: false
+sites: [instagram.com]
 domain: chat
 chat_app: instagram
 non_confidential: true

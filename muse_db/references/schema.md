@@ -6,7 +6,7 @@
 
 - `muse.db` accepts one bounded, read-only `SELECT` for diagnosis. Use the purpose-built chat, goal, artifact and connector tools for ordinary tasks.
 
-Generated from migration set `e59e922d9de02c7a4bc658e3ca37f7df5e06b933b590d4ec798e33ce382c2ac2`.
+Generated from migration set `7968d2bc7a37db616bb9f9527d18cfb36f3e4617c9ab24ed653864caafe7de64`.
 
 ## Tables
 
@@ -162,10 +162,6 @@ Generated from migration set `e59e922d9de02c7a4bc658e3ca37f7df5e06b933b590d4ec79
 
 - [goals.goals](/opt/muse/skills/muse_db/references/tables/goals.goals.md). User goals, their descriptions and lifecycle state.
 
-- [goals.learning_state](/opt/muse/skills/muse_db/references/tables/goals.learning_state.md). Learning-goal prerequisites, mastery evidence and misconceptions.
-
-- [goals.momentum_history](/opt/muse/skills/muse_db/references/tables/goals.momentum_history.md). Recorded goal progress assessments and adjustment recommendations.
-
 - [goals.sessions](/opt/muse/skills/muse_db/references/tables/goals.sessions.md). Sessions and root agents associated with a goal.
 
 - [goals.suggestions](/opt/muse/skills/muse_db/references/tables/goals.suggestions.md). Suggestions linking goals to ideas and their current state.
@@ -239,6 +235,10 @@ Generated from migration set `e59e922d9de02c7a4bc658e3ca37f7df5e06b933b590d4ec79
 - [ideas.idea_tags](/opt/muse/skills/muse_db/references/tables/ideas.idea_tags.md). Ordered tags attached to ideas.
 
 - [ideas.ideas](/opt/muse/skills/muse_db/references/tables/ideas.ideas.md). Idea cards, descriptions, rationale and categories.
+
+- [ideas.pipeline_leases](/opt/muse/skills/muse_db/references/tables/ideas.pipeline_leases.md). Leases for improvement work and their current ownership.
+
+- [ideas.pipeline_runs](/opt/muse/skills/muse_db/references/tables/ideas.pipeline_runs.md). Improvement runs, objective identity and processing phase.
 
 ### ingest
 
@@ -382,31 +382,13 @@ Generated from migration set `e59e922d9de02c7a4bc658e3ca37f7df5e06b933b590d4ec79
 
 ### self_improvement
 
-- [self_improvement.backfill_day_runs](/opt/muse/skills/muse_db/references/tables/self_improvement.backfill_day_runs.md). Per-day historical processing runs for an improvement objective.
-
-- [self_improvement.calculation_records](/opt/muse/skills/muse_db/references/tables/self_improvement.calculation_records.md). Saved improvement calculations and their evidence handles.
-
-- [self_improvement.calibration_records](/opt/muse/skills/muse_db/references/tables/self_improvement.calibration_records.md). Recorded calibration assessments over an evidence window.
-
-- [self_improvement.connector_read_audit](/opt/muse/skills/muse_db/references/tables/self_improvement.connector_read_audit.md). Connector reads, their stated purpose and request attribution.
-
 - [self_improvement.conversation_follow_up_attempts](/opt/muse/skills/muse_db/references/tables/self_improvement.conversation_follow_up_attempts.md). Conversation follow-up decisions and delivery submissions.
-
-- [self_improvement.handoff_dedupe](/opt/muse/skills/muse_db/references/tables/self_improvement.handoff_dedupe.md). Previously emitted improvement handoffs used to avoid duplicates.
-
-- [self_improvement.learning_adoption_events](/opt/muse/skills/muse_db/references/tables/self_improvement.learning_adoption_events.md). Recorded adoption outcomes for learned guidance.
-
-- [self_improvement.leases](/opt/muse/skills/muse_db/references/tables/self_improvement.leases.md). Leases for improvement work and their current ownership.
 
 - [self_improvement.objective_markers](/opt/muse/skills/muse_db/references/tables/self_improvement.objective_markers.md). Named progress markers for improvement objectives.
 
 - [self_improvement.objective_state](/opt/muse/skills/muse_db/references/tables/self_improvement.objective_state.md). Current improvement objective state and source revisions.
 
 - [self_improvement.proactivity_changes](/opt/muse/skills/muse_db/references/tables/self_improvement.proactivity_changes.md). Brief agent-reported completed changes. Delivery acknowledges the ledger without making its entries selection candidates.
-
-- [self_improvement.relationship_briefs](/opt/muse/skills/muse_db/references/tables/self_improvement.relationship_briefs.md). Saved relationship briefings and their linked ideas.
-
-- [self_improvement.runs](/opt/muse/skills/muse_db/references/tables/self_improvement.runs.md). Improvement runs, objective identity and processing phase.
 
 ### shell
 

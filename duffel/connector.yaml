@@ -2,6 +2,7 @@ id: duffel
 title: "Duffel"
 description: "Search, book and cancel complete flight itineraries and hotel stays through Duffel, reserve and cancel pay-at-pickup rental cars, and recheck the fare of a booked trip."
 aliases: [duffel]
+search_terms: [flights, airline tickets, hotels, stays, car rental, rental cars, travel]
 include_in_prompt: true
 features:
   gflights-one-list:
@@ -26,12 +27,6 @@ features:
     # book signed in on the airline's website, or, for a Duffel trip, add the
     # number in the traveler card. The Flight Booking skill's and this guide's
     # flight-loyalty-sign-in blocks switch on it. No command of its own.
-  flight-recommended-row:
-    gk: hatch_flight_recommended_row
-    # The flight list under the reply: the reply's three parts come first and
-    # the list's token last, so the list sits under the words that recommend a
-    # trip from it. The Flight Booking skill's flight-recommended-row blocks
-    # switch on it. No command of its own.
   trip-plan-flow:
     gk: hatch_trip_plan_flow
     # The trip plan flow: the travel skills' trip-plan-flow blocks (Trip

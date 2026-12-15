@@ -139,7 +139,7 @@ surrogation:
   token_refresh:
     - path: /token
 gating:
-  denied_regions: [KR]
+  denied_regions: [KR, GB, EUROPEAN_REGION]
 actions:
   read:
     default: ask

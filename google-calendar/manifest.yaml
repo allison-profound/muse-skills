@@ -1,4 +1,11 @@
 version: 1
+webhooks:
+  version: 2
+  registration: {}
+  sources:
+    event_changes:
+      label: Google Calendar changes
+      guidance: []
 metadata:
   visible_in_settings: true
 auth:
