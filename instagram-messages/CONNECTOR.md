@@ -39,7 +39,7 @@
 /opt/hatch/bin/instagram-messages-cli temporal-search --account-id ACCOUNT_ID --max-results 25 --start-date 2026-03-01 --end-date 2026-03-24
 ```
 
-- `top-recipients --count N` lists the people the user messages most, and pages with the previous response's `page_max_id` passed as `--page-max-id`.
+- `top-recipients` lists the people and group chats Instagram ranks highest when the user shares a post. Use `--count N` when the user requests a specific number; otherwise omit it to use the server default, currently 10. Fetch another page when needed by passing the previous response's `page_max_id` as `--page-max-id`.
 
 - `filtered-inbox --selected-filter FILTER` works only for professional accounts, meaning creator or business, so check the account type with `/opt/hatch/bin/instagram-cli accounts` first. The filters are `unread`, `unanswered`, `starred`, `groups`, `verified`, `followers`, `creators` and `other-participant-followers100k-plus`, with optional `--thread-limit`, `--message-count` and `--folder`.
 
@@ -50,6 +50,35 @@
 ## Edit the inbox
 
 - `mark-unread --thread-fbid ID` marks one conversation unread. Reuse its `thread_fbid` from `inbox`. A successful result has `unread: true`. After an error, check `is_unread` in `inbox`.
+
+### Mute or unmute a conversation
+
+Use the `thread_fbid` from the selected account's `inbox`. Pass `--muted true`
+to mute message notifications or `--muted false` to unmute.
+
+```sh
+/opt/hatch/bin/instagram-messages-cli mute-thread \
+  --account-id ACCOUNT_ID --thread-fbid THREAD_ID --muted true
+/opt/hatch/bin/instagram-messages-cli mute-thread \
+  --account-id ACCOUNT_ID --thread-fbid THREAD_ID --muted false
+```
+
+Confirm the change when the returned `muted` value matches the requested
+setting. If the outcome is uncertain, report it as unconfirmed. The user can
+check notification settings in Instagram.
+
+### Leave a group conversation
+
+Use the group's `thread_fbid` from the selected account's `inbox`.
+
+```sh
+/opt/hatch/bin/instagram-messages-cli leave-group \
+  --account-id ACCOUNT_ID --thread-fbid THREAD_ID
+```
+
+Confirm the change when the response has `left: true`. If the outcome is
+uncertain, report it as unconfirmed and check the selected account's group
+membership before taking another action.
 
 ## Manage message requests
 

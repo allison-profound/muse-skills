@@ -29,6 +29,8 @@
 
 - The booking takes its email and phone from the first room's guest alone, and `missing_for_booking.hotel` lists what that guest still needs. When the first room's guest is a saved traveler with fields listed there, run `traveler-request --purpose hotel --traveler ID` with one `--field` per listed field. For the first room's guest who is not saved yet, run it without `--traveler`, with `--field email --field phone`. Another room's guest needs only a given and family name, saved or as the user gave them, so skip their email and phone.
 
+- Ask the first room's guest for details once per booking: one `traveler-request` carrying every field `missing_for_booking.hotel` lists, with no later card for a field the first could have asked for.
+
 - Add what you already know with one `--prefill FIELD=VALUE` per field, such as `--prefill given_name=Dana --prefill email=dana@example.com`, so the card opens filled in for the user to confirm. The Expedia `profile`, when connected, and `wallet.get_user_info` with `provider: "stripe-link"` are sources for these values too, and "Use the linked profile" below says how to read the profile. Prefill `relationship` whenever the user says who the guest is to them: `self` for the user, `partner` for a wife, husband or partner, or `child`, `parent`, `family`, `friend`, `colleague` or `other`.
 
 - Each run asks for a secure card in this chat, and a note after the result says whether the card is on screen. When it is, tell the user to add the details in the card and end your reply: the chat continues when they save, and `travelers` shows the new or updated traveler. When it is not, the command's `next` says what to ask in chat instead.

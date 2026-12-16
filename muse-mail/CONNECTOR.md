@@ -68,7 +68,7 @@
 /opt/hatch/bin/muse-mail attachments save <stored-message-id>
 ```
 
-- Lists hold received and sent mail, newest first, and page with `--after <cursor>`. For an inbox check, keep `direction: INBOUND` messages with Inbox, Intake or Spam labels.
+- Lists hold received and sent mail, newest first, and page with `--after <cursor>`. Only `messages list` takes `--fields <name,name>`, which keeps those fields. Other commands return every field. For an inbox check, keep `direction: INBOUND` messages with Inbox, Intake or Spam labels.
 
 - There is no sender or text filter, so fetch likely matches and page through older mail before saying something is absent.
 

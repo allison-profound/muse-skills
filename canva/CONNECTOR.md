@@ -45,9 +45,7 @@
 
 - Pass `outline` only for a presentation outline the user supplied or approved.
 
-- `create-design` cannot apply brand kits or brand templates. For an explicitly on-brand request, use the legacy `generate-design`, `get-design-candidates` and `create-design-from-candidate` sequence and show the candidates for the user's choice.
-
-- Those legacy tools are otherwise deprecated whenever `create-design` is listed, and a failed `create-design` is not permission to fall back to them. `generate-design` does not support presentations despite its enum.
+- For an on-brand request, call `list-brand-kits`, let the user choose a kit, and pass its id as `brand_kit_id` to `create-design`. `create-design` cannot apply brand templates.
 
 - The legacy outline-review widget and the structured presentation generator are not exposed by this CLI. When a brand-specific presentation route is unavailable, keep the brand requirement and never substitute an unbranded generation.
 

@@ -10,7 +10,7 @@ Set it up in the turn whose `car-book` returned `confirmation_pending`, before t
 
 - Use `hooks.list` with `include_disabled: true` and match the exact hook ID. Create one only when none exists, so each reservation has one monitor. Leave other reservations' hooks alone.
 
-- Write `~/hooks/scripts/<hook-id>.sh`:
+- Use this script for the hook:
 
 ```bash
 #!/usr/bin/env bash
@@ -18,7 +18,7 @@ set -euo pipefail
 exec /bin/bash /opt/hatch/connectors/duffel/scripts/car-hook.sh poll
 ```
 
-- For a new hook, use `hooks.add` with that ID and script, `poll_interval_secs: 300` and `script_timeout_secs: 180`. Omit delivery to use this conversation. Its prompt carries **Worker instruction** below, with the hook ID and quote ID filled in.
+- For a new hook, use `hooks.add` with that ID and this script in the `script` field, `poll_interval_secs: 300` and `script_timeout_secs: 180`. Omit delivery to use this conversation. Its prompt carries **Worker instruction** below, with the hook ID and quote ID filled in.
 
 - Start the monitor through `muse.exec`. It reads the reservation once, so the first update is news rather than what `car-book` just reported:
 

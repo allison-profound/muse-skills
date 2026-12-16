@@ -342,12 +342,14 @@
   synced copy until the next sync after that or until the user disconnects Meta
   AI in Settings. Do not search Meta AI for the subject.
 
-- Muse keeps an image it opened from a Meta AI chat in memory for up to a day.
-  Report one opened in the last day as retained.
+- Muse keeps a file it opened from a Meta AI chat in memory for up to two
+  days. Report any file opened in the last two days as retained.
 
-- Images Muse saved from Meta AI chats are ordinary files in
-  `~/workspace/meta_ai/saved/`, named by save time. Handle them like any other
-  workspace file about the subject.
+- Files Muse opened from Meta AI chats are ordinary files in
+  `~/workspace/meta_ai/saved/` or, for a peer chat,
+  `~/workspace/side-chats/<chat_id>/meta_ai/saved/`, and stay after the chat
+  leaves Muse's copy. Handle one about the subject like any other workspace
+  file.
 
 ## 8. Operational and retained copies
 

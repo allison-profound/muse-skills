@@ -10,7 +10,7 @@ Set it up in the turn that got `booking_outcome_unknown`, or `supplier_confirmed
 
 - Use `hooks.list` with `include_disabled: true` and match the exact hook ID. Create one only when none exists, so each booking has one monitor. Leave other bookings' hooks alone.
 
-- Write `~/hooks/scripts/<hook-id>.sh`:
+- Use this script for the hook:
 
 ```bash
 #!/usr/bin/env bash
@@ -18,7 +18,7 @@ set -euo pipefail
 exec /bin/bash /opt/hatch/connectors/duffel/scripts/stay-hook.sh poll
 ```
 
-- For a new hook, use `hooks.add` with that ID and script, `poll_interval_secs: 300` and `script_timeout_secs: 180`. Omit delivery to use this conversation. Its prompt carries **Worker instruction** below, with the hook ID and quote ID filled in.
+- For a new hook, use `hooks.add` with that ID and this script in the `script` field, `poll_interval_secs: 300` and `script_timeout_secs: 180`. Omit delivery to use this conversation. Its prompt carries **Worker instruction** below, with the hook ID and quote ID filled in.
 
 - Start the monitor through `muse.exec`. It reads the booking once, so the first update is news rather than what `book` just reported:
 

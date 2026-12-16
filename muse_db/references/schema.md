@@ -6,7 +6,7 @@
 
 - `muse.db` accepts one bounded, read-only `SELECT` for diagnosis. Use the purpose-built chat, goal, artifact and connector tools for ordinary tasks.
 
-Generated from migration set `7968d2bc7a37db616bb9f9527d18cfb36f3e4617c9ab24ed653864caafe7de64`.
+Generated from migration set `a61cc9d534e8071b3bc1661258fd5a605170a07598ebfc24f316cfbd89e8f971`.
 
 ## Tables
 
@@ -291,10 +291,6 @@ Generated from migration set `7968d2bc7a37db616bb9f9527d18cfb36f3e4617c9ab24ed65
 - [runtime.checkout_spend_operations](/opt/muse/skills/muse_db/references/tables/runtime.checkout_spend_operations.md). Checkout operation identity, approvals and reconciliation state.
 
 - [runtime.client_rendering_capabilities](/opt/muse/skills/muse_db/references/tables/runtime.client_rendering_capabilities.md). The client's declared support for presentation types.
-
-- [runtime.context_snapshots](/opt/muse/skills/muse_db/references/tables/runtime.context_snapshots.md). Versioned context snapshots and their source watermarks.
-
-- [runtime.dev_notice_watermark](/opt/muse/skills/muse_db/references/tables/runtime.dev_notice_watermark.md). The last developer notice version observed by the runtime.
 
 - [runtime.event_hook_space_owners](/opt/muse/skills/muse_db/references/tables/runtime.event_hook_space_owners.md). Associations between event hooks and owning artifacts.
 

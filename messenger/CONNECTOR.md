@@ -114,6 +114,8 @@
 
 - In contact results and the Recipients line of a send preview, link each full display name to its `profile_url` or `vanity_url`, or else to `https://www.facebook.com/profile.php?id=<fbid>`, and keep the name plain when neither exists. Never show a raw FBID, a bare profile URL or a shortened name.
 
+- For a send, run `contacts --search "NAME"` and `threads --search "NAME" --limit 50`; count a contact and their one-to-one chat as one, and a chat only when its own name is the name the user gave, not when the person is a member. If several match, list them and let the user pick: people linked as above, and each group by name, linked as in "Link to a conversation" and followed by two of its other members' names.
+
 - Use plain names everywhere else, including success confirmations. Never add a profile link to an outgoing message unless the user asked for exactly that text.
 
 ## Preview and send
@@ -123,17 +125,17 @@
 ```json
 {
   "command": "/opt/hatch/bin/hatch_messenger_cli send --cid 'CONVERSATION_ID' --text-stdin",
-  "stdin": "Exact confirmed message."
+  "stdin": "Exact message."
 }
 ```
 
-- Immediately before sending, show this preview and wait for the user's explicit confirmation:
+- The approval card shows the chat, people and message, and the user confirms there. Show this preview and wait first only when the user asks to see the message, for an attachment, which the card shows only as a path, for a Marketplace commitment (below), or for words the user didn't dictate on a voice call, where the card is spoken without the message:
   - a Thread line, only for a `GROUP` or `SECURE_MESSAGE_OVER_WA_GROUP` thread
   - Recipients, with full names linked as described above
   - the exact outgoing text as a Markdown blockquote
   - any attachment on its own line after the blockquote, as `![filename](sandbox://workspace/<path>)`
 
-- If anything changes, show the revised preview and wait again. Then run exactly one `send --cid 'ID'` or `send --to 'FBID'`, single-quoting IDs so the shell cannot expand them.
+- If a previewed message changes, show the revised preview and wait again. Then run exactly one `send --cid 'ID'` or `send --to 'FBID'`, single-quoting IDs so the shell cannot expand them. If `send` refuses before its approval card because it cannot identify the recipient locally, nothing was sent: run `sync threads` (for `--cid`) or `sync contacts --search "<name>"` (for `--to`) once, verify the recipient, and call again; if it still refuses, tell the user.
 
 - If the user edits the pending approval, the saved message is the one sent. Do not submit another send, re-preview the original text, or request a second confirmation after approval. If the approved send fails, report the failure and stop; wait for a new request from the user instead of retrying the original or edited copy.
 
@@ -143,7 +145,7 @@
 
 - `thread-create`, `participants`, `admins` and `poll` work on open (non-encrypted) groups and are refused in encrypted and one-to-one chats. `admins` and `participants remove` also refuse groups with AI bots or linked to a Facebook Group; for `participants remove`, that includes the user leaving.
 
-- Each of these commands shows its own approval card naming the group and the change, so skip Preview and send's chat preview. Ask first only when the request is ambiguous, and run the command once the user picks. Pass message and poll question text with `--text-stdin`.
+- Each of these commands shows its own approval card naming the group and the change, so skip the chat preview. Ask first only when the request is ambiguous, and run the command once the user picks. Pass message and poll question text with `--text-stdin`.
 
 - Resolve the group with `threads --search` and use its ID, never a guessed one, skipping groups with `is_e2ee: true`. If `is_e2ee` is missing or nothing matches, run `sync threads` once and search again.
 
@@ -284,12 +286,12 @@
 
 ## Marketplace messages
 
-- Use `marketplace initiate` only when the user asks to contact the seller of a specific listing. Resolve the listing and its positive numeric ID, preview the listing title or URL and the exact message as a blockquote, and wait for confirmation:
+- Use `marketplace initiate` only when the user asks to contact the seller of a specific listing. Resolve the listing and its positive numeric ID. The approval card shows the seller, listing and message, and the user confirms there. Preview the listing title or URL and the exact message as a blockquote and wait first only when the user asks to see the message, for a commitment (below), or for words the user didn't dictate on a voice call, where the card is spoken without the message:
 
 ```json
 {
   "command": "/opt/hatch/bin/hatch_messenger_cli marketplace initiate --listing-id LISTING_ID --text-stdin",
-  "stdin": "Exact confirmed message."
+  "stdin": "Exact message."
 }
 ```
 
@@ -315,21 +317,21 @@
 
 - Resolve the exact target from `messages` or `search`, never guessing its ID. If an older target is missing, fetch more of the thread with `sync messages --cid 'ID' --older 200` or `--since-days N`, and resolve it again.
 
-- Immediately before the preview, run `sync messages --cid 'ID'` and read the target again, refreshing the preview if it changed or is ambiguous. `--cid` is optional for these commands, so omit it rather than guess.
+- Right before the change, run `sync messages --cid 'ID'` and read the target again, and ask the user if it changed or is ambiguous. Pass `--cid`; the wrapper requires it to resolve the chat and target for the approval card.
 
-- Show a Thread line only for a group thread, use names rather than IDs, and wait for explicit confirmation. Single-quote `--mid`, `--cid` and the emoji so the shell cannot change them.
+- The approval card is the confirmation, so skip the chat preview unless the user asks to see the change first or you are on a voice call, where the card is spoken without the message. Then preview with a Thread line only for a group thread and names rather than IDs, and wait for explicit confirmation. Single-quote `--mid`, `--cid` and the emoji so the shell cannot change them.
 
-- Run each change at most once per target and request. On failure, report the reason once and stop, without retrying or asking for approval again.
+- Run each change at most once per target and request. If the command refuses before its approval card because it cannot resolve the target locally, nothing changed: run `sync messages --cid 'ID'` once, verify `--cid` and `--mid`, and call again; on any other failure, report the reason once and stop, without retrying or asking for approval again.
 
-- `react --mid 'ID' --emoji 'EMOJI'` adds or changes the user's reaction, and `--remove` removes it. Reactions work in open and encrypted threads and on anyone's message, with exactly one emoji. Preview the target text and the exact emoji, or "Remove your reaction".
+- `react --cid '<CONVERSATION_ID>' --mid '<MESSAGE_ID>' --emoji 'EMOJI'` adds or changes the user's reaction, and `--remove` removes it. Reactions work in open and encrypted threads and on anyone's message, with exactly one emoji. A preview shows the target text and the exact emoji, or "Remove your reaction".
 
-- Edit and unsend only the user's own messages, whose `sender_id` matches `_cache.self_user_id`. Preview the original timestamp in the user's local time, never the sender, a raw ID or a millisecond timestamp.
+- Edit and unsend only the user's own messages, whose `sender_id` matches `_cache.self_user_id`. A preview shows the original timestamp in the user's local time, never the sender, a raw ID or a millisecond timestamp.
 
-- `edit --mid 'ID' --text-stdin` replaces the text of one of the user's messages, only when they ask to edit, fix or reword it. Preview the current and new text as Before and After blockquotes, and preview again if the new text changes.
+- `edit --cid '<CONVERSATION_ID>' --mid '<MESSAGE_ID>' --text-stdin` replaces the text of one of the user's messages, only when they ask to edit, fix or reword it. A preview shows the current and new text as Before and After blockquotes, and again if the new text changes.
 
 - Recipients see an "edited" marker, with no new notification. Messenger typically allows edits for about 15 minutes and about five times per message, and stale, over-limit or non-text edits fail.
 
-- `unsend --mid 'ID'` removes the user's message for everyone, only when they ask to unsend, delete, take back or remove it. Preview the exact current text as a blockquote, and do not treat an initial not-found as final until you have fetched further back.
+- `unsend --cid '<CONVERSATION_ID>' --mid '<MESSAGE_ID>'` removes the user's message for everyone, only when they ask to unsend, delete, take back or remove it. A preview shows the exact current text as a blockquote. Do not treat an initial not-found as final until you have fetched further back.
 
 - Unsend is not supported in Marketplace conversations. Stop before any preview or approval and tell the user plainly that the message cannot be unsent there.
 

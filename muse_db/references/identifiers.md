@@ -226,8 +226,6 @@
 
 - `owner_id` resolves in [agent.recovery_owner_terminal_events.owner_id](/opt/muse/skills/muse_db/references/tables/agent.recovery_owner_terminal_events.md), [agent.recovery_owners.owner_id](/opt/muse/skills/muse_db/references/tables/agent.recovery_owners.md).
 
-- `owner_key` resolves in [runtime.context_snapshots.owner_key](/opt/muse/skills/muse_db/references/tables/runtime.context_snapshots.md).
-
 - `parent_agent_id` resolves in [agent.agents.agent_id](/opt/muse/skills/muse_db/references/tables/agent.agents.md).
 
 - `parent_goal_id` resolves in [goals.goals.goal_id](/opt/muse/skills/muse_db/references/tables/goals.goals.md).
@@ -320,7 +318,7 @@
 
 - `side_chat_id` resolves in [chat.chats.chat_id](/opt/muse/skills/muse_db/references/tables/chat.chats.md).
 
-- `singleton` resolves in [feed.fleet_publish_state.singleton](/opt/muse/skills/muse_db/references/tables/feed.fleet_publish_state.md), [feed.null_state_seed.singleton](/opt/muse/skills/muse_db/references/tables/feed.null_state_seed.md), [feed.prompt_scope_verdict.singleton](/opt/muse/skills/muse_db/references/tables/feed.prompt_scope_verdict.md), [feed.prompt_seed.singleton](/opt/muse/skills/muse_db/references/tables/feed.prompt_seed.md), [feed.surface_state.singleton](/opt/muse/skills/muse_db/references/tables/feed.surface_state.md), [podcasts.feed.singleton](/opt/muse/skills/muse_db/references/tables/podcasts.feed.md), [runtime.avatar_state.singleton](/opt/muse/skills/muse_db/references/tables/runtime.avatar_state.md), [runtime.client_rendering_capabilities.singleton](/opt/muse/skills/muse_db/references/tables/runtime.client_rendering_capabilities.md), [runtime.dev_notice_watermark.singleton](/opt/muse/skills/muse_db/references/tables/runtime.dev_notice_watermark.md), [runtime.invite_badge_seen_state.singleton](/opt/muse/skills/muse_db/references/tables/runtime.invite_badge_seen_state.md), [runtime.product_improvements_preference.singleton](/opt/muse/skills/muse_db/references/tables/runtime.product_improvements_preference.md), [runtime.writer_epoch.singleton](/opt/muse/skills/muse_db/references/tables/runtime.writer_epoch.md), [scheduler.scheduled_resume_state.singleton](/opt/muse/skills/muse_db/references/tables/scheduler.scheduled_resume_state.md).
+- `singleton` resolves in [feed.fleet_publish_state.singleton](/opt/muse/skills/muse_db/references/tables/feed.fleet_publish_state.md), [feed.null_state_seed.singleton](/opt/muse/skills/muse_db/references/tables/feed.null_state_seed.md), [feed.prompt_scope_verdict.singleton](/opt/muse/skills/muse_db/references/tables/feed.prompt_scope_verdict.md), [feed.prompt_seed.singleton](/opt/muse/skills/muse_db/references/tables/feed.prompt_seed.md), [feed.surface_state.singleton](/opt/muse/skills/muse_db/references/tables/feed.surface_state.md), [podcasts.feed.singleton](/opt/muse/skills/muse_db/references/tables/podcasts.feed.md), [runtime.avatar_state.singleton](/opt/muse/skills/muse_db/references/tables/runtime.avatar_state.md), [runtime.client_rendering_capabilities.singleton](/opt/muse/skills/muse_db/references/tables/runtime.client_rendering_capabilities.md), [runtime.invite_badge_seen_state.singleton](/opt/muse/skills/muse_db/references/tables/runtime.invite_badge_seen_state.md), [runtime.product_improvements_preference.singleton](/opt/muse/skills/muse_db/references/tables/runtime.product_improvements_preference.md), [runtime.writer_epoch.singleton](/opt/muse/skills/muse_db/references/tables/runtime.writer_epoch.md), [scheduler.scheduled_resume_state.singleton](/opt/muse/skills/muse_db/references/tables/scheduler.scheduled_resume_state.md).
 
 - `singleton_id` resolves in [feed.preferences_projection.singleton_id](/opt/muse/skills/muse_db/references/tables/feed.preferences_projection.md).
 
@@ -331,8 +329,6 @@
 - `slug` resolves in [podcasts.episodes.slug](/opt/muse/skills/muse_db/references/tables/podcasts.episodes.md), [spaces.file_artifact_identities.slug](/opt/muse/skills/muse_db/references/tables/spaces.file_artifact_identities.md).
 
 - `snapshot_id` resolves in [ideas.discovery_pool_history.snapshot_id](/opt/muse/skills/muse_db/references/tables/ideas.discovery_pool_history.md), [ideas.feed_snapshot_cards.snapshot_id](/opt/muse/skills/muse_db/references/tables/ideas.feed_snapshot_cards.md), [ideas.feed_snapshot_sections.snapshot_id](/opt/muse/skills/muse_db/references/tables/ideas.feed_snapshot_sections.md), [ideas.feed_snapshots.snapshot_id](/opt/muse/skills/muse_db/references/tables/ideas.feed_snapshots.md).
-
-- `snapshot_kind` resolves in [runtime.context_snapshots.snapshot_kind](/opt/muse/skills/muse_db/references/tables/runtime.context_snapshots.md).
 
 - `source` resolves in [shell.user_state.source](/opt/muse/skills/muse_db/references/tables/shell.user_state.md).
 

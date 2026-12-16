@@ -29,6 +29,8 @@
 
 - When the user asks to see, add or change any of those details, such as adding a frequent flyer number, run `traveler-request --purpose profile`, adding `--traveler ID` for a saved traveler and one `--field` for each detail they named, such as `--field loyalty_accounts` or `--field known_traveler_number`. It asks for that traveler's secure details card in this chat, which is where they view and edit them. The travel profile in memory keeps preferences, such as which programs the user belongs to, and the numbers themselves go in the card.
 
+- Ask once per booking for each traveler it needs details from: one `traveler-request` with a `--field` for every detail this booking will need, and the cards for several travelers in the same turn, so no later card asks for a detail the first could have asked for.
+
 - How these details are stored and read is internal and stays out of replies: the API, the command, a copy. Talk about them in the user's own terms, as their traveler details and whether they are saved yet.
 <!-- traveler-profiles-only:end -->
 
@@ -68,6 +70,9 @@ mkdir -p ~/workspace/travel/duffel
 - Search every airport, cabin and date the request allows in one command. List up to three comma-separated airports in `--origin` and `--destination`, such as `--origin SFO,OAK,SJC`, two cabins in `--cabin`, such as `business,first`, and `--flex-days N` (up to 3) to add the days before and after the departure date with the same trip length. The CLI runs the searches in parallel, up to 12 per command. When the lists ask for more, it keeps the first-listed values, so list airports and cabins in order of preference: it narrows the flexible dates first, then drops the last-listed airport on the side with more airports. `search_trimmed` and `note` say what it left out; tell the user, and search it separately only if it could change the choice. A multi-city `--leg` search takes one airport per leg and a single cabin and date.
 
 - Price the full passenger mix in the search with `--adults`, one `--child-age` for each seated traveler aged 2 to 17 on the final travel date, and `--lap-infants`. Each lap infant needs a different adult. Prices depend on each traveler's type and age, so a change in the mix needs a new search, and a child searched as an adult is priced and ticketed wrongly.
+<!-- traveler-profiles-only:start -->
+- With saved travelers, pass `--traveler ID` to the search command for each saved passenger, beside the counts for anyone not saved, so the offer is priced for their saved birth dates; `travelers` lists the ids.
+<!-- traveler-profiles-only:end -->
 
 - Ask whether each infant under two will sit on a lap or in their own seat, rather than inferring it. An infant who needs their own seat has to book with the airline, because this connector cannot validate that case.
 
@@ -172,7 +177,9 @@ mkdir -p ~/workspace/travel/duffel
 
 - [Flight Tracking](/opt/muse/skills/flight-tracking/SKILL.md)
 
+<!-- duffel-stays-only:start -->
 - [Hotel Booking](/opt/muse/skills/hotel-booking/SKILL.md)
+<!-- duffel-stays-only:end -->
 
 - [Trip Transport](/opt/muse/skills/trip-transport/SKILL.md)
 

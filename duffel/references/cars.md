@@ -92,7 +92,7 @@ mkdir -p ~/workspace/travel/duffel
 /opt/hatch/bin/duffel car-book --quote-id QUOTE_ID --driver-traveler ID
 ```
 
-- Driver details go in the secure traveler form, so values you don't already have stay out of this conversation and its transcript. When `missing_for_booking.car` lists fields for the driver, run `/opt/hatch/bin/duffel traveler-request --purpose car --traveler ID` with one `--field` per listed field. For a driver who is not saved yet, run it without `--traveler`, with `--field born_on --field email --field phone` and one `--prefill FIELD=VALUE` for each detail the user already gave you, `relationship` included.
+- Driver details go in the secure traveler form, so values you don't already have stay out of this conversation and its transcript. When `missing_for_booking.car` lists fields for the driver, run `/opt/hatch/bin/duffel traveler-request --purpose car --traveler ID` with one `--field` per listed field. For a driver who is not saved yet, run it without `--traveler`, with `--field born_on --field email --field phone` and one `--prefill FIELD=VALUE` for each detail the user already gave you, `relationship` included. Add `--travel-date` with the pickup date and `--passenger-type adult`, so the card shows the driver's age on that date.
 
 - Each run asks for a secure card in this chat, and a note after the result says whether the card is on screen. If it is open and working, point the user to it and wait for the save, even if they repeat the rental request. If the card is unavailable or the user reports that it will not open or save, use the missing-details fallback below.
 

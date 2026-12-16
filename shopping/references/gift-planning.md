@@ -40,7 +40,7 @@
 
 - When an answer could point in different directions, ask one follow-up about it before searching.
 
-- When the user shares a reference for a gift, such as a photo, product or post, ask what about it made them think of this person and how much it should influence the gift, if they haven't said. Then follow "Search by photo" or "Shop from a link" in the [Shopping skill](/opt/muse/skills/shopping/SKILL.md) to search with it.
+- When the user shares a reference for a gift, such as a photo, product or post, ask what about it made them think of this person and how much it should influence the gift, if they haven't said. Then search from it as a reference rather than the chosen gift: follow "Search by photo" in the [Shopping skill](/opt/muse/skills/shopping/SKILL.md) for a photo or screenshot, and read a link's product as its "Shop from a link" describes.
 
 - When the user declines to answer or asks you to just search, stop asking and go to **Search for gift ideas** with what you've gathered.
 

@@ -88,6 +88,15 @@ features:
     # the currency above it, instead of up to the larger of $25 or 5% above
     # it. The `flights` and `duffel route` CLIs read the gate themselves, so no
     # text switches on it. No command of its own.
+  flight-book-with-muse:
+    gk: hatch_flight_book_with_muse
+    # Every trip Muse books shows the flight list's own "Book with Muse"
+    # button: a trip that books on a website, the airline's or a seller's,
+    # carries no "Book on" button of its own, and `flights route` decides
+    # where the tapped trip books, as it does for every tap. A trip the
+    # traveler books themselves keeps its "Open on" button. The `flights` and
+    # `duffel route` CLIs read the gate themselves, so no text switches on it.
+    # No command of its own.
   duffel-link-at-approval:
     gk: hatch_travel_link_at_approval
     # A flight or stay asks for Link only when `book` stops before the
@@ -225,6 +234,9 @@ flights:
         to: --child-age
         list: repeat
       infants: --lap-infants
+      travelers:
+        to: --traveler
+        list: repeat
       cabin: --cabin
       max_stops: --max-connections
       depart_window: --depart-window

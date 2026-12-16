@@ -76,8 +76,9 @@ repeat-report rules below.
 
 Keep feedback replies brief and focused on what the user needs to know.
 
-1. Describe the feedback in terms any user could share, free of private data:
-   no names, contact details, addresses, account numbers, or amounts.
+1. Describe the feedback in the language the user's messages are written in
+   or ask for, in terms any user could share, free of private data: no names,
+   contact details, addresses, account numbers, or amounts.
    Do not claim an unverified cause.
    Everything about this user's own situation (their goal, their marathon,
    their job) belongs in `--context`, which never joins the report the Muse

@@ -146,6 +146,19 @@ ACCENT_REGION = {
     "European Spanish": ("es", "ES"),
     "Brazilian Portuguese": ("pt", "BR"),
     "European Portuguese": ("pt", "PT"),
+    "Tamil (India)": ("ta", "IN"),
+    "Malay (Malaysia)": ("ms", "MY"),
+    "Chinese (China)": ("zh", "CN"),
+    "Hindi (India)": ("hi", "IN"),
+    "French (France)": ("fr", "FR"),
+    "German (Germany)": ("de", "DE"),
+    "Portuguese (Brazil)": ("pt", "BR"),
+    "Portuguese (Portugal)": ("pt", "PT"),
+    "Spanish (Spain)": ("es", "ES"),
+    "Spanish (Mexico)": ("es", "MX"),
+    "Italian (Italy)": ("it", "IT"),
+    "Korean (South Korea)": ("ko", "KR"),
+    "Malay (Singapore)": ("ms", "SG"),
 }
 
 # Writing systems that give a saved voice's preview language away on their

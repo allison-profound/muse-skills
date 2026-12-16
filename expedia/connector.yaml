@@ -60,7 +60,7 @@ features:
     # `traveler-request`, which asks for missing ones in a secure chat form.
     # The same gate as Duffel's traveler-profiles feature.
 availability:
-  scopes: [internal-test, external-connectors-test, alpha, prod, prod-cvm, quail, swarm, swarm-cvm, canary, canary-cvm-2, debug-cvm]
+  scopes: [internal-test, external-connectors-test, alpha, prod, prod-cvm, quail, swarm, redteam, swarm-cvm, redteam-cvm, canary, canary-cvm-2, debug-cvm]
   gk: hatch_connector_exp_enable
   confidential_vm: true
 hotels:
