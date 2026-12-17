@@ -6,6 +6,10 @@
 
 - When the user asks which places in an area offer something or wants a complete list, start with an official listing for that question, such as one from a tourism board or venue association, rather than relying on search results or articles alone. Include any places the user has already booked in the area, check each candidate, and name the listing and its date in the answer.
 
+<!-- experiences-on-only:start -->
+- Pass a request for things to do, or to book tours, activities or attraction tickets at the destination, to [Experience Booking](/opt/muse/skills/experience-booking/SKILL.md), which compares them across experience partners in one search.
+
+<!-- experiences-on-only:end -->
 - Search for candidates with a place search, following the [Places Search](/opt/hatch/connectors/places/CONNECTOR.md) connector docs. `map.geocode` turns an address into coordinates, `map.reverse_geocode` names a coordinate and `map.navigation` plans a route, but none of them chooses a suitable place or establishes its hours.
 
 - Judge the results instead of following their rank. Set aside wrong-category, wrong-area and closed places unless the user asked about them, and search again with an exact name, a narrower type or clearer area when the set is weak. Let the question set how much to gather: one fact about the nearest or a named place needs the place that answers it, while a choice or a list needs several candidates.
@@ -48,8 +52,10 @@
 - These connectors depend on the user's channel or devices. `muse.connector_search` shows which ones this session has.
 
 - [HasData](/opt/hatch/connectors/hasdata/CONNECTOR.md) for Google Maps, Yelp and Yellow Pages listings and reviews as data.
+<!-- experiences-off-only:start -->
 
 - [Agoda](/opt/hatch/connectors/agoda/CONNECTOR.md) for finding things to do at the destination, including tours, attraction tickets and experiences.
+<!-- experiences-off-only:end -->
 
 ## Websites
 

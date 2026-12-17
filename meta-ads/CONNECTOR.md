@@ -102,7 +102,7 @@
 
 - The retired OAuth commands `authorize-url`, `exchange-code`, `refresh` and `disconnect` always return errors.
 
-- `error_reason: PROFESSIONAL_CONSENT_REQUIRED` means the runtime is showing the Meta Business Manager card and the tool did not run. Reply with one short sentence, such as "To connect your Meta Ads and professional account analytics, please review the Meta Business Manager connector and enable its access."
+- `error_reason: PROFESSIONAL_CONSENT_REQUIRED` means the runtime is showing the Meta Business Manager card and the tool did not run. In one short sentence, ask the user to review that card, calling it Meta Business Manager, the name the card shows.
 
 - Do not mention consent mechanics, tool calls or automatic resume, and do not retry or ask the user to say "try again". Approval on the card resumes the blocked request by itself.
 
@@ -339,11 +339,14 @@ FACEBOOK_REELS_MOBILE
 - An upload returns `image_hash` or `video_id` for later creative calls. Any approval it needs happens before the transfer, the Ads upload is never retried, and a failure after staging returns a `staged_media_handle` and marks the operation not retryable.
 
 <!-- meta-ads-scoped-discovery-only:start -->
-- `--output-dir <dir>` works only with `ads_creative_create_image_variations` and `ads_get_async_result`, which then save each image variation and return its `local_path` in `materialized_images`.
+- `--output-dir <dir>` works with `ads_creative_create_image_variations` and `ads_get_async_result`, which then save each image variation and return its `local_path` in `materialized_images`.
 <!-- meta-ads-scoped-discovery-only:end -->
 <!-- meta-ads-scoped-discovery-off-only:start -->
-- `call-tool --output-dir <dir>` works only with `ads_creative_create_image_variations` and `ads_get_async_result`, which then save each image variation and return its `local_path` in `materialized_images`.
+- `call-tool --output-dir <dir>` works with `ads_creative_create_image_variations` and `ads_get_async_result`, which then save each image variation and return its `local_path` in `materialized_images`.
 <!-- meta-ads-scoped-discovery-off-only:end -->
+<!-- shopify-sma-only:start -->
+- `ads_catalog_list_products` also takes `--output-dir` to save a selected product's photo, as the [catalog tool reference](references/tool-routing.md#selected-product-photo) explains.
+<!-- shopify-sma-only:end -->
 
 <!-- data-connections-only:start -->
 ## Use data connections

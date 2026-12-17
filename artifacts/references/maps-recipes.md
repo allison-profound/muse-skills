@@ -88,8 +88,8 @@ const map = MapHelpers.mountMap(el, { places, baseStyle: 'light' }, showPlaceLis
 - The hover text belongs to the page, so write it in the artifact's language. The default line is `name: value`. Pass `missingLabel` for the words a region with no value shows, or pass `tooltip`, a function of the feature, to replace the line entirely.
 
 - The published geometry:
-  - Countries use `https://external.xx.fbcdn.net/maps/static/boundaries/v1/countries.json` and join on `iso_2` or `iso_3`.
-  - US states use `https://external.xx.fbcdn.net/maps/static/boundaries/v1/us_states.json` and join on `postal_cod` or `iso_3166`.
+  - Countries use `https://external.xx.fbcdn.net/maps/static/boundaries/v2/countries.json` and join on `iso_2` or `iso_3`.
+  - US states use `https://external.xx.fbcdn.net/maps/static/boundaries/v2/us_states.json` and join on `postal_cod` or `iso_3166`.
 
 ## Navigation links
 

@@ -21,15 +21,19 @@
 - Add each bag with `--bag BAG:QUANTITY` on `validate-booking` and `book`, using `bag` from that list, such as `--bag 1-1.1-checked-23kg:1`. Bag prices are added to the total the user approves, so the user should know each bag and its price before they approve.
 
 <!-- traveler-profiles-off-only:start -->
-- When the user picks an offer, call `wallet.list_payment_methods` with `provider: "stripe-link"` and `wallet.get_user_info` in the same turn. Fill the trip email and phone from the conversation, `~/USER.md` and `wallet.get_user_info`. Use the user's own name for a passenger only when the conversation shows the user is flying; each other passenger needs their own legal name. Show the prefilled name, email and phone in your question so the user can correct a name that differs from their ID.
+- When the user picks an offer, call `wallet.get_user_info`. Fill the trip email and phone from the conversation, `~/USER.md` and `wallet.get_user_info`. Use the user's own name for a passenger only when the conversation shows the user is flying; each other passenger needs their own legal name. Show the prefilled name, email and phone in your question so the user can correct a name that differs from their ID.
 <!-- traveler-profiles-off-only:end -->
 <!-- traveler-profiles-only:start -->
-- When the user picks an offer, call `wallet.list_payment_methods` with `provider: "stripe-link"`, `wallet.get_user_info` and `/opt/hatch/bin/duffel travelers` in the same turn. `travelers` lists the user's saved travelers, each with an `id`, names, `relationship` (`self` is the user), `saved_fields` and `missing_for_booking`, and leaves their saved details out. Match each passenger to a saved traveler by name or relationship, the user only when the conversation shows the user is flying.
+- When the user picks an offer, run `/opt/hatch/bin/duffel travelers` and call `wallet.get_user_info` in the same turn, for the contact details a traveler card can be prefilled with. `travelers` lists the user's saved travelers, each with an `id`, names, `relationship` (`self` is the user), `saved_fields` and `missing_for_booking`, and leaves their saved details out. Match each passenger to a saved traveler by name or relationship, the user only when the conversation shows the user is flying.
 <!-- traveler-profiles-only:end -->
+<!-- duffel-link-at-approval-off-only:start -->
+- When the user picks an offer, call `wallet.list_payment_methods` with `provider: "stripe-link"` in the same turn.
+<!-- duffel-link-at-approval-off-only:end -->
 - In the same `wallet.get_user_info` result, `agent_wallet_spend_limits` holds the user's Link limits in minor units. When the offer is in the wallet's `default_spend_request_currency` and its total is above `per_transaction.limit` or the `daily` or `thirty_day` `remaining`, tell the user before collecting details: they can raise the limit in Link, which covers every Link card, or book on the airline's own site. `book` refuses such a purchase before the approval card with `link_spend_limit_exceeded`. When the currency differs or `default_spend_request_currency` is absent, skip this check and let `book` decide.
+- `validate-booking` also reports `link_payment`: the card Link would charge unless the user picks another on the approval card, or `card_refused` when Link takes none of the user's cards for this total.
 <!-- duffel-link-at-approval-only:start -->
 
-- Link's connection waits for `book`, which stops before the approval when Link can't pay: collect the traveler details first, and leave Link out of those messages.
+- Link's connection waits for `book`, which stops before the approval when Link can't pay: collect the traveler details first, and leave Link's setup out of those messages.
 <!-- duffel-link-at-approval-only:end -->
 
 <!-- traveler-profiles-off-only:start -->
@@ -117,7 +121,7 @@
 /opt/hatch/bin/duffel validate-booking --offer-id OFFER --booking-json JSON
 ```
 
-- Validation refreshes the offer and checks travelers, documents, seats and loyalty, without payment or approval. Ask for every `required_missing` and `invalid` item together and rerun until `ready_to_book: true`. An offer from a search run in an earlier turn may have expired: when validation answers `offer_unavailable`, run that search again in the same turn, validate the offer with the same dated flights, cabin and fare brand from the new file, and mention only a changed price or term.
+- Validation refreshes the offer and checks travelers, documents, seats and loyalty, without payment or approval. Ask for every `required_missing` and `invalid` item together and rerun until `ready_to_book: true`. An offer from a search run in an earlier turn may have expired: when validation answers `offer_unavailable` with neither `same_fare` nor `same_flights`, run that search again in the same turn, validate the offer with the same dated flights, cabin and fare brand from the new file, and mention only a changed price or term.
 <!-- traveler-profiles-only:start -->
 - For a saved traveler, ask for a missing or invalid profile field with `traveler-request` and that `--field`, the same way as above. `passenger_age` is different: the traveler's age on the final flight's departure date differs from the age the offer was searched with, so confirm that age with the user and search again with it, and ask for `born_on` only when they say the saved birth date is wrong. `traveler_details_unavailable` means their saved details couldn't be read or used: its `error` names the cause, and its `next` says what to do.
 <!-- traveler-passport-only:start -->
@@ -132,7 +136,7 @@
 - Validation also checks whether Link can pay. `payment_setup_required` means `book` would stop for Link setup, even when `ready_to_book` is true. Share its `next_action.markdown` unchanged at the end of the same message that asks for any missing details, so the user sets up Link while answering, and don't run `book` until Link is ready. Keep the offer and booking JSON and follow its `resume`; the user doesn't pick the flight again.
 <!-- duffel-link-at-approval-off-only:end -->
 <!-- duffel-link-at-approval-only:start -->
-- Validation also checks whether Link can pay, and says nothing about it: collect the traveler details first. When Link isn't ready, `book` stops before the approval with the setup step and the same flights for the airline's website, as **Book** describes.
+- Validation also checks whether Link can pay, and asks for no Link setup: collect the traveler details first. When Link isn't ready, `book` stops before the approval with the setup step and the same flights for the airline's website, as **Book** describes.
 <!-- duffel-link-at-approval-only:end -->
 
 - Treat `selected_offer` as the current itinerary, price, bags and fare terms. Check each slice's `from` and `to` against the chosen airports, and stop if they differ.

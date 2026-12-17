@@ -134,6 +134,10 @@ consent_screen:
           omit: true
         united_kingdom:
           omit: true
+        country_br:
+          omit: true
+        country_au:
+          omit: true
     - "Muse will exchange info with Instagram Messages. To learn more, view Meta's [terms](https://www.facebook.com/terms/) and [privacy policy](https://www.facebook.com/privacy/policy/)."
     - variants:
         confidential_vm:

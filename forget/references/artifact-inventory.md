@@ -190,7 +190,7 @@
 
   - The interests job's entries in
     `~/workspace/self_improvement/interests/entries.json`, the judged entries `~/workspace/self_improvement/interests/judged_entries.json` and the
-    `~/memory/ads/interests.md` file rendered from them. Stage each matching
+    `~/memory/interests/interests.md` file rendered from them. Stage each matching
     entry's `entry_id` under `interests_entries`.
 
   - Each job's `~/workspace/self_improvement/<job>/NOTES.md`, which may name

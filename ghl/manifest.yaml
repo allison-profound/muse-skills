@@ -369,4 +369,8 @@ consent_screen:
           omit: true
         united_kingdom:
           omit: true
+        country_br:
+          omit: true
+        country_au:
+          omit: true
     - "Muse will exchange info with HighLevel. To learn more, view their [terms](https://www.gohighlevel.com/terms-of-service) and [privacy policy](https://www.gohighlevel.com/privacy-policy)."

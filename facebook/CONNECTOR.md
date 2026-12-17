@@ -245,6 +245,12 @@
 
 - Personal<!-- facebook-group-posts-only:start --> and Group<!-- facebook-group-posts-only:end --> posts, comments, Page writes<!-- facebook-group-moderation-only:start -->, Group moderation<!-- facebook-group-moderation-only:end --> and Marketplace publishes, edits and deletes<!-- marketplace-availability-only:start -->, and `listing set-availability`<!-- marketplace-availability-only:end --> each show the user an approval card. Creating a draft listing uses the normal permission prompt, and saved-item changes are allowed by default.
 
+- Exception: comments and replies on the user's own posts skip the card once the user picks Always allow for "Add comments on your posts".
+
+<!-- facebook-post-editing-only:start -->
+- Exception: text edits of existing posts skip the card once the user picks Always allow for "Edit your posts".
+<!-- facebook-post-editing-only:end -->
+
 <!-- facebook-events-write-only:start -->
 - Event creates, edits and deletes show the user an approval card too.
 

@@ -70,6 +70,8 @@
 
 - `posts edit` replaces the whole message of a published post. For a partial correction, combine the requested change with the rest of the original message. A Page analytics `caption_excerpt` may be shortened, so ask for the complete replacement text when that is all the available text.
 
+- Always allow for "Edit your posts" skips the card, so chat is where the user reviews text you wrote or rewrote before it goes live. Show the full replacement text and the Page, and wait for their yes before running `pages posts edit`. The user's exact full replacement text needs no extra wording confirmation.
+
 - Attachments and individual media captions stay unchanged. The existing post remains in place.
 
 - An edit receipt returns `page_id`, `post_id` and `post_url`. Show the returned post link and confirm the edit.

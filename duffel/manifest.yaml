@@ -1,6 +1,6 @@
 version: 1
 gating:
-  allowed_countries: [US, PR, CA, AU, GB, FR, DE, IT, PT, ES, IE]
+  allowed_countries: [US, PR, CA, AU, GB, FR, DE, IT, PT, ES, IE, BE, HR, LU, NL]
 metadata:
   visible_in_settings: false
 auth: none

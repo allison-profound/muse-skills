@@ -79,6 +79,8 @@
 
 ## Present products and the cart
 
+- When confirming that an item priced by weight was added to the cart, or when including it in a checkout summary, use the item’s `hint` when the verified cart supplies it, along with the quantities and prices from that cart. For an `add-to-cart` receipt, use its `price_summary` when present.
+
 - Preserve Instacart's retailer and product order, prices, brands, images and availability, never rerank results and never supply a missing price, brand, image, availability or quantity. Do not compare prices across Instacart retailers or recommend a retailer based on price. User-requested comparisons with another service follow the [Groceries](/opt/muse/skills/groceries/SKILL.md) skill.
 
 - Save the complete output of each `search-products` call to a file. Use `result` for Instacart's search details and choose product IDs from the top-level `products` array. Pass the original files and selected IDs to `shopping.resolve_results`, then pass its `path` to `shopping.create_shopping_results_widget`. If the search returns `shopping_results_error`, explain why the cards could not be shown.
@@ -116,7 +118,7 @@
 <!-- instacart-native-checkout-only:start -->
 - When first summarizing the cart in a shopping task, tell the user they can choose or change the tip before placing the order, unless already explained in this conversation. Do not repeat this on every cart change; remind them if they ask about tipping. Quote the selected tip only after a checkout response confirms it.
 
-- Use native checkout for delivery with the saved Instacart payment method. After a checkout request, including a checkout-with-assistant tap, read the cart and call `initialize-checkout` with `result.artifacts.cart.cart_id`. Omit `address_id`. Pickup or a different payment method requires the Instacart flow indicated by the returned hint or URL.
+- Use native checkout for delivery with the saved Instacart payment method. After a checkout request, including a checkout-with-assistant tap, read the cart and call `initialize-checkout` with `result.artifacts.cart.cart_id`. Omit `address_id`. For pickup, follow the returned Instacart hint or URL. If the user asks to use a different payment method, share Instacart’s instructions in `steps.payment.hint`.
 
 ```text
 /opt/hatch/bin/instacart initialize-checkout --arguments-json '{"cart_id":"<latest cart id>"}'
@@ -135,6 +137,8 @@
 - Apply the choice with `update-checkout`. Send the selected preset's ID in `tip`, including a zero-dollar preset. Send integer cents for a custom tip. For a displayed exact amount or a custom amount the user entered, add the local flag `--confirmed-tip-cents <cents>`. For a newly selected percentage whose amount was not shown, ask the user to confirm the returned dollar amount, then save that choice with the confirmed cents. Read `tip_confirmed` and `tip_next_action` at the top level of the CLI response. Follow `tip_next_action` for any outstanding choice.
 
 - Review the returned retailer, delivery address and time, drop-off instructions, saved card, itemized `cost`, and legal disclosures. Amounts are integer cents. The quoted card hold is `auth_amount`. Never infer it from the total or from prose. Never request card numbers in chat.
+
+- Before requesting purchase approval, summarize the order in chat. Include the retailer, delivery address, selected delivery option, and the delivery time or window Instacart quotes. Mention any drop-off instructions saved for this order. Show the item subtotal, each quoted fee by name and amount, tax, tip, and estimated total. Briefly offer to adjust the delivery time or explain the fees.
 
 - When the tip is confirmed, `status` is `ready_for_complete`, and all messages are resolved, call `finalize-checkout` once. It presents a native purchase approval with the current items, charges, delivery, saved payment and legal disclosures before sending the order. The purchase approval is the confirmation step; do not request an extra chat confirmation or launch a browser checkout in parallel. On denial, stop. If the user later asks to retry that cart, call `initialize-checkout` without `--requested-tip-percent` and ask for a fresh tip choice on the new checkout.
 

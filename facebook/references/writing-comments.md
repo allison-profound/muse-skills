@@ -12,7 +12,9 @@
 
 - Before replying, read the comments to find the right parent comment ID.
 
-- A native approval shows the user the post link and the exact text before a single write. Each comment needs its own fresh approval.
+- Comments and replies on the user's own posts ask by default, but skip the card when "Add comments on your posts" is set to Always allow. Comments and replies on other people's posts show the post link and exact text for approval every time.
+
+- Always allow for "Add comments on your posts" skips the card on the user's own posts, so chat is where the user reviews a comment or reply you wrote before it goes live. Show the full text and the post it goes on, and wait for their yes before running `post comments add`. The user's exact comment text needs no extra wording confirmation.
 
 - A successful receipt contains `comment_id` and `comment_url`. Return the `comment_url` as a clickable link. Never repeat the write to get a link, to verify success or to handle a later confirmation of the same request.
 

@@ -125,4 +125,8 @@ consent_screen:
           omit: true
         united_kingdom:
           omit: true
+        country_br:
+          omit: true
+        country_au:
+          omit: true
     - "Muse will exchange info with Slack. To learn more, view their [terms](https://slack.com/terms-of-service/user) and [privacy policy](https://slack.com/trust/privacy/privacy-policy)."

@@ -127,9 +127,9 @@ export type MapPlace = {
 /** Country and US-state geometry, served with `access-control-allow-origin: *`. */
 export const BOUNDARIES = {
   countries:
-    'https://external.xx.fbcdn.net/maps/static/boundaries/v1/countries.json',
+    'https://external.xx.fbcdn.net/maps/static/boundaries/v2/countries.json',
   usStates:
-    'https://external.xx.fbcdn.net/maps/static/boundaries/v1/us_states.json',
+    'https://external.xx.fbcdn.net/maps/static/boundaries/v2/us_states.json',
 } as const;
 
 export type MapOverlay = {

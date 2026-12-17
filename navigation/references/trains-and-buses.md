@@ -19,14 +19,14 @@ mkdir -p ~/workspace/travel/tokyo-osaka
 
 - Start one `browser.browse` task per printed site in one step, `url` the site's `url` and `task` its `assignment`, adding a limit of the traveler's the flags lack, such as a class. The reads take several minutes.
 
-- When a read reports, save its JSON report yourself, as the first step, as its own file in the journey's directory named for the site; the browser writes no file, and the files are what `transport list`, `merge` and `route` read. A read that reports blocked, a site error or no departures has had its share of the search. A read still running six minutes after it started will not report, and its window can close (`browser.windows`, `action` `close`).
+- A read's result names the file the runtime wrote its departures to, as `departures_file` under `~/workspace/browser_transport/`; that path is what `transport list`, `merge` and `route` read, as named, without reading or copying the file. A result without one carries the departures in its report alone: that JSON is saved by hand as its own file in the journey's directory, named for the site. A read that reports blocked, a site error or no departures has had its share of the search. A read still running six minutes after it started will not report, and its window can close (`browser.windows`, `action` `close`).
 
 - Departures reach the user through the list, shown as soon as an operator's read reports: merge what has reported and present it, noting which site is still being read. When the operators' reads ended without departures, the first reseller's report is shown the same way. A later report merges again, and a second list carries the departures the first lacked or that undercut a listed one.
 
 - `transport list` prints one line per departure from each file, for choosing rows without reading the files by hand. `transport merge` builds the one list from the files, each under its site id, with the journey's currency and `--travelers` for everyone searched for; a single file merges too, so the list and the booking read one file. When the traveler narrows the time of day after the reads, `--depart-after` and `--depart-before` on the merge present the files already read.
 
 ```sh
-/opt/hatch/bin/transport merge --source smartex=~/workspace/travel/tokyo-osaka/smartex.json --source jr_east=~/workspace/travel/tokyo-osaka/jr_east.json --currency JPY --travelers 2 --out ~/workspace/travel/tokyo-osaka/transport.json
+/opt/hatch/bin/transport merge --source smartex=~/workspace/browser_transport/smartex-3f9a1c2e.json --source jr_east=~/workspace/browser_transport/jr_east-8b0d41e7.json --currency JPY --travelers 2 --out ~/workspace/travel/tokyo-osaka/transport.json
 ```
 
 - The source files and the merged file stay as written until the user has chosen; the booking reads the site the merged file points at.

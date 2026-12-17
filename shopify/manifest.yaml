@@ -1,4 +1,5 @@
 version: 1
+declarable_scopes: [read_all_orders, read_analytics, read_apps, read_companies, read_legal_policies, read_reports, write_checkout_branding_settings, write_checkouts, write_collective.access, write_content, write_customers, write_digital_products_product, write_discounts, write_draft_orders, write_files, write_fulfillments, write_inventory, write_locales, write_locations, write_marketing_events, write_markets, write_merchant_managed_fulfillment_orders, write_metaobject_definitions, write_metaobjects, write_online_store_navigation, write_order_edits, write_orders, write_price_rules, write_products, write_publications, write_returns, write_shipping, write_themes, write_translations, write_validations, write_theme_agent.access]
 metadata:
   visible_in_settings: true
 auth:
@@ -15,57 +16,53 @@ auth:
       type: oauth
       authorization_url: https://setup.shopify.com/oauth/authorize
       token_url: https://setup.shopify.com/oauth/token
-      scope: read_all_orders read_analytics read_apps read_companies read_legal_policies read_reports write_checkout_branding_settings write_checkouts write_collective.access write_content write_customers write_digital_products_product write_discounts write_draft_orders write_files write_fulfillments write_inventory write_locales write_locations write_marketing_events write_markets write_merchant_managed_fulfillment_orders write_metaobject_definitions write_metaobjects write_online_store_navigation write_order_edits write_orders write_price_rules write_products write_publications write_returns write_shipping write_themes write_translations write_validations
+      scope: read_all_orders read_analytics read_apps read_companies read_legal_policies read_reports write_checkout_branding_settings write_checkouts write_collective.access write_content write_customers write_digital_products_product write_discounts write_draft_orders write_files write_fulfillments write_inventory write_locales write_locations write_marketing_events write_markets write_merchant_managed_fulfillment_orders write_metaobject_definitions write_metaobjects write_online_store_navigation write_order_edits write_orders write_price_rules write_products write_publications write_returns write_shipping write_themes write_translations write_validations write_theme_agent.access
       token_endpoint_auth_method: none
     guest:
       tools:
       - search_docs_chunks
-      - validate_graphql_codeblocks
-      - find-mock-shop-catalogs
-      - generate-domain-names
-      - generate-business-names
+      - find_mock_shop_catalogs
+      - use_skill
     tool_names:
       shopify_sma.read: []
       shopify_sma.write: []
       shopify_sma.onboard: []
       documentation.read:
       - search_docs_chunks
-      - validate_graphql_codeblocks
+      - use_skill
       planning.read:
-      - find-mock-shop-catalogs
-      - generate-domain-names
-      - generate-business-names
+      - find_mock_shop_catalogs
       catalog.read:
-      - get-shop-info
-      - search_products
-      - get-product
-      - get-inventory-levels
-      - search_collections
-      - get-collection
-      orders.read:
-      - list-orders
-      - get-order
-      - list-customers
+      - store_info
       admin.read:
-      - run-analytics-query
       - graphql_schema
       - graphql_query
-      catalog.manage:
-      - create-product
-      - update-product
-      - bulk-update-product-status
-      - set-inventory
-      - add-to-collection
-      - create-collection
-      - update-collection
       catalog.import:
-      - import-mock-shop-catalog
-      discounts.manage:
-      - create-discount
+      - import_mock_shop
       store.switch:
       - switch-shop
       admin.manage:
       - graphql_mutation
+      themes.edit:
+      - theme_bash
+      themes.manage:
+      - theme_commit
+      themes.publish:
+      - theme_publish
+      themes.read:
+      - theme_screenshot
+      files.manage:
+      - upload_file
+      apps.manage:
+      - open-digital-products-install
+      digital_products.read:
+      - get-digital-products-install-status
+      - get-digital-product
+      digital_products.manage:
+      - create-digital-product
+      - upload-digital-product-file
+      digital_products.publish:
+      - publish-digital-product
 connector: shopify
 category: business
 display_name: Shopify
@@ -93,24 +90,29 @@ actions:
     label: Read Shopify documentation, store planning suggestions, and store data
     methods:
       documentation.read:
-        label: Search Shopify documentation and validate GraphQL operations
-        approval_phrase: search Shopify documentation and validate GraphQL operations
+        label: Search Shopify documentation and read Shopify guides
+        approval_phrase: search Shopify documentation and read Shopify guides
         response_guard: disabled
       planning.read:
-        label: Read sample catalogs, business names, and available domains
+        label: Read sample catalogs
         approval_phrase: read Shopify store planning suggestions
         response_guard: disabled
       catalog.read:
-        label: Read products, collections, inventory, and store details
-        approval_phrase: read catalog and inventory data in your Shopify store
-        response_guard: disabled
-      orders.read:
-        label: Read orders and customers
-        approval_phrase: read orders and customers in your Shopify store
+        label: Read store details
+        approval_phrase: read Shopify store details
         response_guard: disabled
       admin.read:
-        label: Read analytics and other Shopify Admin data
-        approval_phrase: read analytics or other Shopify Admin data
+        label: Read analytics, orders, customers, and other store data
+        approval_phrase: read analytics, orders, customers, or other Shopify Admin data
+        response_guard: disabled
+      themes.read:
+        label: Read theme screenshots and preview links
+        requires_scopes: ["write_themes write_theme_agent.access"]
+        approval_phrase: read a Shopify theme preview
+        response_guard: disabled
+      digital_products.read:
+        label: Read Digital Products and app status
+        approval_phrase: read Shopify Digital Products and app status
         response_guard: disabled
       shopify_sma.read:
         label: Check the Facebook & Instagram app connection
@@ -119,21 +121,41 @@ actions:
     default: ask
     label: Create or change Shopify store data
     methods:
-      catalog.manage:
-        label: Create and update products, collections, and inventory
-        approval_phrase: change catalog or inventory data in your Shopify store
       catalog.import:
         label: Import and publish sample products and collections
         approval_phrase: import and publish sample products and collections in your Shopify store
-      discounts.manage:
-        label: Create discounts
-        approval_phrase: create discounts in your Shopify store
       store.switch:
         label: Switch the connected store
         approval_phrase: switch the connected Shopify store
       admin.manage:
-        label: Change other Shopify Admin data with GraphQL
-        approval_phrase: change other Shopify Admin data with GraphQL
+        label: Update store data with GraphQL
+        approval_phrase: change Shopify Admin data with GraphQL
+      themes.edit:
+        label: Prepare pending theme edits
+        requires_scopes: ["write_themes write_theme_agent.access"]
+        approval_phrase: prepare pending edits to a Shopify theme
+      themes.manage:
+        label: Save pending theme edits
+        requires_scopes: ["write_themes write_theme_agent.access"]
+        approval_phrase: save pending edits to a Shopify theme
+      themes.publish:
+        label: Publish a theme
+        requires_scopes: ["write_themes write_theme_agent.access"]
+        approval_phrase: publish a Shopify theme
+      files.manage:
+        default: allow
+        label: Get a file upload link
+        approval_phrase: get a Shopify file upload link
+      apps.manage:
+        default: allow
+        label: Prepare the Digital Products app
+        approval_phrase: get the Shopify Digital Products installation link
+      digital_products.manage:
+        label: Create drafts and prepare digital product assets
+        approval_phrase: create Shopify digital product drafts and prepare their assets
+      digital_products.publish:
+        label: Publish a digital product
+        approval_phrase: publish a Shopify digital product
   shopify_sma_write:
     default: ask
     label: Connect to Facebook and Instagram
@@ -151,14 +173,6 @@ actions:
           deny: "Not now"
           deny.task: "Not now"
 commands:
-  status: null
-  authorize-url: null
-  exchange-code: null
-  disconnect: null
-  list-tools: null
-  # The CLI classifies every reviewed Shopify tool at runtime. Unknown or
-  # newly advertised tools remain unavailable until explicitly mapped.
-  call-tool: null
   "meta-app status": shopify_sma.read
   "meta-app install": shopify_sma.write
   "meta-app onboard": shopify_sma.onboard

@@ -21,7 +21,11 @@
 
 ## Read the inbox
 
-- `inbox` lists threads with a preview of recent messages. `--folder` selects `inbox`, the default, `pending` for message requests from accounts the user does not follow, or `spam`. Read a thread's messages with `thread --thread-fbid ID`.
+- `inbox` lists threads with a preview of recent messages. Read a thread's messages with `thread --thread-fbid ID`.
+
+- Use only `inbox` (the default), `pending`, or `spam` for `--folder`. Use `pending` for message requests.
+
+- For requests about Primary or General, call `inbox --folder inbox` and explain that the CLI returns the combined inbox and cannot filter by those tabs.
 
 ```sh
 /opt/hatch/bin/instagram-messages-cli inbox --account-id ACCOUNT_ID --first 20 --message-count 3
@@ -42,6 +46,10 @@
 - `top-recipients` lists the people and group chats Instagram ranks highest when the user shares a post. Use `--count N` when the user requests a specific number; otherwise omit it to use the server default, currently 10. Fetch another page when needed by passing the previous response's `page_max_id` as `--page-max-id`.
 
 - `filtered-inbox --selected-filter FILTER` works only for professional accounts, meaning creator or business, so check the account type with `/opt/hatch/bin/instagram-cli accounts` first. The filters are `unread`, `unanswered`, `starred`, `groups`, `verified`, `followers`, `creators` and `other-participant-followers100k-plus`, with optional `--thread-limit`, `--message-count` and `--folder`.
+
+- For ordinary DM reply triage, read one page of 20-50 threads. On professional accounts, start with `filtered-inbox --selected-filter unanswered --thread-limit 20`; otherwise use `inbox --first 20`. Fetch further pages only when the user explicitly asks for full coverage, keeping each page at 20-50 threads.
+
+- State that the summary covers only the messages actually read and mention when more results remain. Do not describe a partial read as covering the whole inbox.
 
 - Match calls to the task. Do not fetch thread after thread across a large inbox unless the user wants that scope, and never set up frequent or persistent polling.
 

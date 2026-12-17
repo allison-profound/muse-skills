@@ -54,13 +54,25 @@
 
 - [Event Tickets](/opt/muse/skills/event-tickets/SKILL.md) for shows, games and other ticketed events.
 
+<!-- experiences-off-only:start -->
 - [Place Discovery](/opt/muse/skills/place-discovery/SKILL.md) for neighborhoods, attractions and things to do.
+<!-- experiences-off-only:end -->
+<!-- experiences-on-only:start -->
+- [Place Discovery](/opt/muse/skills/place-discovery/SKILL.md) for neighborhoods and attractions.
+
+- [Experience Booking](/opt/muse/skills/experience-booking/SKILL.md) for things to do, tours, activities and attraction tickets to book at the destination.
+<!-- experiences-on-only:end -->
 
 - [Flight Tracking](/opt/muse/skills/flight-tracking/SKILL.md) for status and fare monitoring once flights are booked, and [Trip Transport](/opt/muse/skills/trip-transport/SKILL.md) for a status watch on a booked train, long-distance bus or ferry.
 
 - Stay in planning until the user asks to book.
 
+<!-- experiences-off-only:start -->
 - For attractions, tours and other activities, compare the operator's own site with a strong reseller and follow [checkout](/opt/muse/assets/booking/references/checkout.md) when the user books.
+<!-- experiences-off-only:end -->
+<!-- experiences-on-only:start -->
+- For an attraction or activity that [Experience Booking](/opt/muse/skills/experience-booking/SKILL.md) doesn't find, compare the operator's own site with a strong reseller and follow [checkout](/opt/muse/assets/booking/references/checkout.md) when the user books.
+<!-- experiences-on-only:end -->
 
 ## Available connectors
 
@@ -83,8 +95,10 @@
 - These connectors depend on the user's channel or devices. `muse.connector_search` shows which ones this session has.
 
 - [MobiMatter](/opt/hatch/connectors/mobimatter_mcp/CONNECTOR.md) for travel eSIM plans and data usage abroad.
+<!-- experiences-off-only:start -->
 
 - [Agoda](/opt/hatch/connectors/agoda/CONNECTOR.md) for finding things to do at the destination, including tours, attraction tickets and experiences.
+<!-- experiences-off-only:end -->
 
 - [Klook](/opt/hatch/connectors/klook/CONNECTOR.md) for hotels, attraction tickets, tours and activities.
 

@@ -88,4 +88,8 @@ consent_screen:
           omit: true
         united_kingdom:
           omit: true
+        country_br:
+          omit: true
+        country_au:
+          omit: true
     - "Muse will exchange info with Klaviyo. To learn more, view their [terms](https://www.klaviyo.com/legal/terms-of-service) and [privacy policy](https://privacy.klaviyo.com/policies/?name=klaviyo-privacy-policy)."

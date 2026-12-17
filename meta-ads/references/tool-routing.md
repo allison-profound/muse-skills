@@ -184,7 +184,8 @@
 <!-- shopify-sma-only:start -->
 ### Selected product photo
 
-- To get the photo of a selected catalog product, read the product with `ads_catalog_list_products`. Include `main_image` in `fields`. The default fields do not include it. Save the photo from `main_image.url` to the workspace without changes.
+- To save the main photo for one selected product or variant, call `ads_catalog_list_products` with its numeric `product_id` as `entity_id` and `--output-dir workspace/your_files`. If the advertiser selected several products, scope the reads to those items.
+- For each selected product, use the `local_path` from the `materialized_images` entry with the matching `product_id`. If there is no saved file for a selected item, say which photo is missing and ask the advertiser for it. Use the files returned by the tool rather than fetching `main_image.url` yourself.
 <!-- shopify-sma-only:end -->
 ### Arguments
 

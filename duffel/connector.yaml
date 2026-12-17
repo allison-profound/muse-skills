@@ -27,6 +27,14 @@ features:
     # book signed in on the airline's website, or, for a Duffel trip, add the
     # number in the traveler card. The Flight Booking skill's and this guide's
     # flight-loyalty-sign-in blocks switch on it. No command of its own.
+  airline-site-start-at-pick:
+    gk: hatch_flight_airline_site_start_at_pick
+    # A flight booked on the airline's website starts its browser task at the
+    # pick once every traveler's legal name is known, with each saved
+    # traveler's reference; a birth date or gender that is not saved goes onto
+    # the airline's own form during a takeover, with no secure traveler card
+    # first. The Flight Booking skill's airline-site-start-at-pick blocks
+    # switch on it. No command of its own.
   trip-plan-flow:
     gk: hatch_trip_plan_flow
     # The trip plan flow: the travel skills' trip-plan-flow blocks (Trip
@@ -88,21 +96,22 @@ features:
     # the currency above it, instead of up to the larger of $25 or 5% above
     # it. The `flights` and `duffel route` CLIs read the gate themselves, so no
     # text switches on it. No command of its own.
-  flight-book-with-muse:
-    gk: hatch_flight_book_with_muse
-    # Every trip Muse books shows the flight list's own "Book with Muse"
-    # button: a trip that books on a website, the airline's or a seller's,
-    # carries no "Book on" button of its own, and `flights route` decides
-    # where the tapped trip books, as it does for every tap. A trip the
-    # traveler books themselves keeps its "Open on" button. The `flights` and
-    # `duffel route` CLIs read the gate themselves, so no text switches on it.
-    # No command of its own.
+  google-booking-page:
+    gk: hatch_flight_google_booking_page
+    # A booking of a Google Flights trip on the airline's site starts on
+    # Google's booking options page for the trip, whose Continue button opens
+    # the airline's site with the flights and the fare chosen, instead of the
+    # airline's search or home page; a hand-off takes that page in place of
+    # the airline's home page. The `flights` and `duffel route` CLIs read the
+    # gate themselves, so no text switches on it. No command of its own.
   duffel-link-at-approval:
     gk: hatch_travel_link_at_approval
     # A flight or stay asks for Link only when `book` stops before the
     # approval, with why it's needed and the same trip or stay for a seller's
     # website when the user would rather not connect it; validate-booking and
-    # stay-quote then say nothing about Link. Checked in the worker, since
+    # stay-quote then ask for no Link setup, though once Link is ready their
+    # `link_payment` still names the card. Checked
+    # in the worker, since
     # `book` has no connector method. Expedia's `expedia-link-at-approval`
     # has its own gate, so the two ramp apart.
 non_confidential: true

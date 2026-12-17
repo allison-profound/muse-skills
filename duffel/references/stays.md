@@ -124,8 +124,9 @@ mkdir -p ~/workspace/travel/duffel
 <!-- duffel-link-at-approval-off-only:end -->
 <!-- duffel-link-at-approval-only:start -->
 
-- The quote also checks whether Link can pay, and says nothing about it: ask for the guest details first. When Link isn't ready, `book` stops before the approval with the setup step and the same stay for a seller's website, as **Book** describes.
+- The quote also checks whether Link can pay, and asks for no Link setup: ask for the guest details first. When Link isn't ready, `book` stops before the approval with the setup step and the same stay for a seller's website, as **Book** describes.
 <!-- duffel-link-at-approval-only:end -->
+- The quote's `link_payment` names the card Link would charge, or gives `card_refused` when Link takes none of the user's cards for this total.
 
 ## Book
 

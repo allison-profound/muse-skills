@@ -8,7 +8,7 @@
 
 ## Make a focused research pass
 
-- For a Page, use its identity, available insights and up to ten posts from the last 90 days. For a professional Instagram account, use its profile and recent posts. Follow pagination when resolving linked identities.
+- For a Page, use its identity, available insights and up to ten posts from the last 90 days. Call a post recent only when its displayed date shows it. For a professional Instagram account, use its profile and recent posts. Follow pagination when resolving linked identities.
 
 - Check the official website and useful corroborating public sources for offerings, location, audience and visible business tools. The user's description can resolve sparse evidence; attribute it to them.
 
@@ -20,6 +20,6 @@
 
 - Separate verified facts, inferences and gaps. Keep source links, date time-sensitive findings and use returned metrics for performance claims. An advertised workshop does not prove it is the best-selling service.
 
-- Return offerings, audience, verified profiles, website, sources and important gaps. Report recent activity and Ads eligibility separately. Invite corrections for a direct request; a delegating parent owns its reply and widgets.
+- Return offerings, audience, verified profiles, website, sources and important gaps. Report Ads eligibility separately, and recent activity with each item's date and source link. Invite corrections for a direct request; a delegating parent owns its reply and widgets.
 
 - Keep research in the conversation. This guide creates no schedule, ongoing task or separate business-memory file. Follow the owner's current request rather than proposing commitments from speculative needs.

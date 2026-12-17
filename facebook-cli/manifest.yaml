@@ -300,18 +300,30 @@ actions:
     methods:
       post.create:
         approval_policy: fresh_consent_only
-        label: Post and edit content on your Profile
-        approval_phrase: post and edit content on your Profile
+        label: Publish posts to your profile
+        approval_phrase: post to your Facebook profile
         approval_button_variants:
           photo_story:
             approval_phrase: add this photo to your Facebook story
+      post.edit:
+        label: Edit your posts
+        approval_phrase: edit this Facebook post
+        exact_allow_once: true
+        approval_buttons:
+          allow_always: Always allow editing your profile, Group and Page posts
       groups.posts.create_and_edit:
         approval_policy: fresh_consent_only
-        label: Post and edit Groups content
-        approval_phrase: post and edit Groups content
+        label: Post Groups content
+        approval_phrase: post Groups content
+      comment.add_own_post:
+        label: Add comments on your posts
+        approval_phrase: add this comment or reply on your Facebook post
+        exact_allow_once: true
+        approval_buttons:
+          allow_always: Always allow comments and replies on your own posts
       comment.add:
         approval_policy: fresh_consent_only
-        label: Add text comments and replies
+        label: Comment on others' posts
         approval_phrase: add this Facebook comment or reply
       comment.edit:
         approval_policy: fresh_consent_only
@@ -331,8 +343,8 @@ actions:
         approval_phrase: create this Facebook Page
       pages.posts.write:
         approval_policy: fresh_consent_only
-        label: Draft, publish, edit, or schedule page posts
-        approval_phrase: create, edit, schedule, publish, and delete posts and drafts on your Facebook Pages
+        label: Draft, publish, or schedule page posts
+        approval_phrase: create, schedule, publish, and delete posts and edit drafts on your Facebook Pages
       pages.stories.write:
         approval_policy: fresh_consent_only
         label: Publish and delete stories on your Pages
@@ -409,8 +421,8 @@ commands:
   "post crossposting": post.crossposting.read
   # With --group-id, post create uses groups.posts.create_and_edit.
   "post create": post.create
-  # Group targets use groups.posts.create_and_edit.
-  "post edit": post.create
+  "post edit": post.edit
+  # On the user's own post, post comments add uses comment.add_own_post.
   "post comments add": comment.add
   "post comments edit": comment.edit
   "post comments delete": comment.delete
@@ -451,7 +463,7 @@ commands:
   "pages posts list": pages.read
   "pages posts get": pages.read
   "pages posts create": pages.posts.write
-  "pages posts edit": pages.posts.write
+  "pages posts edit": post.edit
   "pages posts reschedule": pages.posts.write
   "pages posts cancel-schedule": pages.posts.write
   "pages drafts create": pages.posts.write

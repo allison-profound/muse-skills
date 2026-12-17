@@ -80,6 +80,10 @@ consent_screen:
           omit: true
         united_kingdom:
           omit: true
+        country_br:
+          omit: true
+        country_au:
+          omit: true
     - variants:
         confidential_vm:
           text: "Threads is from Meta. This means the info exchanged is visible to Meta. [Learn more](https://muse.ai/privacy)"

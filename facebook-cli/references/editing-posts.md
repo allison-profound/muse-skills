@@ -18,6 +18,8 @@
 
 - The command replaces the whole message. For a partial correction, combine the requested change with the rest of the user's original wording. If only an excerpt or media description is available, ask for the complete replacement text.
 
+- Always allow for "Edit your posts" skips the card, so chat is where the user reviews text you wrote or rewrote before it goes live. Show the full replacement text and wait for their yes before running `post edit`. The user's exact full replacement text needs no extra wording confirmation.
+
 - Individual media captions are separate from the post's message text and stay unchanged.
 
 - Adding `@name` to the new text doesn't create a mention, and adding mentions isn't supported.

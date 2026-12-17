@@ -66,8 +66,7 @@ availability:
 hotels:
   # Expedia's own search file and the original card kind; rates its native
   # checkout doesn't take book on expedia.com. The partner: within the price
-  # margin its in-chat offer stands for a hotel, and a merged list that holds
-  # its cards names every card's connector.
+  # margin its in-chat offer stands for a hotel.
   output: expedia
   cards: hotel_results
   named_on_cards: true
