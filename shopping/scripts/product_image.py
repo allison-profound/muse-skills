@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Save product photos for Style Try-on.
 
-Saving downloads each product's main image into ~/workspace/shopping/tryon/, in
-parallel, plus up to three other views for products named with --alternates-for.
+Saving downloads each product's main image into shopping/tryon/ in the
+workspace the command can write, $JARVIS_WRITABLE_WORKSPACE_DIR, in parallel,
+plus up to three other views for products named with --alternates-for.
 Fallback products download alongside, and each product whose photo fails is
 replaced by the next fallback that saved. The URL comes from the shopping result
 files, else from catalog product details. A browser product uses the copy of its
@@ -33,7 +34,7 @@ from pathlib import Path
 from typing import NoReturn
 
 HOME = Path(os.path.expanduser("~"))
-TRYON_DIR = HOME / "workspace" / "shopping" / "tryon"
+TRYON_DIR = Path(os.environ["JARVIS_WRITABLE_WORKSPACE_DIR"]) / "shopping" / "tryon"
 MAX_IMAGE_BYTES = 25 * 1024 * 1024
 MAX_ALTERNATES = 3
 MAX_FALLBACKS = 2

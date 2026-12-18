@@ -166,5 +166,5 @@ consent_screen:
 # (hatch-sentinel/docs/checkout-handoff.md). Normal buyers rarely exceed it.
 connector_limits:
   orders:
-    per_hour: 5
-    per_day: 10
+    per_hour: 10
+    per_day: 20

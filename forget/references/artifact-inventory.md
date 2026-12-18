@@ -347,6 +347,7 @@
 
 - Files Muse opened from Meta AI chats are ordinary files in
   `~/workspace/meta_ai/saved/` or, for a peer chat,
+  `~/workspace/side-chats/<chat_id>/.home/workspace/meta_ai/saved/` or
   `~/workspace/side-chats/<chat_id>/meta_ai/saved/`, and stay after the chat
   leaves Muse's copy. Handle one about the subject like any other workspace
   file.

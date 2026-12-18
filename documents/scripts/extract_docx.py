@@ -127,7 +127,7 @@ def main() -> int:
     args = parser.parse_args()
 
     input_path = Path(args.input).expanduser().resolve()
-    outdir = Path(args.outdir).expanduser().resolve()
+    outdir = (Path(os.environ["JARVIS_WRITABLE_WORKSPACE_DIR"]) / Path(args.outdir).expanduser()).resolve()
     outdir.mkdir(parents=True, exist_ok=True)
 
     if not input_path.exists():

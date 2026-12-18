@@ -13,20 +13,20 @@
 - `transport sites` names the sites for the journey from the country it runs in, whatever the traveler's residence: the operators and one reseller, each with its address and the browser's `assignment`.
 
 ```sh
-mkdir -p ~/workspace/travel/tokyo-osaka
+mkdir -p ~/{writable_workspace}/travel/tokyo-osaka
 /opt/hatch/bin/transport sites --country JP --from Tokyo --to "Shin-Osaka" --date 2026-12-21 --depart-after 08:00 --adults 2 --mode rail
 ```
 
 - Start one `browser.browse` task per printed site in one step, `url` the site's `url` and `task` its `assignment`, adding a limit of the traveler's the flags lack, such as a class. The reads take several minutes.
 
-- A read's result names the file the runtime wrote its departures to, as `departures_file` under `~/workspace/browser_transport/`; that path is what `transport list`, `merge` and `route` read, as named, without reading or copying the file. A result without one carries the departures in its report alone: that JSON is saved by hand as its own file in the journey's directory, named for the site. A read that reports blocked, a site error or no departures has had its share of the search. A read still running six minutes after it started will not report, and its window can close (`browser.windows`, `action` `close`).
+- A read's result names the file the runtime wrote its departures to, as `departures_file` under `~/{writable_workspace}/browser_transport/`; that path is what `transport list`, `merge` and `route` read, as named, without reading or copying the file. A result without one carries the departures in its report alone: that JSON is saved by hand as its own file in the journey's directory, named for the site. A read that reports blocked, a site error or no departures has had its share of the search. A read still running six minutes after it started will not report, and its window can close (`browser.windows`, `action` `close`).
 
 - Departures reach the user through the list, shown as soon as an operator's read reports: merge what has reported and present it, noting which site is still being read. When the operators' reads ended without departures, the first reseller's report is shown the same way. A later report merges again, and a second list carries the departures the first lacked or that undercut a listed one.
 
 - `transport list` prints one line per departure from each file, for choosing rows without reading the files by hand. `transport merge` builds the one list from the files, each under its site id, with the journey's currency and `--travelers` for everyone searched for; a single file merges too, so the list and the booking read one file. When the traveler narrows the time of day after the reads, `--depart-after` and `--depart-before` on the merge present the files already read.
 
 ```sh
-/opt/hatch/bin/transport merge --source smartex=~/workspace/browser_transport/smartex-3f9a1c2e.json --source jr_east=~/workspace/browser_transport/jr_east-8b0d41e7.json --currency JPY --travelers 2 --out ~/workspace/travel/tokyo-osaka/transport.json
+/opt/hatch/bin/transport merge --source smartex=~/{writable_workspace}/browser_transport/smartex-3f9a1c2e.json --source jr_east=~/{writable_workspace}/browser_transport/jr_east-8b0d41e7.json --currency JPY --travelers 2 --out ~/{writable_workspace}/travel/tokyo-osaka/transport.json
 ```
 
 - The source files and the merged file stay as written until the user has chosen; the booking reads the site the merged file points at.
@@ -42,7 +42,7 @@ mkdir -p ~/workspace/travel/tokyo-osaka
 - `title` and `subtitle` are written in the reply language. A tap sends the title as the user's message, so the title names the departure on its own: the journey's ends, the local departure and arrival times, and the service. The `subtitle` carries the duration, the changes, the operator, the total with its currency, the class and the seat.
 
 ```json
-{"type":"transport","title":"Tokyo → Shin-Osaka · 09:00 → 11:27 · Nozomi 23","subtitle":"<the duration, the changes, the operator, the total with its currency, the class and the seat, in the reply language>","data":{"transport_file":"~/workspace/travel/tokyo-osaka/transport.json","json_pointer":"/offers/0"}}
+{"type":"transport","title":"Tokyo → Shin-Osaka · 09:00 → 11:27 · Nozomi 23","subtitle":"<the duration, the changes, the operator, the total with its currency, the class and the seat, in the reply language>","data":{"transport_file":"~/{writable_workspace}/travel/tokyo-osaka/transport.json","json_pointer":"/offers/0"}}
 ```
 
 - With `present_now: false`, the returned embed token takes the rows' place in the reply, introduced by the journey. A message that repeats a row's title is the user's pick of that departure, as is a choice by position, time or service. When the list cannot render, the `lines` serve as a short list with where each departure books.

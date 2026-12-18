@@ -25,7 +25,7 @@
 
 - Guest details come first from the user's saved traveler details, which they keep in their secure credentials store. `travelers` lists the saved travelers, each with an `id`, names, `relationship` (`self` is the user), `saved_fields` and `missing_for_booking`, and leaves their saved details out. Match each room's guest to a saved traveler by name or relationship, and use a saved traveler in preference to details remembered from an earlier chat or read from the Expedia profile or the wallet.
 
-- Traveler details go in the secure traveler form, so values you don't already have stay out of this conversation and its transcript. The exceptions are the cases where a command says to ask in chat: this chat can show no card, or the saved details can't be read.
+- Traveler details go in the secure traveler form, so values you don't already have stay out of this conversation and its transcript. The exceptions are the cases where a command says to ask in chat or says no card was requested: this chat can show no card, the saved details can't be read, or the booking takes the details itself.
 
 - The booking takes its email and phone from the first room's guest alone, and `missing_for_booking.hotel` lists what that guest still needs. When the first room's guest is a saved traveler with fields listed there, run `traveler-request --purpose hotel --traveler ID` with one `--field` per listed field. For the first room's guest who is not saved yet, run it without `--traveler`, with `--field email --field phone`. Another room's guest needs only a given and family name, saved or as the user gave them, so skip their email and phone.
 
@@ -69,14 +69,12 @@
 ## Search
 
 <!-- non-cvm-only:start -->
-<!-- hotel-search-command-only:start -->
 - A stay search runs through `hotels search` ([sources guide](/opt/muse/skills/hotel-booking/references/sources.md)). The commands below are for this connector alone.
 
-<!-- hotel-search-command-only:end -->
 <!-- non-cvm-only:end -->
 ```text
-mkdir -p ~/workspace/travel/expedia
-/opt/hatch/bin/expedia search --location "New York" --check-in 2027-03-09 --check-out 2027-03-12 --room 2:7,11 > ~/workspace/travel/expedia/expedia-search.json
+mkdir -p ~/{writable_workspace}/travel/expedia
+/opt/hatch/bin/expedia search --location "New York" --check-in 2027-03-09 --check-out 2027-03-12 --room 2:7,11 > ~/{writable_workspace}/travel/expedia/expedia-search.json
 ```
 
 - Each `--room` is the adult count, optionally followed by every child's exact age from 0 to 17, such as `2:7,11`. Repeat it for each room, up to eight rooms, and keep the intended allocation.
@@ -244,15 +242,9 @@ mkdir -p ~/workspace/travel/expedia
 <!-- non-cvm-only:start -->
 <!-- expedia-hotel-merge-only:start -->
 
-<!-- hotel-search-command-off-only:start -->
-- When another lodging connector returned hotels for the same stay, or this connector's hotels for it are in several files, the files merge into one card list with `hotels merge`, as Hotel Booking's [sources guide](/opt/muse/skills/hotel-booking/references/sources.md) describes, and the cards come from the merged file: Expedia's stays beside the other connector's, each card booking with its own connector.
-<!-- hotel-search-command-off-only:end -->
 <!-- expedia-hotel-merge-only:end -->
 <!-- expedia-hotel-merge-off-only:start -->
 
-<!-- hotel-search-command-off-only:start -->
-- While this gate is closed, Expedia's hotels are their own card list from this file and its file is not a `hotels merge` source.
-<!-- hotel-search-command-off-only:end -->
 <!-- expedia-hotel-merge-off-only:end -->
 
 - When the Google Hotels read runs beside this search, its cards follow in one more list, as Hotel Booking's [Google Hotels read](/opt/muse/skills/hotel-booking/references/google-hotels-read.md) describes. `hotels compare --shown expedia=FILE` reads this search's unchanged file.

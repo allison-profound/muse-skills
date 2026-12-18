@@ -133,13 +133,13 @@
   - a Thread line, only for a `GROUP` or `SECURE_MESSAGE_OVER_WA_GROUP` thread
   - Recipients, with full names linked as described above
   - the exact outgoing text as a Markdown blockquote
-  - any attachment on its own line after the blockquote, as `![filename](sandbox://workspace/<path>)`
+  - any attachment on its own line after the blockquote, as `![filename](sandbox://{writable_workspace}/<path>)`
 
 - If a previewed message changes, show the revised preview and wait again. Then run exactly one `send --cid 'ID'` or `send --to 'FBID'`, single-quoting IDs so the shell cannot expand them. If `send` refuses before its approval card because it cannot identify the recipient locally, nothing was sent: run `sync threads` (for `--cid`) or `sync contacts --search "<name>"` (for `--to`) once, verify the recipient, and call again; if it still refuses, tell the user.
 
 - If the user edits the pending approval, the saved message is the one sent. Do not submit another send, re-preview the original text, or request a second confirmation after approval. If the approved send fails, report the failure and stop; wait for a new request from the user instead of retrying the original or edited copy.
 
-- Add `--attach 'FILE'` with a readable local path, where a leading `~` expands to the home directory even inside single quotes. Copy a file from outside the workspace into `~/workspace/` first, and use that same copy in the preview and in `--attach`.
+- Add `--attach 'FILE'` with a readable local path, where a leading `~` expands to the home directory even inside single quotes. Copy a file from outside the workspace into `~/{writable_workspace}/` first, and use that same copy in the preview and in `--attach`.
 
 ## Group chats
 

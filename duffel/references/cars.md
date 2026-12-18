@@ -8,13 +8,13 @@
 - Resolve each place to verified coordinates with `map.geocode` (load the `map` namespace with `tool_search.load_tool_namespace` first) or another map source, and pass the primary driver's age on the pickup date and two-letter residence country. Times are local to each location.
 
 ```sh
-mkdir -p ~/workspace/travel/duffel
+mkdir -p ~/{writable_workspace}/travel/duffel
 /opt/hatch/bin/duffel car-search \
   --pickup-date 2026-10-12 --pickup-time 09:00 \
   --pickup-latitude 37.6213 --pickup-longitude -122.3790 \
   --dropoff-date 2026-10-15 --dropoff-time 18:00 \
   --dropoff-latitude 37.6213 --dropoff-longitude -122.3790 \
-  --driver-age 31 --driver-country US | tee ~/workspace/travel/duffel/sfo-cars.json
+  --driver-age 31 --driver-country US | tee ~/{writable_workspace}/travel/duffel/sfo-cars.json
 ```
 <!-- traveler-profiles-off-only:end -->
 <!-- traveler-profiles-only:start -->
@@ -71,18 +71,7 @@ mkdir -p ~/workspace/travel/duffel
 - Native reservation supports only a `postpaid` quote, paid at the rental counter. A guarantee or prepaid rate is booked on the rental company's site.
 
 <!-- traveler-profiles-off-only:start -->
-- Use the driver's legal name, birth date, email and international phone number from an authorized secure profile when one exists. Otherwise ask after selection, and use them only for this reservation.
-
-- Check that the birth date gives the searched age on the pickup date, since age can change the price, young-driver fees and eligibility. When it disagrees, say so plainly, such as "You mentioned 35, but that birth date makes you 24 on pickup", and ask which is right. Continue with the same quote when the birth date was mistyped, and search again with the confirmed age when the searched age was wrong.
-
-```sh
-/opt/hatch/bin/duffel car-book --quote-id QUOTE_ID \
-  --driver-given-name GIVEN --driver-family-name FAMILY \
-  --driver-date-of-birth YYYY-MM-DD \
-  --driver-email EMAIL --driver-phone-number +14155550123
-```
-
-- Add the three `--customer-*` flags only when the quote's `next_step` asks for the account holder's details.
+- `car-book` takes its driver only from saved traveler details, which this account does not have, so a rate from this source is not reserved here. After the quote, continue on the rental company's official site with `browser.browse`, where the driver enters their own details instead of giving them in chat.
 <!-- traveler-profiles-off-only:end -->
 
 <!-- traveler-profiles-only:start -->
@@ -96,9 +85,14 @@ mkdir -p ~/workspace/travel/duffel
 
 - Each run asks for a secure card in this chat, and a note after the result says whether the card is on screen. If it is open and working, point the user to it and wait for the save, even if they repeat the rental request. If the card is unavailable or the user reports that it will not open or save, use the missing-details fallback below.
 
+<!-- traveler-details-in-chat-only:start -->
 - The five `--driver-*` flags (`--driver-given-name`, `--driver-family-name`, `--driver-date-of-birth`, `--driver-email` and `--driver-phone-number`) are for cases where the card cannot be shown, opened or saved, or the saved details can't be read. Use a detail the user already provided or ask only for what the reservation still needs. When the command reports the card cannot be shown, follow its `next`. Beside `--driver-traveler`, one of these flags replaces the saved value, so add it only for what the user asks to change.
 
 - After the reservation, save a detail the user typed with one tap. For a driver with no saved profile, run `/opt/hatch/bin/duffel traveler-request --purpose profile` with one `--prefill FIELD=VALUE` per detail used, from `given_name`, `family_name`, `born_on`, `email`, `phone` and `relationship`. For a saved driver whose missing detail a `--driver-*` flag filled, run it with `--traveler ID` and that detail alone, and skip it when a flag only replaced a saved value for this rental.
+<!-- traveler-details-in-chat-only:end -->
+<!-- traveler-details-in-chat-off-only:start -->
+- When the card cannot be shown, opened or saved, or the saved details can't be read, leave the driver's details out of chat: `car-book` refuses a `--driver-*` detail here with `inline_driver_details_unsupported`, even where one of its messages names the flag, and refuses with `saved_driver_required` when no saved driver is named. Offer to continue in the Muse app, where the card shows, or continue on the rental company's official site with `browser.browse`, where the driver enters their own details. A detail the user asks to change goes in the driver's card.
+<!-- traveler-details-in-chat-off-only:end -->
 
 - A saved driver's birth date stays out of your view, so `car-book` makes the age check for you. It refuses with `driver_age_mismatch`, without stating the age, when the saved birth date doesn't give the age the rate was searched for, as after a search with `--driver-age`: search again with `--driver-traveler ID` and let the user choose from the new results.
 

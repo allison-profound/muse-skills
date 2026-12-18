@@ -10,7 +10,7 @@ description: Resolving user-provided visual direction into the style plan for PD
 
 ## Resolve the theme
 
-- Resolve the document theme before authoring. Read `~/workspace/themes/` and its optional `_default.json`, whose `default` field names the preferred theme file without `.json`.
+- Resolve the document theme before authoring. Read `~/{writable_workspace}/themes/` and its optional `_default.json`, whose `default` field names the preferred theme file without `.json`.
 
 - If the request supplies a complete theme, use it. If it carries visual direction, match a saved theme or derive a fitting system from that direction. With no direction, use the saved default when one exists, otherwise choose a distinctive system that fits the document.
 

@@ -38,6 +38,8 @@
 
 - Ground claims about media in returned `media_summary`, `media_ocr` or `video_transcript`. These fields are precomputed and may be missing. Describe only what the available evidence confirms.
 
+- Verified published-post visibility distinguishes only public from non-public, and does not distinguish Friends vs. Only Me or exact recipients. When absent, visibility is unknown.
+
 - `shoppable_products` provides product context for some videos and Reels. Use the returned attributes when describing what the video shows or promotes. Product identity, price and availability need additional, separate evidence.
 
 - `ad_info` contains ad text, CTA and catalog products when available. For questions about the ad's products, follow [Shopping from Facebook posts](/opt/hatch/connectors/facebook_cli/references/shopping-links.md).

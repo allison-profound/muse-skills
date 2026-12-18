@@ -4,7 +4,7 @@ description: Revise the existing deck while preserving its identity, content and
 
 # Edit an existing deck
 
-- Change the deck the user already has, in place, from its artifact slug. Work in the `project_dir` your build task names: `~/workspace/your_files/<artifact-slug>/` for an ordinary deck, or the goal's own `files/` directory for a goal document.
+- Change the deck the user already has, in place, from its artifact slug. Work in the `project_dir` your build task names: `your_files/<artifact-slug>/` for an ordinary deck, or the goal's own `files/` directory for a goal document.
 
 - Never write a fresh deck from the brief on an edit. Change the deck that already exists.
 

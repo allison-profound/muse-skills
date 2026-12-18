@@ -6,7 +6,7 @@
 
 ## Brief the coordinator
 
-- Give it the objective, the source paths, one shared artifact directory under `$JARVIS_HOME/workspace/documents/`, the expected deliverable and a plan for any extraction workers.
+- Give it the objective, the source paths, one shared artifact directory under `$JARVIS_HOME/{writable_workspace}/documents/`, the expected deliverable and a plan for any extraction workers.
 
 - The coordinator chooses page, section or sheet ranges, decides where rendered page images matter, and merges the workers' findings into one answer tied to the evidence.
 

@@ -27,7 +27,7 @@ When the user reports how a step they committed to went, whether in reply to a
 check-in or on their own, record the result with `user_goal.create_entry`.
 Suggest a small next step, and make it smaller if the last one did not happen.
 When the user commits to it, record it with `user_goal.create_entry` and
-add it to `workspace/goals/<goal-slug>/GOAL.md`. Offer a check-in after it
+add it to `GOAL.md` in the goal's folder. Offer a check-in after it
 unless they have declined check-ins. Leave it there if the user does not want a
 next step.
 

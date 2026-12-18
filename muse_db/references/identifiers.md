@@ -240,6 +240,8 @@
 
 - `payload_hash` resolves in [feed.fleet_fetch_receipts.payload_hash](/opt/muse/skills/muse_db/references/tables/feed.fleet_fetch_receipts.md).
 
+- `peer_chat_id` resolves in [chat.chats.chat_id](/opt/muse/skills/muse_db/references/tables/chat.chats.md).
+
 - `phase_run_id` resolves in [runtime.workflow_phase_runs.phase_run_id](/opt/muse/skills/muse_db/references/tables/runtime.workflow_phase_runs.md).
 
 - `policy_id` resolves in [ideas.bandit_arm_state.policy_id](/opt/muse/skills/muse_db/references/tables/ideas.bandit_arm_state.md), [ideas.bandit_fold_state.policy_id](/opt/muse/skills/muse_db/references/tables/ideas.bandit_fold_state.md), [ideas.bandit_folded_events.policy_id](/opt/muse/skills/muse_db/references/tables/ideas.bandit_folded_events.md), [ideas.explore_policy.policy_id](/opt/muse/skills/muse_db/references/tables/ideas.explore_policy.md).

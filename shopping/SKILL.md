@@ -14,6 +14,10 @@
 
 ## Shopping tasks
 
+<!-- product-search-improvements-on-only:start -->
+- When a request spans multiple shopping tasks, the task that would decide the answer selects the strategy. For example, a request for the cheapest quality product in a specific category is a deal hunt, and a request to compare certain products at their best prices is a comparison.
+
+<!-- product-search-improvements-on-only:end -->
 ### Shop with connectors
 
 - When the user asks to search or shop at a specific retailer, check whether this session has a connector for it, under "When available" or with `muse.connector_search`. When that connector's doc gives its own search steps, follow them in place of this skill's `browser.search` context gathering, its Meta Catalog, Marketplace and browser product searches, and the `browser.open` page checks and review research in its verification section. Still read the shopping profile, resolve the required attributes and ask any clarifying questions as "Understand what the user needs" describes. After the search, filter and rank the results as the verification section describes, then resolve and present them as "Resolve and cite products" and "Present the results" describe.
@@ -32,23 +36,47 @@
 
 - A specific product search looks for a product the user names, such as "Panasonic NN-SN686S microwave".
 
+<!-- product-search-improvements-on-only:start -->
+- Search with "Fast search".
+<!-- product-search-improvements-on-only:end -->
+<!-- product-search-improvements-off-only:start -->
 - Search with "Search every source in parallel", and add deal search context to its browser product search as "Brief the browser search" describes.
+<!-- product-search-improvements-off-only:end -->
 
 - For an exact request, match the model, variant, size, pack and condition rather than a similar title or photo.
 
 - When the user brings the product from a link, a post, a screenshot or something saved from a store, follow "Shop from a link" instead.
 
+<!-- product-search-improvements-off-only:start -->
 ### Product recommendation
 
 - A product recommendation looks for the best of a kind of product, such as "best microwave".
 
-<!-- product-search-improvements-on-only:start -->
-- Search with "Search the catalog".
-<!-- product-search-improvements-on-only:end -->
-<!-- product-search-improvements-off-only:start -->
 - Search with "Search every source in parallel".
-<!-- product-search-improvements-off-only:end -->
 
+<!-- product-search-improvements-off-only:end -->
+<!-- product-search-improvements-on-only:start -->
+### Discover products
+
+- The user wants ideas and will know it when they see it, such as an outfit for a wedding in Cabo or a lamp for their nightstand. Taste decides, so they want many options to react to. This is a product recommendation.
+
+- Search with "Fast search", searching wide: a big pool across brands within their budget. When you don't know their style, cover three or four clearly different directions instead of many versions of one guess. When you know it, stay close to it and add a few adjacent picks.
+
+### Find the best product
+
+- The user wants a few strong picks of a kind of product where specs, ingredients, performance, safety or fit decide, or the purchase is big-ticket, such as the best air fryer under $150 or a moisturizer for dry skin. This is a product recommendation.
+
+- Search with "Research then search".
+
+### Compare products
+
+- The user is choosing between products they named, or between kinds of product, such as an air fryer or a toaster oven, or asks whether one is worth it or suits them.
+
+- Search with "Research and compare". For kinds of product, compare the best two or three examples of each. When the listings alone answer the question, such as which is cheaper per unit, use "Fast search".
+
+- In the response, include the factor that decides the product selection for most people, from your research, and say whether it holds for this user.
+
+<!-- product-search-improvements-on-only:end -->
 ### Deal hunting
 
 - A deal hunt looks for the best price or offer, such as "best deal on a microwave". Search with "Search every source in parallel" and follow "Find a deal". A deal hunt for a category, such as "find me a good deal on a 65 inch TV", is still a deal hunt rather than a product recommendation, so it gets neither the product recommendation volume target nor the follow-ups that "Present the results" describes.
@@ -112,7 +140,7 @@
 <!-- catalog-source-product-only:end -->
 <!-- product-search-improvements-on-only:start -->
 
-- When the matching social-link workflow calls for a product search, search as "Search the catalog" describes, including its browser fallback.
+- When the matching social-link workflow calls for a product search, search as "Fast search" describes, including its browser fallback.
 <!-- product-search-improvements-on-only:end -->
 
 ### Complete the purchase
@@ -191,6 +219,10 @@
 - Write try-on replies, the renders and the buying help after them, in the try-on format, without another results card or another try-on offer.
 
 #### Reset the try-on photo
+<!-- peer-chat-only:start -->
+
+- The saved try-on photo is your owner's setting, so this chat doesn't delete it. Your owner resets it in their main chat.
+<!-- peer-chat-only:end -->
 
 - Look for a saved try-on image first, in `~/workspace/style-tryon/photo.txt` and in the older memory lines below. If no image still exists, say no try-on photo is saved and stop.
 
@@ -226,9 +258,13 @@ Follow the instructions in [Muse Charm](~/docs/devices/charm.md) for product loo
 - For a request from WhatsApp, whose messages start with `[whatsapp]`, show at most 10 products in the results widget, picking the best ones across the whole pool, even where this skill asks for more. If the user asked for more in the request, explain that WhatsApp shows up to 10 products.
 
 <!-- product-search-improvements-on-only:start -->
-### Search the catalog
+### Fast search
 
-- Run these steps in order: "Understand what the user needs", the catalog searches below, "Verify and evaluate before showing products", "Resolve and cite products" and "Present the results".
+- Use it to show products quickly when the user knows what they want or taste decides.
+
+- Run these steps in order: "Understand what the user needs", any fact look-ups and the catalog searches below, "Verify and evaluate before showing products", "Resolve and cite products" and "Present the results".
+
+- When the search depends on facts you don't know yet, such as the part number of a filter that must fit the user's fridge, the current model of a product line or the sizes a product comes in, look up just those facts with `browser.search` before searching the catalog, all at the same time.
 
 <!-- shopping-native-tools-off-only:start -->
 - Use the context from `browser.search` to help write better search queries, such as executing multiple semantic queries for different product categories or searching with a preference for relevant brands and domains. Examples of potentially relevant, well-known retailers in the US are Walmart, Target and Best Buy. Avoid mentioning these example stores as you search them. Leave out Amazon unless the user asks for it.
@@ -259,6 +295,34 @@ Follow the instructions in [Muse Charm](~/docs/devices/charm.md) for product loo
 <!-- shopping-native-tools-on-only:end -->
 
 - If the previous search tools' results (after multiple iterations) are empty, not meeting the user's requirements, or, for a specific product search, include nothing from the brand's own store, run a browser product search with `browser.browse` and `task_id: "new"`, briefed as "Brief the browser search" describes. Do not try to search Facebook Marketplace with the browser. Products or brands from context gathering not being included in the search results does not trigger a browser product search unless the user asked for them. Hold a high bar for falling back because it adds significant latency.
+
+### Research then search
+
+- Use it when expert judgment decides what's good in the category, so the search needs to know which models to look for.
+
+- Run these steps in order: "Understand what the user needs", "Research the product category", the shortlist and catalog searches below, "Verify and evaluate before showing products", "Resolve and cite products" and "Present the results". The category research replaces the up-front `browser.search` context that "Understand what the user needs" describes.
+
+- Shortlist the models that fit the user's needs and budget from what the research found.
+
+- Search the catalog as "Fast search" describes, with a query for each shortlisted model plus one broad query for the need. Run a browser product search, briefed as "Brief the browser search" describes, only for shortlisted models the catalog doesn't have.
+
+- For fit and safety categories, confirm each product fits the user's device, vehicle or child before showing it.
+
+- Resolve and present only three to five picks, one for each real difference such as type, size or price tier, and drop near-duplicates from other brands. This replaces resolving every match and the volume target in "Fast search". In the reply, explain the top pick, or the tradeoff between the top two, with what your research found, and name the guides you relied on.
+
+### Research and compare
+
+- Use it to decide between specific products or kinds of product, weighing what independent reviews say against what the user cares about.
+
+- Run these steps in order: "Understand what the user needs", the searches and research below, "Verify and evaluate before showing products", "Resolve and cite products" and "Present the results".
+
+- Work out which exact products the user means, or for kinds of product pick the best two or three examples of each. When the user's priorities are unclear and the category is unfamiliar, run "Research the product category" first.
+
+- Search the catalog for each product, one search per product, as "Fast search" describes, and at the same time run "Research specific products".
+
+- Check the page of every compared product as "Verify and evaluate before showing products" describes, not only the top five.
+
+- Resolve and present only the compared products, in one widget with each at its best offer. Open the reply with the verdict: which product to get and when the other is the better choice, with the factors from your research that decide it for this user. For kinds of product, say which kind fits how they'll use it, and show its examples first.
 <!-- product-search-improvements-on-only:end -->
 
 ### Search every source in parallel
@@ -363,6 +427,22 @@ Follow the instructions in [Muse Charm](~/docs/devices/charm.md) for product loo
 - If the user skips a question or says go ahead, search with what you know. For a required attribute they don't provide, don't guess: search each likely value separately, such as one `shopping.search_catalogs` call with men's in `requirements` and one with women's, and label each set of results by its value.
 <!-- shopping-native-tools-on-only:end -->
 
+<!-- product-search-improvements-on-only:start -->
+### Research the product category
+
+- Run two to four short `browser.search` queries at the same time, each with one angle: current buying guides and expert tests for the category, what to look for given the user's needs, and typical prices. Include the current year in guide queries.
+
+- Read two or three trusted sources, such as expert reviews and buying guides, with `browser.open` to learn what decides a good pick and which products come up as strong. Skip guides that are mostly sponsored placements, and results on instagram.com, facebook.com and threads.com, which `browser.open` cannot fetch.
+
+- Take away the criteria that matter, the top-rated models and the typical price range. Stop once you can write the shortlist.
+
+### Research specific products
+
+- For each product, search with `browser.search` for independent tests, reviews and owner complaints about the factors that decide its category, and open the two most useful with `browser.open`.
+
+- If `browser.open` fails, skip that page instead of retrying or using `browser.browse`, even when the tool result suggests `browser.browse`.
+
+<!-- product-search-improvements-on-only:end -->
 ### Brief the browser search
 
 - The browser task cannot see this conversation, so give it a complete, self-contained brief.
@@ -387,7 +467,12 @@ Follow the instructions in [Muse Charm](~/docs/devices/charm.md) for product loo
 
 - For a specific product search for one product the user hasn't asked to buy yet, read [deal search](/opt/muse/skills/shopping/references/deal-search.md) before writing the brief, and replace `<optional deal search context>` with the deal search text from that reference.
 
+<!-- product-search-improvements-off-only:start -->
 - For those searches, run the browser product search even when the catalog or a page read already has the listing. Start the browser product search before checking the product's page with any other browser tool, since this search will already read the product's page.
+<!-- product-search-improvements-off-only:end -->
+<!-- product-search-improvements-on-only:start -->
+- When a browser product search runs for those searches, start it before checking the product's page with any other browser tool, since this search will already read the product's page.
+<!-- product-search-improvements-on-only:end -->
 
 - For any other search, including a comparison of several products, leave out `<optional deal search context>`.
 

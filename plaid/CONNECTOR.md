@@ -111,3 +111,9 @@
 - [Mortgage Comparison](/opt/muse/skills/mortgage-comparison/SKILL.md)
 
 - Use `muse.skill_search` to find other skills and `muse.connector_search` to find other connectors.
+
+### When available
+
+- These skills depend on the user's channel or devices. `muse.skill_search` shows which ones this session has.
+
+- [Cards and Points](/opt/muse/skills/cards-and-points/SKILL.md)

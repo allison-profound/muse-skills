@@ -122,6 +122,8 @@ VARIETY = {
     ("ja", "JP"): "standard Tokyo Japanese",
     ("ja", "KANSAI"): "Kansai Japanese (Osaka dialect)",
     ("ko", "KR"): "standard Seoul Korean",
+    ("nl", "NL"): "Netherlands Dutch",
+    ("nl", "BE"): "Belgian Dutch",
     ("pt", "BR"): "Brazilian Portuguese",
     ("pt", "PT"): "European Portuguese, as spoken in Portugal",
     ("zh", "CN"): "standard Mandarin Chinese (Putonghua)",
@@ -152,6 +154,10 @@ ACCENT_REGION = {
     "Hindi (India)": ("hi", "IN"),
     "French (France)": ("fr", "FR"),
     "German (Germany)": ("de", "DE"),
+    "German (Switzerland)": ("de", "CH"),
+    "Dutch (Netherlands)": ("nl", "NL"),
+    "Dutch (Belgium)": ("nl", "BE"),
+    "Polish (Poland)": ("pl", "PL"),
     "Portuguese (Brazil)": ("pt", "BR"),
     "Portuguese (Portugal)": ("pt", "PT"),
     "Spanish (Spain)": ("es", "ES"),
@@ -1377,7 +1383,7 @@ def default_paths():
         "varieties": skill / "references" / "podcast_english_varieties.json",
         "saved": home / "user" / "voices.json",
         "current": home / "user" / "voice.json",
-        "refused": home / "workspace" / "podcasts" / REFUSED_FILENAME,
+        "refused": Path(os.environ["JARVIS_WRITABLE_WORKSPACE_DIR"]) / "podcasts" / REFUSED_FILENAME,
         "tts": Path(os.environ.get("HATCH_TTS_BIN", "/opt/hatch/bin/tts")),
     }
 

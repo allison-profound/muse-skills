@@ -46,13 +46,13 @@ JSON
 
 ## Write a whole document
 
-- Never compose a new, rewritten or rebuilt body through `batchUpdate` inserts or `+write`, because inserted plain text arrives unformatted. Build it first as a document artifact with `artifact.create_file`, following the [Word document guide](/opt/muse/skills/documents/document/GUIDE.md), which renders a styled `.docx` under `~/workspace/your_files/<artifact-slug>/`.
+- Never compose a new, rewritten or rebuilt body through `batchUpdate` inserts or `+write`, because inserted plain text arrives unformatted. Build it first as a document artifact with `artifact.create_file`, following the [Word document guide](/opt/muse/skills/documents/document/GUIDE.md), which renders a styled `.docx` in the artifact's own folder under `your_files/`.
 
-- Create the empty document, then fill it from the built file through Drive, which converts it in place with its formatting intact. The path must be absolute and inside the home directory:
+- Create the empty document, then fill it from the built file through Drive, which converts it in place with its formatting intact. The path must be absolute and inside the home directory, so put `$JARVIS_HOME/` before the built file's path as its `sandbox://` link gives it:
 
 ```sh
 /opt/hatch/bin/hatch_gws_cli docs documents create --json '{"title":"<title>"}'
-/opt/hatch/bin/hatch_gws_cli drive files update --params '{"fileId":"<document_id>"}' --upload "$JARVIS_HOME/workspace/your_files/<artifact-slug>/<name>.docx"
+/opt/hatch/bin/hatch_gws_cli drive files update --params '{"fileId":"<document_id>"}' --upload "$JARVIS_HOME/<docx-path>"
 ```
 
 - Read it back with `documents get` and check that the styling landed before calling it ready. A successful upload proves only that Drive converted the file, not that the page reads correctly.

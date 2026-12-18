@@ -74,9 +74,6 @@ auth:
         - get_option_quotes
         - get_option_historicals
         - get_crypto_quotes
-        - get_crypto_historicals
-        - get_crypto_fundamentals
-        - get_crypto_technical_indicators
         - get_currency_pairs
         - get_indexes
         - get_index_quotes
@@ -99,7 +96,6 @@ auth:
         - get_legend_indicators
         - get_legend_indicator_catalog
         - get_legend_custom_indicators
-        - get_legend_script_reference
       lists.write:
         - create_watchlist
         - update_watchlist

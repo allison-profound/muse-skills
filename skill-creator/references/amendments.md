@@ -6,7 +6,7 @@
 
 - Give the amendment its own name. A file that reuses a system name is ignored.
 
-- For a skill, save it as `~/workspace/custom-skills/<name>/SKILL.md` beside its `skill.yaml`. In `skill.yaml`, set `amends.skill` to the base skill's `name` from its own `skill.yaml`, such as `flight_booking`, not its folder name.
+- For a skill, save it as `~/{writable_workspace}/custom-skills/<name>/SKILL.md` beside its `skill.yaml`. In `skill.yaml`, set `amends.skill` to the base skill's `name` from its own `skill.yaml`, such as `flight_booking`, not its folder name.
 
 - For a connector doc, save it as `~/workspace/custom-connectors/custom.<name>/CONNECTOR.md` beside a `connector.yaml` whose `id` matches the folder. In `connector.yaml`, set `amends.connector` to the base connector's ID, which is its folder name under `/opt/hatch/connectors/`.
 

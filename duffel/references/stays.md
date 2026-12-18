@@ -7,18 +7,16 @@
 ## Search
 
 <!-- non-cvm-only:start -->
-<!-- hotel-search-command-only:start -->
 - A stay search runs through `hotels search` ([sources guide](/opt/muse/skills/hotel-booking/references/sources.md)). The commands below are for this connector alone.
 
-<!-- hotel-search-command-only:end -->
 <!-- non-cvm-only:end -->
 - Get the destination's coordinates from `map.geocode`, after loading the `map` namespace with `tool_search.load_tool_namespace`. Pass the destination as the user named it in `--location`.
 
 ```sh
-mkdir -p ~/workspace/travel/duffel
+mkdir -p ~/{writable_workspace}/travel/duffel
 /opt/hatch/bin/duffel stay-search --location "PLACE" \
   --latitude LAT --longitude LNG \
-  --check-in 2026-12-04 --check-out 2026-12-06 --room 2 > ~/workspace/travel/duffel/hotels-PLACE.json
+  --check-in 2026-12-04 --check-out 2026-12-06 --room 2 > ~/{writable_workspace}/travel/duffel/hotels-PLACE.json
 ```
 
 - Pass one `--room` per room: the number of adults, then any child ages after a colon, such as `--room 2:5,9`. A room takes one to eight adults, so a larger group is spread over several rooms, up to eight.
@@ -56,7 +54,7 @@ mkdir -p ~/workspace/travel/duffel
 ```sh
 /opt/hatch/bin/duffel stay-search --location "HOTEL NAME" --hotel-id HOTEL_ID \
   --latitude LAT --longitude LNG \
-  --check-in 2026-12-04 --check-out 2026-12-06 --room 2 > ~/workspace/travel/duffel/hotels-PLACE.json
+  --check-in 2026-12-04 --check-out 2026-12-06 --room 2 > ~/{writable_workspace}/travel/duffel/hotels-PLACE.json
 ```
 
 - The JSON goes to the file. Stderr lists each hotel with its prices, room, meals, cancellation terms, and the `search_result` and `rate` IDs the next commands take.
@@ -86,9 +84,6 @@ mkdir -p ~/workspace/travel/duffel
 - To show the hotels as cards, pass the search file unchanged to `travel.create_hotel_results_widget`, with up to four `hotel_id` values in `hotel_ids`. The cards read the hotels, prices and photos from it.
 <!-- non-cvm-only:start -->
 
-<!-- hotel-search-command-off-only:start -->
-- When another lodging connector returned hotels for the same stay, or this connector's hotels for it are in several files, the files merge into one card list with `hotels merge`, as Hotel Booking's [sources guide](/opt/muse/skills/hotel-booking/references/sources.md) describes, and the cards come from the merged file: the stays that book here beside the other connector's, each card booking with its own connector.
-<!-- hotel-search-command-off-only:end -->
 
 - The same file is a `hotels compare --shown duffel=FILE` source when the Google Hotels read reports, as Hotel Booking's [Google Hotels read](/opt/muse/skills/hotel-booking/references/google-hotels-read.md) describes.
 <!-- non-cvm-only:end -->

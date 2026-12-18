@@ -292,7 +292,15 @@
 
 - Each guide has the full syntax for the commands listed with it.
 
+<!-- facebook-profile-media-only:start -->
+- Read [Handling Facebook media](/opt/hatch/connectors/facebook_cli/references/handling-media.md) before preparing or posting a video for a personal or Page post or Reel.
+<!-- facebook-profile-media-only:end -->
+<!-- facebook-profile-media-off-only:start -->
+- Read [Handling Facebook media](/opt/hatch/connectors/facebook_cli/references/handling-media.md) before preparing or posting a video for a Page post or Reel.
+<!-- facebook-profile-media-off-only:end -->
+
 - [Reading posts](/opt/hatch/connectors/facebook_cli/references/reading-posts.md) (`post read`, `link-sharing decode-url`) and [writing posts](/opt/hatch/connectors/facebook_cli/references/writing-posts.md) (`post create`, `post audiences`, `post crossposting`). Read the writing guide before a personal<!-- facebook-group-posts-only:start --> or Group<!-- facebook-group-posts-only:end --> post<!-- facebook-profile-media-only:start --> or personal Reel<!-- facebook-profile-media-only:end -->.
+  Also read the writing guide when checking default personal posting audiences or cross-posting settings, and the reading guide for published-post visibility.
 
 - [Reading comments](/opt/hatch/connectors/facebook_cli/references/reading-comments.md) (`post comments read`), [writing comments](/opt/hatch/connectors/facebook_cli/references/writing-comments.md) (`post comments add`)<!-- facebook-reactions-only:start -->, [writing reactions](/opt/hatch/connectors/facebook_cli/references/writing-reactions.md) (`post reactions add|remove`)<!-- facebook-reactions-only:end --> and [reading reactions](/opt/hatch/connectors/facebook_cli/references/reading-reactions.md) (`post reactions read`). Read the writing comments guide before adding a comment or reply<!-- facebook-reactions-only:start -->, and the writing reactions guide before adding, changing, or removing a reaction<!-- facebook-reactions-only:end -->.
 
@@ -397,6 +405,8 @@
 ### When available
 
 - These skills depend on the user's channel, devices, VM type or rollout eligibility. Before following a link, use `muse.skill_search` to confirm the skill is available in this session.
+
+- [Business Brief](/opt/muse/skills/business-brief/SKILL.md)
 
 - [Product shots](/opt/muse/skills/smb-product-shots/SKILL.md)
 

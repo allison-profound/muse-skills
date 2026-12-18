@@ -1,4 +1,8 @@
 # Custom Connectors and MCPs
+<!-- peer-chat-only:start -->
+
+- Custom connectors, including amendments to a connector doc, are your owner's setting, so this chat doesn't set one up, change one or save one. Your owner does that in their main chat. A skill this chat learns is its own to save, as Save what you learned says.
+<!-- peer-chat-only:end -->
 
 <!-- payment-account-setup-restricted-only:start -->
 ## Payment-account setup restriction
@@ -83,7 +87,7 @@ with urllib.request.build_opener(NoRedirect()).open(request, timeout=30) as resp
 
 - Complete the connector doc from its template with the setup details, verified commands, inputs, outputs, pagination and recovery. Label an operation you have not run as untested, and delete the template comments.
 
-- When the lesson is how to do a task, save it as a skill from the [skill template](templates/skill/SKILL.md) at `~/workspace/custom-skills/<name>/SKILL.md`. Improve the closest custom skill instead of adding a duplicate.
+- When the lesson is how to do a task, save it as a skill from the [skill template](templates/skill/SKILL.md) at `~/{writable_workspace}/custom-skills/<name>/SKILL.md`. Improve the closest custom skill instead of adding a duplicate.
 
 - Link the connector doc under the skill's Available connectors and the skill under the connector's Related skills.
 

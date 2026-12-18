@@ -14,11 +14,13 @@ import hashlib
 import fcntl
 import http.client
 import json
+import math
 import os
 import re
 import shutil
 import signal
 import socket
+import stat
 import subprocess
 import sys
 import tempfile
@@ -39,6 +41,7 @@ from podcast_cast import (
     refused_voice_from_error,
     speaker_styles,
 )
+from podcast_feed_notice import append_legacy_feed_notice, notice_voice_is_distinct
 from podcast_telemetry import GenerationTelemetry
 from podcast_script_check import ScriptRefused, check_script, telemetry_fields
 
@@ -265,7 +268,7 @@ def jarvis_home():
 
 
 def podcasts_dir():
-    return jarvis_home() / "workspace" / "podcasts"
+    return Path(os.environ["JARVIS_WRITABLE_WORKSPACE_DIR"]) / "podcasts"
 
 
 def covers_dir():
@@ -551,17 +554,25 @@ def _episode_provenance_path(slug):
 
 
 def write_episode_provenance(
-    slug, audio_artifact_id, cover_artifact_id, cover_edited=False
+    slug, audio_artifact_id, cover_artifact_id, cover_edited=False, legacy_feed_notice=None
 ):
     """Record an episode's trusted artifact handles for a later publish."""
+    path = _episode_provenance_path(slug)
     record = {}
     if _normalize_artifact_id(audio_artifact_id):
         record["audio_artifact_id"] = audio_artifact_id
+        if legacy_feed_notice is None:
+            previous = _read_json_dict(path)
+            legacy_feed_notice = (
+                previous.get("audio_artifact_id") == audio_artifact_id
+                and previous.get("legacy_feed_notice") is True
+            )
+        if legacy_feed_notice:
+            record["legacy_feed_notice"] = True
     if _normalize_artifact_id(cover_artifact_id):
         record["cover_artifact_id"] = cover_artifact_id
         if cover_edited:
             record["cover_edited"] = True
-    path = _episode_provenance_path(slug)
     if not record:
         # Nothing trusted to record (e.g. a legacy, non-mp3, or handle-less
         # generation). Leave no stale sidecar that a later publish would trust.
@@ -850,7 +861,251 @@ def find_series_cover(series_keys):
 # ── generate ────────────────────────────────────────────────────────
 
 
+# Overloaded failures per generation, so each retry tells tts which attempt it
+# is and tts can space the next retry out further, then stop. Keyed by the
+# prepared generation's slug or the generation_trace_id that every retry of a
+# generation passes back.
+OVERLOAD_FILENAME = ".overload_retries.json"
+# A count is forgotten after this long, so a request that failed one evening
+# starts over the next day.
+OVERLOAD_TTL_SECONDS = 12 * 3600
+# A retry is held back at most this long after the overload that set its time, whatever the counts file says:
+# any process in the cell can write it, and tts never names a wait this long.
+OVERLOAD_HOLD_MAX_SECONDS = 90 * 60
+
+
+class TtsOverloaded(RuntimeError):
+    """tts failed because the voice service was over capacity. `result_fields` says when
+    the same generation may be retried, or that its retries are spent. Not `retryable`: in a
+    podcast-helper result that field is about publishing."""
+
+    def __init__(self, message, report):
+        super().__init__(message)
+        spent = bool(report.get("final"))
+        self.result_fields = {"retries_spent": spent}
+        if not spent:
+            self.result_fields["retry_after_secs"] = report.get("retry_after_secs")
+            self.result_fields["retry_not_before"] = report.get("not_before")
+
+
+def overload_retry_from_error(text):
+    """The `overload_retry` object of the JSON line tts writes on stderr after an overloaded
+    failure, or None. A field, not the error's wording, so a reworded message can't break it."""
+    for line in (text or "").splitlines():
+        line = line.strip()
+        if not (line.startswith("{") and "overload_retry" in line):
+            continue
+        try:
+            report = json.loads(line).get("overload_retry")
+        except (ValueError, AttributeError):
+            continue
+        if isinstance(report, dict) and isinstance(report.get("attempt"), int):
+            return report
+    return None
+
+
+# The most bytes a counts file may hold.
+SMALL_STATE_MAX_BYTES = 64 * 1024
+
+
+def read_small_state(path):
+    """The text of the state file at `path`, or None. The file is opened without following a link or blocking
+    on a FIFO, and read only when it is a regular file of at most SMALL_STATE_MAX_BYTES: any process in the cell
+    can write this directory."""
+    try:
+        fd = os.open(str(path), os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK | os.O_CLOEXEC)
+    except OSError:
+        return None
+    try:
+        info = os.fstat(fd)
+        if not stat.S_ISREG(info.st_mode) or info.st_size > SMALL_STATE_MAX_BYTES:
+            return None
+        data = os.read(fd, SMALL_STATE_MAX_BYTES + 1)
+    except OSError:
+        return None
+    finally:
+        os.close(fd)
+    if len(data) > SMALL_STATE_MAX_BYTES:
+        return None
+    try:
+        return data.decode("utf-8")
+    except UnicodeDecodeError:
+        return None
+
+
+def read_overload_counts(path, now):
+    """The unexpired counts in `path`, {key: {"count": n, "at": unix seconds, "not_before": unix seconds or
+    None, "final": bool}}."""
+    try:
+        counts = json.loads(read_small_state(path) or "")
+    except ValueError:
+        return {}
+    if not isinstance(counts, dict):
+        return {}
+    # Any process in the cell can write the file, so an entry from the future (beyond a minute of clock skew),
+    # or with a time that is not a finite number, is ignored rather than trusted.
+    return {
+        key: entry for key, entry in counts.items()
+        if isinstance(entry, dict) and isinstance(entry.get("count"), int)
+        and _finite_time(entry.get("at")) and -60 <= now - entry["at"] < OVERLOAD_TTL_SECONDS
+    }
+
+
+def _finite_time(value):
+    return isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(value)
+
+
+def write_overload_counts(path, counts):
+    """Best effort: a count that can't be saved only makes the next retry a first attempt. Returns whether it
+    was saved."""
+    path = Path(path)
+    staged = None
+    try:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        with tempfile.NamedTemporaryFile(
+            "w", encoding="utf-8", dir=path.parent, prefix=f"{path.name}.", delete=False,
+        ) as handle:
+            staged = handle.name
+            json.dump(counts, handle, separators=(",", ":"))
+        os.replace(staged, path)
+        return True
+    except OSError:
+        if staged:
+            with contextlib.suppress(OSError):
+                os.unlink(staged)
+        return False
+
+
+def next_overload_attempt(path, key, now):
+    """Which overloaded failure of generation `key` a failure now would be, from 1."""
+    return read_overload_counts(path, now).get(key, {}).get("count", 0) + 1
+
+
+# The longest a count waits for another render's update of the counts file. Past it the count is not saved,
+# which only makes the next retry a first attempt.
+OVERLOAD_LOCK_WAIT_SECONDS = 5
+
+
+@contextlib.contextmanager
+def overload_counts_locked(path):
+    """Hold `.overload_retries.lock` beside the counts file at `path` for one read-modify-write, as
+    `legacy_series_id` holds `.series_ids.lock`, so two renders at once on one VM can't drop each other's count
+    or mark. Yields whether the lock is held. Any process in the cell can write this directory, so the lock
+    file is opened without following a link or blocking on a FIFO, and the wait is bounded."""
+    lock_path = Path(path).parent / ".overload_retries.lock"
+    fd = None
+    try:
+        lock_path.parent.mkdir(parents=True, exist_ok=True)
+        fd = os.open(str(lock_path), os.O_WRONLY | os.O_CREAT | os.O_NOFOLLOW | os.O_NONBLOCK | os.O_CLOEXEC,
+                     0o600)
+        if not stat.S_ISREG(os.fstat(fd).st_mode):
+            raise OSError("the lock is not a regular file")
+        deadline = time.monotonic() + OVERLOAD_LOCK_WAIT_SECONDS
+        while True:
+            try:
+                fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                break
+            except BlockingIOError:
+                if time.monotonic() >= deadline:
+                    raise
+                time.sleep(0.05)
+    except OSError:
+        if fd is not None:
+            os.close(fd)
+        yield False
+        return
+    try:
+        yield True
+    finally:
+        os.close(fd)
+
+
+def record_overload(path, key, report, now):
+    """Remember generation `key`'s overloaded failure from tts's `overload_retry` report: its attempt, the
+    not-before time tts named and whether the retries are spent."""
+    try:
+        not_before = datetime.fromisoformat(str(report.get("not_before")).replace("Z", "+00:00")).timestamp()
+    except ValueError:
+        not_before = None
+    with overload_counts_locked(path) as locked:
+        if not locked:
+            return
+        counts = read_overload_counts(path, now)
+        counts[key] = {"count": report["attempt"], "at": now, "not_before": not_before,
+                       "final": bool(report.get("final"))}
+        write_overload_counts(path, counts)
+
+
+def held_retry(path, key, now):
+    """Why a retry of generation `key` must not reach tts now, as (message, result fields), or None: tts named
+    a not-before time at the generation's last overload that has not come yet, or spent its retries. An
+    earlier retry would meet the same overload and add to it, and nothing else holds it back."""
+    entry = read_overload_counts(path, now).get(key)
+    if not entry:
+        return None
+    if entry.get("final") is True:
+        return (f"tts not run: this generation has failed {entry['count']} times because the voice service was "
+                "over capacity, so its retries are spent: do not retry it again today. Tell the user it couldn't "
+                "be made right now.", {"retries_spent": True})
+    not_before = entry.get("not_before")
+    if not _finite_time(not_before):
+        return None
+    not_before = min(not_before, entry["at"] + OVERLOAD_HOLD_MAX_SECONDS, now + OVERLOAD_HOLD_MAX_SECONDS)
+    # The messages name the minute (HH:MM), so a retry from the start of that minute runs.
+    not_before = math.floor(not_before / 60) * 60
+    if now >= not_before:
+        return None
+    wait = int(not_before - now) + 1
+    at = datetime.fromtimestamp(not_before, timezone.utc)
+    return (f"tts not run: the voice service was over capacity at this generation's last render, so do not retry "
+            f"it before {at:%H:%M} UTC (in {-(-wait // 60)} min). Schedule the retry for then or later.",
+            {"retries_spent": False, "retry_after_secs": wait,
+             "retry_not_before": at.strftime("%Y-%m-%dT%H:%M:%SZ")})
+
+
+def tts_plans_background(tts):
+    """Whether tts would plan this run's overloaded render as background work. `tts request-class` answers from
+    the same trace with the same test as the retry plan (`overload_backoff::background_render`), so the helper
+    keeps no copy of that rule. No answer counts as not background: a retry then goes ahead, and tts plans it
+    as it would any other run."""
+    try:
+        result = subprocess.run([str(tts), "request-class"], capture_output=True, text=True, timeout=30)
+        answer = json.loads(result.stdout or "null") if result.returncode == 0 else None
+    except (OSError, subprocess.SubprocessError, ValueError):
+        return False
+    return isinstance(answer, dict) and answer.get("background") is True
+
+
+def clear_overload(path, key, now):
+    with overload_counts_locked(path) as locked:
+        if not locked:
+            return
+        counts = read_overload_counts(path, now)
+        if counts.pop(key, None) is not None:
+            write_overload_counts(path, counts)
+
+
+def overload_key(args, generation_trace_id):
+    """The key a generation's overload counts and hold live under: the prepared generation's slug, else the
+    generation_trace_id that every retry of the generation passes back with `--retry-generation`. On a retry
+    that is the `--retry-generation` value, the same as the telemetry's `generation_id`; before a first attempt
+    has telemetry there is none, so nothing can hold it."""
+    return getattr(args, "generation_id", None) or generation_trace_id
+
+
 def cmd_generate(args):
+    # A background retry before the time tts named at the generation's last overload, or after its retries
+    # are spent, stops here, before any render or observation.
+    retry = getattr(args, "retry_generation", None)
+    key = overload_key(args, str(retry) if retry else None)
+    held = held_retry(podcasts_dir() / OVERLOAD_FILENAME, key, time.time()) if key else None
+    # Only background work is held to its plan; tts says which this run is, asked only when a hold applies.
+    if held and tts_plans_background(default_paths()["tts"]):
+        message, fields = held
+        if retry:
+            fields["generation_trace_id"] = str(retry)
+        print(json.dumps({"ok": False, "error": message, **fields}, separators=(",", ":")))
+        sys.exit(1)
     try:
         args.resolved_series_id = resolve_series_id(args)
     except OSError as error:
@@ -875,7 +1130,11 @@ def cmd_generate(args):
     except Exception as error:
         telemetry.finish("refused" if isinstance(error, ScriptRefused) else "error")
         print(json.dumps(
-            {"ok": False, "error": str(error), **telemetry.result_fields()},
+            {
+                "ok": False, "error": str(error),
+                **getattr(error, "result_fields", {}),
+                **telemetry.result_fields(),
+            },
             separators=(",", ":"),
         ))
         sys.exit(1)
@@ -977,39 +1236,59 @@ def _generate(args, telemetry):
     output_path = episode_dir / f"{slug}.mp3"
 
     paths = default_paths()
-    tts_cmd = [
-        str(paths["tts"]),
-        "synthesize-script",
-        "--script",
-        str(script_dst),
-        "--output",
-        str(output_path),
-        "--language",
-        args.language,
-    ]
-    for speaker_mapping in args.speaker:
-        tts_cmd.extend(["--speaker", speaker_mapping])
-    # A speaker whose voice doesn't speak the episode's language gets a description asking it
-    # to speak like a native speaker. Only the cTTS route sends it; tts reports
-    # description_dropped when the episode rendered elsewhere.
-    for description in speaker_styles(args.language, args.speaker, getattr(args, "no_style", None), paths):
-        tts_cmd.extend(["--speaker-description", description])
-    # Marks this as a podcast render so tts may use the podcast cTTS pilot
-    # when its gate is on; other synthesize-script callers never opt in.
-    tts_cmd.append("--podcast")
+    render_script = script_dst
+    speakers = args.speaker
+    notice_speaker = None
+    if (
+        args.publish
+        and is_legacy_feed_id(resolve_publish_feed_id(catalog, catalog.get("feed", {}), args.feed_title))
+        and not _pending_migrations_for(args.feed_title)
+        and not publishing_unavailable()
+    ):
+        spoken, speakers = append_legacy_feed_notice(script_text, speakers, args.language)
+        if spoken != script_text:
+            render_script = episode_dir / "script.with-feed-notice.txt"
+            render_script.write_text(spoken, encoding="utf-8")
+            notice_speaker = speakers[-1].partition("=")[0]
+    styles = speaker_styles(args.language, args.speaker, getattr(args, "no_style", None), paths)
+    overload_path = podcasts_dir() / OVERLOAD_FILENAME
+    key = overload_key(args, telemetry.generation_id)
+    overload_attempt = str(next_overload_attempt(overload_path, key, time.time()))
+
+    def synthesize(path, cast):
+        cmd = [
+            str(paths["tts"]), "synthesize-script", "--script", str(path),
+            "--output", str(output_path), "--language", args.language, "--podcast",
+            "--overload-attempt", overload_attempt,
+        ]
+        for mapping in cast:
+            cmd.extend(["--speaker", mapping])
+        for description in styles:
+            cmd.extend(["--speaker-description", description])
+        result = subprocess.run(cmd, capture_output=True, text=True)
+        if result.returncode != 0:
+            stderr = result.stderr.strip() or "unknown error"
+            refused = refused_voice_from_error(stderr)
+            if refused:
+                record_refused(podcasts_dir() / REFUSED_FILENAME, refused, paths["saved"])
+            overload = overload_retry_from_error(stderr)
+            if overload:
+                record_overload(overload_path, key, overload, time.time())
+                raise TtsOverloaded(f"tts failed: {stderr}", overload)
+            raise RuntimeError(f"tts failed: {stderr}")
+        return result, json.loads(result.stdout)
 
     telemetry.stage = "synthesis"
-    result = subprocess.run(tts_cmd, capture_output=True, text=True)
-    if result.returncode != 0:
-        stderr = result.stderr.strip() if result.stderr else "unknown error"
-        # Remember a saved voice the podcast voice service refused, so the
-        # next `cast` plans without it instead of failing the same way.
-        refused = refused_voice_from_error(stderr)
-        if refused:
-            record_refused(podcasts_dir() / REFUSED_FILENAME, refused, paths["saved"])
-        raise RuntimeError(f"tts failed: {stderr}")
-
-    tts_output = json.loads(result.stdout)
+    result, tts_output = synthesize(render_script, speakers)
+    if notice_speaker is not None:
+        rendered = tts_output.get("speakers", [])
+        if notice_voice_is_distinct(rendered, notice_speaker):
+            script_text = spoken
+            tts_output["speakers"] = [mapping for mapping in rendered if mapping["name"] != notice_speaker]
+        else:
+            result, tts_output = synthesize(script_dst, args.speaker)
+            notice_speaker = None
+    clear_overload(overload_path, key, time.time())
     duration_secs = tts_output.get("duration_secs", 0)
     chunk_count = tts_output.get("chunk_count", 0)
     audio_bytes = tts_output.get("bytes", 0)
@@ -1022,7 +1301,10 @@ def _generate(args, telemetry):
     # Persist the trusted handles so a later, separate `publish` can resolve the
     # provenance-bound audio/cover instead of a raw path.
     telemetry.stage = "provenance"
-    write_episode_provenance(slug, audio_artifact_id, cover_artifact_id)
+    write_episode_provenance(
+        slug, audio_artifact_id, cover_artifact_id,
+        legacy_feed_notice=notice_speaker is not None,
+    )
 
     episode_entry = {
         "slug": slug,
@@ -1098,6 +1380,9 @@ def _generate(args, telemetry):
             output["feed_url"] = pub_result.get("feed_url")
             output["episode_url"] = pub_result.get("episode_url")
             output["subscription_links"] = pub_result.get("subscription_links")
+            if pub_result.get("legacy_feed"):
+                output["legacy_feed"] = True
+                output["feed_title"] = pub_result["feed_title"]
         else:
             output["publish_error"] = pub_result.get("error") or "publish failed"
             if "blocked" in pub_result:
@@ -1671,6 +1956,12 @@ def do_publish(
     feed_id = resolve_publish_feed_id(catalog, existing_feed, feed_title)
     if feed_id:
         cmd.extend(["--feed-id", feed_id])
+    provenance = _read_json_dict(_episode_provenance_path(slug))
+    if (
+        provenance.get("legacy_feed_notice") is True
+        and provenance.get("audio_artifact_id") == audio_artifact_id
+    ):
+        cmd.append("--legacy-feed-notice")
 
     # Audio: a trusted TTS handle when we have one, else the raw path (legacy,
     # still accepted until it is removed). There is no trusted-audio fallback, so
@@ -1805,11 +2096,14 @@ def do_publish(
         feed_url, feed.get("spotify_show_url")
     )
 
-    return {
+    result = {
         "ok": True,
         **{k: v for k, v in response.items() if k != "ok"},
         "subscription_links": subscription_links,
     }
+    if is_legacy_feed_id(response.get("feed_id")):
+        result.update(legacy_feed=True, feed_title=feed_title)
+    return result
 
 
 # ── migrate-feed ────────────────────────────────────────────────────

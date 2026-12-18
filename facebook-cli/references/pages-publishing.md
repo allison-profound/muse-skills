@@ -42,6 +42,8 @@
 
 - A Page post whose only media is one MP4 publishes as a Reel. Use `posts create` with one MP4 `--file` to publish or schedule it directly. Use `drafts create` with one MP4 `--file` to save it without publishing. `drafts publish --draft-id` later publishes or schedules that draft as a Reel and takes no `--file`.
 
+- Before preparing or posting a video, follow [Handling Facebook media](/opt/hatch/connectors/facebook_cli/references/handling-media.md).
+
 ```sh
 /opt/hatch/bin/facebook-cli pages posts reschedule --page-id '<page_id>' --post-id '<scheduled post more than 5 minutes from publishing>' --scheduled-publish-time <new Unix seconds, 10 minutes to 29 days ahead>
 ```

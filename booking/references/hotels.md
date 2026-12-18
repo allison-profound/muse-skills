@@ -11,69 +11,57 @@
 - Use relevant past stays and stated preferences, the travel profile's included, for location, room and bed, service, budget and payment timing. One stay is not a standing preference, and it never establishes accessibility needs or acceptance of a nonrefundable rate.
 
 <!-- hotel-pre-search-ask-off-only:start -->
-<!-- hotel-search-command-off-only:start -->
+<!-- cvm-only:start -->
 - For a broad destination, center the search on the stated purpose, event or known location, and say where you searched. Do not hold back results for a preference questionnaire. With the first shortlist, offer to focus on a neighborhood, office, venue or transit stop, using verified travel times.
-<!-- hotel-search-command-off-only:end -->
-<!-- hotel-search-command-only:start -->
+<!-- cvm-only:end -->
+<!-- non-cvm-only:start -->
 - For a broad destination, center the search on the stated purpose, event or known location, and say where you searched. Do not hold back results for a preference questionnaire.
-<!-- hotel-search-command-only:end -->
+<!-- non-cvm-only:end -->
 <!-- hotel-pre-search-ask-off-only:end -->
 <!-- hotel-pre-search-ask-only:start -->
-<!-- hotel-search-command-off-only:start -->
+<!-- cvm-only:start -->
 - For a broad destination, center the search on what the trip is for: the event, office or place the user named, or one their calendar or mail shows for those dates, and say where you searched. A stay with no such anchor is searched around the centre once the user has had the chance to name one.
-<!-- hotel-search-command-off-only:end -->
-<!-- hotel-search-command-only:start -->
+<!-- cvm-only:end -->
+<!-- non-cvm-only:start -->
 - For a broad destination, center the search on what the trip is for: the event, office or place the user named, or one their calendar or mail shows for those dates, and say where you searched.
-<!-- hotel-search-command-only:end -->
+<!-- non-cvm-only:end -->
 
-<!-- hotel-search-command-off-only:start -->
+<!-- cvm-only:start -->
 - The one message before the first search reads at a glance: the stay as understood so far in one line, then one line per open question, which is what the trip is for or where in the destination the stay should be, who is staying when the rooms and guests are not settled, and the kind of hotel or the budget when nothing shows it. One `muse.create_options` row goes with the question whose answers are a bounded set, its chips worded as the user's own replies and led by what the known context makes likely: the area around the venue or office, the centre, or near the airport; or budget, mid-range, boutique and luxury for the kind. A detail the profile, the history, the calendar or the request already settles is used, not asked again, and naming it lets them correct it. Ask about preferences once: the reply starts the search, a preference it leaves open is read from the results, and the shortlist offers to narrow further; only a date, a room count or a child's age still missing holds the search for one more line. In the trip flow, the trip plan's own question keeps its chips and the stay's open questions join it as plain lines.
-<!-- hotel-search-command-off-only:end -->
-<!-- hotel-search-command-only:start -->
+<!-- cvm-only:end -->
+<!-- non-cvm-only:start -->
 - The one message before the first search reads at a glance: the stay as understood so far in one line, then one line per open question, which is what the trip is for, where in a large city or region to stay, who is staying when the rooms and guests are not settled, and the kind of hotel or the budget when nothing shows it. Where to stay is a choice between the few parts of the destination that suit what the trip is for and what the user enjoys, easy to make when each says why it suits them; an answer the user already gave, "anywhere" included, settles it. One `muse.create_options` row goes with the question whose answers are a bounded set, its chips worded as the user's own replies and led by what the known context makes likely: those parts, or budget, mid-range, boutique and luxury for the kind. A detail the profile, the history, the calendar or the request already settles is used, not asked again, and naming it lets them correct it. Ask about preferences once: the reply starts the search, a preference it leaves open is read from the results, and the shortlist offers to narrow further; only a date, a room count or a child's age still missing holds the search for one more line. In the trip flow, the trip plan's own question keeps its chips and the stay's open questions join it as plain lines.
-<!-- hotel-search-command-only:end -->
+<!-- non-cvm-only:end -->
 
-<!-- hotel-search-command-off-only:start -->
+<!-- cvm-only:start -->
 - With the first shortlist, offer to focus on a neighborhood, office, venue or transit stop, using verified travel times.
-<!-- hotel-search-command-off-only:end -->
+<!-- cvm-only:end -->
 <!-- hotel-pre-search-ask-only:end -->
 <!-- non-cvm-only:start -->
-<!-- hotel-search-command-only:start -->
 - When where to stay in a large city or region is open, the first `hotels search` takes the parts that suit this user (from the request, travel profile and memory) as `--area-option`, their pick included, so the shortlist leads with it and compares the others; `hotels entries --area-option` shows another part's hotels.
-<!-- hotel-search-command-only:end -->
 <!-- non-cvm-only:end -->
 
 ## Search promising sources
 
-<!-- hotel-search-command-off-only:start -->
+<!-- cvm-only:start -->
 - Use `muse.connector_search` to find lodging connectors available in this session, and read their docs before using them.
-<!-- hotel-search-command-off-only:end -->
-<!-- hotel-search-command-only:start -->
+<!-- cvm-only:end -->
+<!-- non-cvm-only:start -->
 - A lodging connector's doc covers using it on its own; `muse.connector_search` finds it.
-<!-- hotel-search-command-only:end -->
+<!-- non-cvm-only:end -->
 <!-- non-cvm-only:start -->
 
 <!-- google-hotels-beside-connectors-only:start -->
-<!-- hotel-search-command-off-only:start -->
-- [Hotel sources](sources.md) covers which sources to run for the stay, the one step that runs them with the Google Hotels read, and the cards; the rest of this section covers what each search needs.
-<!-- hotel-search-command-off-only:end -->
-<!-- hotel-search-command-only:start -->
 - [Hotel sources](sources.md) covers the search.
-<!-- hotel-search-command-only:end -->
 <!-- google-hotels-beside-connectors-only:end -->
 <!-- google-hotels-beside-connectors-off-only:start -->
-<!-- hotel-search-command-off-only:start -->
-- [Hotel sources](sources.md) covers which sources to run for the stay, the one step that runs them, and the cards, with the Google Hotels read as the search where no connector covers the stay; the rest of this section covers what each search needs.
-<!-- hotel-search-command-off-only:end -->
-<!-- hotel-search-command-only:start -->
 - [Hotel sources](sources.md) covers the search.
-<!-- hotel-search-command-only:end -->
 <!-- google-hotels-beside-connectors-off-only:end -->
 <!-- non-cvm-only:end -->
 
-<!-- hotel-search-command-off-only:start -->
+<!-- cvm-only:start -->
 - Each connector's search names its own filters and order, such as a star range, a guest score, amenities, a hotel's name or a sort, in its doc and its search command's `--help`. A criterion a connector has no flag for is applied while reading its results, since a flag it doesn't list fails the search.
-<!-- hotel-search-command-off-only:end -->
+<!-- cvm-only:end -->
 
 - Use browser tasks for interactive searches and confirm a promising rate with the actual seller. Neither a working connector nor a discount label proves the best value.
 
@@ -96,9 +84,6 @@
 - For native result cards from one connector, follow that connector's documented preview size and See all behavior. For text comparisons, follow booking presentation and any applicable connector text-result guidance. Use the comparison table when comparing different sellers, and honor explicit requests for a map.
 <!-- non-cvm-only:start -->
 
-<!-- hotel-search-command-off-only:start -->
-- When `hotels list` reports `more_hotels` for a connector, say how many hotels match in all, when it counts them, and offer to show more. On yes, run that connector's search again with the same arguments and its `next_cursor`, as its doc names it, into a new file. Show that file's stays as new cards.
-<!-- hotel-search-command-off-only:end -->
 
 <!-- google-hotels-beside-connectors-only:start -->
 - The connectors' hotels share one card list, or a connector's own list where its doc says so, and the Google Hotels cards follow as one more list when the read finds a lower total or a hotel worth adding, as [Google Hotels read](google-hotels-read.md) describes. A seller's total on those cards is Google's listing until the seller's checkout confirms it.

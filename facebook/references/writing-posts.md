@@ -42,6 +42,8 @@
 
 - On a confidential VM, a video can be at most 100 MB, and a larger one is refused before approval. Ask the user for a shorter or smaller file.
 
+- Before preparing or posting a video, follow [Handling Facebook media](/opt/hatch/connectors/facebook_cli/references/handling-media.md).
+
 - If the user shares an unsupported attachment, explain which formats work and ask how they'd like to proceed. Convert a file only when the user clearly asks for that, since approval to post the original file is not a request to convert it.
 
 - `post create` both stages the media for publishing and publishes the attachment.
@@ -74,7 +76,9 @@
 
 - Omit audience and sharing flags to use Facebook defaults. The command resolves and displays them.
 
-- `auto_share` describes the account setting. `eligible` describes whether this post can use that destination.
+- `post audiences` returns the account's default (`selected_option`) and available audience choices for new personal posts.
+
+- `post crossposting` checks account `auto_share` settings for a personal post audience.
 
 - For a requested sharing change, include `--share-to-story`, `--share-to-instagram` or `--share-to-threads` with `on` or `off` in the creation command. These choices apply to that post, leaving account settings unchanged.
 

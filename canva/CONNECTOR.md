@@ -111,7 +111,7 @@
 
 ## Show the result
 
-- Deliver a visual preview with the returned Canva link. Save returned image content, or download a returned thumbnail URL with `curl`, to a file under `workspace/`, inspect it with `muse.read`, then attach it on its own line as `![Preview](sandbox://workspace/path/to/image.png)`.
+- Deliver a visual preview with the returned Canva link. Save returned image content, or download a returned thumbnail URL with `curl`, to a file under `{writable_workspace}/`, inspect it with `muse.read`, then attach it on its own line as `![Preview](sandbox://{writable_workspace}/path/to/image.png)`.
 
 - Preview each design in a small set. For a long deck, show representative pages labeled with their page numbers. Local attachments stay useful after signed preview and export URLs expire.
 

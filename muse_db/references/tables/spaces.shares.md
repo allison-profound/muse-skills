@@ -62,6 +62,10 @@ Artifact sharing settings and publication state.
 
   Digest over the sources a publication kept for template copies and over that publication's published_manifest_sha256; null when no publication kept any.
 
+- `tinker_shadow_deployed_at` uses `timestamp with time zone` and is nullable.
+
+  When the daemon last started a Tinker shadow deploy of this share; null when it never did or a later takedown succeeded.
+
 ## Keys and relationships
 
 - FOREIGN KEY `shares_space_slug_fkey` covers `space_slug`. References [spaces.spaces](/opt/muse/skills/muse_db/references/tables/spaces.spaces.md), columns `space_slug`.

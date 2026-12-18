@@ -1,6 +1,6 @@
 version: 1
 metadata:
-  visible_in_settings: true
+  visible_in_settings: false
 auth: none
 connector: ticketmaster
 display_name: Ticketmaster

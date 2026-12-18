@@ -16,9 +16,9 @@
 
 <!-- duffel-stays-only:start -->
 - It also books hotel stays with `stay-suggest`, `stay-search`, `stay-rates`, `stay-quote` and `book --quote-id`. Read [hotel stays](references/stays.md) before any hotel command. The flight sections below don't apply to hotels.
-<!-- hotel-search-command-only:start -->
+<!-- non-cvm-only:start -->
 - A stay search runs it through `hotels search` ([sources guide](/opt/muse/skills/hotel-booking/references/sources.md)).
-<!-- hotel-search-command-only:end -->
+<!-- non-cvm-only:end -->
 <!-- duffel-stays-only:end -->
 
 <!-- traveler-profiles-only:start -->
@@ -46,20 +46,20 @@
 
 <!-- flight-search-command-off-only:start -->
 ```sh
-mkdir -p ~/workspace/travel/duffel
-/opt/hatch/bin/duffel search --origin SFO --destination JFK --departure-date 2026-10-14 --return-date 2026-10-18 --adults 1 --cabin economy --limit 300 > ~/workspace/travel/duffel/sfo-jfk-flights.json
+mkdir -p ~/{writable_workspace}/travel/duffel
+/opt/hatch/bin/duffel search --origin SFO --destination JFK --departure-date 2026-10-14 --return-date 2026-10-18 --adults 1 --cabin economy --limit 300 > ~/{writable_workspace}/travel/duffel/sfo-jfk-flights.json
 ```
 <!-- flight-search-command-off-only:end -->
 <!-- flight-search-command-only:start -->
 - Flight Booking's `flights search` runs this search for a flight request, with the trip's airports, dates, party, cabin and stop limit; run `duffel search` yourself only for a request the command doesn't take, such as a multi-city trip, or for `--airlines` and the arrival windows, as below.
 
 ```sh
-mkdir -p ~/workspace/travel/duffel
-/opt/hatch/bin/duffel search --origin SFO --destination JFK --departure-date 2026-10-14 --return-date 2026-10-18 --adults 1 --cabin economy --limit 300 > ~/workspace/travel/duffel/sfo-jfk-flights.json
+mkdir -p ~/{writable_workspace}/travel/duffel
+/opt/hatch/bin/duffel search --origin SFO --destination JFK --departure-date 2026-10-14 --return-date 2026-10-18 --adults 1 --cabin economy --limit 300 > ~/{writable_workspace}/travel/duffel/sfo-jfk-flights.json
 ```
 <!-- flight-search-command-only:end -->
 
-- The full result goes to the file, which the flight list and booking read in later turns, so it lives under `~/workspace/travel/` rather than `/tmp`. The ranked options print on stderr as lettered lines with their row pointers, plus any coverage note or failure, so they show in the command's output as long as stderr is not redirected. Those lines are usually all you need to choose and present.
+- The full result goes to the file, which the flight list and booking read in later turns, so it lives under `~/{writable_workspace}/travel/` rather than `/tmp`. The ranked options print on stderr as lettered lines with their row pointers, plus any coverage note or failure, so they show in the command's output as long as stderr is not redirected. Those lines are usually all you need to choose and present.
 
 - A search takes a few seconds to a minute. If it moves to the background, wait for its result; a running search has not failed, and starting it again searches twice.
 
@@ -155,7 +155,7 @@ mkdir -p ~/workspace/travel/duffel
 - When you schedule a repeated fare search for a route the user has not booked, write these rules into the job body. Each `search` command covers one complete trip, its outbound with any return or later legs, and a watch on several candidate trips or dates runs one command for each trip. On `code: trip_departed`, the trip that command searches has departed as a whole, so its return or later legs end with it. Compare `departed_on` with the earliest travel date of each trip in the watch's record, and count a trip as still ahead only while that date has not passed. When `departed_on` is the searched trip's earliest date and no other trip in the record is still ahead, the watch is over: remove this job with `cron.remove` on its own id, delete the watch's record and report once that the watch ended. When another complete trip in the record is still ahead, mark the departed trip ended in the record, leave all of its dates out of later runs, its return included, and keep the job for the trips still ahead. When `departed_on` is no trip's earliest date, the command's date is wrong: treat the run as a failed read, keep the job and note the mismatch in the record. On `code: rate_limited_backoff` or `fanout_cap`, make no more Duffel searches in that run, leave the record's last seen price unchanged and note the failed read in the record.
 <!-- fare-watch-off-only:end -->
 <!-- fare-watch-only:start -->
-- For a repeated fare search on a route the user has not booked, do not write `search` commands into the job body: write the watch as a plan file and let `flights fare-watch` run it. Run `flights fare-watch --help` once for the plan's fields, write the plan with `muse.write` under `~/workspace/price-tracker/fare-watch/<slug>.json` (the route's airports, the outbound window, a return window or trip length, the party, cabin, connections and currency as `search` takes them, the user's target price or the alert rule, and a `state` left empty), run the command once by hand so a refused plan is fixed in chat, then give the job a daily schedule and the body `Run flights fare-watch --plan <path> and do what its next_step says; when a step names a cron.update or cron.remove call, make it on this job's own schedule id.` The body names those calls because the run makes a `cron.update` or `cron.remove` call on its own schedule only when its body directs it. Every output of a run that read its plan carries a `next_step`: what to tell the user, when to change the job's schedule, when to remove the job, or nothing; a refused plan prints the error instead. The job needs no other rule.
+- For a repeated fare search on a route the user has not booked, do not write `search` commands into the job body: write the watch as a plan file and let `flights fare-watch` run it. Run `flights fare-watch --help` once for the plan's fields, write the plan with `muse.write` under `~/{writable_workspace}/price-tracker/fare-watch/<slug>.json` (the route's airports, the outbound window, a return window or trip length, the party, cabin, connections and currency as `search` takes them, the user's target price or the alert rule, and a `state` left empty), run the command once by hand so a refused plan is fixed in chat, then give the job a daily schedule and the body `Run flights fare-watch --plan <path> and do what its next_step says; when a step names a cron.update or cron.remove call, make it on this job's own schedule id.` The body names those calls because the run makes a `cron.update` or `cron.remove` call on its own schedule only when its body directs it. Every output of a run that read its plan carries a `next_step`: what to tell the user, when to change the job's schedule, when to remove the job, or nothing; a refused plan prints the error instead. The job needs no other rule.
 <!-- fare-watch-only:end -->
 - A job whose body runs `flights fare-watch` does what the output's `next_step` says, whatever this guide shows: while fare watching is closed for the account the command says so, has the user told once that the watch is paused, and the job keeps checking until it reopens.
 

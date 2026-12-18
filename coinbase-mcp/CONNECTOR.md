@@ -1,6 +1,6 @@
 # Coinbase
 
-Read Coinbase crypto balances, portfolios, prices, orders and fees, and place, change or cancel buy and sell orders and convert currencies when the user asks.
+Read Coinbase crypto balances, portfolios, prices, orders and fees, and place, change or cancel buy and sell orders when the user asks.
 
 Use the subcommands below with `/opt/hatch/bin/coinbase-connector-cli`.
 
@@ -30,9 +30,9 @@ whose result is unknown.
 
 ## Trade
 
-Reads run without asking, including order previews and conversion quotes.
+Reads run without asking, including order previews.
 Changes ask the user every time: placing, editing and cancelling orders,
-closing positions, executing conversions and sending feedback to Coinbase.
+closing positions and sending feedback to Coinbase.
 
 Muse can place market and limit orders for spot crypto and US-dollar stocks,
 sized by amount or quantity. Orders and position closes name `product_type`:
@@ -47,9 +47,6 @@ derivatives and need Global Derivatives eligibility.
 When Coinbase can preview a trade, preview it with `coinbase_orders_preview` and
 tell the user its estimated fees before placing it. The approval card shows the
 order's terms and an estimated value, not the fees.
-
-Execute a conversion with the `quote_id` of its latest `coinbase_convert_quote`
-within five minutes; an older or different quote is refused.
 
 ## Related skills
 

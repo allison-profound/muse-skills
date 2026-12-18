@@ -86,7 +86,7 @@
 
 - Each `--media-item` has exactly `file`, an optional `cover` and an optional `alt_text`. Media files are JPEG, PNG, static WebP, MP4 or MOV of at most 100 MB, typed by extension. Every MP4 or MOV needs a JPEG, PNG or WebP `cover`, and images take none.
 
-- Files and covers must be inside the workspace, so copy a file from elsewhere first and never use a `/tmp` path. The shell does not expand `~` inside the quoted JSON, so write absolute paths such as `/home/hatch/workspace/<file>`.
+- Files and covers must be inside the workspace, so copy a file from elsewhere first and never use a `/tmp` path. The shell does not expand `~` inside the quoted JSON, so write absolute paths such as `/home/hatch/{writable_workspace}/<file>`.
 
 - `alt_text`, when supplied, must be nonempty, at most 1,024 characters and free of control characters, and it is kept exactly. Give media files descriptive names, because the approval shows a numeric, digest-like or ID-like name as `Threads image` or `Threads video`.
 
@@ -98,14 +98,14 @@
 /opt/hatch/bin/threads-cli publish-post --account-id <account_id> --text "Hello Threads"
 
 /opt/hatch/bin/threads-cli publish-post --account-id <account_id> --text "Caption" \
-  --media-item '{"file":"/home/hatch/workspace/launch-photo.jpg","alt_text":"Description"}'
+  --media-item '{"file":"/home/hatch/{writable_workspace}/launch-photo.jpg","alt_text":"Description"}'
 
 /opt/hatch/bin/threads-cli publish-post --account-id <account_id> --text "Mixed media" \
-  --media-item '{"file":"/home/hatch/workspace/first.jpg","alt_text":"First image"}' \
-  --media-item '{"file":"/home/hatch/workspace/second.mp4","cover":"/home/hatch/workspace/second-cover.jpg"}'
+  --media-item '{"file":"/home/hatch/{writable_workspace}/first.jpg","alt_text":"First image"}' \
+  --media-item '{"file":"/home/hatch/{writable_workspace}/second.mp4","cover":"/home/hatch/{writable_workspace}/second-cover.jpg"}'
 
 /opt/hatch/bin/threads-cli publish-post --account-id <account_id> --text "Reply video" \
-  --media-item '{"file":"/home/hatch/workspace/video.mp4","cover":"/home/hatch/workspace/video-cover.jpg"}' \
+  --media-item '{"file":"/home/hatch/{writable_workspace}/video.mp4","cover":"/home/hatch/{writable_workspace}/video-cover.jpg"}' \
   --reply-to-post-fbid <post_fbid> --reply-control mentioned_only
 
 /opt/hatch/bin/threads-cli publish-post --account-id <account_id> --text "Ask me anything" --enable-reply-approvals

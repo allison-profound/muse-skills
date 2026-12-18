@@ -1,6 +1,6 @@
 # Working with existing PDFs
 
-- This guide covers PDFs the user already has, such as uploads under `~/workspace/your_files/` or attachments. A new PDF is still authored as HTML and rendered through the [PDF workflow](workflow.md).
+- This guide covers PDFs the user already has, such as uploads under `your_files/` or attachments. A new PDF is still authored as HTML and rendered through the [PDF workflow](workflow.md).
 
 - Poppler is installed.
 

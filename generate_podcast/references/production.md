@@ -28,7 +28,7 @@
 
 - A series groups episodes whether or not they are published. `feed_url` identifies the public feed an episode was published to.
 
-- The helper synthesizes the script, writes `~/workspace/podcasts/<slug>/<slug>.mp3` and records the episode in the catalog. It prints JSON with `episode_id`, `series_id`, `slug`, `path`, `duration_secs` and `cover`. `episode_id` is an opaque UUIDv4 assigned by the catalog on first insertion and preserved when that catalog episode is updated, published or reused. Use it for analytics instead of the title-derived `slug`. `series_id` identifies the series; reuse it for later episodes. When it also published, the JSON adds `feed_url`, `episode_url` and `subscription_links`.
+- The helper synthesizes the script, writes `~/{writable_workspace}/podcasts/<slug>/<slug>.mp3` and records the episode in the catalog. It prints JSON with `episode_id`, `series_id`, `slug`, `path`, `duration_secs` and `cover`. `episode_id` is an opaque UUIDv4 assigned by the catalog on first insertion and preserved when that catalog episode is updated, published or reused. Use it for analytics instead of the title-derived `slug`. `series_id` identifies the series; reuse it for later episodes. When it also published, the JSON adds `feed_url`, `episode_url` and `subscription_links`.
 
 - For a freshly rendered episode, inspect `speakers` for the effective voice IDs and `tts_diagnostics` for substitutions or validation warnings. These TTS fields may be absent when reusing an older episode. If a requested voice became a default, tell the user which voice was used; do not claim the requested voice was honored or change saved preferences.
 

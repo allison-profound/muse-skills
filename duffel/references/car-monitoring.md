@@ -24,7 +24,7 @@ exec /bin/bash /opt/hatch/connectors/duffel/scripts/car-hook.sh poll
 
 ```bash
 env HATCH_HOOK_ID="$hook_id" HATCH_HOOK_RUNTIME="$HOME/hooks/runtime/hatch_hook_runtime.sh" \
-  HATCH_HOOK_STATE_DIR="$HOME/hooks/state" HATCH_HOOK_DRY_RUN=0 \
+  HATCH_HOOK_DRY_RUN=0 \
   /bin/bash /opt/hatch/connectors/duffel/scripts/car-hook.sh baseline \
   --quote-id "$quote_id"
 ```
@@ -43,7 +43,7 @@ env HATCH_HOOK_ID="$hook_id" HATCH_HOOK_RUNTIME="$HOME/hooks/runtime/hatch_hook_
 
 ```bash
 env HATCH_HOOK_ID="$hook_id" HATCH_HOOK_RUNTIME="$HOME/hooks/runtime/hatch_hook_runtime.sh" \
-  HATCH_HOOK_STATE_DIR="$HOME/hooks/state" HATCH_HOOK_DRY_RUN=0 \
+  HATCH_HOOK_DRY_RUN=0 \
   /bin/bash /opt/hatch/connectors/duffel/scripts/car-hook.sh acknowledge \
   --outcome "$outcome"
 ```
@@ -56,7 +56,7 @@ env HATCH_HOOK_ID="$hook_id" HATCH_HOOK_RUNTIME="$HOME/hooks/runtime/hatch_hook_
 
 ```bash
 env HATCH_HOOK_ID="$hook_id" HATCH_HOOK_RUNTIME="$HOME/hooks/runtime/hatch_hook_runtime.sh" \
-  HATCH_HOOK_STATE_DIR="$HOME/hooks/state" HATCH_HOOK_DRY_RUN=0 \
+  HATCH_HOOK_DRY_RUN=0 \
   /bin/bash /opt/hatch/connectors/duffel/scripts/car-hook.sh verify-event \
   --event-id "$event_id"
 ```

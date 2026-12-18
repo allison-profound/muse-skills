@@ -140,6 +140,10 @@ User goals, their descriptions and lifecycle state.
 
   What the tracked item waits for: one target in one connected source, matched by id, with a note, whether the user asked for it and when it was set. Null when it waits for nothing.
 
+- `peer_chat_id` uses `text` and is nullable.
+
+  Soft local reference → `chat.chats.chat_id`. The Muse Network chat whose agents made the goal, as its chat_id. Null for a goal the owner or the owner's own agents made. A goal keeps the id after its chat is deleted.
+
 ## Keys and relationships
 
 - FOREIGN KEY `goals_parent_goal_id_fkey` covers `parent_goal_id`. References [goals.goals](/opt/muse/skills/muse_db/references/tables/goals.goals.md), columns `goal_id`.

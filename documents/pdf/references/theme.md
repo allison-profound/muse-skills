@@ -1,10 +1,10 @@
 ---
-description: The theme JSON design system stored under ~/workspace/themes/, its schema, and how to generate or apply a theme.
+description: The theme JSON design system stored under ~/{writable_workspace}/themes/, its schema, and how to generate or apply a theme.
 ---
 
 # Theme schema and generation
 
-- A theme is a small JSON design system stored under `~/workspace/themes/`. The builder decides which theme a document uses through the [PDF visual guide](/opt/muse/skills/documents/pdf/references/visual.md). Read this file to generate or apply a theme.
+- A theme is a small JSON design system stored under `~/{writable_workspace}/themes/`. The builder decides which theme a document uses through the [PDF visual guide](/opt/muse/skills/documents/pdf/references/visual.md). Read this file to generate or apply a theme.
 
 ## Theme file schema
 
@@ -61,7 +61,7 @@ description: The theme JSON design system stored under ~/workspace/themes/, its 
 
 - Write the generated theme to `project_dir/.src/theme.json`.
 
-- When the user asked to keep the theme, also save it to `~/workspace/themes/<kebab-case-name>.json`, where later documents find it.
+- When the user asked to keep the theme, also save it to `~/{writable_workspace}/themes/<kebab-case-name>.json`, where later documents find it.
 
 - Capture the feel, meaning color temperature, density and typographic personality, not an exact copy of a layout.
 

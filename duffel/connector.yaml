@@ -20,6 +20,14 @@ features:
     # both wordings; `flights search` itself reads no gate. Declared here
     # because a skill feature carries no gate; the gate is read per owner,
     # whatever connectors the session has.
+  cards-and-points:
+    gk: hatch_cards_and_points
+    # Cards and points on a flight: the Cards and Points skill learns which
+    # credit cards, loyalty programs and points the traveler holds, from what
+    # Muse already knows and their connected accounts, with no question,
+    # and reads card benefits and points prices live from the web.
+    # The Flight Booking skill's cards-and-points block links it. Skill text
+    # only: no connector and no command of its own.
   flight-loyalty-sign-in:
     gk: hatch_flight_loyalty_sign_in
     # The one-line question in the trip message when the traveler has an
@@ -65,6 +73,26 @@ features:
     # flight that requires identity documents and `traveler-request` takes the passport
     # fields only while this is open; the daemon reads the same gate for the secure form's
     # Passport section. The docs' traveler-passport blocks describe it. No command of its own.
+  traveler-details-in-chat:
+    gk: hatch_traveler_details_in_chat
+    # Inside traveler-profiles: a traveler who is not saved yet gives the
+    # details chat may carry (names, birth date, gender, email, phone) in
+    # chat, `traveler-request` asks for no card, the booking states them, and
+    # a card to save them follows the booking. The request offers the Link
+    # setup as a card's request does. A document, a traveler-security number
+    # and a saved traveler's missing detail keep the card. The Flight Booking
+    # skill's traveler-details-in-chat blocks switch on it. No command of its
+    # own.
+    # While it or traveler-profiles is closed, `car-book` takes its driver
+    # only from a saved traveler: `traveler_profiles::stated_driver_allowed`
+    # gates the `saved_driver_required` and
+    # `inline_driver_details_unsupported` refusals. Remove that closed arm
+    # when this gate is retired: the predicate, the two refusals, the cars
+    # guide's traveler-details-in-chat-off-only bullet, `saved-travelers`'
+    # `--purpose car` next step, and the saved-travelers-off texts that send
+    # the reservation to the rental company's site (the cars guide, Trip
+    # Transport's rental-car guide and `car-quote`'s missing account-holder
+    # step).
   duffel-stays:
     gk: hatch_duffel_stays
     description_phrase: "and hotel stays"

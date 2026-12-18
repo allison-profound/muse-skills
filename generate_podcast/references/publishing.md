@@ -22,7 +22,7 @@
 
 ```text
 {title}
-[{title}](sandbox://workspace/podcasts/{slug}/{slug}.mp3)
+[{title}](sandbox://{writable_workspace}/podcasts/{slug}/{slug}.mp3)
 ```
 
 - After delivering, offer what applies:
@@ -44,7 +44,9 @@
 <!-- podcast-designed-voices-off-only:end -->
 - The first time a feed comes up in a conversation, explain it in a sentence as above. Use shorter wording after that.
 
-- When the user asks to hear their podcast or asks about their episodes, read the catalog and give each relevant episode's listen link in the format above. Add the subscription links when its feed is published.
+- When generating and publishing to a known legacy feed in the same command, let `podcast-helper generate --publish` add the spoken reminder. Do not script, splice, or read it yourself. Newly published legacy RSS titles get the prefix automatically; publishing an already-rendered episode does not change its audio.
+
+- If the user asks to hear their podcast or asks about their episodes, read the catalog and give each relevant episode's listen link in the format above. Add the subscription links when its feed is published.
 
 ## Choose the feed
 
@@ -76,6 +78,18 @@
 - A result with `"retryable": true` means the review could not run. Tell the user publication can be retried later with the `publish` command above, reusing the feed's exact `feed_title`.
 
 - When `generate --publish` returns `published: false` with `publish_error`, the audio was generated but publication failed. Relay the error and do not say the episode reached the feed.
+
+## Warn after publishing to an older feed
+
+- For each successful publish with `"legacy_feed": true`, the owner has a decision to make. Report the `feed_title`, the successful publish, the risk that the current feed may stop working, and the option to move it soon with help subscribing to the replacement. If you are a subagent, put these facts under **Action needed** at the top of your final handoff to the main agent. The flag alone is not the handoff.
+
+- If you are replying to the owner, confirm the publish, then give the legacy-feed warning and migration offer in the same visible reply, before links and routine details. Do this for each affected feed, including when a child did the publishing. A child handoff is not a user-visible warning. In a scheduled run, carry the same decision in the normal run report; do not send a separate notice.
+
+- When the user mentions **FEED UPDATE NEEDED** or the spoken reminder, explain that it is about the legacy RSS subscription, not a problem with their audio. Check the named feed in the catalog. If the user owns an active legacy feed, offer to move that exact feed and help them subscribe to the replacement. If several feeds could match, ask which one. If it already moved, explain that they can ignore the reminder and help them find their replacement subscription links when asked. If they only listen to someone else's feed, tell them to ask its owner for the replacement; never send another owner's link or publish a replacement link on the old feed.
+
+- Move the named feed only after the user explicitly agrees in an interactive conversation. A publish request, a schedule, or silence is not agreement. A scheduled run may publish normally and give the warning in its report, but must not move the feed.
+
+- If the user declines, do not change the feed or republish the episode. Warn again after the next successful publish to that feed.
 
 ## Present published links
 
@@ -113,7 +127,7 @@ Or open directly in a podcast app:
 
 - `migrate-feed` selects the RSS feed by `--feed-title` and moves that feed's latest published episode into a new feed without changing its series. The old RSS feed stays up as a read-only archive titled "ARCHIVE: <title>" with the earlier episodes. Schedules publishing under the original feed title use the new feed.
 
-- On success, present `subscription_links` as above, mention that the new feed starts with `seed_episode_title`, and tell the user to switch their podcast app to the new feed. Older episodes remain in the archive feed.
+- On success, present the new `subscription_links` as above and help the user add the replacement feed in their podcast app. Mention `seed_episode_title` and that older episodes remain in the archive. Do not republish an episode that already published: the move brings over the latest published episode itself.
 
 - An error saying the show already uses the current format means there is nothing to move.
 

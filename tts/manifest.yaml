@@ -7,3 +7,4 @@ cli_subcommands:
   - "synthesize-script"
   - "voices"
   - "voice-status"
+  - "request-class"

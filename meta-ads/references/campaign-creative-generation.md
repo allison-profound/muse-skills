@@ -22,7 +22,7 @@ For ads about politics or social issues, housing, jobs, financial products, heal
 
 - The prompt is the advertiser's request in their own words, with separate constraints as separate entries. A source image adapts one of the advertiser's images.
 
-- Video comes from `media.generate_video` with the same request, saved to `workspace/your_files`. It doesn't set a shape, so the prompt states it, 9:16 for Stories and Reels or 4:5 for Feed, and the file is measured afterward. A video that doesn't fit sends the plan back for another look, not another try.
+- Video comes from `media.generate_video` with the same request, saved to `your_files`. It doesn't set a shape, so the prompt states it, 9:16 for Stories and Reels or 4:5 for Feed, and the file is measured afterward. A video that doesn't fit sends the plan back for another look, not another try.
 
 - A single video ad needs a thumbnail, taken as a still frame from that video.
 

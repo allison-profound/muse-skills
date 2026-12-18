@@ -39,6 +39,10 @@ workspace/user/media_library/image/<xx>/<hash>.jpg
 ```
 
 - Write file paths starting with `workspace/`, without `sandbox://`, `~/` or `/home/hatch/`.
+<!-- peer-chat-only:start -->
+
+- The saved try-on photo and `photo.txt` are your owner's setting, so this chat never saves, replaces or deletes them.
+<!-- peer-chat-only:end -->
 
 ## 2. Choose products
 

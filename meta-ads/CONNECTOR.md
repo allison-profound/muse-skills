@@ -72,7 +72,7 @@
 /opt/hatch/bin/meta-ads-cli call-tool --name <tool> --agent-output --arguments-json '<json-object>'
 <!-- meta-ads-scoped-discovery-off-only:end -->
 /opt/hatch/bin/meta-ads-cli estimate-budget <typed plan flags>
-/opt/hatch/bin/meta-ads-cli creative generate-image --placement <feed|story|reel> --prompt '<text>' --output-dir workspace/your_files
+/opt/hatch/bin/meta-ads-cli creative generate-image --placement <feed|story|reel> --prompt '<text>' --output-dir <your_files folder>
 /opt/hatch/bin/meta-ads-cli render-campaign-summary --summary-json '<json-object>'
 /opt/hatch/bin/meta-ads-cli render-campaign-success --success-json '<json-object>'
 <!-- meta-ads-fb-boost-only:start -->
@@ -218,13 +218,13 @@ FACEBOOK_REELS_MOBILE
 
 - Make one standalone call per selected format. Calls for different formats can run in parallel; do not wrap them in a shell loop or script, and do not retry failed calls.
 
-- Add `--save-preview-result workspace/.ads-previews/<unique-format>.json` with `--agent-output` to each preview call. Use a fresh path for each format so the renderer can match saved results to the request.
+- Add `--save-preview-result {writable_workspace}/.ads-previews/<unique-format>.json` with `--agent-output` to each preview call. Use a fresh path for each format so the renderer can match saved results to the request.
 
 - Wait for all selected calls to finish before running `render-ad-previews` once. Pass a repeated `--preview FORMAT PATH` for each saved result and `--unavailable FORMAT` for a call with no saved result. Inputs must be complete JSON generated with `--save-preview-result`, which records the actual ad or creative identity. An ordinary call's `output_file` without `_ad_preview_request` cannot establish that identity: do not reuse or relabel it; keep that slot unavailable. Never read or transfer the image base64 into the conversation or author replacement HTML.
 
 ```sh
-/opt/hatch/bin/meta-ads-cli call-tool --name ads_get_ad_preview --agent-output --arguments-json '<json-object-with-one-ad_format>' --save-preview-result workspace/.ads-previews/feed-result.json
-/opt/hatch/bin/meta-ads-cli render-ad-previews --preview MOBILE_FEED_STANDARD workspace/.ads-previews/feed-result.json --preview INSTAGRAM_STORY workspace/.ads-previews/story-result.json --unavailable INSTAGRAM_REELS
+/opt/hatch/bin/meta-ads-cli call-tool --name ads_get_ad_preview --agent-output --arguments-json '<json-object-with-one-ad_format>' --save-preview-result {writable_workspace}/.ads-previews/feed-result.json
+/opt/hatch/bin/meta-ads-cli render-ad-previews --preview MOBILE_FEED_STANDARD {writable_workspace}/.ads-previews/feed-result.json --preview INSTAGRAM_STORY {writable_workspace}/.ads-previews/story-result.json --unavailable INSTAGRAM_REELS
 ```
 
 - Present the combined result's `sandbox_link`, if present, once as a Markdown link on its own line. Use the returned `placements` summary to report unavailable formats and variants omitted from the carousel. For included images, distinguish `placement_capture` from `creative_fallback`; call `unknown` provenance a returned image, not a screenshot. Do not post saved JSON or per-call attachments.
@@ -382,6 +382,8 @@ FACEBOOK_REELS_MOBILE
 
 ### When available
 
-- These skills depend on the user's channel or devices. `muse.skill_search` shows which ones this session has.
+- These skills depend on the user's channel, devices, VM type or rollout eligibility. Before following a link, use `muse.skill_search` to confirm the skill is available in this session.
+
+- [Business Brief](/opt/muse/skills/business-brief/SKILL.md)
 
 - [Social Competitor Analysis](/opt/muse/skills/social-competitor-analysis/SKILL.md)

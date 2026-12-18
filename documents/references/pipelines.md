@@ -8,7 +8,7 @@
 
 - Use explicit `$JARVIS_HOME` paths so root agents and subagents find the same files.
 
-- Give every document and task its own output directory, such as `report-<slug-or-id>`. A shared path like `workspace/documents/report` lets one task overwrite another's evidence.
+- Give every document and task its own output directory, such as `report-<slug-or-id>`. A shared path like `{writable_workspace}/documents/report` lets one task overwrite another's evidence.
 
 - Keep the extracted files until the answer is delivered, so every claim stays reproducible.
 
@@ -25,7 +25,7 @@ How to work with a PDF:
 ```sh
 python3 "/opt/muse/skills/documents/scripts/extract_pdf.py" \
   --input "$JARVIS_HOME/workspace/user/files/report.pdf" \
-  --outdir "$JARVIS_HOME/workspace/documents/report-<slug-or-id>" \
+  --outdir "$JARVIS_HOME/{writable_workspace}/documents/report-<slug-or-id>" \
   --chunk-chars 3500 \
   --overlap-chars 300
 ```
@@ -35,7 +35,7 @@ python3 "/opt/muse/skills/documents/scripts/extract_pdf.py" \
 ```sh
 python3 "/opt/muse/skills/documents/scripts/extract_pdf.py" \
   --input "$JARVIS_HOME/workspace/user/files/report.pdf" \
-  --outdir "$JARVIS_HOME/workspace/documents/report-<slug-or-id>" \
+  --outdir "$JARVIS_HOME/{writable_workspace}/documents/report-<slug-or-id>" \
   --render-pages 1,3-5 \
   --dpi 180
 ```
@@ -59,7 +59,7 @@ python3 "/opt/muse/skills/documents/scripts/extract_pdf.py" \
 ```sh
 python3 "/opt/muse/skills/documents/scripts/extract_docx.py" \
   --input "$JARVIS_HOME/workspace/user/files/contract.docx" \
-  --outdir "$JARVIS_HOME/workspace/documents/contract-<slug-or-id>" \
+  --outdir "$JARVIS_HOME/{writable_workspace}/documents/contract-<slug-or-id>" \
   --chunk-chars 3000 \
   --overlap-chars 250
 ```
@@ -71,7 +71,7 @@ python3 "/opt/muse/skills/documents/scripts/extract_docx.py" \
 ```sh
 python3 "/opt/muse/skills/documents/scripts/extract_xlsx.py" \
   --input "$JARVIS_HOME/workspace/user/files/finance.xlsx" \
-  --outdir "$JARVIS_HOME/workspace/documents/finance-<slug-or-id>" \
+  --outdir "$JARVIS_HOME/{writable_workspace}/documents/finance-<slug-or-id>" \
   --chunk-chars 3000 \
   --overlap-chars 250
 ```
@@ -106,10 +106,10 @@ PY
 workspace/user/files/report.pdf#page=12
 workspace/user/files/contract.docx#segment=14
 workspace/user/files/finance.xlsx#sheet=Summary&row=22
-workspace/documents/report-<slug-or-id>/pages.jsonl#line=38
-workspace/documents/contract-<slug-or-id>/segments.jsonl#line=14
-workspace/documents/finance-<slug-or-id>/rows.jsonl#line=22
-workspace/documents/report-<slug-or-id>/renders/page-0012.png
+{writable_workspace}/documents/report-<slug-or-id>/pages.jsonl#line=38
+{writable_workspace}/documents/contract-<slug-or-id>/segments.jsonl#line=14
+{writable_workspace}/documents/finance-<slug-or-id>/rows.jsonl#line=22
+{writable_workspace}/documents/report-<slug-or-id>/renders/page-0012.png
 ```
 
 - Note uncertainty from scans, missing tables or ambiguous passages beside the finding it affects.

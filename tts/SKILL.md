@@ -32,7 +32,7 @@
 
 - Render a message or script in one `tts` call, not one call per line, and stop at the first refusal that does not clear on retry, as [the speech languages](/opt/muse/skills/spoken-audio/references/languages.md#refusals) explain.
 
-- Save the file under `~/workspace/` with a new, descriptive name for each render, such as `tea-recipe-note.mp3`, and use the `path` the command returns. Never reuse the name of a file an earlier message attached: a new render at that path replaces the audio that message plays. Check that synthesis finished and the file holds the intended words, and listen when pronunciation, pacing or polish matters.
+- Save the file under `~/{writable_workspace}/` with a new, descriptive name for each render, such as `tea-recipe-note.mp3`, and use the `path` the command returns. Never reuse the name of a file an earlier message attached: a new render at that path replaces the audio that message plays. Check that synthesis finished and the file holds the intended words, and listen when pronunciation, pacing or polish matters.
 
 - When the text is not in English, tell the user the voice may sound imperfect and offer to try another voice.
 
@@ -43,7 +43,7 @@
 - Attach the file in chat on its own line, using its workspace path:
 
 ```text
-![Voice message](sandbox://workspace/your_files/voice-message.mp3)
+![Voice message](sandbox://<your_files folder>/voice-message.mp3)
 ```
 
 - For an artifact or a scheduled task, pass the file through that task's own output and delivery steps.

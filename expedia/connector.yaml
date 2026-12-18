@@ -35,16 +35,6 @@ features:
     # under the chosen stay; and this doc's search-first rule. Declared here
     # because a skill feature carries no gate; the gate is read per owner,
     # whatever connectors the session has, so it covers every session.
-  hotel-search-command:
-    gk: hatch_hotel_search_command
-    # Hotel Booking's one-command stay search: the sources guide runs
-    # `hotels search` for a stay instead of a connector lookup, each lodging
-    # connector's doc and a hand-written exec. The skill's and the docs'
-    # blocks of this name carry both wordings; `hotels search` itself reads no
-    # gate. Declared here because a skill feature carries no gate; the gate is
-    # read per owner, whatever connectors the session has. The `hotels` CLI
-    # doesn't ship on a confidential VM, so the feature stays closed there.
-    confidential_vm: false
   hotel-pre-search-ask:
     gk: hatch_hotel_pre_search_ask
     # One message before the first hotel search: the Hotel Booking skill's
@@ -59,6 +49,12 @@ features:
     # Saved traveler details in a booking's guests, `travelers`, and
     # `traveler-request`, which asks for missing ones in a secure chat form.
     # The same gate as Duffel's traveler-profiles feature.
+  expedia-traveler-details-in-chat:
+    gk: hatch_traveler_details_in_chat
+    # Inside expedia-traveler-profiles: a guest who is not saved yet gives
+    # their details in chat, `traveler-request` asks for no card, the booking
+    # states them, and a card to save them follows the booking. The same gate
+    # as Duffel's traveler-details-in-chat feature. No command of its own.
 availability:
   scopes: [internal-test, external-connectors-test, alpha, prod, prod-cvm, quail, swarm, redteam, swarm-cvm, redteam-cvm, canary, canary-cvm-2, debug-cvm]
   gk: hatch_connector_exp_enable

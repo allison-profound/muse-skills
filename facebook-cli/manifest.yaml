@@ -299,7 +299,8 @@ actions:
     label: Write and delete permissions
     methods:
       post.create:
-        approval_policy: fresh_consent_only
+        approval_policy: fresh_consent_or_task_allow
+        excludes_chat_worker_allow: true
         label: Publish posts to your profile
         approval_phrase: post to your Facebook profile
         approval_button_variants:
@@ -312,7 +313,8 @@ actions:
         approval_buttons:
           allow_always: Always allow editing your profile, Group and Page posts
       groups.posts.create_and_edit:
-        approval_policy: fresh_consent_only
+        approval_policy: fresh_consent_or_task_allow
+        excludes_chat_worker_allow: true
         label: Post Groups content
         approval_phrase: post Groups content
       comment.add_own_post:
@@ -342,48 +344,57 @@ actions:
         label: Create Facebook Pages
         approval_phrase: create this Facebook Page
       pages.posts.write:
-        approval_policy: fresh_consent_only
+        approval_policy: fresh_consent_or_task_allow
+        excludes_chat_worker_allow: true
         label: Draft, publish, or schedule page posts
         approval_phrase: create, schedule, publish, and delete posts and edit drafts on your Facebook Pages
       pages.stories.write:
-        approval_policy: fresh_consent_only
+        approval_policy: fresh_consent_or_task_allow
+        excludes_chat_worker_allow: true
         label: Publish and delete stories on your Pages
         approval_phrase: publish and delete stories on your Facebook Pages
       pages.comments.write:
-        approval_policy: fresh_consent_only
+        approval_policy: fresh_consent_or_task_allow
+        excludes_chat_worker_allow: true
         label: Reply to, hide and delete comments on your Pages' posts
         approval_phrase: reply to, hide, and delete comments on your Facebook Pages' posts as the Page
       marketplace.listing.draft:
         label: Create draft Marketplace listings
         approval_phrase: save this Marketplace listing as a draft on Facebook
       marketplace.listing.publish:
-        approval_policy: fresh_consent_only
+        approval_policy: fresh_consent_or_task_allow
+        excludes_chat_worker_allow: true
         label: Publish Marketplace listings
         approval_phrase: publish this Marketplace listing on Facebook
         approval_button_variants:
           groups:
             approval_phrase: publish this Marketplace listing and post it to buy and sell groups
       marketplace.listing.update:
-        approval_policy: fresh_consent_only
+        approval_policy: fresh_consent_or_task_allow
+        excludes_chat_worker_allow: true
         label: Update Marketplace listings
         approval_phrase: update this Marketplace listing on Facebook
         approval_button_variants:
           groups:
             approval_phrase: update this Marketplace listing and post it to buy and sell groups
       marketplace.listing.availability:
-        approval_policy: fresh_consent_only
+        approval_policy: fresh_consent_or_task_allow
+        excludes_chat_worker_allow: true
         label: Mark Marketplace listings sold or available
         approval_phrase: mark this Marketplace listing sold or available on Facebook
       marketplace.listing.delete:
-        approval_policy: fresh_consent_only
+        approval_policy: fresh_consent_or_task_allow
+        excludes_chat_worker_allow: true
         label: Delete Marketplace listings
         approval_phrase: delete this Marketplace listing from Facebook
       marketplace.listing.renew:
-        approval_policy: fresh_consent_only
+        approval_policy: fresh_consent_or_task_allow
+        excludes_chat_worker_allow: true
         label: Renew Marketplace listings
         approval_phrase: renew this Marketplace listing on Facebook
       groups.moderate:
-        approval_policy: fresh_consent_only
+        approval_policy: fresh_consent_or_task_allow
+        excludes_chat_worker_allow: true
         label: Manage groups that you admin or moderate
         approval_phrase: manage groups that you admin or moderate
       events.create_and_edit:

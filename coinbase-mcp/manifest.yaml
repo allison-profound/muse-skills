@@ -84,8 +84,6 @@ actions:
         label: "View perpetual leverage"
       coinbase_convert_get:
         label: "Coinbase convert get"
-      coinbase_convert_quote:
-        label: "Quote currency conversion"
       coinbase_fees:
         label: "Coinbase fees"
       coinbase_orders_preview:
@@ -114,12 +112,6 @@ actions:
         approval_policy: fresh_consent_always
         label: "Close a trading position"
         approval_phrase: "place a closing trade for a position in Coinbase"
-        approval_attention: trading_risk
-        list_cells_replace_summary: true
-      coinbase_convert_execute:
-        approval_policy: fresh_consent_always
-        label: "Execute currency conversion"
-        approval_phrase: "convert currency at the quoted rate in Coinbase"
         approval_attention: trading_risk
         list_cells_replace_summary: true
       coinbase_orders_cancel:

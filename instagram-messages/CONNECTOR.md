@@ -45,9 +45,11 @@
 
 - `top-recipients` lists the people and group chats Instagram ranks highest when the user shares a post. Use `--count N` when the user requests a specific number; otherwise omit it to use the server default, currently 10. Fetch another page when needed by passing the previous response's `page_max_id` as `--page-max-id`.
 
-- `filtered-inbox --selected-filter FILTER` works only for professional accounts, meaning creator or business, so check the account type with `/opt/hatch/bin/instagram-cli accounts` first. The filters are `unread`, `unanswered`, `starred`, `groups`, `verified`, `followers`, `creators` and `other-participant-followers100k-plus`, with optional `--thread-limit`, `--message-count` and `--folder`.
+- `filtered-inbox` requires `--selected-filter`. Use `unread`, `unanswered`, `starred`, `groups`, `verified`, `followers`, `creators` or `other-participant-followers100k-plus` for those inbox filters, with optional `--folder`, `--thread-limit`, `--message-count` and `--after`. It reads the filtered inbox of a connected Instagram account.
 
-- For ordinary DM reply triage, read one page of 20-50 threads. On professional accounts, start with `filtered-inbox --selected-filter unanswered --thread-limit 20`; otherwise use `inbox --first 20`. Fetch further pages only when the user explicitly asks for full coverage, keeping each page at 20-50 threads.
+- `--thread-limit` defaults to 20 and is capped at 50. Keep `--message-count` at 1 or more. For ordinary filtered-inbox requests, read one page and disclose partial coverage when `page_info.has_next_page` is true. Start with `filtered-inbox --selected-filter unanswered --thread-limit 20` for unanswered DMs. If the user explicitly needs more or full coverage, reuse `page_info.end_cursor` as `--after` with the same account, folder and filter. Message requests use `inbox --folder pending`; `pending` and `requests` are not selected filters.
+
+- For ordinary DM reply triage, read one page of 20-50 threads. For unanswered DMs on a connected account, start with `filtered-inbox --selected-filter unanswered --thread-limit 20`. Fetch further pages only when the user explicitly asks for full coverage, keeping each page at 20-50 threads.
 
 - State that the summary covers only the messages actually read and mention when more results remain. Do not describe a partial read as covering the whole inbox.
 

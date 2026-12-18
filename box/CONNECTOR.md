@@ -69,9 +69,9 @@
 - Use these commands for local-file uploads, full downloads, moves, renames and deletions. Run `<command> --help` for every option.
 
 ```text
-/opt/hatch/bin/box-cli download --file-id <file_id> --output ~/workspace/report.pdf
-/opt/hatch/bin/box-cli upload --input ~/workspace/report.pdf --name report.pdf --parent-folder-id <folder_id>
-/opt/hatch/bin/box-cli upload-version --file-id <file_id> --input ~/workspace/report.pdf --name report.pdf
+/opt/hatch/bin/box-cli download --file-id <file_id> --output ~/{writable_workspace}/report.pdf
+/opt/hatch/bin/box-cli upload --input ~/{writable_workspace}/report.pdf --name report.pdf --parent-folder-id <folder_id>
+/opt/hatch/bin/box-cli upload-version --file-id <file_id> --input ~/{writable_workspace}/report.pdf --name report.pdf
 /opt/hatch/bin/box-cli update-file --file-id <file_id> --name renamed.pdf --parent-folder-id <folder_id>
 /opt/hatch/bin/box-cli delete-file --file-id <file_id>
 ```
