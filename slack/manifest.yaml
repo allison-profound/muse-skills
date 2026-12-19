@@ -5,6 +5,58 @@ auth:
   client_id: "12032251177509.12069390060453"
   provider: slack
   required: true
+  mcp:
+    endpoint: https://mcp.slack.com/mcp
+    request_timeout_seconds: 60
+    oauth:
+      type: oauth
+      authorization_url: https://slack.com/oauth/v2_user/authorize
+      token_url: https://slack.com/api/oauth.v2.user.access
+      scope: canvases:read,canvases:write,channels:history,channels:read,channels:write,chat:write,emoji:read,files:read,files:write,groups:history,groups:read,groups:write,im:history,im:read,im:write,lists:read,lists:write,mpim:history,mpim:read,mpim:write,reactions:read,reactions:write,search:read.files,search:read.im,search:read.mpim,search:read.private,search:read.public,search:read.users,users:read,users:read.email
+    tool_names:
+      search.read:
+        - slack_search_public
+        - slack_search_public_and_private
+      channels.read:
+        - slack_search_channels
+        - slack_list_user_channels
+        - slack_list_channel_members
+      users.read:
+        - slack_search_users
+        - slack_read_user_profile
+      messages.read:
+        - slack_read_channel
+        - slack_read_thread
+        - slack_read_list_comments
+      canvases.read:
+        - slack_read_canvas
+      lists.read:
+        - slack_read_list
+      emoji.read:
+        - slack_search_emojis
+      reactions.read:
+        - slack_get_reactions
+      messages.send:
+        - slack_send_message
+      messages.schedule:
+        - slack_schedule_message
+      reactions.add:
+        - slack_add_reaction
+      conversations.create:
+        - slack_create_conversation
+      canvases.create:
+        - slack_create_canvas
+      canvases.update:
+        - slack_update_canvas
+      lists.write:
+        - slack_create_list
+        - slack_add_list_record
+        - slack_update_list_record
+      lists.comment:
+        - slack_add_list_comment
+        - slack_update_list_comment
+      drafts.create:
+        - slack_send_message_draft
 connector: slack
 category: business
 display_name: Slack
@@ -38,9 +90,6 @@ actions:
     default: allow
     label: Read permissions
     methods:
-      catalog.read:
-        label: Inspect reviewed Slack capabilities
-        approval_phrase: inspect reviewed Slack capabilities
       search.read:
         label: Search Slack
         approval_phrase: search Slack
@@ -104,9 +153,7 @@ commands:
   authorize-url: null
   exchange-code: null
   disconnect: null
-  list-tools: catalog.read
-  # Each reviewed provider tool selects its own permission at runtime.
-  call-tool: null
+  refresh: null
 consent_screen:
   bullets:
     - icon: data_types

@@ -3,6 +3,7 @@ title: "Threads"
 description: "Read Threads profiles, posts, replies, feeds, activity, insights, trends and search, publish posts and tune feed ranking."
 aliases: [threads]
 include_in_prompt: true
+sites: [threads.com, threads.net]
 onboarding: true
 non_confidential: true
 availability:

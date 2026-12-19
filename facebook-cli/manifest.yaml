@@ -121,6 +121,7 @@ cli_subcommands:
   - "groups details"
   - "groups search"
   - "groups posts"
+  - "groups insights"
   - "groups pending-posts list"
   - "groups pending-posts moderate"
   - "groups pending-membership-requests list"
@@ -224,6 +225,7 @@ cli_subcommand_aliases:
   "group search": "groups search"
   "group list": "groups search"
   "group posts": "groups posts"
+  "group insights": "groups insights"
   "group pending-posts list": "groups pending-posts list"
   "group pending-posts moderate": "groups pending-posts moderate"
   "group pending-membership-requests list": "groups pending-membership-requests list"
@@ -506,6 +508,7 @@ commands:
   "groups details": facebook.search
   "groups search": facebook.search
   "groups posts": facebook.search
+  "groups insights": facebook.search
   "groups pending-posts list": facebook.search
   "groups pending-posts moderate": groups.moderate
   "groups pending-membership-requests list": facebook.search

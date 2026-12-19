@@ -6,7 +6,7 @@
 
 - `muse.db` accepts one bounded, read-only `SELECT` for diagnosis. Use the purpose-built chat, goal, artifact and connector tools for ordinary tasks.
 
-Generated from migration set `39f381a920abd593003bd62f5ba8975bd2bfd65b2e0e12a52ddc247864fac7b7`.
+Generated from migration set `65241b66f6e0ecc1bece53de307114024e219f5620502604097b2a9e1e80d975`.
 
 ## Tables
 

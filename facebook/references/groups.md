@@ -107,3 +107,99 @@
 - Relevance ordering, `--sort-by MOST_RECENT_ACTIVITY`, and `--sort-by NEW_POSTS` may return `paging.cursors.after`. `--sort-by MOST_REACTS` returns one page without a cursor. Pass a returned cursor as `--after` to continue with the same Group, query, sort, and time bounds. `--limit` may change the next page size.
 
 - The response contains a `data` list. Each post includes `id`, `content`, `react_count`, `comment_count`, `creation_time`, and `post_url`, which may be null. When available, present each post's date from `source_record_created_at.user_local` rather than the raw `creation_time`, and use `post_url` as the source link.
+
+<!-- facebook-groups-insights-only:start -->
+## Read Group Insights
+
+Use Insights for a Group the user manages. Pass the Group's positive numeric ID. If you need the ID, find the Group with Groups search and use the selected result's `id`.
+
+```bash
+/opt/hatch/bin/facebook-cli groups insights --group-id GROUP_ID
+/opt/hatch/bin/facebook-cli groups insights --group-id GROUP_ID --section growth --period last_7_days
+/opt/hatch/bin/facebook-cli groups insights --group-id GROUP_ID --section posts --limit 3
+/opt/hatch/bin/facebook-cli groups insights --group-id GROUP_ID --section admins --admin-activity POST_APPROVED
+```
+
+### Select the detail
+
+- `--section` defaults to `overview`, which returns all five sections with up to three rows per list. Choose Growth or Engagement for daily breakdowns, Posts for Facebook's top posts, Members for demographics or member lists, and Admins for moderation activity.
+
+- `--period` defaults to `last_28_days` for Overview, Growth, Engagement and Admins. Focused Posts and Members use their own snapshots.
+
+- `--limit` accepts 1–10 for focused Posts, Members and Admins and defaults to 10. In Members it caps country, city, contributor and Top Voice lists. Age and gender breakdowns come back in full.
+
+- `--admin-activity` selects an action in focused Admins. Omit it to use the default and see `supported_actions`. For another action, pass one of the returned uppercase codes.
+
+### Explain the result
+
+Start a broad answer with a short summary. For a focused question, show the requested breakdown. Use the links Facebook supplied and keep the returned list order. Use the same Overview and Growth layout for Groups and Forums, with Members, Posts, Comments, Reactions and any relevant membership request counts.
+
+When `insights_url` is available, end the report with a standalone clickable Markdown link in `[label](<url>)` format. Use `[View full group insights](<insights_url>)`, substituting the exact returned URL and preserving its query parameters.
+
+### Interpret the fields
+
+- Show the figures Facebook returned. Treat missing or null values as unavailable and mention the gap when it affects the answer. Use reported totals alongside daily values.
+
+- Multiply numeric `*_delta` values by 100 to show a percentage change. Keep percentages that are already formatted. Show previous counts only when Facebook supplied them. When a delta is unavailable, say Facebook returned no previous-period comparison and show the current count. If the user asks how membership changed, you may calculate the change from the first to the last returned daily membership snapshot: give both dates and counts and say it was calculated from those snapshots. Don't calculate it when zeros or estimated values leave net growth uncertain.
+
+- Keep the returned reporting dates and intervals. Daily reporting uses Pacific calendar dates. Use the SDK's UTC or user-local timestamps for posts and admin activity, as appropriate to the answer.
+
+#### Growth
+
+- Label `total_member_count` **Members at the end of the reporting period**. Each daily membership figure is a snapshot for that date.
+
+- For daily history, use the join-request series when available. If that series is absent, use `Date | Members at reporting date` and show every returned membership point in order, including zeros. If zeros or estimated values leave net growth uncertain, show the history and explain that it may be filled or estimated. Add other daily columns if the question calls for them.
+
+- Report approvals, rejections and blocks on the dates the actions happened. An approval rate would require matching the decisions to the same incoming requests, so don't divide approvals by requests. If asked, you may give the share of the period's decisions that were approvals (approvals ÷ approvals, rejections and blocks), labeled as a share of decisions. Keep the current pending count separate from the daily pending counts.
+
+- Label `posted_or_commented_count` and `viewed_count` as totals of daily counts. The same member can count on more than one day. Show these counts and Joined without a previous-period comparison.
+
+##### Joined
+
+Leave **Joined** out of the default Growth summary. If the user asks about it or their question depends on it, explain that it is Facebook's historical label. Use `joined_source` for the total and each day's `source` for that row to describe what Facebook counted.
+
+| Returned source | How to describe it |
+| --- | --- |
+| `membership_confirmations` | **Membership confirmations** counts confirmation events. |
+| `member_activity_fallback` | **Members who posted or commented** counts participation on each day. |
+| `mixed` | The total combines confirmations and participation. The number of new members is unavailable from this figure. |
+| Missing | The definition is unavailable. |
+
+Use the returned Joined values when answering about Joined. Keep distinct requested figures under their own labels. Show participation once when the values and source establish that it duplicates Joined.
+
+#### Engagement
+
+The total and daily reaction counts in Engagement include all reaction types. In a short Overview, name the peak weekdays.
+
+##### Activity tables
+
+Use Facebook's returned averages, order and `value_string` formatting. Keep the hourly breakdown paired with its weekdays in one table. These categories follow the linked Facebook account's timezone.
+
+Use `Day | Avg. activity` for weekday averages, followed by this definition.
+
+> Activity counts posts, comments, and reactions combined. Values are average counts by weekday.
+
+Use `Day | Hour | Avg. activity` for hourly averages, followed by this definition.
+
+> Activity counts posts, comments, and reactions combined. Values are average counts for each weekday and hour.
+
+#### Posts
+
+Call the list **Top posts** in Overview and focused Posts. Show available per-post metrics. The metric audience can differ from the audience used to select the posts.
+
+- `post_like_reactions` counts Likes and Supports. Post engagements include reactions, comments, shares, photo and video views, and clicks.
+
+- Keep views, impressions, viewers and reach under their own labels. Views can include repeat plays or displays. **Viewers** estimates distinct accounts. **Reach** estimates people who saw a post at least once.
+
+#### Members
+
+- Use the supplied display values and units. Countries and cities use counts. Age and gender percentages are shares of the population represented. Some buckets can be zero-filled, and Forum demographics can cover members even when the section covers everyone.
+
+- Describe **Top Voices** as current role holders. Contributor figures come from the contributor snapshot. Post and comment counts account for deletions, and reaction counts reflect reactions the contributor made, adjusted for removals. Describe the list Facebook supplied. For an empty list, say it returned no rows.
+
+- Decline requests to label or rank people by engagement. Explain the Facebook connector's people-protection boundary plainly.
+
+#### Admin activity
+
+Show the returned interval and the counts for the selected action by current admin or moderator. Keep the counts tied to each person and action.
+<!-- facebook-groups-insights-only:end -->

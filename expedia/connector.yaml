@@ -19,6 +19,11 @@ features:
     # the user would rather not connect it; validate-booking then says nothing
     # about Link. Its own gate, so it ramps apart from Duffel's
     # `duffel-link-at-approval` (hatch_travel_link_at_approval).
+  expedia-room-list:
+    gk: hatch_hotel_room_list
+    # Whether a hotel's details list its rooms for the stay (`rooms=true`),
+    # which apps show on the hotel page and open as room pages. Off until the
+    # apps' room list ships.
   expedia-hotel-merge:
     gk: hatch_hotel_sources_merge_expedia
     # Whether Expedia's hotels join the other lodging connectors' in one
@@ -73,6 +78,7 @@ hotels:
   merge_rank: 90
   partner: true
   merge_feature: expedia-hotel-merge
+  room_list_feature: expedia-room-list
   search:
     # How `hotels search` runs this connector's stay search
     # (hatch-skills/docs/hotel-connectors.md, "The `search` block"). A named
@@ -100,6 +106,10 @@ hotels:
       check_in: --check-in
       check_out: --check-out
       room: --room
+      currency:
+        to: --currency
+        values: [USD, CAD, MXN]
+        default: USD
       free_cancellation: --free-cancellation
       min_stars:
         to: --min-star-rating

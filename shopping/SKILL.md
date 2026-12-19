@@ -202,6 +202,16 @@
 
 - For a delivery question, match the tracking number to the order and read the carrier's latest scan, through the AfterShip connector under When available once `muse.connector_search` shows it for this session, labeling arrival dates as estimates. A status check does not ask you to keep watching.
 
+<!-- grounded-product-answers-on-only:start -->
+### Answer a product question
+
+- A product question asks about one product the user names or owns, such as its specs, fit, compatibility or subscription plan.
+
+- For price, stock or availability questions, follow "Find a specific product" instead.
+
+- Read the product details from Meta Catalog, a relevant connector, or the product's page with `browser.open`. If you do not have the product's page then you can use `browser.search` to find the product's page and then use `browser.open` for the most up-to-date content. You can use `browser.browse` when neither produced valid results. You can use 1 to many sources in parallel. Answer without a deal search or results widget.
+
+<!-- grounded-product-answers-on-only:end -->
 <!-- style-tryon-only:start -->
 
 ### Show items on the user
@@ -267,7 +277,12 @@ Follow the instructions in [Muse Charm](~/docs/devices/charm.md) for product loo
 - When the search depends on facts you don't know yet, such as the part number of a filter that must fit the user's fridge, the current model of a product line or the sizes a product comes in, look up just those facts with `browser.search` before searching the catalog, all at the same time.
 
 <!-- shopping-native-tools-off-only:start -->
+<!-- unavailable-retailers-off-only:start -->
 - Use the context from `browser.search` to help write better search queries, such as executing multiple semantic queries for different product categories or searching with a preference for relevant brands and domains. Examples of potentially relevant, well-known retailers in the US are Walmart, Target and Best Buy. Avoid mentioning these example stores as you search them. Leave out Amazon unless the user asks for it.
+<!-- unavailable-retailers-off-only:end -->
+<!-- unavailable-retailers-on-only:start -->
+- Use the context from `browser.search` to help write better search queries, such as executing multiple semantic queries for different product categories or searching with a preference for relevant brands and domains. Examples of potentially relevant, well-known retailers in the US are Walmart, Target and Best Buy. Avoid mentioning these example stores as you search them.
+<!-- unavailable-retailers-on-only:end -->
 
 - Search the Meta Catalog first, plus Facebook Marketplace when it applies:
   - Meta Catalog, adding the flags the [Meta Catalog](/opt/hatch/connectors/meta_catalog_search/CONNECTOR.md) docs give for intent, brands, sellers, gender, prices and images. For product recommendation searches, ensure at least one semantic query is broad and doesn't include brand or seller names.
@@ -343,10 +358,20 @@ Follow the instructions in [Muse Charm](~/docs/devices/charm.md) for product loo
 <!-- non-cvm-only:end -->
 
 <!-- non-cvm-only:start -->
+<!-- unavailable-retailers-off-only:start -->
 - Cover the brand's official store and a few established retailers, such as Walmart, Target or Best Buy in the US, plus a specialist or local shop when the item calls for one. For a US user, Walmart results come from the Walmart connector and Meta Catalog, so leave Walmart out of the browser search. Leave out Amazon unless the user asks for it. For a deal hunt, also follow "Find a deal".
+<!-- unavailable-retailers-off-only:end -->
+<!-- unavailable-retailers-on-only:start -->
+- Cover the brand's official store and a few established retailers, such as Walmart, Target or Best Buy in the US, plus a specialist or local shop when the item calls for one. For a US user, Walmart results come from the Walmart connector and Meta Catalog, so leave Walmart out of the browser search. For a deal hunt, also follow "Find a deal".
+<!-- unavailable-retailers-on-only:end -->
 <!-- non-cvm-only:end -->
 <!-- cvm-only:start -->
+<!-- unavailable-retailers-off-only:start -->
 - Cover the brand's official store and a few established retailers, such as Walmart, Target or Best Buy in the US, plus a specialist or local shop when the item calls for one. Leave out Amazon unless the user asks for it. For a deal hunt, also follow "Find a deal".
+<!-- unavailable-retailers-off-only:end -->
+<!-- unavailable-retailers-on-only:start -->
+- Cover the brand's official store and a few established retailers, such as Walmart, Target or Best Buy in the US, plus a specialist or local shop when the item calls for one. For a deal hunt, also follow "Find a deal".
+<!-- unavailable-retailers-on-only:end -->
 <!-- cvm-only:end -->
 
 - Aim to show at least 5 products that meet every requirement, counting each seller's offer of a specific product separately. Search again only while it could still add matches.
@@ -358,6 +383,10 @@ Follow the instructions in [Muse Charm](~/docs/devices/charm.md) for product loo
 - When the user shares a store link and asks about its offers, start with that link. If they also share a social post that you can't read, keep checking the store link they shared.
 
 - Open that store link with `browser.open`. If the output shows more lines are available and you haven't found the offer details, read the next lines using the returned page ID and `line_start`.
+<!-- unavailable-retailers-on-only:start -->
+
+- For a link from a retailer in "Unavailable retailers", do not open the link and offer to search for deals from alternative sources.
+<!-- unavailable-retailers-on-only:end -->
 <!-- non-cvm-only:start -->
 
 - For a walmart.com link from a US user, read the item through the [Walmart](/opt/hatch/connectors/walmart/CONNECTOR.md) connector instead of `browser.open` or `browser.browse`, as "Shop from a link" describes.
@@ -447,8 +476,14 @@ Follow the instructions in [Muse Charm](~/docs/devices/charm.md) for product loo
 
 - The browser task cannot see this conversation, so give it a complete, self-contained brief.
 
+<!-- unavailable-retailers-off-only:start -->
 - Keep the brief's "Do not search Amazon." and never name Amazon as a site to search, even as an example, unless the user asked for Amazon.
 
+<!-- unavailable-retailers-off-only:end -->
+<!-- unavailable-retailers-on-only:start -->
+- Don't name a retailer in "Unavailable retailers" as a site to search, even as an example, and keep the brief's last sentence, which tells the browser to skip them.
+
+<!-- unavailable-retailers-on-only:end -->
 <!-- non-cvm-only:start -->
 - Keep the brief's "Do not search Walmart." and don't name Walmart as a site to search, even as an example, including when the user asked for Walmart: Walmart results come from the Walmart connector and Meta Catalog. This holds for every browser task you brief for product details, prices or stock, such as a price comparison or deal check across stores: check Walmart through its connector at the same time. The connector works without a connected Walmart account but only in the US, so leave that sentence out for a user outside the US.
 
@@ -457,10 +492,20 @@ Follow the instructions in [Muse Charm](~/docs/devices/charm.md) for product loo
 {
   "task_id": "new",
 <!-- non-cvm-only:start -->
+<!-- unavailable-retailers-off-only:start -->
   "task": "<what the user asked to find, in their words>. Find real purchasable products online for: <user request>. Preserve these requirements: <constraints>. Do not search Amazon. Do not search Walmart. Unless instructed otherwise, default to searching a maximum of 3 merchant sites and a maximum of 10 products in total - prefer to limit searching to the minimum amount necessary to provide a high-quality and seller-diverse response (e.g. if searching 2 merchant sites gives you enough high quality products, stop there). Return a concise shortlist with product name, merchant, price, availability, product URL, and why each product matches. Report every shortlisted product through browser.report.products. Ensure that each URL is a dedicated product page, not a search page. For image_url, identify the primary rendered product image; inspect its src, srcset, lazy-load attributes, or element HTML, resolve relative URLs against the product-page URL, and include only a direct absolute HTTPS image URL. Omit products whose primary image cannot be verified or resolves to a blob/data URL, placeholder, logo, or tracking pixel. Use price for the regular/list price, or the current price when there is no sale. Include sale_price only when the page explicitly shows an actual sale with a distinct discounted price. Set availability to in_stock only when the product page indicates it can be added to cart or purchased. <optional deal search context> This is product discovery only: do not purchase, enter checkout, add items to cart, or request payment/shipping details."
+<!-- unavailable-retailers-off-only:end -->
+<!-- unavailable-retailers-on-only:start -->
+  "task": "<what the user asked to find, in their words>. Find real purchasable products online for: <user request>. Preserve these requirements: <constraints>. Do not search Walmart. Unless instructed otherwise, default to searching a maximum of 3 merchant sites and a maximum of 10 products in total - prefer to limit searching to the minimum amount necessary to provide a high-quality and seller-diverse response (e.g. if searching 2 merchant sites gives you enough high quality products, stop there). Return a concise shortlist with product name, merchant, price, availability, product URL, and why each product matches. Report every shortlisted product through browser.report.products. Ensure that each URL is a dedicated product page, not a search page. For image_url, identify the primary rendered product image; inspect its src, srcset, lazy-load attributes, or element HTML, resolve relative URLs against the product-page URL, and include only a direct absolute HTTPS image URL. Omit products whose primary image cannot be verified or resolves to a blob/data URL, placeholder, logo, or tracking pixel. Use price for the regular/list price, or the current price when there is no sale. Include sale_price only when the page explicitly shows an actual sale with a distinct discounted price. Set availability to in_stock only when the product page indicates it can be added to cart or purchased. <optional deal search context> This is product discovery only: do not purchase, enter checkout, add items to cart, or request payment/shipping details. Skip the following retailers in your search as they don't support AI agents: {unavailable_retailers}."
+<!-- unavailable-retailers-on-only:end -->
 <!-- non-cvm-only:end -->
 <!-- cvm-only:start -->
+<!-- unavailable-retailers-off-only:start -->
   "task": "<what the user asked to find, in their words>. Find real purchasable products online for: <user request>. Preserve these requirements: <constraints>. Do not search Amazon. Unless instructed otherwise, default to searching a maximum of 3 merchant sites and a maximum of 10 products in total - prefer to limit searching to the minimum amount necessary to provide a high-quality and seller-diverse response (e.g. if searching 2 merchant sites gives you enough high quality products, stop there). Return a concise shortlist with product name, merchant, price, availability, product URL, and why each product matches. Report every shortlisted product through browser.report.products. Ensure that each URL is a dedicated product page, not a search page. For image_url, identify the primary rendered product image; inspect its src, srcset, lazy-load attributes, or element HTML, resolve relative URLs against the product-page URL, and include only a direct absolute HTTPS image URL. Omit products whose primary image cannot be verified or resolves to a blob/data URL, placeholder, logo, or tracking pixel. Use price for the regular/list price, or the current price when there is no sale. Include sale_price only when the page explicitly shows an actual sale with a distinct discounted price. Set availability to in_stock only when the product page indicates it can be added to cart or purchased. <optional deal search context> This is product discovery only: do not purchase, enter checkout, add items to cart, or request payment/shipping details."
+<!-- unavailable-retailers-off-only:end -->
+<!-- unavailable-retailers-on-only:start -->
+  "task": "<what the user asked to find, in their words>. Find real purchasable products online for: <user request>. Preserve these requirements: <constraints>. Unless instructed otherwise, default to searching a maximum of 3 merchant sites and a maximum of 10 products in total - prefer to limit searching to the minimum amount necessary to provide a high-quality and seller-diverse response (e.g. if searching 2 merchant sites gives you enough high quality products, stop there). Return a concise shortlist with product name, merchant, price, availability, product URL, and why each product matches. Report every shortlisted product through browser.report.products. Ensure that each URL is a dedicated product page, not a search page. For image_url, identify the primary rendered product image; inspect its src, srcset, lazy-load attributes, or element HTML, resolve relative URLs against the product-page URL, and include only a direct absolute HTTPS image URL. Omit products whose primary image cannot be verified or resolves to a blob/data URL, placeholder, logo, or tracking pixel. Use price for the regular/list price, or the current price when there is no sale. Include sale_price only when the page explicitly shows an actual sale with a distinct discounted price. Set availability to in_stock only when the product page indicates it can be added to cart or purchased. <optional deal search context> This is product discovery only: do not purchase, enter checkout, add items to cart, or request payment/shipping details. Skip the following retailers in your search as they don't support AI agents: {unavailable_retailers}."
+<!-- unavailable-retailers-on-only:end -->
 <!-- cvm-only:end -->
 }
 ```
@@ -679,6 +724,14 @@ Follow the instructions in [Muse Charm](~/docs/devices/charm.md) for product loo
 
 - [Google Shopping](https://shopping.google.com/) to find other sellers of the same item, each verified on its own site before you quote it.
 
+<!-- unavailable-retailers-on-only:start -->
+## Unavailable retailers
+
+- Muse can't shop on the following retailers: {unavailable_retailers} as they don't support AI agents, so leave their sites out of every product search, page check and checkout, even when the user asks. When the user asks for one of them, explain in your first reply that those retailers don't support AI agents and that you will search with other sources to help the user explore more options.
+
+- When the user shares a link from one of the retailers above, do not open the link and follow the instructions in "Shop from a link" to offer to search elsewhere. If the product is not inferrable from the link, ask the user what product they are looking for.
+
+<!-- unavailable-retailers-on-only:end -->
 ## Alternatives for better results
 
 - Offer the previous model, a refurbished unit, a rental or a repair when the user is flexible, and explain the tradeoff. Never substitute a cheaper lookalike for an exact request.

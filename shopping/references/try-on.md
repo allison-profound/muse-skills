@@ -73,7 +73,7 @@ workspace/user/media_library/image/<xx>/<hash>.jpg
 ## 4. Render
 
 <!-- image-gen-tool-only:start -->
-- Call `media.image_gen` once per selected product, all at once. If any weren't rendered, name them so the user can ask for them next. Each call takes two images, the user's photo then the product photo or its masked copy, and a prompt you write for the chosen preset from the [try-on prompt points](try-on-prompts.md).
+- Call `media.image_gen` once per selected product, all at once. If any weren't rendered, name them so the user can ask for them next. Each call takes a `style_preset`, a short `product` label, the product's `product_id` as passed to the helper, two images, the user's photo then the product photo or its masked copy, and that same label as the prompt.
 <!-- image-gen-tool-only:end -->
 <!-- legacy-image-tool-only:start -->
 - Call `media.generate_image` once per selected product, all at once. If any weren't rendered, name them so the user can ask for them next. Each call takes a `style_preset`, a short `product` label, the product's `product_id` as passed to the helper, and two images, the user's photo then the product photo or its masked copy, with no text entry.

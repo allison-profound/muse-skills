@@ -19,11 +19,28 @@ auth:
       scope: read_all_orders read_analytics read_apps read_companies read_legal_policies read_reports write_checkout_branding_settings write_checkouts write_collective.access write_content write_customers write_digital_products_product write_discounts write_draft_orders write_files write_fulfillments write_inventory write_locales write_locations write_marketing_events write_markets write_merchant_managed_fulfillment_orders write_metaobject_definitions write_metaobjects write_online_store_navigation write_order_edits write_orders write_price_rules write_products write_publications write_returns write_shipping write_themes write_translations write_validations write_theme_agent.access
       token_endpoint_auth_method: none
     guest:
+      write_methods:
+        graphql_mutation: preview.admin.manage
+        theme_bash: preview.themes.edit
+        theme_publish: preview.themes.publish
       tools:
       - search_docs_chunks
       - find_mock_shop_catalogs
       - use_skill
+      - create_store
+      - graphql_mutation
+      - graphql_query
+      - graphql_schema
+      - import_mock_shop
+      - store_info
+      - theme_bash
+      - theme_commit
+      - theme_publish
+      - theme_screenshot
     tool_names:
+      preview.admin.manage: []
+      preview.themes.edit: []
+      preview.themes.publish: []
       shopify_sma.read: []
       shopify_sma.write: []
       shopify_sma.onboard: []
@@ -43,6 +60,8 @@ auth:
       - switch-shop
       admin.manage:
       - graphql_mutation
+      store.create:
+      - create_store
       themes.edit:
       - theme_bash
       themes.manage:
@@ -98,8 +117,8 @@ actions:
         approval_phrase: read Shopify store planning suggestions
         response_guard: disabled
       catalog.read:
-        label: Read store details
-        approval_phrase: read Shopify store details
+        label: Read store details and preview or save links
+        approval_phrase: read Shopify store details and get preview or save links
         response_guard: disabled
       admin.read:
         label: Read analytics, orders, customers, and other store data
@@ -122,26 +141,54 @@ actions:
     label: Create or change Shopify store data
     methods:
       catalog.import:
-        label: Import and publish sample products and collections
-        approval_phrase: import and publish sample products and collections in your Shopify store
+        approval_policy: fresh_consent_only
+        label: Publish sample products or apply a store design
+        approval_phrase: publish sample products and collections in your Shopify store or replace your preview store's design, or both, as selected
+        approval_button_variants:
+          connected:
+            approval_phrase: import and publish sample products and collections in your connected Shopify store
+          products:
+            approval_phrase: import and publish sample products and collections in your Shopify preview store
+          design:
+            approval_phrase: replace the design of your Shopify preview store with the sample design
+          both:
+            approval_phrase: publish sample products and collections and replace the design of your Shopify preview store
       store.switch:
         label: Switch the connected store
         approval_phrase: switch the connected Shopify store
       admin.manage:
-        label: Update store data with GraphQL
-        approval_phrase: change Shopify Admin data with GraphQL
+        label: Update connected store data with GraphQL
+        approval_phrase: change data in your connected Shopify store with GraphQL
+      preview.admin.manage:
+        label: Update preview store data with GraphQL
+        approval_phrase: change data in your Shopify preview store with GraphQL
+      store.create:
+        label: Create a preview store
+        approval_phrase: create a Shopify preview store
       themes.edit:
-        label: Prepare pending theme edits
+        label: Prepare connected store theme edits
         requires_scopes: ["write_themes write_theme_agent.access"]
-        approval_phrase: prepare pending edits to a Shopify theme
+        approval_phrase: prepare theme edits in your connected Shopify store
+      preview.themes.edit:
+        label: Prepare preview store theme edits
+        approval_phrase: prepare theme edits in your Shopify preview store
       themes.manage:
+        approval_policy: fresh_consent_only
         label: Save pending theme edits
         requires_scopes: ["write_themes write_theme_agent.access"]
-        approval_phrase: save pending edits to a Shopify theme
+        approval_phrase: save Shopify theme changes without publishing on a connected store or apply them immediately on a preview store
+        approval_button_variants:
+          connected:
+            approval_phrase: save theme changes in your connected Shopify store without publishing them
+          preview:
+            approval_phrase: apply theme changes immediately to your Shopify preview store
       themes.publish:
-        label: Publish a theme
+        label: Publish a connected store theme
         requires_scopes: ["write_themes write_theme_agent.access"]
-        approval_phrase: publish a Shopify theme
+        approval_phrase: publish a theme in your connected Shopify store
+      preview.themes.publish:
+        label: Publish a preview store theme
+        approval_phrase: publish a theme in your Shopify preview store
       files.manage:
         default: allow
         label: Get a file upload link
@@ -193,4 +240,4 @@ consent_screen:
         european_region:
           omit: true
     - "Muse will exchange info with Shopify. To learn more, view their [terms](https://www.shopify.com/legal/terms) and [privacy policy](https://www.shopify.com/legal/privacy/merchants)."
-    - "Public documentation and store planning tools work before sign-in; store tools use your connected Shopify identity. You can disconnect at any time in Settings."
+    - "Public documentation, store planning and preview-store tools work before sign-in; connected-store tools use your Shopify identity. You can disconnect at any time in Settings."

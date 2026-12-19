@@ -1,6 +1,7 @@
 version: 1
 metadata:
   visible_in_settings: true
+  collapse_approval_details: true
 connector: studocu
 category: productivity
 display_name: Studocu

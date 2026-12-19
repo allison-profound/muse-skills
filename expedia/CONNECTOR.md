@@ -107,7 +107,7 @@ mkdir -p ~/{writable_workspace}/travel/expedia
 - For a property the user names, search its name with its city as `--location` (a property destination resolves like a landmark), and check that a returned property is the one they named by name and address before showing it as theirs; an `ambiguous_location` result lists the choices as above. Run the area search beside it, as the Hotel Booking skill's sources guide says, with the area as `--location`.
 <!-- hotel-booking-flow-only:end -->
 
-- Totals are in USD. Rates priced in another currency are left out, and a property with no USD rate for the stay is dropped and counted in `excluded_non_usd_count`.
+- Totals are in the output's `currency`.
 
 ## Inspect rooms and rates
 
@@ -262,7 +262,7 @@ mkdir -p ~/{writable_workspace}/travel/expedia
 
 - Choose the properties and exact offers before requesting more content. When a chosen property has no search image, call `property-details` once for its shown offer with the same stay and occupancy, and reuse that response for the image and details. Show the property without an image if none comes back.
 
-- In text comparisons, include the property name, complete-stay total with mandatory taxes and fees (USD), Expedia attribution, and payment and cancellation terms that affect the choice. Keep amounts due at the property separate.
+- In text comparisons, include the property name, complete-stay total with mandatory taxes and fees (in its currency), Expedia attribution, and payment and cancellation terms that affect the choice. Keep amounts due at the property separate.
 
 - Link the property name to the exact returned `expedia_url` when `expedia_url_matches_request` is true, and never build an Expedia URL yourself.
 
