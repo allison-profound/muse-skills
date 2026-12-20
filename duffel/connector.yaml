@@ -111,12 +111,14 @@ features:
   fare-watch:
     gk: hatch_flight_fare_watch
     # Route fare watches run through `flights fare-watch`, which reads a plan
-    # file, prices a bounded number of its date combinations through `duffel
-    # search` on a cadence set by the departure distance, and prints one
-    # decision with the job's next step. The `flights` CLI reads the gate
-    # itself: while it is closed the command searches nothing, records in the
-    # plan that the watch is paused and has the job tell the user once; the
-    # job keeps checking until the gate opens. No command of its own.
+    # file and has the job read one or two of its trips from Google Flights in
+    # the browser, whose runtime reader takes the marked address, on a cadence
+    # set by the departure distance. The `flights` CLI reads the gate itself:
+    # while it is closed the command reads nothing, records in the plan that
+    # the watch is paused and has the job tell the user once. That reader
+    # never runs on a confidential VM, so the feature stays closed there and
+    # the first held run ends the watch instead. No command of its own.
+    confidential_vm: false
   flight-best-fare:
     gk: hatch_flight_best_fare_wins
     # The best fare wins the merged flight list: a Duffel offer on a trip's
@@ -165,6 +167,7 @@ hotels:
   # and rates for the stay from the search's `rate_options`; `stay-rates`
   # details the one rate the user picks.
   room_options: true
+  short_room_names: true
   search:
     # How `hotels search` runs Duffel's stay search
     # (hatch-skills/docs/hotel-connectors.md, "The `search` block"). Duffel

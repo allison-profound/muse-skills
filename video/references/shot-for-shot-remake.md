@@ -16,7 +16,7 @@ These four facts decide every step below.
 - Pass the source clip in `videos` on every video call: first takes, retakes and continuations. It is the only input that carries the motion and timing, so text, images and `previous_video` can't stand in for it. If it can't be used, or the new character still doesn't show with it, stop and tell the user what failed.
 - Change only what the user asked for. Everything else stays as it is in the source, imperfections included.
 - Send the source span itself as the motion clip, unchanged. The new character's look comes from their images, the anchors and the Characters part of the prompt, not from the clip.
-- Generate only through `media.generate_single_video`. Run every ffprobe and ffmpeg command that reads the user's media through `/opt/hatch/bin/run-sandboxed`, declaring each file or folder it reads and writes. If either refuses, fix what the refusal names or report it.
+- Generate only through `media.generate_single_video`. Run every ffprobe and ffmpeg command that reads the user's media through `/opt/hatch/bin/run-sandboxed`, declaring each file or folder it reads and writes; read `/opt/hatch/bin/run-sandboxed --help` once first. If either refuses, fix what the refusal names or report it.
 - Report only what you did. Say so when footage, a tool or a check wasn't available.
 - Before you report, success or not, delete everything in the reference directory as step 7 describes.
 

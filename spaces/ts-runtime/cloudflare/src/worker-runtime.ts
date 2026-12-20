@@ -1,5 +1,5 @@
 import { drizzle } from "drizzle-orm/d1";
-import { requestIssueMessage } from "../../sdk/src/request-messages";
+import { parseActionArgs } from "../../sdk/src/parse-action-args";
 import { ActionRequestError, readActionRequest } from "./action-request";
 import { admitSharedAction, sharedStateAvailable, SharedStateUnavailable, type SharedDatabase } from "./shared-state";
 import {
@@ -992,7 +992,7 @@ export function createWorker(
         return jsonResponse({ error: `Unknown action: ${body.action}` }, 404);
       }
 
-      const parsedArgs = action.request.safeParse(body.args, { error: requestIssueMessage });
+      const parsedArgs = parseActionArgs(action.request, body.args);
       if (!parsedArgs.success) {
         return jsonResponse(
           {

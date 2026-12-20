@@ -42,7 +42,7 @@ import {
   type SpaceToolClient,
 } from "@hatch/space-sdk";
 
-import { requestIssueMessage } from "../../sdk/src/request-messages";
+import { parseActionArgs } from "../../sdk/src/parse-action-args";
 import { openSpaceDb, type SpaceDb } from "./db";
 import { ViewOnlyError, VIEW_ONLY_CODE, isReadOnlyRefusal, readOnlyBlobs } from "./read_only";
 import { createAgentClient } from "./agent";
@@ -434,7 +434,15 @@ async function runInvocation(args: {
 
   let parsedArgs: unknown;
   try {
-    parsedArgs = definition.request.parse(command.args ?? {}, { error: requestIssueMessage });
+    const parsedResult = parseActionArgs(definition.request, command.args ?? {}, {
+      rejectInlineFileData: true,
+    });
+    if (!parsedResult.success) {
+      emitError(command.request_id, `invalid args: ${parsedResult.error.message}`);
+      emitEnd(command.request_id);
+      return;
+    }
+    parsedArgs = parsedResult.data;
   } catch (err) {
     if (err instanceof z.ZodError) {
       emitError(command.request_id, `invalid args: ${err.message}`);
