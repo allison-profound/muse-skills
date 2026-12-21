@@ -268,17 +268,17 @@ This guide covers ranking an advertiser's image ads, making new versions of an a
 
 - Save a shared photo with `ads_creative_upload_media`; the returned image hash is the seed.
 
-- To use a past ad's image with `creative generate-image`, download it with `curl -fsSL` into a working folder, never `your_files`, which holds only files the user should see, such as `mkdir -p {writable_workspace}/.ads-seeds && curl -fsSL -o {writable_workspace}/.ads-seeds/<ad_id>.jpg '<url>'`, from the `image_url` that `ads_get_creatives` returned for the seed, or from the `url` that `ads_get_ad_images` returns for the seed's `image_hash` when the creative has none, and use that file.
+- To use a past ad's image with `creative generate-image`, download it with `curl -fsSL` into a working folder, never `{files_dir}`, which holds only files the user should see, such as `mkdir -p {writable_workspace}/.ads-seeds && curl -fsSL -o {writable_workspace}/.ads-seeds/<ad_id>.jpg '<url>'`, from the `image_url` that `ads_get_creatives` returned for the seed, or from the `url` that `ads_get_ad_images` returns for the seed's `image_hash` when the creative has none, and use that file.
 
 ### Image tool calls
 
-- Give `ads_creative_create_image_variations` the seed's image hash, the seed's `ad_id` when the seed is a past ad so its ad text shapes the images, the number of versions as `num_images`, and `--output-dir` set to your `your_files` folder.
+- Give `ads_creative_create_image_variations` the seed's image hash, the seed's `ad_id` when the seed is a past ad so its ad text shapes the images, the number of versions as `num_images`, and `--output-dir {files_dir}`.
 
 - Put in `prompt_text` only a direction the user gave for every version, such as a style, mood or audience feel, under 300 characters, never an object, scene, color or wording to add or change. Leave out the product, logo, brand colors and on-image text, which the tool already keeps. Never describe separate versions in it, because every image gets the same text.
 
 - Make the top-up call with the same seed, `ad_id` and `prompt_text`, and `num_images` set to the shortfall.
 
-- Collect the images with `ads_get_async_result` and `--output-dir` set to your `your_files` folder. That saves each image and returns its `local_path` in `materialized_images`, matched by `variation_id`. When an entry has no `local_path`, download that variation's `image_url` with `curl -fsSL -o <your_files folder>/<version-name>-<variation_id>.jpg '<image_url>'`, so a later round never overwrites it, and use that file. When that download fails, the version's file couldn't be saved.
+- Collect the images with `ads_get_async_result` and `--output-dir {files_dir}`. That saves each image and returns its `local_path` in `materialized_images`, matched by `variation_id`. When an entry has no `local_path`, download that variation's `image_url` with `curl -fsSL -o {files_dir}/<version-name>-<variation_id>.jpg '<image_url>'`, so a later round never overwrites it, and use that file. When that download fails, the version's file couldn't be saved.
 
 - Give `creative generate-image` the placement, the user's instruction verbatim as one `--prompt`, and the elements to keep as separate `--prompt` values. Add `--source-image` with the local path of the seed image: the shared image, an earlier version or the past ad's downloaded image.
 

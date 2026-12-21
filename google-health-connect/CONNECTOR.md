@@ -2,7 +2,12 @@
 
 - Health Connect data reaches Muse from the user's Android phone. Run `/opt/hatch/bin/health-cli` with `--provider healthconnect` on every command, because the flag has no default.
 
+<!-- main-chat-only:start -->
 - This connector serves Android phones only. When unsure, check that the phone's `platform` in `device.list` is `android`, and use [Apple Health](/opt/hatch/connectors/apple_healthkit/CONNECTOR.md) for an iPhone. Records can come from other apps and wearables that share data with Health Connect, not only from the phone.
+<!-- main-chat-only:end -->
+<!-- peer-chat-only:start -->
+- This connector serves Android phones only. Use [Apple Health](/opt/hatch/connectors/apple_healthkit/CONNECTOR.md) for an iPhone. Records can come from other apps and wearables that share data with Health Connect, not only from the phone.
+<!-- peer-chat-only:end -->
 
 - Reads run without asking by default. Each delete asks for fresh approval.
 
@@ -13,9 +18,19 @@
 /opt/hatch/bin/health-cli status --provider healthconnect
 ```
 
+<!-- main-chat-only:start -->
 - Before querying, check the phone with `device.describe`. Its `is_permission_granted` for health data shows whether the user allowed syncing, and `connection_state` shows whether the phone is online. Then run `status` to see which categories have synced records and their date range.
+<!-- main-chat-only:end -->
+<!-- peer-chat-only:start -->
+- Before querying, run `status` to see which categories have synced records and their date range.
+<!-- peer-chat-only:end -->
 
+<!-- main-chat-only:start -->
 - There is no provider login and no link. When permission is missing and the phone is online, run `auth connect`. It describes the step, which is running the phone's `health.backfill` command through `device.invoke` for the last seven days.
+<!-- main-chat-only:end -->
+<!-- peer-chat-only:start -->
+- There is no provider login and no link. When permission is missing and the phone is online, run `auth connect`. It describes the step.
+<!-- peer-chat-only:end -->
 
 - That backfill opens the Health Connect permission prompt on the phone. Once the user agrees, it syncs that week.
 
@@ -70,8 +85,10 @@
 
 - If `coverage.complete` is false, some days in the window have not synced and the results are partial, even when permission is granted. Tell the user, sync the range and query again before reading a gap as inactivity.
 
+<!-- main-chat-only:start -->
 - To sync, confirm in `device.describe` that the phone is online and offers `health.backfill`, then run it with `device.invoke` using the `start_date` and `end_date` from `coverage.warning`. The sync runs in the background and its completion message resumes the conversation, so do not poll. An offline phone cannot sync new data.
 
+<!-- main-chat-only:end -->
 - `status --check-missing-entries --start-date YYYY-MM-DD [--end-date YYYY-MM-DD]` gives a deeper report with `unsynced_dates` and the 30-minute `missing_intervals`.
 
 - With complete coverage, an empty result means nothing was recorded for that range.

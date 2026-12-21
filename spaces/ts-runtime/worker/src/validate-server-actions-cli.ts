@@ -1,12 +1,14 @@
 #!/usr/bin/env bun
 
-import { join, relative } from "node:path";
+import { dirname, join, relative, resolve } from "node:path";
 import { stat } from "node:fs/promises";
 
+import { analyzePrivilegedActions, type PrivilegedAction } from "./privileged-actions";
 import {
   analyzeServerActionsShape,
   checkServerActionGraphAsync,
 } from "./validate-server-actions";
+import { loadTypeScript } from "./validate-input-limits";
 
 function arg(name: string): string | undefined {
   const flag = `--${name}=`;
@@ -20,9 +22,13 @@ function arg(name: string): string | undefined {
 
 const serverDir = arg("server-dir");
 if (!serverDir) {
-  process.stderr.write("usage: validate-server-actions.js --server-dir=<path>\n");
+  process.stderr.write(
+    "usage: validate-server-actions.js --server-dir=<path> [--privileged-actions]\n",
+  );
   process.exit(2);
 }
+/** Whether to read the Space's privileged actions, which only a build with Muse Network asks for. */
+const readsPrivilegedActions = process.argv.slice(2).includes("--privileged-actions");
 
 async function main(): Promise<number> {
   try {
@@ -34,6 +40,7 @@ async function main(): Promise<number> {
           files: 0,
           clientOnly: true,
           hasServerActions: false,
+          privilegedActions: [],
         }) + "\n",
       );
       return 0;
@@ -71,11 +78,17 @@ async function main(): Promise<number> {
       }
     }
 
+    const privilegedActions = !readsPrivilegedActions
+      ? null
+      : shape.clientOnly
+        ? []
+        : readPrivilegedActions(serverDir!);
     process.stdout.write(
       JSON.stringify({
         ok: true,
         clientOnly: shape.clientOnly,
         hasServerActions: !shape.clientOnly,
+        ...(privilegedActions !== null ? { privilegedActions } : {}),
       }) + "\n",
     );
     return 0;
@@ -83,6 +96,25 @@ async function main(): Promise<number> {
     const message = err instanceof Error ? err.message : String(err);
     process.stderr.write(`validate-server-actions fatal: ${message}\n`);
     return 2;
+  }
+}
+
+/**
+ * The Space's privileged actions, read with its own TypeScript, or `null`
+ * when they can't be read, which leaves the build without a record of them.
+ */
+function readPrivilegedActions(serverDir: string): PrivilegedAction[] | null {
+  const ts = loadTypeScript(dirname(resolve(serverDir)));
+  if (ts === null) {
+    return null;
+  }
+  try {
+    return analyzePrivilegedActions(ts, serverDir);
+  } catch (err) {
+    process.stderr.write(
+      `validate-server-actions: privileged actions unread: ${err instanceof Error ? err.message : String(err)}\n`,
+    );
+    return null;
   }
 }
 

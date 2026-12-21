@@ -184,7 +184,7 @@
 <!-- shopify-sma-only:start -->
 ### Selected product photo
 
-- To save the main photo for one selected product or variant, call `ads_catalog_list_products` with its numeric `product_id` as `entity_id` and `--output-dir` set to your `your_files` folder. If the advertiser selected several products, scope the reads to those items.
+- To save the main photo for one selected product or variant, call `ads_catalog_list_products` with its numeric `product_id` as `entity_id` and `--output-dir {files_dir}`. If the advertiser selected several products, scope the reads to those items.
 - For each selected product, use the `local_path` from the `materialized_images` entry with the matching `product_id`. If there is no saved file for a selected item, say which photo is missing and ask the advertiser for it. Use the files returned by the tool rather than fetching `main_image.url` yourself.
 <!-- shopify-sma-only:end -->
 ### Arguments

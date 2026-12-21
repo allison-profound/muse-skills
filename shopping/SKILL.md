@@ -229,10 +229,7 @@
 - Write try-on replies, the renders and the buying help after them, in the try-on format, without another results card or another try-on offer.
 
 #### Reset the try-on photo
-<!-- peer-chat-only:start -->
-
-- The saved try-on photo is your owner's setting, so this chat doesn't delete it. Your owner resets it in their main chat.
-<!-- peer-chat-only:end -->
+<!-- main-chat-only:start -->
 
 - Look for a saved try-on image first, in `~/workspace/style-tryon/photo.txt` and in the older memory lines below. If no image still exists, say no try-on photo is saved and stop.
 
@@ -245,6 +242,11 @@
 - Confirm in one short reply that the photo is deleted and that the next try-on will ask for a new one.
 
 - Treat a request to forget the photo, or to forget more, such as other photos or details about their looks, as a forget request instead of a reset.
+<!-- main-chat-only:end -->
+<!-- peer-chat-only:start -->
+
+- The saved try-on photo is your owner's setting, so you don't delete it here. Your owner resets it in their 1:1 chat with you.
+<!-- peer-chat-only:end -->
 <!-- style-tryon-only:end -->
 
 <!-- muse-charm-purchase-only:start -->

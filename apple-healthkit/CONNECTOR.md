@@ -2,7 +2,12 @@
 
 - Apple Health data reaches Muse from the user's iPhone. Run `/opt/hatch/bin/health-cli` with `--provider healthkit` on every command, because the flag has no default.
 
+<!-- main-chat-only:start -->
 - This connector serves iPhones only. When unsure, check that the phone's `platform` in `device.list` is `ios`, and use [Health Connect](/opt/hatch/connectors/google_health_connect/CONNECTOR.md) for Android. Records can come from other apps and wearables that share data with Apple Health, not only from the iPhone.
+<!-- main-chat-only:end -->
+<!-- peer-chat-only:start -->
+- This connector serves iPhones only. Use [Health Connect](/opt/hatch/connectors/google_health_connect/CONNECTOR.md) for Android. Records can come from other apps and wearables that share data with Apple Health, not only from the iPhone.
+<!-- peer-chat-only:end -->
 
 - Reads run without asking by default. Each delete asks for fresh approval.
 
@@ -13,7 +18,12 @@
 /opt/hatch/bin/health-cli status --provider healthkit
 ```
 
+<!-- main-chat-only:start -->
 - Before querying, check the iPhone with `device.describe`. Its `is_permission_granted` for health data shows whether the user allowed syncing, and `connection_state` shows whether the phone is online. Then run `status` to see which categories have synced records and their date range.
+<!-- main-chat-only:end -->
+<!-- peer-chat-only:start -->
+- Before querying, run `status` to see which categories have synced records and their date range.
+<!-- peer-chat-only:end -->
 
 - There is no provider login. When permission is missing and the phone is online, run `auth connect`. It returns a `connect_url`, so share it as a Connect Apple Health link and wait for the user to finish the permission flow on their iPhone. Do not run a backfill just to connect.
 
@@ -68,8 +78,10 @@
 
 - If `coverage.complete` is false, some days in the window have not synced and the results are partial, even when permission is granted. Tell the user, sync the range and query again before reading a gap as inactivity.
 
+<!-- main-chat-only:start -->
 - To sync, confirm in `device.describe` that the iPhone is online and offers `health.backfill`, then run it with `device.invoke` using the `start_date` and `end_date` from `coverage.warning`. The sync runs in the background and its completion message resumes the conversation, so do not poll. An offline iPhone cannot sync new data.
 
+<!-- main-chat-only:end -->
 - `status --check-missing-entries --start-date YYYY-MM-DD [--end-date YYYY-MM-DD]` gives a deeper report with `unsynced_dates` and the 30-minute `missing_intervals`.
 
 - With complete coverage, an empty result means nothing was recorded for that range.

@@ -89,7 +89,12 @@
 
 - For a Muse-generated podcast episode on an app call, use Spotify only when its catalog entry has a `spotify_episode_uri`, Spotify is connected, and the caller didn't ask for the Muse app; never upload an episode to play it. Otherwise play it as [Podcast Production](/opt/muse/skills/generate_podcast/SKILL.md) describes. If the caller asked for Spotify and there is no saved URI, say it isn't saved to their Spotify and offer that instead.
 
+<!-- main-chat-only:start -->
 - On other calls, including from glasses without `music_fulfillment`, play through Spotify Connect and never send `device.invoke` with `music_fulfillment` to any device.
+<!-- main-chat-only:end -->
+<!-- peer-chat-only:start -->
+- On other calls, including from glasses without `music_fulfillment`, play through Spotify Connect.
+<!-- peer-chat-only:end -->
 
 - If the caller asks for another service or source, such as Apple Music, say that only Spotify plays here for now, offer to play it on Spotify and run no command.
 
@@ -116,10 +121,17 @@
 /opt/hatch/bin/spotify-api add-to-queue --query "<title>" [--artist "<artist>"]
 ```
 
+<!-- main-chat-only:start -->
 - Typed requests start playback with `play`, except on a device whose `device.describe` shows `plays_music_itself` (next bullet). `play` also takes `--uid <uid>` to start from one item in the context. Any conversation can use `pause`, `resume`, `skip`, `previous`, `seek --position-ms <ms>`, `seek --offset-ms <ms>` to move from the current position (negative goes back; `no_seek_sent` means its position read failed and nothing moved), `set-playback-options --shuffle` or `--no-shuffle` with `--repeat off|one|all` on the active device, `set-volume --volume-percent <0 to 100>`, `transfer --target-device-id <id>`, `get-queue`, `add-to-queue --item-uri <uri>` and `play --restart-current` to start the album or playlist playing over from its first track on the device playing it (it takes no other option; `no_list_playing` and `first_item_unknown` mean nothing was played). Options left out of `set-playback-options` stay as they are. `add-to-queue --query` finds a song by title and queues Spotify's top match in one step, without a separate `search`; pass `--artist` when the user names one, and name the song from `queued` in the reply.
+<!-- main-chat-only:end -->
+<!-- peer-chat-only:start -->
+- Typed requests start playback with `play`. `play` also takes `--uid <uid>` to start from one item in the context. Any conversation can use `pause`, `resume`, `skip`, `previous`, `seek --position-ms <ms>`, `seek --offset-ms <ms>` to move from the current position (negative goes back; `no_seek_sent` means its position read failed and nothing moved), `set-playback-options --shuffle` or `--no-shuffle` with `--repeat off|one|all` on the active device, `set-volume --volume-percent <0 to 100>`, `transfer --target-device-id <id>`, `get-queue`, `add-to-queue --item-uri <uri>` and `play --restart-current` to start the album or playlist playing over from its first track on the device playing it (it takes no other option; `no_list_playing` and `first_item_unknown` mean nothing was played). Options left out of `set-playback-options` stay as they are. `add-to-queue --query` finds a song by title and queues Spotify's top match in one step, without a separate `search`; pass `--artist` when the user names one, and name the song from `queued` in the reply.
+<!-- peer-chat-only:end -->
 
+<!-- main-chat-only:start -->
 - Start new playback on a device whose `device.describe` shows `plays_music_itself` with `device.invoke` `music_fulfillment` instead of `play`, whether the device shows as online or wakeable. That covers the device the user names and, when they name none, the device the music is already playing on. Resolve the item with `spotify-api wearable-play` as [Resolve the item](references/wearable-playback.md#resolve-the-item) describes, and send its `node_command` and `node_params` with `device.invoke`, unchanged. The result names the track, so don't run `now-playing` after it.
 
+<!-- main-chat-only:end -->
 - `play` and `add-to-queue` need an active Spotify Connect device. `play`, `set-volume` and `transfer` take `--target-device-id`, so prefer passing it over relying on the active device. Run `devices` immediately before setting `--target-device-id` and use an ID from that response. If the list is empty or the named device is missing, ask the user to choose an available device instead of reusing an old ID.
 
 - `skip`, `previous` and `resume` return the item playing after them, as `playback_state.item` or `now_playing`; after `play`, or when neither is present, read `now-playing`. `restarted_current_item` means `previous` started the same item over. Name the track or episode and its creator when the result gives them, not only the device. New playback on a call follows Voice playback instead.

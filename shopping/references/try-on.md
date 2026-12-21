@@ -32,6 +32,7 @@
 
 - Seated or posed photos, mirror selfies and people in the background need no note.
 
+<!-- main-chat-only:start -->
 - When a newly sent photo passes these checks or the user chooses to use it, save its path to `~/workspace/style-tryon/photo.txt` with `muse.write` in `mode="overwrite"`, so the file holds only this line. If the file exists, read it with `muse.read` first, since the write tool overwrites only a file it has read:
 
 ```text
@@ -39,9 +40,9 @@ workspace/user/media_library/image/<xx>/<hash>.jpg
 ```
 
 - Write file paths starting with `workspace/`, without `sandbox://`, `~/` or `/home/hatch/`.
+<!-- main-chat-only:end -->
 <!-- peer-chat-only:start -->
-
-- The saved try-on photo and `photo.txt` are your owner's setting, so this chat never saves, replaces or deletes them.
+- The saved try-on photo and `photo.txt` are your owner's setting, so you never save, replace or delete them here.
 <!-- peer-chat-only:end -->
 
 ## 2. Choose products

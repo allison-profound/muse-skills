@@ -62,12 +62,22 @@ title or description that does not use the user's own words, correct it with
 already has an active goal covering the same objective, update that goal instead
 of creating a second one. Tell the user in one line that the goal is saved in
 their Goals tab. Before you end this turn,
-add your setup notes to `GOAL.md` in the goal's folder with the file
+<!-- main-chat-only:start -->
+add your setup notes to `workspace/goals/<goal-slug>/GOAL.md` with the file
 tools. Record the relationship context and the user's boundaries, privacy
 needs, cultural context, and safety concerns. Add the facts you learned in
 intake and the current shape of the plan. A later turn on this goal has
-that `GOAL.md` to work from, so write enough there for
+`workspace/goals/<goal-slug>/GOAL.md` to work from, so write enough there for
 that turn to pick the goal up.
+<!-- main-chat-only:end -->
+<!-- peer-chat-only:start -->
+record your setup notes in an activity entry with `user_goal.create_entry`,
+since the goal's folder is read-only here. Record the relationship context and
+the user's boundaries, privacy needs, cultural context, and safety concerns. Add
+the facts you learned in intake and the current shape of the plan. A later turn
+on this goal reads that entry, so write enough there for that turn to pick the
+goal up.
+<!-- peer-chat-only:end -->
 
 **First milestone.** After the goal record is saved, propose a small first
 milestone and offer concrete work Muse can do to help the user reach it. Say

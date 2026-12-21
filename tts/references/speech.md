@@ -53,7 +53,12 @@ your speaking voice unless the user specifically asks for another voice. Give
 every other speaker a voice that no other speaker uses, unless the user asks for
 the same voice. For other speakers, prefer Helio (`avocado_v2:MAI_03`) or Aria
 (`avocado_v2:MAI_01`), whichever is not your speaking voice. To know which voice
+<!-- main-chat-only:start -->
 `default` is, call `voice.get`. If you don't have that tool, read `voice_id`
+<!-- main-chat-only:end -->
+<!-- peer-chat-only:start -->
+`default` is, read `voice_id`
+<!-- peer-chat-only:end -->
 from `~/user/voice.json`. With no saved voice, `default` is Helio, or its variant
 for the user's language if one is available. Never refer
 to the voice ID when talking to the user, only refer to the voice's description

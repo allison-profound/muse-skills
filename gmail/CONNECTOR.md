@@ -64,7 +64,7 @@ users threads get --params '{"userId":"me","id":"<thread_id>","format":"full"}'
 
 - `+read` lists the sender, recipients, subject and date first, then the attachments, with filenames, types, sizes, MIME part IDs and download references but no file contents, and puts the body last. Bcc is visible only on messages the user sent. `attachments_coverage` and `body_coverage` describe what was captured, and an incomplete inventory does not prove there are no attachments. A part listed under `unavailable_body_parts` was not read; save it with its download reference when it has one. A part without one cannot be saved here, but for one marked `non_utf8`, `users messages get` with `"format":"raw"` may still show its text.
 
-- Each `+read` saves a Markdown copy under `email/gmail/` in your workspace and returns its `message_file` path. When `body_text_inline_complete` or `attachments_inline_complete` is false, read that file with `muse.read` using `offset` and `limit`, or search it with `rg`, before concluding anything from the omitted part.
+- Each `+read` saves a Markdown copy under `~/{writable_workspace}/email/gmail/` and returns its `message_file` path. When `body_text_inline_complete` or `attachments_inline_complete` is false, read that file with `muse.read` using `offset` and `limit`, or search it with `rg`, before concluding anything from the omitted part.
 
 - When the omitted text sits on one very long line, read bounded byte ranges of the saved file with a script.
 
@@ -72,7 +72,7 @@ users threads get --params '{"userId":"me","id":"<thread_id>","format":"full"}'
 
 - HTML bodies arrive as Markdown with links and quoted text kept. `--html` also saves the original HTML at `body_html_file`, which holds the full source when `body_html_inline_complete` is false.
 
-- Save attachments with `+save-attachment --ref <reference> [--ref <reference> ...]`, passing the download reference `+read` lists for each (raw message and thread reads show it as `attachmentId`), and save all the attachments a task needs in one call, up to 20 files totaling about 6 MB. It saves each file under `email/gmail/attachments/` in your workspace and prints one line per reference with its `path`, or the `error` that kept it from being saved, never the contents. Pass your `your_files` folder as `--dir` when the user wants the files saved for them. Raw RFC 822 reads show canonical headers and inline text but leave out attachments.
+- Save attachments with `+save-attachment --ref <reference> [--ref <reference> ...]`, passing the download reference `+read` lists for each (raw message and thread reads show it as `attachmentId`), and save all the attachments a task needs in one call, up to 20 files totaling about 6 MB. It saves each file under `~/{writable_workspace}/email/gmail/attachments/` and prints one line per reference with its `path`, or the `error` that kept it from being saved, never the contents. Pass `--dir ~/{files_dir}` when the user wants the files saved for them. Raw RFC 822 reads show canonical headers and inline text but leave out attachments.
 
 - `message_sent_at` is when a message was sent and `mailbox_recorded_at` is Gmail's ordering time, and neither is the time of an event the email describes. Read relative words such as "tomorrow" against the date of `message_sent_at.user_local` unless the body gives its own date or timezone, and leave the date uncertain when no reliable anchor exists.
 

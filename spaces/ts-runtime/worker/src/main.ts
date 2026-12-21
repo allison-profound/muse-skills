@@ -31,6 +31,7 @@ import {
   actionDescription,
   createPrivilegedExecutor,
   isAction,
+  isPrivilegedContract,
   type ActionDefinition,
   type Ctx,
   type JsonValue,
@@ -54,7 +55,7 @@ import { generateMedia } from "./space_media";
 import { createToolClient } from "./web_search";
 import {
   installInvocationFetchProxy,
-  withInvocationProxyEnv,
+  withInvocation,
 } from "./invocation_env";
 import {
   parseCommand,
@@ -104,13 +105,18 @@ function writeFrame(frame: WorkerFrame): void {
   writeSync(PROTOCOL_FD, JSON.stringify(frame) + "\n");
 }
 
-function emitReady(actions: string[], actionMetadata: SpaceActionMetadata[]): void {
+function emitReady(
+  actions: string[],
+  actionMetadata: SpaceActionMetadata[],
+  privilegedContracts: Record<string, string[]>,
+): void {
   writeFrame({
     kind: "ready",
     actions: actions.slice().sort(),
     action_metadata: actionMetadata
       .slice()
       .sort((left, right) => left.name.localeCompare(right.name)),
+    privileged_contracts: privilegedContracts,
   });
 }
 
@@ -222,6 +228,22 @@ function buildActionMetadata(
     request_schema: zodToJsonSchema(definition.request),
     description: actionDescription(definition),
   }));
+}
+
+/** The names of the privileged contracts each action declares, by action. */
+function declaredPrivilegedContracts(
+  actionsByName: Map<string, ActionDefinition>,
+): Record<string, string[]> {
+  return Object.fromEntries(
+    [...actionsByName.entries()].map(([name, definition]) => [
+      name,
+      Array.isArray(definition.privileged)
+        ? definition.privileged
+            .filter(isPrivilegedContract)
+            .map((contract) => contract.name)
+        : [],
+    ]),
+  );
 }
 
 function normalizeJsonValue(value: unknown, depth = 0): JsonValue | undefined {
@@ -497,7 +519,7 @@ async function runInvocation(args: {
   };
 
   try {
-    const result = await withInvocationProxyEnv(command.proxy_env, async () =>
+    const result = await withInvocation(command.proxy_env, async () =>
       definition.handler(ctx, parsedArgs as never),
     );
     emitQueuedInvalidations();
@@ -537,7 +559,11 @@ async function main(): Promise<number> {
   // would leak FDs / WAL state across the worker's many invocations.
   const spaceDb = await openSpaceDb(dbPath);
 
-  emitReady(Array.from(actionsByName.keys()), buildActionMetadata(actionsByName));
+  emitReady(
+    Array.from(actionsByName.keys()),
+    buildActionMetadata(actionsByName),
+    declaredPrivilegedContracts(actionsByName),
+  );
 
   const inFlight = new Map<string, Promise<void>>();
   const reader = createInterface({

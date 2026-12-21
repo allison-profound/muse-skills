@@ -9,6 +9,7 @@ import {
   type ToolSearchVertical,
 } from "@hatch/space-sdk";
 
+import { trackInvocationCall } from "./invocation_env";
 import { buildToolContent, normalizeTicker, type SearchResult } from "./search_builders";
 import { decodeWebSearchFrame, encodeWebSearchFrame } from "./web_search_frame";
 
@@ -117,7 +118,7 @@ async function sendSearch(request: SearchRequest, timeout: number): Promise<Sear
   const frame = encodeWebSearchFrame(request);
   const chunks: Buffer[] = [];
 
-  const raw = await new Promise<RawResponse>((resolve, reject) => {
+  const raw = await trackInvocationCall(new Promise<RawResponse>((resolve, reject) => {
     const socket = connect(socketPath);
     let settled = false;
     const timer = setTimeout(() => {
@@ -148,7 +149,7 @@ async function sendSearch(request: SearchRequest, timeout: number): Promise<Sear
       }
     });
     socket.on("error", (err) => finish(err));
-  });
+  }));
 
   if (raw.ok !== true) {
     throw new Error(raw.error || "artifact web search failed");

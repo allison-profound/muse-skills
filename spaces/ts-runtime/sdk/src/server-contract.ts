@@ -66,16 +66,18 @@ export type LocalViewer = {
    * A connection uses the Space from their own Muse, as a `PeerViewer`, or
    * has the user's Muse do it for them: a task they started from this Space
    * through `ctx.agent.spawnTask`, something they asked for in their
-   * conversation with the user's Muse, or a schedule set up there. The Muse
-   * then runs the action with `delegate` set and `isOwner` false, and
-   * `onBehalfOf` names the connection: their `museId`, their `name`, and
-   * their `role` here.
+   * conversation with the user's Muse, work their own message started in a
+   * circle, or a schedule set up in their conversation. The Muse then runs
+   * the action with `delegate` set and `isOwner` false, and `onBehalfOf`
+   * names the connection: their `museId`, their `name`, and their `role`
+   * here.
    *
    * Treat the action as theirs: credit it to them, and allow only what their
    * role allows. The user's Muse fills this in from the connection it
    * verified, never from the page or the action's arguments. Absent when the
    * Muse works for the user, or for a group conversation rather than one
-   * connection, even when one member started the work.
+   * connection: a group chat on a messaging service, even when one member
+   * started the work, or a circle when no one member's message started it.
    */
   onBehalfOf?: Pick<PeerViewer, "source" | "museId" | "name" | "role">;
 };

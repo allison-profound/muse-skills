@@ -7,6 +7,7 @@ import type {
   GeneratedMedia,
 } from "@hatch/space-sdk";
 
+import { trackInvocationCall } from "./invocation_env";
 import {
   decodeSpaceMediaFrame,
   encodeSpaceMediaFrame,
@@ -64,7 +65,7 @@ async function sendGenerate(
   const frame = encodeSpaceMediaFrame(request);
   const chunks: Buffer[] = [];
 
-  const raw = await new Promise<RawResponse>((resolve, reject) => {
+  const raw = await trackInvocationCall(new Promise<RawResponse>((resolve, reject) => {
     const socket = connect(socketPath);
     let settled = false;
     const timer = setTimeout(() => {
@@ -95,7 +96,7 @@ async function sendGenerate(
       }
     });
     socket.on("error", (err) => finish(err));
-  });
+  }));
 
   if (raw.ok !== true) {
     throw new Error(raw.error || "web artifact media generation failed");

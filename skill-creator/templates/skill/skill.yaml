@@ -1,5 +1,6 @@
-# The template for a learned skill's descriptor. Save it as skill.yaml beside
-# the skill's SKILL.md, fill it in and delete these comments.
+# The template for a learned skill's descriptor. Save it beside the skill's
+# SKILL.md as ~/{writable_workspace}/custom-skills/<skill_name>/skill.yaml, fill it in
+# and delete these comments.
 #
 # - name: a snake_case identity of lowercase letters, digits and underscores
 #   that matches the folder name. System skill names are reserved, so choose

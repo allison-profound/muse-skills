@@ -26,6 +26,6 @@
 
 ## Check every page
 
-- Convert the document to PDF with headless LibreOffice (`soffice --headless --convert-to pdf --outdir project_dir/.src/validate/`), rasterize the pages into `project_dir/.src/validate/` with `pdftoppm -jpeg -r 100`, and read every page image before you return a link.
+- Convert the document to PDF with headless LibreOffice (`soffice --headless --convert-to pdf --outdir project_dir/.src/validate/`), rasterize the pages into `project_dir/.src/validate/` with `/opt/hatch/bin/run-sandboxed --input project_dir/.src/validate/file.pdf --output project_dir/.src/validate/ -- pdftoppm -jpeg -r 100 project_dir/.src/validate/file.pdf project_dir/.src/validate/page`, and read every page image before you return a link.
 
 - Look for broken page breaks, headers, tables, images and characters that failed to render, using the [artifact verification guide](/opt/muse/assets/artifacts/references/verification.md). Reopen the saved file to confirm its structure.

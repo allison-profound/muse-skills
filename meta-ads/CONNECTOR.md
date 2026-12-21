@@ -72,7 +72,7 @@
 /opt/hatch/bin/meta-ads-cli call-tool --name <tool> --agent-output --arguments-json '<json-object>'
 <!-- meta-ads-scoped-discovery-off-only:end -->
 /opt/hatch/bin/meta-ads-cli estimate-budget <typed plan flags>
-/opt/hatch/bin/meta-ads-cli creative generate-image --placement <feed|story|reel> --prompt '<text>' --output-dir <your_files folder>
+/opt/hatch/bin/meta-ads-cli creative generate-image --placement <feed|story|reel> --prompt '<text>' --output-dir {files_dir}
 /opt/hatch/bin/meta-ads-cli render-campaign-summary --summary-json '<json-object>'
 /opt/hatch/bin/meta-ads-cli render-campaign-success --success-json '<json-object>'
 <!-- meta-ads-fb-boost-only:start -->

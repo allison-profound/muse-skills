@@ -10,9 +10,16 @@
 
 - Ask the new chat to continue Trip Planning, check relevant connected context, summarize the known brief and ask only about material gaps. The fork already has the relevant history, so do not copy private material into the message.
 
+<!-- main-chat-only:start -->
 - Do not wait for its answer. If the client supports `ui.list` and `ui.navigate`, find the `chat.session` UI target and navigate to the new chat in `perform` mode, and say the chat opened only after navigation succeeds.
 
 - If creating the chat or sending the message fails, continue here. If only navigation fails, name the new chat so the user can open it without repeating the planning work. Provider-backed and Shared Agent chats cannot receive this handoff, so stay where the request started.
+<!-- main-chat-only:end -->
+<!-- peer-chat-only:start -->
+- Do not wait for its answer.
+
+- If creating the chat or sending the message fails, continue here. Provider-backed and Shared Agent chats cannot receive this handoff, so stay where the request started.
+<!-- peer-chat-only:end -->
 <!-- trip-plan-flow-only:start -->
 
 - Offer no dedicated trip chat and stay where the request started: the trip flow runs in this chat, its searches, its table and its bookings together, so the bullets above about creating one do not apply.

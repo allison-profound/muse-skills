@@ -40,6 +40,12 @@ export interface ReadyFrame {
   kind: "ready";
   actions: string[];
   action_metadata?: SpaceActionMetadata[];
+  /**
+   * The names of the privileged contracts each action's definition declares,
+   * by action. The daemon serves an action's privileged call only for a
+   * contract named here in the worker's first ready frame.
+   */
+  privileged_contracts?: Record<string, string[]>;
 }
 
 export interface SpaceActionMetadata {

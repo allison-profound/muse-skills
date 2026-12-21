@@ -1,7 +1,10 @@
+<!-- main-chat-only:start -->
 # Custom Connectors and MCPs
+<!-- main-chat-only:end -->
 <!-- peer-chat-only:start -->
+# Custom Connectors and MCPs
 
-- Custom connectors, including amendments to a connector doc, are your owner's setting, so this chat doesn't set one up, change one or save one. Your owner does that in their main chat. A skill this chat learns is its own to save, as Save what you learned says.
+- Custom connectors, including amendments to a connector doc, are your owner's setting, so you don't set one up, change one or save one here. Your owner does that in their 1:1 chat with you. A skill you learn here is this conversation's own to save, as Save what you learned says.
 <!-- peer-chat-only:end -->
 
 <!-- payment-account-setup-restricted-only:start -->

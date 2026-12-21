@@ -1,20 +1,25 @@
 # Working with existing PDFs
 
+<!-- main-chat-only:start -->
+- This guide covers PDFs the user already has, such as uploads under `~/workspace/your_files/` or attachments. A new PDF is still authored as HTML and rendered through the [PDF workflow](workflow.md).
+<!-- main-chat-only:end -->
+<!-- peer-chat-only:start -->
 - This guide covers PDFs the user already has, such as uploads under `your_files/` or attachments. A new PDF is still authored as HTML and rendered through the [PDF workflow](workflow.md).
+<!-- peer-chat-only:end -->
 
-- Poppler is installed.
+- Poppler is installed. Run `pdftotext`, `pdftoppm`, `pdfimages`, `pdfinfo`, `pdfunite` and `pdfseparate` only through `/opt/hatch/bin/run-sandboxed`, declaring each PDF the tool reads with `--input` and each file or folder it writes with `--output`, a folder with a trailing `/`. If the launcher refuses, fix what it names or report it, rather than running the tool directly.
 
 ## Pick the tool for the task
 
-- Read text with `muse.read`, which opens a PDF as paged Markdown. Use `pdftotext -bbox-layout` only when you need per-word coordinates as XML.
+- Read text with `muse.read`, which opens a PDF as paged Markdown. Use `/opt/hatch/bin/run-sandboxed --input file.pdf --output words.html -- pdftotext -bbox-layout file.pdf words.html` only when you need per-word coordinates as XML.
 
-- Look at pages with `pdftoppm -png -r 150 file.pdf page`, then read the images. `-f N -l M` bounds the page range and `-r 300` suits fine print.
+- Look at pages with `/opt/hatch/bin/run-sandboxed --input file.pdf --output pages/ -- pdftoppm -png -r 150 file.pdf pages/page`, then read the images. `-f N -l M` bounds the page range and `-r 300` suits fine print.
 
-- List embedded images with `pdfimages -list file.pdf` and extract them with `pdfimages -all file.pdf out/img`.
+- List embedded images with `/opt/hatch/bin/run-sandboxed --input file.pdf -- pdfimages -list file.pdf` and extract them with `/opt/hatch/bin/run-sandboxed --input file.pdf --output out/ -- pdfimages -all file.pdf out/img`.
 
-- Merge documents with `pdfunite a.pdf b.pdf out.pdf`.
+- Merge documents with `/opt/hatch/bin/run-sandboxed --input a.pdf --input b.pdf --output out.pdf -- pdfunite a.pdf b.pdf out.pdf`.
 
-- Split into pages or extract a range with `pdfseparate -f 2 -l 5 file.pdf page-%d.pdf`, then `pdfunite` the pages you keep.
+- Split into pages or extract a range with `/opt/hatch/bin/run-sandboxed --input file.pdf --output split/ -- pdfseparate -f 2 -l 5 file.pdf split/page-%d.pdf`, then `pdfunite` the pages you keep, declaring each with `--input`.
 
 - Fill a form, stamp an overlay, crop or decrypt with a known password through `pypdf`.
 
@@ -105,7 +110,7 @@ with open(output_pdf, "wb") as stream:
 ## Fill a form without fields
 
 - Place a text overlay on the existing page:
-  - Locate each blank. `pdftotext -bbox-layout` gives every label's exact coordinates in PDF points with the origin at the top left. The entry area starts where the label ends and runs to the next label or rule.
+  - Locate each blank. `pdftotext -bbox-layout`, run through `run-sandboxed` as above, gives every label's exact coordinates in PDF points with the origin at the top left. The entry area starts where the label ends and runs to the next label or rule.
   - For a scanned PDF with no text layer, rasterize at high resolution and read the images, cropping tight regions (`gm convert page.png -crop WxH+X+Y out.png`) to pin down positions. Convert pixels back to points by the ratio of page size to image size.
   - Build a transparent overlay: one HTML page per filled page, sized exactly to the PDF page, with each value absolutely positioned. Render it through the normal PDF pipeline.
   - Stamp it with `pypdf` by calling `page.merge_page(overlay_page)` for each page, then write the file.
@@ -121,4 +126,4 @@ with open(output_pdf, "wb") as stream:
 
 ## Check the result
 
-- Rasterize every produced or modified PDF with `pdftoppm` and read each page image before returning a link, following the [artifact verification guide](/opt/muse/assets/artifacts/references/verification.md).
+- Rasterize every produced or modified PDF with `pdftoppm`, run through `run-sandboxed` as above, and read each page image before returning a link, following the [artifact verification guide](/opt/muse/assets/artifacts/references/verification.md).

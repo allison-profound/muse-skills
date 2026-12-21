@@ -1,5 +1,5 @@
 <!--
-This is the template for a skill you learn and save. Copy it to <skill_name>/SKILL.md in your custom skills folder, beside its skill.yaml, fill it in, then delete every comment like this one before you save.
+This is the template for a skill you learn and save. Copy it to ~/{writable_workspace}/custom-skills/<skill_name>/SKILL.md beside its skill.yaml, fill it in, then delete every comment like this one before you save.
 
 What earns a skill:
 

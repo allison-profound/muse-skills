@@ -42,10 +42,10 @@
 - Fill it from the built file. Drive converts the upload into the Google Slides deck in place:
 
 ```text
-/opt/hatch/bin/hatch_gws_cli drive files update --params '{"fileId":"<presentation_id>"}' --upload "$JARVIS_HOME/<pptx-path>"
+/opt/hatch/bin/hatch_gws_cli drive files update --params '{"fileId":"<presentation_id>"}' --upload "$JARVIS_HOME/{files_dir}/<artifact-slug>/<name>.pptx"
 ```
 
-- The upload path must be absolute and inside the home directory, so put `$JARVIS_HOME/` before the built deck's path as its `sandbox://` link gives it. Relative and `/tmp` paths fail.
+- The upload path must be absolute and inside the home directory. Relative and `/tmp` paths fail.
 
 - Read the deck back with `presentations get` and confirm its page count matches the artifact before calling it ready. Tell the user the slides are images, so their text cannot be edited in Google Slides.
 

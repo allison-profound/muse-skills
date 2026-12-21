@@ -6,7 +6,12 @@
 
 - Choose the format for what the reader will do with it. Word suits text someone will keep editing, PDF a fixed layout for printing or sharing, a spreadsheet numbers people will change, a deck a story told slide by slide, and Markdown text that needs easy revision or pasting elsewhere.
 
+<!-- main-chat-only:start -->
 - Use `artifact.list` and `artifact.inspect` to find an existing Muse artifact. Use `artifact.create_file` for a new file and `artifact.edit` to revise one. Read `~/docs/artifacts.md` for the delivery flow.
+<!-- main-chat-only:end -->
+<!-- peer-chat-only:start -->
+- Use `artifact.create_file` for a new file and `artifact.edit` to revise one. Read `~/docs/artifacts.md` for the delivery flow.
+<!-- peer-chat-only:end -->
 
 - These tools run a file builder that reads the format guide for its kind: [Word documents](document/GUIDE.md), [PDFs](pdf/GUIDE.md), [spreadsheets](spreadsheet/GUIDE.md), [presentations](presentation/GUIDE.md) or [Markdown](markdown/GUIDE.md). Read a guide yourself when you need its rules to plan or explain a file.
 
@@ -34,7 +39,12 @@
 
 - Verify consequential names, numbers, dates, calculations and links against the source. Check the actual output, including its page or slide layout.
 
+<!-- main-chat-only:start -->
 - Use `artifact.status` for an unfinished build and `artifact.export` for supported exports. Return the finished artifact or file.
+<!-- main-chat-only:end -->
+<!-- peer-chat-only:start -->
+- Use `artifact.status` for an unfinished build. Return the finished artifact or file.
+<!-- peer-chat-only:end -->
 
 - Sharing beyond this conversation is a separate action, through the sharing steps in `~/docs/artifacts.md` or the destination's connector.
 

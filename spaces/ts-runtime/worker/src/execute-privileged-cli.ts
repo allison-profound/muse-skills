@@ -7,7 +7,7 @@ import {
   type PrivilegedHandlerEntry,
   type PrivilegedHandlers,
 } from "../../sdk/src/server-contract";
-import { installInvocationFetchProxy, withInvocationProxyEnv } from "./invocation_env";
+import { installInvocationFetchProxy, withInvocation } from "./invocation_env";
 
 const PROXY_ENV_KEYS = [
   "HTTP_PROXY",
@@ -129,7 +129,7 @@ function proxyEnvFromProcess(): Record<string, string> | undefined {
 
 installInvocationFetchProxy();
 
-withInvocationProxyEnv(proxyEnvFromProcess(), execute)
+withInvocation(proxyEnvFromProcess(), execute)
   .catch((err: unknown): RunnerResponse => {
     return {
       ok: false,

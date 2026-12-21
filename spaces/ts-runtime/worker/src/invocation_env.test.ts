@@ -2,8 +2,9 @@ import { describe, expect, test } from "bun:test";
 
 import {
   installInvocationFetchProxy,
+  trackInvocationCall,
   uninstallInvocationFetchProxyForTests,
-  withInvocationProxyEnv,
+  withInvocation,
 } from "./invocation_env";
 
 type FetchCall = {
@@ -41,10 +42,10 @@ function callAt(calls: FetchCall[], index: number): FetchCall {
   return call!;
 }
 
-describe("withInvocationProxyEnv", () => {
+describe("withInvocation", () => {
   test("injects the per-action proxy into HTTPS fetch calls", async () => {
     await withStubbedFetch(async (calls) => {
-      await withInvocationProxyEnv(
+      await withInvocation(
         {
           HTTPS_PROXY: "http://hatch-runtime:https-token@hatch-egress-proxy:3128",
         },
@@ -67,7 +68,7 @@ describe("withInvocationProxyEnv", () => {
         releaseFirst = resolve;
       });
 
-      const first = withInvocationProxyEnv(
+      const first = withInvocation(
         {
           HTTPS_PROXY: "http://hatch-runtime:first-token@hatch-egress-proxy:3128",
         },
@@ -77,7 +78,7 @@ describe("withInvocationProxyEnv", () => {
           await fetch("https://example.com/first-done");
         },
       );
-      const second = withInvocationProxyEnv(
+      const second = withInvocation(
         {
           HTTPS_PROXY: "http://hatch-runtime:second-token@hatch-egress-proxy:3128",
         },
@@ -100,7 +101,7 @@ describe("withInvocationProxyEnv", () => {
 
   test("does not proxy unix, explicit-proxy, or non-HTTP fetches", async () => {
     await withStubbedFetch(async (calls) => {
-      await withInvocationProxyEnv(
+      await withInvocation(
         {
           HTTPS_PROXY: "http://hatch-runtime:https-token@hatch-egress-proxy:3128",
         },
@@ -121,5 +122,42 @@ describe("withInvocationProxyEnv", () => {
         undefined,
       ]);
     });
+  });
+});
+
+describe("trackInvocationCall", () => {
+  test("ends an invocation only once the daemon answers calls it never awaited", async () => {
+    let answerFirst: () => void = () => {};
+    let answerSecond: () => void = () => {};
+    const answered: string[] = [];
+    let ended = false;
+    const invocation = withInvocation(undefined, async () => {
+      void trackInvocationCall(
+        new Promise<void>((resolve) => {
+          answerFirst = resolve;
+        }),
+      ).then(() => {
+        answered.push("first");
+        void trackInvocationCall(
+          new Promise<void>((resolve) => {
+            answerSecond = resolve;
+          }),
+        ).then(() => answered.push("second"));
+      });
+      return "result";
+    }).then((result) => {
+      ended = true;
+      return result;
+    });
+
+    await Bun.sleep(1);
+    expect(ended).toBe(false);
+    answerFirst();
+    await Bun.sleep(1);
+    expect(answered).toEqual(["first"]);
+    expect(ended).toBe(false);
+    answerSecond();
+    expect(await invocation).toBe("result");
+    expect(answered).toEqual(["first", "second"]);
   });
 });

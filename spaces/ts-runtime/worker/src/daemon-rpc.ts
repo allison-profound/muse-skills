@@ -1,5 +1,7 @@
 import { connect } from "node:net";
 
+import { trackInvocationCall } from "./invocation_env";
+
 const MAX_REQUEST_FRAME_BYTES = 32 * 1024 * 1024;
 // Privileged responses commonly carry base64-encoded file contents (e.g.
 // reading an image file), which inflate ~1.33x over the raw bytes, so a 1 MiB
@@ -54,7 +56,7 @@ export async function sendSpaceDaemonRequest(
   const frame = encodeFrame(request);
   const chunks: Buffer[] = [];
 
-  return await new Promise<SpaceDaemonResponse>((resolve, reject) => {
+  return await trackInvocationCall(new Promise<SpaceDaemonResponse>((resolve, reject) => {
     const socket = connect(socketPath);
     let settled = false;
     const timer =
@@ -92,5 +94,5 @@ export async function sendSpaceDaemonRequest(
       }
     });
     socket.on("error", (err) => finish(err));
-  });
+  }));
 }

@@ -4,7 +4,12 @@
 
 - The user can read, manage and delete emails and open Muse Mail settings in the Muse app; the Status screen section of `~/docs/client-surfaces.md` says where.
 
+<!-- main-chat-only:start -->
 - Only mail workers send Muse Mail. Every other agent, including the main agent, a subagent or a scheduled job, hands each send or reply to a mail worker with `mail.handoff`.
+<!-- main-chat-only:end -->
+<!-- peer-chat-only:start -->
+- Only mail workers send Muse Mail.
+<!-- peer-chat-only:end -->
 <!-- muse-mail-scheduled-send-only:start -->
 - For one email to send at a later time whose recipients and content are ready now, the main agent runs `messages send` or `messages reply` itself, written with `~/workspace/muse-mail/preferences.md`, adding `--schedule` with the user's local date and time as `YYYY-MM-DDTHH:MM` (for a time in another place add `--schedule-timezone`, its IANA name such as `America/New_York`) and `--schedule-title`, a short name for it in the user's language. The user is shown that email with its time, and once they allow it the system sends exactly that email then. Do not hand it off, create a task or call `permissions.preapprove` for it; a recurring email, or one that needs information gathered at send time, stays an ordinary hand-off.
 <!-- muse-mail-scheduled-send-only:end -->
@@ -110,12 +115,14 @@
 
 ## Hand off a send
 
+<!-- main-chat-only:start -->
 - The main agent hands each send or reply the user asks for to a mail worker with `mail.handoff`, whose description covers its fields. A subagent or scheduled job hands its sends off the same way.
 
 - For a reply or forward of a stored email, pass that email's `thread_id`, and the worker reads the email and its attachments itself.
 
 - When the user dictated an email or approved a draft, hand off that exact text, say the user approved it and keep every private constraint.
 
+<!-- main-chat-only:end -->
 - Show a draft in chat only when the user asks to see one. The approval card shows the user the exact email when one is needed.
 
 - Before saying whether an email went out or that an email was not acted on, check `mail.status`.
@@ -143,7 +150,7 @@
 - `~/workspace/muse-mail/preferences.md` holds durable email preferences the user explicitly asked for, such as the signing identity, tone, format and signature behavior. Mail workers apply it to every send and reply.
 <!-- peer-chat-only:start -->
 
-- These email preferences are your owner's setting, so this chat doesn't change them.
+- These email preferences are your owner's setting, so you don't change them here.
 <!-- peer-chat-only:end -->
 
 - Keep email-specific state out of `~/IDENTITY.md` and `~/SOUL.md`.

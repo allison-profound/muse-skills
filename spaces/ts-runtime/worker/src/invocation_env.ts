@@ -13,6 +13,8 @@ type BunProxyFetchInit = NonNullable<FetchInit> & {
 
 interface InvocationEnvContext {
   proxyEnv: InvocationProxyEnv;
+  /** The invocation's calls to the daemon that it has not answered yet. */
+  calls: Set<Promise<unknown>>;
 }
 
 const invocationEnv = new AsyncLocalStorage<InvocationEnvContext>();
@@ -24,11 +26,43 @@ type WrappedFetch = FetchImpl & {
   [ORIGINAL_FETCH]?: FetchImpl;
 };
 
-export async function withInvocationProxyEnv<T>(
+/**
+ * Run `invoke` as one invocation: its fetches go through `proxyEnv`, and it
+ * ends only once the daemon has answered every call it made to the daemon
+ * ({@link trackInvocationCall}), including calls its code never awaited and
+ * calls made right after another call or after `invoke` returned. The daemon
+ * knows who started an action only while the action runs, so a call it got
+ * after the action ended could not carry that.
+ */
+export async function withInvocation<T>(
   proxyEnv: InvocationProxyEnv,
   invoke: () => Promise<T>,
 ): Promise<T> {
-  return await invocationEnv.run({ proxyEnv }, invoke);
+  const calls = new Set<Promise<unknown>>();
+  try {
+    return await invocationEnv.run({ proxyEnv, calls }, invoke);
+  } finally {
+    for (;;) {
+      await new Promise((resolve) => setImmediate(resolve));
+      if (calls.size === 0) {
+        break;
+      }
+      await Promise.allSettled([...calls]);
+    }
+  }
+}
+
+/** Count `call`, a call to the daemon, against the invocation that made it. */
+export function trackInvocationCall<T>(call: Promise<T>): Promise<T> {
+  const calls = invocationEnv.getStore()?.calls;
+  if (calls !== undefined) {
+    calls.add(call);
+    const answered = () => {
+      calls.delete(call);
+    };
+    call.then(answered, answered);
+  }
+  return call;
 }
 
 export function installInvocationFetchProxy(): void {

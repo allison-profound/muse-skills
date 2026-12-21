@@ -87,4 +87,4 @@ mv "$OUT" "$DIR/$FILE"
 
 ## Check the delivered file
 
-- Render the final document through headless LibreOffice, rasterize it with `pdftoppm` and read every page image for missing content, broken layout and wrong revisions. The [artifact verification guide](/opt/muse/assets/artifacts/references/verification.md) lists what to check.
+- Render the final document through headless LibreOffice, rasterize it with `pdftoppm` run through `/opt/hatch/bin/run-sandboxed`, declaring the PDF with `--input` and the image folder with `--output`, and read every page image for missing content, broken layout and wrong revisions. The [artifact verification guide](/opt/muse/assets/artifacts/references/verification.md) lists what to check.

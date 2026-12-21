@@ -10,7 +10,7 @@
 /opt/hatch/bin/meta-ads-cli render-chart --chart-json '<json-object>'
 ```
 
-- `--out-dir` defaults to `{writable_workspace}/charts`. Never set it to `your_files`, because chart widgets reject paths in the Library.
+- `--out-dir` defaults to `{writable_workspace}/charts`. Never set it to `{files_dir}`, because chart widgets reject paths in the Library.
 
 ## Build the chart object
 

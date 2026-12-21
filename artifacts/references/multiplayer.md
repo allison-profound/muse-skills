@@ -30,8 +30,8 @@ In an action, get who acted from `ctx.viewer`. Don't trust a person passed in th
 - `source: "peer"`: a connection the user shared this Space with on the Muse Network, using it from their own Muse. Store their `museId` and `name`.
 - `isOwner: true`: the action is attributed to the owner, on their Muse or a share link, including when their Muse or a schedule acts for them. Show them with `host` in the page. If the Space tracks who performed an owner-attributed action, use the local viewer's `delegate` to tell a Muse or schedule from a direct owner action.
 - `delegate` with `isOwner: false`: the user's Muse worked in a connection's conversation, not as the user's own action.
-  - With `onBehalfOf`, it worked for that connection: a task they started from this Space, something they asked for in their conversation with the user's Muse, or a schedule set up there. Store `onBehalfOf.museId` and `onBehalfOf.name`, as for a peer.
-  - Without it, it worked for a whole group, even if one member started it, or the user asked for it in that conversation. Don't name a person.
+  - With `onBehalfOf`, it worked for that connection: a task they started from this Space, something they asked for in their conversation with the user's Muse, work their own message started in a circle, or a schedule set up in their conversation. Store `onBehalfOf.museId` and `onBehalfOf.name`, as for a peer.
+  - Without it, it worked for a whole group: a group chat on a messaging service, even if one member started it, or a circle when no one member's message started it. Or the user asked for it in that conversation. Don't name a person.
 - Anyone else: don't name anyone. That includes a share link visitor, and no `ctx.viewer`, which is how a task this Space starts from the user's own page arrives.
 
 For a rule, check one field:

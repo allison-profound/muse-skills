@@ -24,10 +24,12 @@
 
 ## Play on the requested device
 
+<!-- main-chat-only:start -->
 - If the caller named no device or clearly referred to the device carrying the call, such as "here", "on this device" or "these glasses", require `body.status` to be `wearable_play_resolved`. Call `device.invoke` on the device carrying the call, with `command` set to the returned `body.node_command` and `params_json` set to the returned `body.node_params`, both unchanged.
 
 - Call `device.invoke` exactly once. If it fails or times out, report that. Do not retry, invoke another device or switch to `spotify-api play`, because playback may already have started on the device carrying the call.
 
+<!-- main-chat-only:end -->
 - If the caller names a device other than the one carrying the call, such as a phone, speaker, TV, computer, car or console, even without a brand or name, run `spotify-api devices`. The same applies to "there" when it refers to a device mentioned earlier. Then play the resolved item on it:
 
 ```sh

@@ -43,7 +43,7 @@
 - Attach the file in chat on its own line, using its workspace path:
 
 ```text
-![Voice message](sandbox://<your_files folder>/voice-message.mp3)
+![Voice message](sandbox://{files_dir}/voice-message.mp3)
 ```
 
 - For an artifact or a scheduled task, pass the file through that task's own output and delivery steps.

@@ -23,7 +23,7 @@ exec /bin/bash /opt/hatch/connectors/duffel/scripts/stay-hook.sh poll
 - Start the monitor through `muse.exec`. It reads the booking once, so the first update is news rather than what `book` just reported:
 
 ```bash
-env HATCH_HOOK_ID="$hook_id" HATCH_HOOK_RUNTIME="$HOME/hooks/runtime/hatch_hook_runtime.sh" \
+env HATCH_HOOK_ID="$hook_id" HATCH_HOOK_RUNTIME="/opt/hatch/assets/hooks/hatch_hook_runtime.sh" \
   HATCH_HOOK_DRY_RUN=0 \
   /bin/bash /opt/hatch/connectors/duffel/scripts/stay-hook.sh baseline \
   --quote-id "$quote_id"
@@ -40,7 +40,7 @@ env HATCH_HOOK_ID="$hook_id" HATCH_HOOK_RUNTIME="$HOME/hooks/runtime/hatch_hook_
 - When your own `stay-booking --quote-id` shows `booked`, `cancelled`, `several_matches` or `lookup_unavailable` while the monitor runs, record it after telling the user, so no worker reports it again:
 
 ```bash
-env HATCH_HOOK_ID="$hook_id" HATCH_HOOK_RUNTIME="$HOME/hooks/runtime/hatch_hook_runtime.sh" \
+env HATCH_HOOK_ID="$hook_id" HATCH_HOOK_RUNTIME="/opt/hatch/assets/hooks/hatch_hook_runtime.sh" \
   HATCH_HOOK_DRY_RUN=0 \
   /bin/bash /opt/hatch/connectors/duffel/scripts/stay-hook.sh acknowledge \
   --outcome "$outcome"
@@ -53,7 +53,7 @@ env HATCH_HOOK_ID="$hook_id" HATCH_HOOK_RUNTIME="$HOME/hooks/runtime/hatch_hook_
 - The wake reason is `stay_settled`, `stay_unfollowable`, `monitor_deadline_reached` or `monitor_state_unavailable`. During execute, run this command through `muse.exec` with the registered hook ID and the wake's exact `event_id`, and use its result without other Duffel commands:
 
 ```bash
-env HATCH_HOOK_ID="$hook_id" HATCH_HOOK_RUNTIME="$HOME/hooks/runtime/hatch_hook_runtime.sh" \
+env HATCH_HOOK_ID="$hook_id" HATCH_HOOK_RUNTIME="/opt/hatch/assets/hooks/hatch_hook_runtime.sh" \
   HATCH_HOOK_DRY_RUN=0 \
   /bin/bash /opt/hatch/connectors/duffel/scripts/stay-hook.sh verify-event \
   --event-id "$event_id"
