@@ -28,6 +28,13 @@ features:
     # and reads card benefits and points prices live from the web.
     # The Flight Booking skill's cards-and-points block links it. Skill text
     # only: no connector and no command of its own.
+  flight-points-advisor:
+    gk: hatch_flight_points_advisor
+    # Award seats for a points or miles request: Flight Booking's "Award
+    # seats" guide searches seats.aero and sets the award seats beside the
+    # trip's cash fare with `flights awards`. The blocks of this name are in
+    # Flight Booking and Cards and Points.
+    # Text only: `flights awards` reads no Gatekeeper.
   flight-loyalty-sign-in:
     gk: hatch_flight_loyalty_sign_in
     # The one-line question in the trip message when the traveler has an
@@ -124,7 +131,8 @@ features:
     # The best fare wins the merged flight list: a Duffel offer on a trip's
     # flights books it only when it ties the source's price, under one unit of
     # the currency above it, instead of up to the larger of $25 or 5% above
-    # it. The `flights` and `duffel route` CLIs read the gate themselves, so no
+    # it. Against a source that books in chat too (Jinko), the cheaper fare to
+    # the cent books, and a fare the same to the cent is a tie Duffel books. The `flights` and `duffel route` CLIs read the gate themselves, so no
     # text switches on it. No command of its own.
   google-booking-page:
     gk: hatch_flight_google_booking_page

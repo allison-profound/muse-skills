@@ -14,10 +14,14 @@
 
 - `liked-media` and `saved-posts` read the posts the user liked or saved. Both accept `--since`, `--until`, `--sort-order`, `--after` and `--first` (alias `--limit`), which defaults to 10.
 
+- `save-folders` lists the folders the user sorts saved posts into, each with its `folder_id`, `name`, `style`, `icon` and `color`, and its `post_count` when Threads could read it. When `available` is `false`, Threads has not turned save folders on for the account. `save-folder-posts --folder-id <folder_id>` reads the posts in one folder, with rows like those of `saved-posts`. It accepts `--first` (alias `--limit`), which defaults to 10, and `--after`, which takes the `end_cursor` of an earlier answer for the same `--folder-id`, copied exactly. A page can hold fewer posts than `--first` and the folder fewer than its `post_count`, so when the request needs every post, page until `has_next_page` is `false`.
+
 ```sh
 /opt/hatch/bin/threads-cli activity-feed --account-id <account_id> --first 20 --category-filter text_post_app_mentions
 /opt/hatch/bin/threads-cli liked-media --account-id <account_id> --since 2026-03-01 --until 2026-03-20 --sort-order asc
 /opt/hatch/bin/threads-cli saved-posts --account-id <account_id> --limit 20 --after <cursor>
+/opt/hatch/bin/threads-cli save-folders --account-id <account_id>
+/opt/hatch/bin/threads-cli save-folder-posts --account-id <account_id> --folder-id <folder_id> --limit 20
 /opt/hatch/bin/threads-cli profile-threads --account-id <account_id> --first 10
 /opt/hatch/bin/threads-cli followers --account-id <account_id> --first 10
 ```

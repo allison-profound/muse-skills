@@ -111,7 +111,11 @@ function organizeProject(
   };
   const ls = ts.createLanguageService(host, ts.createDocumentRegistry());
   // Preserve tidy formatting when a chunk of an import survives.
-  const fmt: ts.FormatCodeSettings = { insertSpaceAfterCommaDelimiter: true };
+  const fmt: ts.FormatCodeSettings = {
+    insertSpaceAfterCommaDelimiter: true,
+    indentSize: 2,
+    convertTabsToSpaces: true,
+  };
 
   // Only rewrite the builder-authored source physically under this project's
   // src/ — never the shared files a client tsconfig pulls in from server/, and
@@ -156,6 +160,10 @@ function organizeProject(
     }
     void afterNames;
 
+    // organizeImports can re-print an import list although nothing in it is
+    // unused. A write after the build changes the source hash that a share
+    // compares with the build's stamp, so such a file stays as it is.
+    if (removed.length === 0) continue;
     writeFileSync(f, after, "utf8");
     results.push({ file: f.slice(spaceDir.length + 1), removed });
   }

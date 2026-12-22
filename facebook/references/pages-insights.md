@@ -5,14 +5,40 @@
 ## Read Page insights and posts
 
 ```sh
-/opt/hatch/bin/facebook-cli pages account-insights --page-id '<page_id>' [--time-range <LAST_7D, LAST_14D, LAST_28D (the default) or LAST_90D>] [--metrics <follower_count,views,unique_viewers,engagement_including_clicks,profile_visits,new_followers,unfollowers<!-- facebook-creators-metrics-only:start -->,net_followers,engagement<!-- facebook-creators-metrics-only:end --><!-- facebook-pages-tranche2-monetization-only:start --><!-- facebook-pages-tranche2-only:start -->,earnings<!-- facebook-pages-tranche2-only:end --><!-- facebook-pages-tranche2-monetization-only:end --><!-- facebook-creators-metrics-only:start -->,views_by_follower_status,messaging_conversations,published_content,one_minute_video_views,top_hashtag_count,top_post_format,top_reel_length,top_fans,followers_by_age,followers_by_gender,followers_by_country,followers_by_city,followers_by_age_and_gender,audience_interests,audience_format_preferences,published_content_by_type,video_views_by_upload_type<!-- facebook-creators-metrics-only:end --> (default: views,unique_viewers)>]
+/opt/hatch/bin/facebook-cli pages account-insights --page-id '<page_id>' [--time-range <LAST_7D, LAST_14D, LAST_28D (the default) or LAST_90D> | --start-date YYYY-MM-DD --end-date YYYY-MM-DD] [--metrics <metrics>]
 ```
+
+- `--metrics`: `follower_count,views,unique_viewers,engagement_including_clicks,profile_visits,new_followers,unfollowers` (default: `views,unique_viewers`).
+
+<!-- facebook-creators-metrics-only:start -->
+- `--metrics`: `net_followers,engagement,views_by_follower_status,messaging_conversations,published_content,one_minute_video_views,top_hashtag_count,top_post_format,top_reel_length,top_fans,followers_by_age,followers_by_gender,followers_by_country,followers_by_city,followers_by_age_and_gender,audience_interests,audience_format_preferences,published_content_by_type,video_views_by_upload_type`.
+<!-- facebook-creators-metrics-only:end -->
+
+<!-- facebook-pages-tranche2-monetization-only:start -->
+<!-- facebook-pages-tranche2-only:start -->
+- `--metrics`: `earnings`.
+<!-- facebook-pages-tranche2-only:end -->
+<!-- facebook-pages-tranche2-monetization-only:end -->
 
 - `pages account-insights` reads the whole Page's metrics over a time window, along with the Page's name. It's the best starting point for "how is my Page doing," because it shows the overall trend before you look at individual posts.
 
 ```sh
-/opt/hatch/bin/facebook-cli pages posts list --page-id '<page_id>' [--time-range <LAST_7D, LAST_14D, LAST_28D (the default) or LAST_90D>] [--fields <views,unique_viewers,engagements,engagements_including_clicks,clicks,link_clicks,saves<!-- facebook-pages-tranche2-monetization-only:start -->,qualified_views<!-- facebook-pages-tranche2-monetization-only:end --><!-- facebook-creators-metrics-only:start -->,net_follows,negative_feedback,private_shares,interaction_rate,comment_rate,reaction_rate,share_rate,save_rate,video_view_rate,video_watch_time,video_average_watch_time,video_average_percentage_viewed,video_effective_watch_rate,video_completion_rate,video_hide_rate,video_like_through_rate,video_retention_graph,video_relative_retention_graph,views_by_country,views_by_paid_organic,views_by_follower_status,engagement_by_follower_status,views_by_audio_language,views_by_traffic_source,video_views_by_age_and_gender_bucket,share_breakdown<!-- facebook-creators-metrics-only:end --><!-- facebook-pages-tranche2-monetization-only:start --><!-- facebook-pages-tranche2-only:start -->,earnings,earnings_by_program,stars_earnings,unified_program_earnings<!-- facebook-pages-tranche2-only:end --><!-- facebook-pages-tranche2-monetization-only:end --><!-- facebook-creators-metrics-only:start -->,quality_signals<!-- facebook-creators-metrics-only:end --> (default: views,engagements)>] [--limit <1 to 10>] [--cursor '<cursor>']
+/opt/hatch/bin/facebook-cli pages posts list --page-id '<page_id>' [--time-range <LAST_7D, LAST_14D, LAST_28D (the default) or LAST_90D> | --start-date YYYY-MM-DD --end-date YYYY-MM-DD] [--fields <fields>] [--limit <1 to 10>] [--cursor '<cursor>']
 ```
+
+- `--fields`: `views,unique_viewers,engagements,engagements_including_clicks,clicks,link_clicks,saves` (default: `views,engagements`).
+
+<!-- facebook-creators-metrics-only:start -->
+- `--fields`: `net_follows,negative_feedback,private_shares,interaction_rate,comment_rate,reaction_rate,share_rate,save_rate,video_view_rate,video_watch_time,video_average_watch_time,video_average_percentage_viewed,video_effective_watch_rate,video_completion_rate,video_hide_rate,video_like_through_rate,video_retention_graph,video_relative_retention_graph,views_by_country,views_by_paid_organic,views_by_follower_status,engagement_by_follower_status,views_by_audio_language,views_by_traffic_source,video_views_by_age_and_gender_bucket,share_breakdown,quality_signals`.
+<!-- facebook-creators-metrics-only:end -->
+
+<!-- facebook-pages-tranche2-monetization-only:start -->
+- `--fields`: `qualified_views`.
+
+<!-- facebook-pages-tranche2-only:start -->
+- `--fields`: `earnings,earnings_by_program,stars_earnings,unified_program_earnings`.
+<!-- facebook-pages-tranche2-only:end -->
+<!-- facebook-pages-tranche2-monetization-only:end -->
 
 - `pages posts list` returns the Page's posts in the time window in batches, each with its metrics and activity. Keep following the returned `cursor` before you rank posts or sum up the window, so the answer covers every post in it, and if you stop early, say which posts you read.
 
@@ -28,7 +54,7 @@
 
 ## Compare with a baseline
 
-Facebook reports each window's total ending now: the last 7, 14, 28 or 90 days. When it also has the same-length period just before, `pages account-insights` returns that metric as `rendered_text` in the form `<this window> vs <the window before> in prior period (<change>)`, with a null `value`.
+Facebook reports each preset window's total ending now: the last 7, 14, 28 or 90 days. When it also has the same-length period just before, `pages account-insights` returns that metric as `rendered_text` in the form `<this window> vs <the window before> in prior period (<change>)`, with a null `value`.
 
 - Use that comparison as the baseline, since it's Facebook's own count for the same length of time. Give both numbers, the change and the window exactly as returned.
 

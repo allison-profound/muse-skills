@@ -6,7 +6,7 @@ Checkout operation identity, approvals and reconciliation state.
 
 ## Read restrictions
 
-Redacted. The original purchase and wallet decision binding is private. Queries against this table run against the security-barrier view `inspection.checkout_spend_operations`, which projects the columns listed below. Withheld columns: `purchase_binding`.
+Redacted. The original purchase and wallet decision binding is private. Queries against this table run against the security-barrier view `inspection.checkout_spend_operations`, which projects the columns listed below. Withheld columns: `purchase_binding`, `retryable`.
 
 ## Columns
 

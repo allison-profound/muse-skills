@@ -1,6 +1,6 @@
 # Threads
 
-- `/opt/hatch/bin/threads-cli` works with the Threads accounts the user links through Meta Accounts Center. It reads profiles, posts, replies, feeds, activity, insights, trends and search results, publishes posts, hides replies, approves or ignores replies that wait for approval, removes the user's posts from quotes and sends feed-ranking feedback.
+- `/opt/hatch/bin/threads-cli` works with the Threads accounts the user links through Meta Accounts Center. It reads profiles, posts, replies, feeds, activity, insights, trends and search results, publishes posts, hides replies, approves or ignores replies that wait for approval, removes the user's posts from quotes, saves and unsaves posts, organizes saved posts into folders and sends feed-ranking feedback.
 
 - Inboxes and message threads use the separate [Threads Messages](/opt/hatch/connectors/threads_messages/CONNECTOR.md) connector and its own connection.
 
@@ -44,7 +44,7 @@
 
 - Page sizes (`--first`, `--limit`, `--count`) accept 1 to 50, and `--reactor-id` accepts at most 50 IDs per call. The CLI rejects invalid values before calling Threads.
 
-- `--retries N` retries network errors and 5xx responses and defaults to 0. `publish-post`, `hide-reply`, `review-pending-reply`, `remove-quote` and `dear-algo-whisper` reject any other value because a retry could repeat the change.
+- `--retries N` retries network errors and 5xx responses and defaults to 0. `publish-post`, `hide-reply`, `review-pending-reply`, `remove-quote`, `dear-algo-whisper` and every save and save-folder write reject any other value because a retry could repeat the change.
 
 - If `insights-overview` reports an account-binding failure, run `accounts` again and pass one of the returned IDs rather than retrying another way.
 
@@ -54,7 +54,7 @@
 
 - Fetch another page with `--after` only when the request needs more results, never by default.
 
-- A 429 is final and is never retried. `Threads Request Rate Limit Reached` means scraping protection is limiting the account, so stop calling Threads for now and tell the user. `Threads Write Rate Limit Reached` is the daily limit for the kind of write that hit it. Publishing, hiding replies, approving or ignoring replies, and removing quotes each have their own limit, so stop only that kind of write until the next day.
+- A 429 is final and is never retried. `Threads Request Rate Limit Reached` means scraping protection is limiting the account, so stop calling Threads for now and tell the user. `Threads Write Rate Limit Reached` is the daily limit for the kind of write that hit it. Publishing, hiding replies, approving or ignoring replies, removing quotes, saving posts, unsaving posts and each save-folder write each have their own limit, so stop only that kind of write until the next day. A refused save or save-folder write counts toward its limit, so take post and folder IDs from results and never guess them.
 
 - Never set up frequent polling of the same posts, comments or insights. Scheduled work must not fetch unchanged content again on every run, because scraping protection blocks accounts that poll this way. Pass the previous run's time as `--since` on the reads that accept it (see [Read commands](references/read-commands.md)).
 
@@ -195,6 +195,30 @@
 - An error saying Threads could not confirm that the quote was removed leaves the outcome unknown. Read the quote post before trying again.
 
 - `Threads Write Rate Limit Reached` here is the daily limit for removing quotes, so do not remove more quotes until the next day. It does not limit publishing, hiding replies or reviewing replies.
+
+## Save or unsave a post
+
+- `save-post --post-id <post_id>` adds a post to the user's saved posts and `unsave-post --post-id <post_id>` removes it. Run either only when the user asks for that post to be saved or unsaved.
+
+- `save-post --folder-id <folder_id>` saves the post and adds it to that folder in one run. When the result's `in_folder` is `false`, the post is saved but not in the folder, so run `add-to-save-folder`.
+
+- Unsaving also takes the post out of every save folder it is in, and saving it again does not put it back. Do not unsave a post to organize saved posts.
+
+- A saved post the account can no longer see cannot be unsaved or taken out of a folder with these commands. Tell the user to do that in the Threads app.
+
+## Organize saved posts into folders
+
+- Save folders sort the user's saved posts. Change them only when the user asks for that change. `save-folders` and `save-folder-posts` read them (see [Read commands](references/read-commands.md)), and `--folder-id` takes a `folder_id` from `save-folders`.
+
+- `create-save-folder --name <name>` creates a folder, and `update-save-folder --folder-id <folder_id>` changes a folder's name, style, icon or color. `add-to-save-folder` and `remove-from-save-folder` take `--folder-id` and `--post-id` and change one post per run.
+
+- Only a saved post can go into a folder: when the refusal says the post is not saved, run `save-post --folder-id <folder_id>`. Removing a post from a folder leaves it saved.
+
+- `delete-save-folder --folder-id <folder_id>` deletes a folder. Its posts stay saved, and a deleted folder cannot be restored. Run it only when the user asks to delete that folder.
+
+- To organize saved posts, add each post to the folder that fits it best and create a folder only when none fits. Keep every folder in place while organizing. After organizing, tell the user which posts you placed with low confidence.
+
+- If `create-save-folder` or `delete-save-folder` ends in a server error, run `save-folders` before trying again: the change may have happened.
 
 ## Tune the feed
 

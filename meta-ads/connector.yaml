@@ -50,6 +50,14 @@ features:
     confidential_vm: false
     description_phrase: "boost the owner's existing Facebook posts when they ask in the conversation,"
     files: [references/boost.md]
+  # Account setup has two gates. WWW's Facebook-universe `ads_mcp_business_setup`
+  # enforces the setup tools for the FB user; this Abra gate decides whether
+  # Muse may call the create methods. The CVM Stefi policy denies every Ads
+  # operation, so on a confidential VM the feature stays closed.
+  meta-ads-account-setup:
+    gk: hatch_meta_ads_business_setup
+    confidential_vm: false
+    methods: [accounts.create, businesses.create]
 auth:
   connect: professional_consent
   disconnect: cli

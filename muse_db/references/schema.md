@@ -6,7 +6,7 @@
 
 - `muse.db` accepts one bounded, read-only `SELECT` for diagnosis. Use the purpose-built chat, goal, artifact and connector tools for ordinary tasks.
 
-Generated from migration set `37c9c11bbbc6567c2a718bbea3e603d62fbc017ffe0857fedf439c880c900055`.
+Generated from migration set `67571f7cec9eb2aa560298419392c7012939b0e4866250e41c8ae2b4b7c78318`.
 
 ## Tables
 
@@ -65,6 +65,8 @@ Generated from migration set `37c9c11bbbc6567c2a718bbea3e603d62fbc017ffe0857fedf
 - [agent.session_memory_capture_deadlines](/opt/muse/skills/muse_db/references/tables/agent.session_memory_capture_deadlines.md). Pending session memory-capture deadlines and their reasons.
 
 - [agent.sessions](/opt/muse/skills/muse_db/references/tables/agent.sessions.md). Session identity, root request and archival timestamps.
+
+- [agent.subagent_items](/opt/muse/skills/muse_db/references/tables/agent.subagent_items.md). Each subagent's ordered transcript items, including the parent history it inherited, with private reasoning withheld.
 
 - [agent.subagent_monitor_decisions](/opt/muse/skills/muse_db/references/tables/agent.subagent_monitor_decisions.md). Coordinator decisions about a child agent and the event prompting them.
 

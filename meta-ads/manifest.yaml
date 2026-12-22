@@ -69,6 +69,18 @@ actions:
         approval_policy: fresh_consent_only
         label: Start experiments
         approval_phrase: start your Meta Ads experiments
+  accounts_write:
+    default: ask
+    label: Ad accounts and business portfolios
+    methods:
+      accounts.create:
+        approval_policy: fresh_consent_always
+        label: Create ad accounts
+        approval_phrase: create an ad account
+      businesses.create:
+        approval_policy: fresh_consent_always
+        label: Create business portfolios
+        approval_phrase: create a business portfolio
   campaigns_write:
     default: ask
     label: Ads and campaigns

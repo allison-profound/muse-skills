@@ -39,10 +39,12 @@ request_quota:
     - hatch-gws-cli-fully-isolated
   limits:
     total:
-      global: { per_minute: 6000, per_day: 25000 }
+      global: { per_minute: 1000000, per_hour: 60000000 }
+      scheduled: { per_minute: 5200, per_hour: 10000, mode: shadow }
+      sync: { per_minute: 2600, per_hour: 5000, mode: shadow }
     read:
       scheduled: { per_minute: 4000, mode: enforce }
-      sync: { per_minute: 1400, per_day: 10000, mode: enforce }
+      sync: { per_minute: 1400, mode: enforce }
     write:
       scheduled: { per_minute: 1200, mode: enforce }
   # Each call charges the caps its method's Gmail quota units. Gmail prices

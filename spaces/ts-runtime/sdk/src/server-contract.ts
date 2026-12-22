@@ -111,6 +111,7 @@ export type PeerViewer = {
   name?: string;
   role: SpaceRole;
   isOwner: false;
+  delegate?: "agent";
 };
 
 export type Viewer = LocalViewer | CloudflareViewer | PeerViewer;

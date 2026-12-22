@@ -28,6 +28,8 @@
 
 - Queue responses return the current page of items in `data` and the total number of matching items across all pages in `summary.total_count`. The total may exceed the number of returned items because of pagination or omitted items. Nonempty `summary.warnings` indicates that the returned page is incomplete even if `data` is empty.
 
+- When `paging.cursors.after` is present and the user wants to list or review the queue, continue calling the list command with `--after` so all pages are covered.
+
 - Pending posts are returned in `data` with `content_id`, `type`, and `preview`. Optional fields are `author_id`, `author_name`, `author_profile_picture_url`, and `review_url`.
 
 - Membership and participation requests are returned in `data` with `member_id` and `name`. Optional fields are `profile_picture_url`, `facebook_age_days`, `question_answers`, `rules_agreement_status`, `review_url`, `decline_feedback_available`, and `decline_reasons`. `question_answers` contains the requester's responses to the Group's screening questions.

@@ -176,6 +176,12 @@ Artifact inventory, names, source locations and session associations.
 
 - `icon_mtime_ns` uses `bigint` and is nullable.
 
+- `collaborator_review_build_id` uses `text` and is nullable.
+
+  Opaque correlation identifier; no declared local table relationship.
+
+- `collaborator_review_grants_sha256` uses `text` and is nullable.
+
 ## Keys and relationships
 
 - PRIMARY KEY `spaces_pkey` covers `space_slug`.

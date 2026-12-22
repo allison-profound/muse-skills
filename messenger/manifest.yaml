@@ -35,6 +35,7 @@ cli_subcommands:
   - "messages"
   - "participants add"
   - "participants remove"
+  - "pay link"
   - "poll create"
   - "poll vote"
   - "react"
