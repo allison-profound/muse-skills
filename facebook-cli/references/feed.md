@@ -16,7 +16,7 @@
 
 ## Present a feed
 
-- Stories are ranked by relevance, so present stories in the same order. For each story, include the `url`.
+- Stories are ranked by relevance, so summarize each story in returned order, without copying raw captions verbatim. For each story, include the `url`.
 
 - Surface each post and story's timestamp so they may judge recency.
 

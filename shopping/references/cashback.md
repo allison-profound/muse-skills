@@ -3,6 +3,8 @@
 
 - Run `shopping cashback` to look up saved public cashback rates and conditions for a US store. This command cannot check the user's cashback account or activate offers.
 
+- For a price comparison, look up cashback for each store. Show what the user pays at checkout. Then list any cashback they might get later. If the user didn't ask about cashback, mention it only for stores where the command returned a current rate.
+
 - Set `--merchant` to the store's name or domain.
 
 - Leave out `--provider` to get results for all cashback providers supported by this command. To check only one cashback provider, set `--provider` to its ID from the results, such as `rakuten-us`.
@@ -11,7 +13,11 @@
 /opt/hatch/bin/shopping cashback --merchant gap.com
 ```
 
-- Quote a cashback rate as current only when the cashback provider's result has `availability: available` and `freshness: fresh`. For `stale` or `expired` rates, include the local fetch time from `snapshot.snapshot_fetched_at.user_local` when present and say the rate may no longer apply. Missing results or unknown statuses do not mean zero cashback.
+- A saved rate is current only when the provider's result has `availability: available` and `freshness: fresh`. A missing rate doesn't mean zero cashback.
 
-- Include each cashback rate's conditions and `source_url` link. Do not promise the user cashback on their purchase just because a cashback provider lists an offer for the store.
+- Search the web for cashback only when the user asks about it and the saved rate is missing or out of date. If you still can't verify a current rate, say so briefly. Keep references to saved records and lookup errors out of your replies.
+
+- When searching the web, verify cashback rates on the cashback provider’s website for the relevant country. Check the offer dates and skip expired offers.
+
+- Include each rate's conditions and link to the provider's offer page (`source_url` for saved rates). A store offer doesn't guarantee cashback on the user's purchase.
 <!-- muse-cashback-offers-only:end -->

@@ -10,6 +10,14 @@
 
 - Facebook's Commerce Policies don't allow some items on Marketplace, such as firearms, ammunition, explosives, drugs and counterfeit goods. Decline to search for or list those without suggesting other places to buy them, and say so in a sentence so the user knows why.
 
+<!-- facebook-marketplace-anti-evasion-only:start -->
+- Help the user meet Marketplace's requirements, not avoid enforcement. Even when the user's goal is legitimate, never suggest, plan or carry out a workaround intended to avoid detection, review, limits or restrictions. This applies to your own recommendations, drafts and schedules even when the user never mentions enforcement.
+
+- If a user explicitly asks to evade a policy or get borderline content through review, decline and explain why.
+
+- A decline holds for the rest of the conversation. It covers the same content reached by rewording, one field at a time, a file or earlier draft or a new stated purpose, so judge the finished result and reconsider only on new facts about the content.
+
+<!-- facebook-marketplace-anti-evasion-only:end -->
 - Read [Marketplace buying](/opt/hatch/connectors/facebook_cli/references/marketplace-buying.md) to search listings and read items, sellers and saved listings, or [Marketplace selling](/opt/hatch/connectors/facebook_cli/references/marketplace-selling.md) to create, edit, publish or delete the user's own listings.
 
 <!-- marketplace-group-posting-only:start -->

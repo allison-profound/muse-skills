@@ -8,11 +8,46 @@
 /opt/hatch/bin/facebook-cli marketplace my-listings [--status <active, pending, sold or draft>] [--limit <up to 20>] [--next-page] --out '<new file>'
 ```
 
-- `my-listings` lists the user's own listings in every state, including drafts and sold items, unless `--status` narrows it. Use it to find the `listing_id` for an edit, publication or deletion, so the user doesn't have to supply an ID. Leave out `--status` when finding a listing to edit, publish or delete, so drafts and sold listings are candidates too.
+- `my-listings` lists the user's own listings in every state, including drafts and sold items, unless `--status` narrows it. Use it to find the `listing_id` for an edit, publication or deletion, so the user doesn't have to supply an ID. Leave out `--status` when finding a listing to edit, publish or delete, so drafts and sold listings are candidates too. A rejected listing has a `rejection`: its `REJECTED_NO_APPEAL` state means no appeal has been filed yet, not that none is allowed, and its `enforcement_details_url` is where the user sees the decision and can request a review if one is offered.
+
+<!-- marketplace-needs-attention-only:start -->
+
+- Pass `--status needs_attention` only when the user asks about flagged, rejected, or policy-restricted listings. For general visibility questions like "why isn't my listing showing up?", run `my-listings` without `--status` so drafts and listings still pending review aren't missed; an empty `needs_attention` result does not explain why a listing isn't visible.
+
+- When a row includes `status_action` or seller notice fields, surface the exact notice and action to the seller. A missing `status_action` only means no CTA was returned, not that the listing is healthy or approved.
+
+<!-- marketplace-needs-attention-only:end -->
 
 - When the listing you need isn't on the first page, rerun `my-listings` with the same `--status`, a new `--out` file and `--next-page` until it appears or a page has no `paging.cursors.after`.
 
+<!-- marketplace-seller-insights-only:start -->
+## Review how the user's listings are doing
+
+```sh
+/opt/hatch/bin/facebook-cli marketplace insights seller
+/opt/hatch/bin/facebook-cli marketplace insights listing --listing-id <id> [--listing-id <id> ...]
+```
+
+- `insights seller` returns total counts across the user's listings, including `follows` of their Marketplace profile, which exists only at seller level. `insights listing` returns a `listings` array with each listing's specific counts and its `message_threads`.
+
+- Counts cover the 7 completed days in `period` (Los Angeles time), except for `message_threads`: it counts buyer conversations over the listing's lifetime.
+
+- Each metric shape is {`count`, `availability`}. A `count: null` comes with `no_data` (nothing was recorded) or `source_unavailable` (a temporary failure worth retrying later), and is never reported as 0.
+
+- `saves` and `shares` count taps on respective options, not actual sends. `three_second_video_plays` counts plays of at least 3 seconds on listing videos.
+
+- Listings with no video still return `three_second_video_plays` as {`count`: null, `availability`: no_data}.
+
+- Only the user's listings return counts, with `access: own`. Another seller's listing comes back as `access: not_owned` with no counts, and an unknown or deleted ID as `access: not_found`; the rest of the call still succeeds.
+
+- Pass at most 10 listing IDs per call; split longer lists into batches of 10.
+<!-- marketplace-seller-insights-only:end -->
+
 ## Prepare a listing
+
+<!-- marketplace-vehicle-authoring-only:start -->
+- To sell a vehicle itself, read [Marketplace vehicle authoring](/opt/hatch/connectors/facebook_cli/references/marketplace-vehicle-authoring.md) and use `marketplace vehicle create` or `marketplace vehicle edit`. Those commands carry structured vehicle details instead of an item category. Vehicle parts, accessories and bicycles stay on `marketplace listing create`.
+<!-- marketplace-vehicle-authoring-only:end -->
 
 - `listing create` submits a listing for Marketplace review when it has all four of these, and `listing publish` submits a draft once it has them:
   - at least one photo
@@ -31,6 +66,10 @@
 - Geocode a specific place the user gave, such as a city, ZIP code or address. A region such as the Bay Area isn't a listing location, so ask for a city or ZIP code.
 
 - `--category` takes a category ID or one of these names: `vehicles`, `electronics`, `home`, `furniture`, `clothing`, `apparel`, `entertainment`, `family`, `hobbies`, `specialty`, `classifieds`, `housing`, `free`, `sports`, `outdoor`, `toys`, `games`, `garden`, `pet`, `pets`, `office`, `music`, `instruments`, `bikes`, `bicycles`, `auto-parts` and `miscellaneous`.
+<!-- marketplace-housing-only:start -->
+
+- For renting out or selling a home, see [Marketplace housing listings](/opt/hatch/connectors/facebook_cli/references/marketplace-housing.md).
+<!-- marketplace-housing-only:end -->
 
 - Ask before `listing create` only when something it depends on is unsettled: a detail you'd have to assume, a missing publishing field, or whether the user wants the listing posted or kept as a draft. Ask about just that, and name any missing fields so the user can supply them or keep a draft.
 
@@ -50,6 +89,14 @@
 
 <!-- marketplace-listing-visibility-only:end -->
 
+<!-- marketplace-shipping-only:start -->
+
+- When the user wants to offer shipping, `--delivery-type` also accepts `shipping_onsite` (Facebook Checkout with a prepaid label) and `shipping_offsite` (shipping the seller arranges themselves), and `--item-weight-in-pounds` sets the parcel weight for shipping listings.
+
+- Neither the write response nor `listing details` echoes back stored `shipping_package_weight`, so tell the user the weight that was submitted rather than claiming it was confirmed on readback.
+
+<!-- marketplace-shipping-only:end -->
+
 - If it came back as a draft but the user wanted it posted, name the missing fields and offer to add them with `listing edit`, then run `listing publish`.
 
 ```sh
@@ -57,6 +104,16 @@
 ```
 
 - `listing edit` changes the flags you pass and keeps everything else. New photos replace the whole photo set, and new delivery types replace the existing choices. Show each change with its current and new value.
+
+<!-- marketplace-listing-video-only:start -->
+
+- To add the user's own video to a listing, include `--video '<path>'` in `listing create` or `listing edit`. A listing has one MP4 video, 3 to 60 seconds long and at most 100 MB in size; a new one replaces the old, and `listing edit --remove-video` takes it off. Photos are still required to publish, and buyers see the video once Facebook finishes processing it.
+
+- If the user has a video but no photos, ask before using frames from it as listing photos; otherwise save a draft with just the video.
+
+- If a video is too long or too short, tell the user its length and the limit, and ask what they want to do. Don't trim, speed up or extend it until they make a choice.
+
+<!-- marketplace-listing-video-only:end -->
 
 <!-- marketplace-listing-visibility-only:start -->
 
@@ -105,7 +162,7 @@
 
 - Use `--group-id` to also share the listing to a specific buy-and-sell group.
 
-- Repeat it for each group the user chose (at most 20).
+- Repeat it for each group the user chose (at most 10).
 
 - To find a particular group, look for its name and ID in `summary.crosspost_groups` on the first page of `marketplace my-listings`.
 

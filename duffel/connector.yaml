@@ -289,6 +289,71 @@ flights:
       max_stops: --max-connections
       depart_window: --depart-window
       return_window: --return-window
+    # Live fares on up to three dates spread over the window, for `flights
+    # dates`, run only when no cached source listed a fare; each search
+    # counts against CAGI's per-user limit.
+    dates:
+      command: [search]
+      timeout_seconds: 60
+      fixed: [--limit, "20"]
+      fallback: true
+      live: true
+      args:
+        origins:
+          to: --origin
+          list: first
+        destinations:
+          to: --destination
+          list: first
+        departure_dates:
+          to: --departure-dates
+          max: 3
+          list: comma
+        stay_days: --stay-days
+        cabin: --cabin
+        currency: --currency
+      answer:
+        rows: searches
+        departure_date: search.departure_date
+        return_date: search.return_date
+        price: result.offers.0.price
+        currency: result.offers.0.currency
+        airline: result.offers.0.airline
+        row_ok: result.ok
+    # Live fares to up to three named destinations on the window's first
+    # date, for `flights destinations`, run only when no cached source listed
+    # a fare.
+    destinations:
+      command: [search]
+      timeout_seconds: 60
+      fixed: [--limit, "20"]
+      fallback: true
+      live: true
+      needs_destinations: true
+      args:
+        origins:
+          to: --origin
+          list: first
+        destinations:
+          to: --destination
+          max: 3
+          list: comma
+        departure_dates:
+          to: --departure-dates
+          max: 1
+          list: comma
+        stay_days: --stay-days
+        cabin: --cabin
+        currency: --currency
+      answer:
+        rows: searches
+        destination: search.destination
+        departure_date: search.departure_date
+        return_date: search.return_date
+        price: result.offers.0.price
+        currency: result.offers.0.currency
+        airline: result.offers.0.airline
+        row_ok: result.ok
 cars:
   # Rental cars: the shared car output, reserved in chat and paid at pickup.
   output: shared

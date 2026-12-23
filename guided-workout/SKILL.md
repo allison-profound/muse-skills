@@ -42,6 +42,12 @@
 
 - If nothing here fits, look on the web for a maintained API or MCP server and set it up with [Custom Connectors and MCPs](/opt/muse/skills/custom-connector-setup/SKILL.md), or build a custom connector.
 
+### When available
+
+- These connectors depend on the user's channel or devices. `muse.connector_search` shows which ones this session has.
+
+- [FitXR](/opt/hatch/connectors/fitxr/CONNECTOR.md) to create personalized fitness classes the user can play in their browser.
+
 ## Websites
 
 - Read recovery or training data from a platform without a connector with `browser.browse`, giving the task the dates and measures to return. Share exercise demonstrations and guided workouts as links.

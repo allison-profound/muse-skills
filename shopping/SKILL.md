@@ -7,7 +7,7 @@
 - When the user wants help choosing a gift, planning gifts for several people or drafting a wishlist, follow [gift planning](/opt/muse/skills/shopping/references/gift-planning.md).
 
 <!-- muse-cashback-offers-only:start -->
-- For cashback offers at a US store, follow the [cashback guide](/opt/muse/skills/shopping/references/cashback.md).
+- For cashback offers at a US store, or when comparing prices for the same product and variant across US stores, follow the [cashback guide](/opt/muse/skills/shopping/references/cashback.md). Keep cashback checks out of progress updates.
 
 <!-- muse-cashback-offers-only:end -->
 - Don't use `todo.write` to track steps outlined in this skill.

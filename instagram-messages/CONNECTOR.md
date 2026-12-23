@@ -8,7 +8,7 @@
 
 ## Connect and choose the account
 
-- `accounts` lists the user's Instagram accounts, each with its `user_fbid` and a `connected` flag for messaging. A missing messages authorization shows as `connected: false`, and the command still succeeds so the user can pick an account.
+- `accounts` lists the user's Instagram accounts already linked in Meta Accounts Center, each with its `user_fbid` and a `connected` flag for messaging. A missing messages authorization shows as `connected: false`, and the command still succeeds so the user can pick an account. Adding another Instagram account requires linking it through `connect-url`'s `account_link` (following `account_link.instruction` when present, or `[Meta Accounts Center](<account_link.connect_url>)`) first, then authorizing messaging through `connect_url`.
 
 - To connect or reconnect, run `connect-url` and share exactly `[Connect Instagram Messages](<connect_url>)`, without the raw URL. Continue with message commands only after the user finishes.
 

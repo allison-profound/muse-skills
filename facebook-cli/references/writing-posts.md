@@ -80,7 +80,7 @@
 
 - `post crossposting` checks account `auto_share` settings for a personal post audience.
 
-- For a requested sharing change, include `--share-to-story`, `--share-to-instagram` or `--share-to-threads` with `on` or `off` in the creation command. These choices apply to that post, leaving account settings unchanged.
+- For a requested sharing change, include `--share-to-story`, `--share-to-instagram` or `--share-to-threads` with `on` or `off` in the creation command. `--share-to-story on` also adds the feed post to the user's Story, but it doesn't post a Story on its own. These choices apply to that post, leaving account settings unchanged.
 
 - If `post create` rejects the audience or a sharing destination, nothing was posted. Tell the user, run `post audiences` again to show the current choices, and ask which one to use. A rejected audience fails again under any ID or spelling.
 

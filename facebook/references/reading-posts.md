@@ -44,6 +44,10 @@
 
 - `ad_info` contains ad text, CTA and catalog products when available. For questions about the ad's products, follow [Shopping from Facebook posts](/opt/hatch/connectors/facebook_cli/references/shopping-links.md).
 
+<!-- facebook-reel-editing-only:start -->
+- When present, the returned post's `audience` gives Facebook's exact audience name. Use it to check who can see a reel, rather than relying on `visibility`.
+<!-- facebook-reel-editing-only:end -->
+
 ## Related readers
 
 - [Group posts](/opt/hatch/connectors/facebook_cli/references/groups.md) for browsing a group.

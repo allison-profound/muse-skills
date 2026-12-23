@@ -178,8 +178,11 @@
 - A Reel posted by a Page is a Page post with one video. Post it with `pages posts create` and a single video `--file`.
 
 <!-- facebook-photo-stories-only:start -->
-- For a personal photo Story, use [Writing Stories](/opt/hatch/connectors/facebook_cli/references/writing-stories.md) and `story create`.
+- Read [Writing Stories](/opt/hatch/connectors/facebook_cli/references/writing-stories.md) before preparing media for or publishing a personal photo Story with `story create`. When the user asks for a Story without naming the platform and another connected platform also posts Stories, ask which one first.
 <!-- facebook-photo-stories-only:end -->
+<!-- facebook-photo-stories-off-only:start -->
+- Standalone personal Stories aren't available here (only in the Facebook app).
+<!-- facebook-photo-stories-off-only:end -->
 
 - Facebook doesn't allow a Page giveaway or contest that makes people share the post, tag friends or post on a personal profile to enter. Have them enter by liking or commenting instead.
 
@@ -216,12 +219,18 @@
 <!-- facebook-pages-tranche2-only:end -->
 <!-- facebook-post-editing-only:start -->
   - text edits to the user's existing profile<!-- facebook-group-posts-only:start --> and Group<!-- facebook-group-posts-only:end --> posts and to published posts on Pages they manage
+<!-- facebook-reel-editing-only:start -->
+  - captions of the user's reels or reels of Pages they manage, and the audience of reels on the user's own profile
+<!-- facebook-reel-editing-only:end -->
 <!-- facebook-post-editing-only:end -->
   - the user's own Marketplace listings
   - saved items and collections
 <!-- facebook-group-moderation-only:start -->
   - pending posts, membership and participation requests, spam<!-- facebook-group-moderation-batch2-only:start -->, and reported content<!-- facebook-group-moderation-batch2-only:end --><!-- facebook-group-moderation-batch2-only:start -->, plus alerts on posts and comments<!-- facebook-group-moderation-batch2-only:end --> in Groups the user administers or moderates<!-- facebook-group-moderation-batch2-only:start -->, plus ignoring or removing alerts on posts and comments<!-- facebook-group-moderation-batch2-only:end -->
 <!-- facebook-group-moderation-only:end -->
+<!-- facebook-group-join-only:start -->
+  - joining private and public groups, requesting to participate in public groups, and canceling a waiting request
+<!-- facebook-group-join-only:end -->
 <!-- facebook-reactions-only:start -->
   - Reactions on posts, comments, and replies, made as the user's linked personal profile.
 <!-- facebook-reactions-only:end -->
@@ -328,12 +337,20 @@
   - The events guide also covers `events create`, `events edit` and `events delete`.
 <!-- facebook-events-write-only:end -->
 
+<!-- facebook-group-join-only:start -->
+- [Joining groups](/opt/hatch/connectors/facebook_cli/references/groups-join.md) (`groups join`, `groups cancel-join`). Read it before joining a group, requesting to participate in a public group, or canceling a waiting request.
+<!-- facebook-group-join-only:end -->
+
 <!-- facebook-group-moderation-only:start -->
 - [Group moderation](/opt/hatch/connectors/facebook_cli/references/groups-moderation.md) (`groups pending-posts`, `groups pending-membership-requests`, `groups pending-participation-requests`, `groups spam`<!-- facebook-group-moderation-batch2-only:start -->, `groups reported-content`<!-- facebook-group-moderation-batch2-only:end --><!-- facebook-group-moderation-batch2-only:start -->, `groups alerted-content`<!-- facebook-group-moderation-batch2-only:end -->). Read it before listing or moderating a Group's queue.
 <!-- facebook-group-moderation-only:end -->
 
 <!-- facebook-post-editing-only:start -->
 - [Editing posts](/opt/hatch/connectors/facebook_cli/references/editing-posts.md) (`post edit`) for changing the text of a post that the user authored and published to a profile<!-- facebook-group-posts-only:start --> or to a Group<!-- facebook-group-posts-only:end -->. To edit the text of a published Page post, read [Facebook Pages](/opt/hatch/connectors/facebook_cli/references/pages.md), then [Page publishing](/opt/hatch/connectors/facebook_cli/references/pages-publishing.md) (`pages posts edit`).
+<!-- facebook-reel-editing-only:start -->
+
+- [Editing posts](/opt/hatch/connectors/facebook_cli/references/editing-posts.md) also covers reel captions and the audience of reels on the user's own profile.
+<!-- facebook-reel-editing-only:end -->
 <!-- facebook-post-editing-only:end -->
 
 - [Saved items](/opt/hatch/connectors/facebook_cli/references/saved.md) (`saved list`, `saved add`, `saved remove`, `saved collections list`, `saved collections create`). Read it before any `saved` command.
@@ -349,8 +366,19 @@
 <!-- facebook-creators-pro-tools-only:end -->
 
 - [Marketplace](/opt/hatch/connectors/facebook_cli/references/marketplace.md) before any `marketplace` command, then [Marketplace buying](/opt/hatch/connectors/facebook_cli/references/marketplace-buying.md) (`marketplace search`, `marketplace listing details`, `marketplace seller-info`, `marketplace saved`) or [Marketplace selling](/opt/hatch/connectors/facebook_cli/references/marketplace-selling.md) (`marketplace my-listings`, `marketplace listing create`, `edit`, `publish`<!-- marketplace-listing-renew-only:start -->, [`renew`](/opt/hatch/connectors/facebook_cli/references/marketplace-selling.md#renew-a-listing)<!-- marketplace-listing-renew-only:end --> and `delete`<!-- marketplace-availability-only:start -->, `listing set-availability`<!-- marketplace-availability-only:end -->) for the task.
+<!-- marketplace-housing-only:start -->
+  - [Marketplace housing listings](/opt/hatch/connectors/facebook_cli/references/marketplace-housing.md) (`marketplace housing create`) for renting out or selling a home.
+<!-- marketplace-housing-only:end -->
+
+<!-- marketplace-seller-insights-only:start -->
+- [Marketplace selling](/opt/hatch/connectors/facebook_cli/references/marketplace-selling.md#review-how-the-users-listings-are-doing) also covers how the user's listings are doing.
+<!-- marketplace-seller-insights-only:end -->
 
 - [Shopping from Facebook posts](/opt/hatch/connectors/facebook_cli/references/shopping-links.md) (`post read`) for products in an ad's `ad_info` or products shown in an organic Reel or video post.
+
+<!-- marketplace-vehicle-authoring-only:start -->
+- [Marketplace vehicle authoring](/opt/hatch/connectors/facebook_cli/references/marketplace-vehicle-authoring.md) (`marketplace vehicle create`, `marketplace vehicle edit`) for selling or updating a whole vehicle. Vehicle parts, accessories and bicycles use ordinary Marketplace selling.
+<!-- marketplace-vehicle-authoring-only:end -->
 
 <!-- facebook-pages-tranche2-only:start -->
 - Read the guide for a Page feature below before running any command for that request, including `me` and `pages list`, because each guide starts with the requests to decline before any lookup.

@@ -74,6 +74,10 @@
 
 - Always allow for "Edit your posts" skips the card, so chat is where the user reviews text you wrote or rewrote before it goes live. Show the full replacement text and the Page, and wait for their yes before running `pages posts edit`. The user's exact full replacement text needs no extra wording confirmation.
 
+<!-- facebook-reel-editing-only:start -->
+- `pages posts edit` also replaces a Page reel's caption. Pass either its post ID or the video's ID from its reel link as `--post-id`, with the selected Page's `--page-id`. Page reels are Public, so audience changes are not supported.
+<!-- facebook-reel-editing-only:end -->
+
 - Attachments and individual media captions stay unchanged. The existing post remains in place.
 
 - An edit receipt returns `page_id`, `post_id` and `post_url`. Show the returned post link and confirm the edit.

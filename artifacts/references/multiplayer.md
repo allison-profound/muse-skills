@@ -21,7 +21,7 @@ Outside React, `subscribeSpaceViewer(listener)` gives the same value, plus `join
 
 Every action that changes data must call `ctx.invalidateQueries()`. Other people's pages then refetch, as long as they use `useSpaceViewer()`. Don't poll for other people's changes.
 
-A connection's page can make 120 requests a minute and 2,400 an hour to the user's Muse; past that they fail. In a live game, send a player's moves only when they change, batched, not on every frame or keypress.
+In a live game, send a player's moves only when they change, batched, not on every frame or keypress.
 
 ## Who did what
 

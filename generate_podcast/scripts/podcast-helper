@@ -42,7 +42,13 @@ from podcast_cast import (
     speaker_styles,
 )
 from podcast_feed_notice import append_legacy_feed_notice, notice_voice_is_distinct
-from podcast_telemetry import GenerationTelemetry
+from podcast_telemetry import (
+    GenerationTelemetry,
+    SynthesisFailed,
+    generation_error_code,
+    trace_context,
+    tts_failure_code,
+)
 from podcast_script_check import ScriptRefused, check_script, telemetry_fields
 
 
@@ -874,13 +880,14 @@ OVERLOAD_TTL_SECONDS = 12 * 3600
 OVERLOAD_HOLD_MAX_SECONDS = 90 * 60
 
 
-class TtsOverloaded(RuntimeError):
+class TtsOverloaded(SynthesisFailed):
     """tts failed because the voice service was over capacity. `result_fields` says when
     the same generation may be retried, or that its retries are spent. Not `retryable`: in a
-    podcast-helper result that field is about publishing."""
+    podcast-helper result that field is about publishing. `code` is tts's `failure_reason`,
+    or `ctts_overloaded` when it gave none."""
 
-    def __init__(self, message, report):
-        super().__init__(message)
+    def __init__(self, message, report, code):
+        super().__init__(message, "ctts_overloaded" if code == "unknown" else code)
         spent = bool(report.get("final"))
         self.result_fields = {"retries_spent": spent}
         if not spent:
@@ -1121,6 +1128,7 @@ def cmd_generate(args):
             timeout=0.25, request_id=request_id,
         ),
         series_id=args.resolved_series_id,
+        request_trace=generation_request_trace,
     )
     try:
         output = generate_attempt(args, telemetry)
@@ -1128,7 +1136,10 @@ def cmd_generate(args):
         telemetry.finish("cancelled")
         raise
     except Exception as error:
-        telemetry.finish("refused" if isinstance(error, ScriptRefused) else "error")
+        if isinstance(error, ScriptRefused):
+            telemetry.finish("refused")
+        else:
+            telemetry.finish("error", error_code=generation_error_code(error, telemetry.stage))
         print(json.dumps(
             {
                 "ok": False, "error": str(error),
@@ -1140,6 +1151,79 @@ def cmd_generate(args):
         sys.exit(1)
     output.update(telemetry.result_fields())
     print(json.dumps(output, separators=(",", ":")))
+
+
+ORIGIN_TRACES_DIR = ("hidden_files", "generation_origins")
+ORIGIN_TRACE_TTL_SECONDS = 7 * 24 * 3600
+ORIGIN_TRACE_FIELDS = (
+    "request_origin",
+    "root_request_origin",
+    "proactivity_run_id",
+    "product_surface",
+    "product_flow",
+    "inference_workload_class",
+    "schedule_id",
+)
+
+
+def origin_trace(trace):
+    """The fields of a trace the daemon reads a generation's origin from, or None."""
+    fields = {
+        key: trace[key] for key in ORIGIN_TRACE_FIELDS
+        if isinstance(trace, dict) and isinstance(trace.get(key), str) and trace[key].strip()
+    }
+    return fields or None
+
+
+def generation_request_trace(generation_id, retry):
+    """The origin fields the daemon reads this attempt's origin from.
+
+    A first attempt forwards the origin fields of its own
+    `JARVIS_TRACE_CONTEXT` and records just those in one file named for its
+    generation UUID, so concurrent first attempts never touch the same file. A
+    retry forwards that record instead, because a scheduled retry runs as a
+    cron turn whose own trace would name the schedule. It reads the record
+    with `read_small_state`, since any process in the cell can write it. A record last written
+    more than seven days ago is deleted and gives no trace, so the daemon logs
+    `unknown`; first attempts also delete records past that age. A record that
+    holds more than the origin fields is rewritten with only them.
+    """
+    directory = podcasts_dir().joinpath(*ORIGIN_TRACES_DIR)
+    path = directory / f"{uuid.UUID(generation_id)}.json"
+    now = time.time()
+    if retry:
+        try:
+            if now - path.stat().st_mtime > ORIGIN_TRACE_TTL_SECONDS:
+                path.unlink(missing_ok=True)
+                return None
+        except OSError:
+            return None
+        text = read_small_state(path)
+        try:
+            record = json.loads(text) if text is not None else None
+        except (ValueError, RecursionError):
+            record = None
+        trace = origin_trace(record)
+        if trace != record:
+            try:
+                if trace is None:
+                    path.unlink(missing_ok=True)
+                else:
+                    _atomic_write_json(path, trace)
+            except OSError:
+                pass
+        return trace
+    trace = origin_trace(trace_context())
+    if trace is None:
+        return None
+    try:
+        _atomic_write_json(path, trace)
+        for record in directory.glob("*.json"):
+            if now - record.stat().st_mtime > ORIGIN_TRACE_TTL_SECONDS:
+                record.unlink(missing_ok=True)
+    except OSError:
+        pass
+    return trace
 
 
 def generate_attempt(args, telemetry):
@@ -1260,6 +1344,8 @@ def _generate(args, telemetry):
             str(paths["tts"]), "synthesize-script", "--script", str(path),
             "--output", str(output_path), "--language", args.language, "--podcast",
             "--overload-attempt", overload_attempt,
+            "--podcast-generation-id", telemetry.generation_id,
+            "--podcast-attempt-id", telemetry.attempt_id,
         ]
         for mapping in cast:
             cmd.extend(["--speaker", mapping])
@@ -1274,9 +1360,12 @@ def _generate(args, telemetry):
             overload = overload_retry_from_error(stderr)
             if overload:
                 record_overload(overload_path, key, overload, time.time())
-                raise TtsOverloaded(f"tts failed: {stderr}", overload)
-            raise RuntimeError(f"tts failed: {stderr}")
-        return result, json.loads(result.stdout)
+                raise TtsOverloaded(f"tts failed: {stderr}", overload, tts_failure_code(stderr))
+            raise SynthesisFailed(f"tts failed: {stderr}", tts_failure_code(stderr))
+        tts_output = json.loads(result.stdout)
+        if not isinstance(tts_output, dict):
+            raise ValueError("tts output is not a JSON object")
+        return result, tts_output
 
     telemetry.stage = "synthesis"
     result, tts_output = synthesize(render_script, speakers)

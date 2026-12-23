@@ -87,7 +87,11 @@
 
 - Check [language support](languages.md) before retrying. An unsupported narration language is not a transient failure, even if the tool reports empty/truncated audio or suggests retrying. Briefly explain the podcast limitation, offer three to five supported alternatives and stop this episode's retries.
 
-- For a supported language with a transient backend failure, retry the same command later with the same voices, backing off about 5 minutes, then 10, 30 and 60. Schedule each retry rather than waiting, and tell the user you will deliver the episode once synthesis recovers.
+- When the result has `retry_not_before` (the voice service was over capacity), schedule the retry for that time or later instead of the backoff below, and tell the user you will deliver the episode once synthesis recovers.
+
+- When the result has `retries_spent: true`, stop: cancel any scheduled retry of that generation, report the error and suggest trying again later.
+
+- For a supported language with any other transient backend failure, retry the same command later with the same voices, backing off about 5 minutes, then 10, 30 and 60. Schedule each retry rather than waiting, and tell the user you will deliver the episode once synthesis recovers.
 
 - When the helper returns `generation_trace_id`, pass it as `--retry-generation <generation_trace_id>` on every retry of that generation. Keep that ID across retries; it links the attempts for reliability measurement and does not schedule or perform a retry itself. A new episode or a corrected request starts without this flag.
 

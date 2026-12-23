@@ -13,11 +13,19 @@ features:
     gk: hatch_fb_connector_post_editing_test
     files: [references/editing-posts.md]
     methods: [post.edit]
+  facebook-reel-editing:
+    gk: hatch_fb_connector_reel_editing
+    methods: [post.audience.edit]
   facebook-group-moderation:
     gk: hatch_fb_connector_group_moderation_test
     description_phrase: ", approve or decline pending posts, membership requests and participation requests, and approve or delete spam in Groups they administer or moderate"
     files: [references/groups-moderation.md]
     methods: [groups.moderate]
+  facebook-group-join:
+    gk: hatch_fb_connector_group_join_test
+    confidential_vm: false
+    files: [references/groups-join.md]
+    methods: [groups.join]
   facebook-reactions:
     gk: hatch_fb_connector_reactions_test
     files: [references/writing-reactions.md]
@@ -73,15 +81,24 @@ features:
     gk: hatch_fb_connector_marketplace_test
   marketplace-group-posting:
     gk: hatch_fb_connector_marketplace_test
+  marketplace-listing-video:
+    gk: hatch_fb_connector_marketplace_listing_video_test
+    confidential_vm: false
   facebook-prosumers-combined:
     gk: hatch_fb_connector_prosumers_combined_nov_2026
   social-skill-improvements-nov-2026:
     gk: hatch_fb_connector_prosumers_combined_nov_2026
   marketplace-listing-visibility:
     gk: hatch_fb_connector_marketplace_test
+  marketplace-shipping:
+    gk: hatch_fb_connector_marketplace_shipping
   marketplace-listing-renew:
     gk: hatch_fb_connector_marketplace_test
     methods: [marketplace.listing.renew]
+  marketplace-seller-insights:
+    gk: hatch_fb_connector_marketplace_insights_test
+    confidential_vm: false
+    methods: [marketplace.seller.insights.read]
   facebook-events-write:
     gk: hatch_fb_connector_events_write_test
     description_phrase: ", create events and edit or delete events they created"
@@ -106,6 +123,8 @@ features:
   # Same gate as Instagram's catalog-source-product feature.
   catalog-source-product-facebook:
     gk: hatch_catalog_search_source_product
+  facebook-marketplace-anti-evasion:
+    gk: hatch_fb_marketplace_anti_evasion
   facebook-marketplace-guidance:
     gk: hatch_fb_marketplace_guidance
     files: [references/marketplace-guidance.md, references/handling-errors.md]
@@ -117,6 +136,14 @@ features:
   facebook-comment-management:
     gk: hatch_fb_connector_comment_management
     methods: [comment.edit, comment.delete]
+  marketplace-vehicle-authoring:
+    gk: hatch_fb_connector_marketplace_vehicles
+    files: [references/marketplace-vehicle-authoring.md]
+    # Vehicle writes authorize with the listing methods; the CLI's own check refuses `marketplace vehicle`.
+  marketplace-housing:
+    gk: hatch_fb_connector_marketplace_housing
+    files: [references/marketplace-housing.md]
+    # Housing writes authorize with the listing methods; the CLI's own check refuses `marketplace housing`.
   facebook-connector-routing-guidance:
     gk: hatch_fb_connector_routing_guidance
     description_phrase: "Use this connector first for Facebook and Marketplace, including links. Replace saved browser steps. Keep each covered step here, even after past failures. Respect user choice, permissions and approvals. Do not repeat a write that succeeded or might have gone through, even if a scheduled job did it."

@@ -20,6 +20,10 @@
 
 - If `post comments add` rejects the text or target, nothing was posted. Tell the user why and ask how they want to proceed, keeping their text and the command as they were.
 
+<!-- facebook-group-join-only:start -->
+- When a comment in a group fails because the user needs admin approval to participate, the user can request to participate with `groups join --request-to-participate`, as [Joining groups](/opt/hatch/connectors/facebook_cli/references/groups-join.md) describes.
+<!-- facebook-group-join-only:end -->
+
 - If the outcome is unknown, read the comments to check instead of writing again. If the comment isn't there yet, tell the user the outcome is still unknown, since it may still appear, and do not offer to post it again.
 
 <!-- facebook-comment-management-only:start -->

@@ -103,6 +103,8 @@ cli_subcommands:
   - "marketplace saved"
   - "marketplace seller-info"
   - "marketplace my-listings"
+  - "marketplace insights seller"
+  - "marketplace insights listing"
   - "marketplace listing details"
   - "marketplace listing delete"
   - "marketplace listing publish"
@@ -110,6 +112,9 @@ cli_subcommands:
   - "marketplace listing create"
   - "marketplace listing edit"
   - "marketplace listing renew"
+  - "marketplace vehicle create"
+  - "marketplace vehicle edit"
+  - "marketplace housing create"
   # Hidden copies of the listing commands one level up (`marketplace details`).
   - "marketplace details"
   - "marketplace delete"
@@ -122,6 +127,8 @@ cli_subcommands:
   - "groups search"
   - "groups posts"
   - "groups insights"
+  - "groups join"
+  - "groups cancel-join"
   - "groups pending-posts list"
   - "groups pending-posts moderate"
   - "groups pending-membership-requests list"
@@ -226,6 +233,8 @@ cli_subcommand_aliases:
   "group list": "groups search"
   "group posts": "groups posts"
   "group insights": "groups insights"
+  "group join": "groups join"
+  "group cancel-join": "groups cancel-join"
   "group pending-posts list": "groups pending-posts list"
   "group pending-posts moderate": "groups pending-posts moderate"
   "group pending-membership-requests list": "groups pending-membership-requests list"
@@ -287,6 +296,9 @@ actions:
       facebook.search:
         label: Read info about people, Pages, groups, posts, events and Marketplace listings
         approval_phrase: read info about people, Pages, groups, posts, events and Marketplace listings on Facebook
+      marketplace.seller.insights.read:
+        label: Read insights for your Marketplace listings
+        approval_phrase: read insights for your Marketplace listings
       pro_tools.insights.read:
         label: Read insights with Facebook Professional Tools
         approval_phrase: read insights with Facebook Professional Tools
@@ -314,6 +326,10 @@ actions:
         exact_allow_once: true
         approval_buttons:
           allow_always: Always allow editing your profile, Group and Page posts
+      post.audience.edit:
+        approval_policy: fresh_consent_only
+        label: Edit who can see your content
+        approval_phrase: change who can see this reel
       groups.posts.create_and_edit:
         approval_policy: fresh_consent_or_task_allow
         excludes_chat_worker_allow: true
@@ -394,6 +410,25 @@ actions:
         excludes_chat_worker_allow: true
         label: Renew Marketplace listings
         approval_phrase: renew this Marketplace listing on Facebook
+      groups.join:
+        approval_policy: fresh_consent_only
+        label: Join groups and send or cancel requests
+        approval_phrase: join groups and send or cancel requests on Facebook
+        approval_button_variants:
+          join:
+            approval_phrase: join this Facebook group
+          join_and_request:
+            approval_phrase: join this Facebook group and request to participate
+          ask_to_join:
+            approval_phrase: ask to join this Facebook group
+          ask_to_join_and_request:
+            approval_phrase: ask to join this Facebook group and request to participate
+          cancel_join:
+            approval_phrase: cancel your request to join this Facebook group
+          cancel_post:
+            approval_phrase: cancel your request to participate in this Facebook group
+          ask_to_post:
+            approval_phrase: request to participate in this Facebook group
       groups.moderate:
         approval_policy: fresh_consent_or_task_allow
         excludes_chat_worker_allow: true
@@ -434,6 +469,8 @@ commands:
   "post crossposting": post.crossposting.read
   # With --group-id, post create uses groups.posts.create_and_edit.
   "post create": post.create
+  # With --privacy, post edit uses post.audience.edit, and post.edit only
+  # when the caption changes too.
   "post edit": post.edit
   # On the user's own post, post comments add uses comment.add_own_post.
   "post comments add": comment.add
@@ -495,6 +532,8 @@ commands:
   "marketplace saved": facebook.search
   "marketplace seller-info": facebook.search
   "marketplace my-listings": facebook.search
+  "marketplace insights seller": marketplace.seller.insights.read
+  "marketplace insights listing": marketplace.seller.insights.read
   "marketplace listing details": facebook.search
   # marketplace.listing.draft instead when the photos, condition, category or
   # location are missing, so the listing cannot go live yet.
@@ -505,10 +544,18 @@ commands:
   "marketplace listing set-availability": marketplace.listing.availability
   "marketplace set-availability": marketplace.listing.availability
   "marketplace listing renew": marketplace.listing.renew
+  # marketplace.listing.draft when photos, condition, coordinates or the vehicle
+  # type's required details are missing.
+  "marketplace vehicle create": marketplace.listing.publish
+  "marketplace vehicle edit": marketplace.listing.update
+  # marketplace.listing.draft when the photos or location are missing.
+  "marketplace housing create": marketplace.listing.publish
   "groups details": facebook.search
   "groups search": facebook.search
   "groups posts": facebook.search
   "groups insights": facebook.search
+  "groups join": groups.join
+  "groups cancel-join": groups.join
   "groups pending-posts list": facebook.search
   "groups pending-posts moderate": groups.moderate
   "groups pending-membership-requests list": facebook.search
