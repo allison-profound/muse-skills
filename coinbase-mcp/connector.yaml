@@ -5,7 +5,6 @@ aliases: [coinbase-connector-cli]
 include_in_prompt: false
 require_auth: false
 availability:
-  gk: hatch_coinbase_enabled
   confidential_vm: true
 auth:
   authorize: cli

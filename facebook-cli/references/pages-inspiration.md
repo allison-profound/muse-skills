@@ -35,7 +35,7 @@
 - `pages inspiration trending-audio` lists audio tracks trending on Facebook.
 
 ```sh
-/opt/hatch/bin/facebook-cli pages inspiration niche --page-id '<page_id>' --recommendation-type <top_content or top_creators> [--limit <1 to 10 for top_content, 1 to 5 for top_creators, default 5>]
+/opt/hatch/bin/facebook-cli pages inspiration niche --page-id '<page_id>' [--recommendation-type <top_content or top_creators, default top_content>] [--limit <1 to 10 for top_content, 1 to 5 for top_creators, default 5>]
 ```
 
 - `pages inspiration niche` shows top posts (`top_content`) or top creators (`top_creators`) in the Page's niche, as examples to learn from.

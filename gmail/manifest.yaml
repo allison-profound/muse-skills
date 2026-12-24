@@ -318,6 +318,7 @@ commands:
   "+mark": users.mail.read_state
   "+archive": users.labels.manage
   "+trash": users.messages.trash
+  "+untrash": users.messages.trash
   "+unsubscribe": users.messages.unsubscribe
   "+send": users.messages.send
   "+reply": users.messages.send

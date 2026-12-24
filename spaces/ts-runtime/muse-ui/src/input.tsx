@@ -34,6 +34,8 @@ export type InputProps = NativeInputProps &
  * date or time picker (`date`, `time`, `datetime-local`), and `icon` a leading icon, such as `SearchGlyph` for a search field. Show what
  * is wrong with the value in `error`. Spread the request field it feeds onto
  * it, as on an `<input>`: `<Input {...FIELDS.addItem.title} label="Title" />`.
+ * A file picker stays a raw `<input type="file">`; read its files with
+ * `Array.from(e.target.files ?? [])`, since a FileList never spreads.
  * @category Forms
  */
 export function Input({

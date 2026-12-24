@@ -215,7 +215,7 @@
 <!-- facebook-group-posts-only:end -->
   - drafts, posts, Reels<!-- facebook-pages-tranche2-only:start -->, Stories<!-- facebook-pages-tranche2-only:end --> and schedules on Pages the user manages
 <!-- facebook-pages-tranche2-only:start -->
-  - replying to, hiding and deleting comments on posts of Pages the user manages, acting as the Page
+  - replying to, hiding, unhiding and deleting comments on posts of Pages the user manages, acting as the Page
 <!-- facebook-pages-tranche2-only:end -->
 <!-- facebook-post-editing-only:start -->
   - text edits to the user's existing profile<!-- facebook-group-posts-only:start --> and Group<!-- facebook-group-posts-only:end --> posts and to published posts on Pages they manage
@@ -396,12 +396,12 @@
 - [Page content protection and creator guidance](/opt/hatch/connectors/facebook_cli/references/pages-rights-and-guidance.md) (`pages copyright content-protection`, `pages knowledge search`) for a managed Page's Content Protect matches and disputes, and questions about Facebook's policies, guidelines and features for creators and Pages that aren't about ads.
 
 <!-- facebook-pages-tranche2-monetization-only:start -->
-- [Page earnings and payouts](/opt/hatch/connectors/facebook_cli/references/pages-monetization.md) (`pages monetization`) for a managed Page's earnings, monetization programs and payouts.
+- [Page earnings and payouts](/opt/hatch/connectors/facebook_cli/references/pages-monetization.md) (`pages monetization`) for a managed Page's earnings, its standing in monetization programs and what it needs to do next, and its payouts.
 
 <!-- facebook-pages-tranche2-monetization-only:end -->
 - [Page stories](/opt/hatch/connectors/facebook_cli/references/pages-stories.md) (`pages stories`) for a managed Page's live stories and their view counts, and for publishing<!-- facebook-pages-tranche2-story-delete-only:start --> or deleting<!-- facebook-pages-tranche2-story-delete-only:end --> a story as the Page.
 
-- [Page comment moderation](/opt/hatch/connectors/facebook_cli/references/pages-comments.md) (`pages comments reply`, `hide`, `delete`) for replying to, hiding and deleting comments on a managed Page's posts.
+- [Page comment moderation](/opt/hatch/connectors/facebook_cli/references/pages-comments.md) (`pages comments reply`, `hide`, `unhide`, `delete`) for replying to, hiding, unhiding and deleting comments on a managed Page's posts.
 
 <!-- facebook-pages-tranche2-only:end -->
 

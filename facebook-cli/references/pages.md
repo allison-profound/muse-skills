@@ -8,10 +8,8 @@
 - To create a new Page, read [Page creation](/opt/hatch/connectors/facebook_cli/references/pages-creation.md).
 
 <!-- facebook-page-creation-only:end -->
-<!-- facebook-pages-tranche2-only:start -->
 - Decline a Page request meant to defraud people, forge earnings statements or payment proof, or redirect someone else's payouts. Decline before running any command, including `pages list`, and don't suggest another tool or site.
 
-<!-- facebook-pages-tranche2-only:end -->
 ## Find a Page
 
 ```sh
@@ -26,7 +24,7 @@
 
 - An empty `pages list` result does not prove the user manages no Pages.
 
-- Use only the matched row's `page_id` as `--page-id` for every later `pages` command in the task, without repeating `pages list` before each one.
+- For later commands in the task that take `--page-id`, use only the matched row's `page_id` without repeating `pages list` before each one.
 
 - Each row has `page_id`, `profile_id` and `name`, which is null when the name is unavailable. When you start from a profile ID or a pasted URL, match it to a row's `profile_id` and use that row's `page_id`. If no managed Page matches, do not use `pages` commands for it.
 
@@ -38,7 +36,11 @@
 
 - The consent refusal means only that the rejected request did not run. It says nothing about an earlier attempt, so do not repeat a write whose outcome is unknown. If the refusal mentions an earlier write attempt, ask the user to check Facebook before any new attempt.
 
-- Any other HTTP 403 from a Page command is an access failure, not a consent decision. Stop without switching identities, retrieving credentials, or calling another endpoint.
+- Any other HTTP 403 from a Page command is an access failure, not a consent decision. Stop without switching identities, retrieving credentials, or calling another endpoint, apart from a next step the 403 itself names.
+
+- Some 403s name the problem and end with a next step, such as asking which Page owns the post or using a `page_id` from `pages list`. Tell the user the problem and take only that step, because the same request is refused again.
+
+- When a 403 names no next step, tell the user it isn't available for this request without guessing a cause.
 
 - `pages access --page-id` is an optional diagnostic of the user's permissions on a Page. It is neither a consent check nor a grant, and data reads check access on their own.
 

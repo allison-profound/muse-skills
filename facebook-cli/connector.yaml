@@ -6,6 +6,8 @@ wire_id: facebook
 include_in_prompt: true
 sites: [facebook.com]
 features:
+  facebook-metric-guidance:
+    gk: hatch_fb_connector_prosumers_combined_nov_2026
   marketplace-availability:
     gk: hatch_fb_connector_marketplace_test
     methods: [marketplace.listing.availability]

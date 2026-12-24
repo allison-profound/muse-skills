@@ -21,7 +21,7 @@ request_quota:
     - philips-hue
   queries_per_minute: 60
   burst: 50
-  queries_per_day: 2000
+  queries_per_day: 500
 actions:
   read:
     default: allow

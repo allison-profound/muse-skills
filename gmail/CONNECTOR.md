@@ -180,13 +180,11 @@ users threads get --params '{"userId":"me","id":"<thread_id>","format":"full"}'
 ## Organize mail
 
 ```text
-+mark --read --message-id <id> [--message-id <id> ...]
-+mark --unread --thread-id <id>
-+archive --message-id <id> [--message-id <id> ...]
-+trash --thread-id <id>
++mark --read|--unread <target>
++archive|+trash|+untrash <target>
 ```
 
-- Each takes repeated `--message-id` flags or one `--thread-id`. Archiving removes mail from the inbox but keeps it in All Mail and search with its read state, and trashed mail comes back with `users messages untrash`.
+- `<target>` is one or more `--message-id <id>` or one `--thread-id <id>`. Prefer batching up to 1,000 message IDs in one call, which uses much less quota than repeated calls. Archiving removes mail from the inbox but keeps it in All Mail and search with its read state, and trashed mail comes back with `+untrash`.
 
 - Permanent deletion is unavailable. When the user asks to delete mail, trash it.
 
@@ -196,7 +194,7 @@ users threads get --params '{"userId":"me","id":"<thread_id>","format":"full"}'
 
 - Filing mail under a label means adding that label, and also removing `INBOX` when the user wants it out of the inbox.
 
-- Use `+mark` to change read state, `+trash` to move mail to the trash, and `users messages untrash` or `users threads untrash` to restore it. A raw label change cannot add or remove `UNREAD` or `TRASH`.
+- Use `+mark` to change read state, `+trash` to move mail to the trash, and `+untrash` to restore it. A raw label change cannot add or remove `UNREAD` or `TRASH`.
 
 ## Unsubscribe
 

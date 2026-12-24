@@ -6,7 +6,6 @@ search_terms: [stocks, investing, brokerage]
 include_in_prompt: false
 require_auth: false
 availability:
-  gk: hatch_robinhood_enabled
   confidential_vm: true
 auth:
   authorize: cli

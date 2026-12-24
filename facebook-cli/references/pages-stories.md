@@ -20,6 +20,14 @@
 
 - `pages stories get` reads up to 10 specific stories, such as ones from `pages stories list`, with one `--story-id` for each. Each ID comes back in `results` or in `item_failures` with its reason.
 
+<!-- facebook-pages-tranche2-story-delete-off-only:start -->
+- Each story has a `story_url` that opens exactly that story, and a `thumbnail_url` of its photo or video when it has one. When more than one story could be the one the user means, show each one's link and thumbnail and ask which, because a photo story often has no text to tell it apart.
+<!-- facebook-pages-tranche2-story-delete-off-only:end -->
+
+<!-- facebook-pages-tranche2-story-delete-only:start -->
+- Each story has a `story_url` that opens exactly that story, and a `thumbnail_url` of its photo or video when it has one. When more than one story could be the one the user means, such as one to delete, show each one's link and thumbnail and ask which, because a photo story often has no text to tell it apart.
+<!-- facebook-pages-tranche2-story-delete-only:end -->
+
 - Repeat `--field` for each metric the user asks about. `viewer_count` and `unique_viewers` come from different sources, so report each under its own name.
 
 ## Post<!-- facebook-pages-tranche2-story-delete-only:start --> or delete<!-- facebook-pages-tranche2-story-delete-only:end --> a story
@@ -36,6 +44,8 @@
 ```
 
 - `pages stories delete` removes one of the Page's live stories. A deleted story can't be restored.
+
+- The delete's approval card links to the story, so when only one story matches the request, run the delete and let the card be the confirmation.
 
 <!-- facebook-pages-tranche2-story-delete-only:end -->
 - Facebook doesn't let a published story be edited, and no command changes one. When the user asks to change a story, say so<!-- facebook-pages-tranche2-story-delete-only:start --> and offer to delete it and post the corrected story. Run neither command in that turn, because the user hasn't yet agreed to remove a live story<!-- facebook-pages-tranche2-story-delete-only:end -->.
@@ -56,4 +66,4 @@
 
 - A null `story_url` means Facebook returned no link for the story, so give the story ID instead of a link.
 
-- HTTP 403 on any of these means the command is unavailable for this request. Say so without guessing a cause.
+- HTTP 403 on any of these means nothing changed. When the error names no next step, say the command is unavailable for this request without guessing a cause.

@@ -1,6 +1,14 @@
 # Facebook Pages Insights
 
 - These commands show how a Page the user manages is performing, from the whole Page's trend over a time window down to individual posts, so you can answer with Facebook's own numbers.
+<!-- facebook-prosumers-combined-only:start -->
+
+```sh
+/opt/hatch/bin/facebook-cli pages metric-definitions --page-metrics views,follower_count --post-metrics views
+```
+
+- When you need to know what a metric measures, run `pages metric-definitions`. Pass Page fields in `--page-metrics` and post fields in `--post-metrics`. Pass only the metric fields that your answer uses to keep definitions you do not use out of your context.
+<!-- facebook-prosumers-combined-only:end -->
 
 ## Read Page insights and posts
 

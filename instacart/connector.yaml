@@ -7,7 +7,6 @@ sites: [instacart.com]
 include_in_prompt: true
 require_auth: false
 availability:
-  gk: hatch_instacart_enabled
   confidential_vm: true
 auth:
   authorize: "{bin} authorize-url"

@@ -75,8 +75,10 @@ cli_subcommands:
   - "pages comments reply"
   - "pages comments delete"
   - "pages comments hide"
+  - "pages comments unhide"
   - "pages access"
   - "pages account-insights"
+  - "pages metric-definitions"
   - "pages posts list"
   - "pages posts get"
   - "pages drafts create"
@@ -374,8 +376,8 @@ actions:
       pages.comments.write:
         approval_policy: fresh_consent_or_task_allow
         excludes_chat_worker_allow: true
-        label: Reply to, hide and delete comments on your Pages' posts
-        approval_phrase: reply to, hide, and delete comments on your Facebook Pages' posts as the Page
+        label: Reply to, hide, unhide and delete comments on your Pages' posts
+        approval_phrase: reply to, hide, unhide, and delete comments on your Facebook Pages' posts as the Page
       marketplace.listing.draft:
         label: Create draft Marketplace listings
         approval_phrase: save this Marketplace listing as a draft on Facebook
@@ -508,8 +510,10 @@ commands:
   "pages comments reply": pages.comments.write
   "pages comments delete": pages.comments.write
   "pages comments hide": pages.comments.write
+  "pages comments unhide": pages.comments.write
   "pages access": pages.read
   "pages account-insights": pages.read
+  "pages metric-definitions": pages.read
   "pages posts list": pages.read
   "pages posts get": pages.read
   "pages posts create": pages.posts.write

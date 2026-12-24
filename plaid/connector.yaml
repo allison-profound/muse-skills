@@ -14,7 +14,6 @@ features:
     privacy_jurisdictions: [US, PR]
     description_phrase: ", loan and investment"
 availability:
-  gk: abra_hatch_plaid_connector_in_vm_enabled
   confidential_vm: true
 auth:
   authorize: "{bin} authorize-url"

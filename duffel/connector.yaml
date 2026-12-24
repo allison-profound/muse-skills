@@ -156,7 +156,6 @@ non_confidential: true
 availability:
   # Duffel's rollout gate, read per VM owner. Its country groups decide
   # where the connector is offered at all; the SDK checks it before every command.
-  gk: hatch_duffel_enabled
   confidential_vm: true
 hotels:
   # Duffel Stays: the shared hotel output, booked in chat. Most users don't

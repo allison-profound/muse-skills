@@ -83,10 +83,21 @@ mkdir -p ~/{writable_workspace}/travel/duffel
 
 - Driver details go in the secure traveler form, so values you don't already have stay out of this conversation and its transcript. When `missing_for_booking.car` lists fields for the driver, run `/opt/hatch/bin/duffel traveler-request --purpose car --traveler ID` with one `--field` per listed field. For a driver who is not saved yet, run it without `--traveler`, with `--field born_on --field email --field phone` and one `--prefill FIELD=VALUE` for each detail the user already gave you, `relationship` included. Add `--travel-date` with the pickup date and `--passenger-type adult`, so the card shows the driver's age on that date.
 
-- Each run asks for a secure card in this chat, and a note after the result says whether the card is on screen. If it is open and working, point the user to it and wait for the save, even if they repeat the rental request. If the card is unavailable or the user reports that it will not open or save, use the missing-details fallback below.
+- When a run asks for a secure card in this chat, a note after the result says whether the card is on screen. If it is open and working, point the user to it and wait for the save, even if they repeat the rental request. If the card is unavailable or the user reports that it will not open or save, use the missing-details fallback below.
 
 <!-- traveler-details-in-chat-only:start -->
-- The five `--driver-*` flags (`--driver-given-name`, `--driver-family-name`, `--driver-date-of-birth`, `--driver-email` and `--driver-phone-number`) are for cases where the card cannot be shown, opened or saved, or the saved details can't be read. Use a detail the user already provided or ask only for what the reservation still needs. When the command reports the card cannot be shown, follow its `next`. Beside `--driver-traveler`, one of these flags replaces the saved value, so add it only for what the user asks to change.
+- The `--driver-*` flags are for a driver whose `traveler-request` result says no card was requested, and for cases where the card cannot be shown, opened or saved, or the saved details can't be read. Use a detail the user already provided or ask only for what the reservation still needs. When the command reports the card cannot be shown, follow its `next`. Without `--driver-traveler`, the reservation needs all five in one call:
+
+```sh
+/opt/hatch/bin/duffel car-book --quote-id QUOTE_ID \
+  --driver-given-name GIVEN --driver-family-name FAMILY \
+  --driver-date-of-birth YYYY-MM-DD --driver-email EMAIL \
+  --driver-phone-number '+COUNTRYCODE NUMBER'
+```
+
+- The driver's phone number starts with `+` and its country code. Write a number given without one in international form for the country the user said the phone is from, or else for the driver's residence country, and ask the user when the number doesn't fit.
+
+- Beside `--driver-traveler`, a `--driver-*` flag replaces the saved value, so add one only for what the user asks to change.
 
 - After the reservation, save a detail the user typed with one tap. For a driver with no saved profile, run `/opt/hatch/bin/duffel traveler-request --purpose profile` with one `--prefill FIELD=VALUE` per detail used, from `given_name`, `family_name`, `born_on`, `email`, `phone` and `relationship`. For a saved driver whose missing detail a `--driver-*` flag filled, run it with `--traveler ID` and that detail alone, and skip it when a flag only replaced a saved value for this rental.
 <!-- traveler-details-in-chat-only:end -->

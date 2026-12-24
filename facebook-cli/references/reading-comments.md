@@ -10,6 +10,10 @@
 
 - Each comment in `data` contains `id`, `text`, `created_time` as a Unix timestamp, `reply_count`, and `comment_url`, a direct link to that comment. `author_id` and `author_name` appear together when Facebook returns the author. `summary.post_url` is the link to the parent Facebook post. This information can be helpful when presenting the data to the user, and referring them to the right link.
 
+<!-- facebook-comment-management-off-only:start -->
+- `post comments read` returns only top-level comments. `reply_count` says how many replies a comment has, but their text can't be read, so send the user to the comment's `comment_url` to read them.
+<!-- facebook-comment-management-off-only:end -->
+
 <!-- facebook-comment-management-only:start -->
 ## Read a comment's replies
 

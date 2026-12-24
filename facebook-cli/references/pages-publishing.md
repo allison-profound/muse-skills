@@ -44,6 +44,12 @@
 
 - Before preparing or posting a video, follow [Handling Facebook media](/opt/hatch/connectors/facebook_cli/references/handling-media.md).
 
+- `posts create` and `drafts publish` publish only on the Page, not to Instagram, Threads or the Page's story. Tell a user who asks for those that these commands can't share there.
+
+<!-- facebook-pages-tranche2-only:start -->
+- A story is its own write with `pages stories create`, in [Page stories](/opt/hatch/connectors/facebook_cli/references/pages-stories.md).
+<!-- facebook-pages-tranche2-only:end -->
+
 ```sh
 /opt/hatch/bin/facebook-cli pages posts reschedule --page-id '<page_id>' --post-id '<scheduled post more than 5 minutes from publishing>' --scheduled-publish-time <new Unix seconds, 10 minutes to 29 days ahead>
 ```

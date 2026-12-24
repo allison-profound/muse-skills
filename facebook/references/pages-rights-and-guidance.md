@@ -26,6 +26,8 @@
 
 - `pages knowledge search` answers how-to and policy questions about Facebook features for creators and businesses from official Help Center documents, with source URLs to cite. Pass the user's question as `--query`, up to 300 characters.
 
+- Search here before searching the web for Facebook's rules or how its features work, because web pages can be outdated or not from Facebook.
+
 - The documents are general guidance, not a decision about this Page.
 
-- When the search returns no documents, say Facebook's official guidance had no match. Don't present a rule from memory or a web page as Facebook's, because it may be outdated or wrong.
+- When the search returns no documents, say Facebook's official guidance had no match, rather than presenting a rule from memory or a web page as Facebook's.
