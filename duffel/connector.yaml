@@ -265,6 +265,7 @@ flights:
     timeout_seconds: 60
     fixed: [--limit, "300"]
     coverage: search_coverage.complete
+    notes: [airport_filter_note]
     args:
       origins:
         to: --origin
