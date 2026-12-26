@@ -142,6 +142,8 @@ mkdir -p ~/{writable_workspace}/travel/duffel
 
 - Report cancellation and its safe reference when the provider confirms `data.booking_status: cancelled`. Otherwise check `car-booking-status BOOKING_ID` and keep the cancellation unconfirmed until verified. When terms are absent, say they were not provided rather than calling the cancellation free.
 
+- `lapsed_submissions` lists quotes whose reservation Duffel accepted or left unanswered more than a day ago and still has no booking for; they no longer count in `pending_submissions`. Tell the user no reservation came of that attempt, and reserve again from a fresh search and quote when they still want the car. A later status read still confirms one of them if its booking appears.
+
 ## Talk about results
 
 - In replies, name the supplier and vehicle. Keep Duffel's name, commands, rate, quote and `boo_` booking IDs, and the driver's details out of replies; the approval carries any required attribution.

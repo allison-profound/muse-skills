@@ -12,5 +12,5 @@ auth:
 availability:
   # Off until a CVM launch adds a CVM disclosure with non_confidential, gives
   # the CAGI TEE gateway Zocdoc's client credentials, and removes the worker's
-  # NonConfidentialOnly in spawnd's privsep_registry/tools.rs.
+  # non_confidential_only in bundle-setup/manifests/privsep.yaml.
   confidential_vm: false

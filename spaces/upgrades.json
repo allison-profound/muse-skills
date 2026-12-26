@@ -519,7 +519,7 @@
         "Review every reachable server action with ctx.viewer absent; collaborative operations remain usable and owner-only or paid operations are denied.",
         "Verify save and reload share the same intended data, and validation or backend failures retain entered values without reporting success.",
         "Verify signed-in owner behavior remains unchanged for operations supported by the shared runtime, and restricted recipient authorization remains unchanged. Shared-page inference, tool, agent and privileged calls must remain unavailable even to the owner; local schedule and agent refreshes must still work. Record browser paths the edit builder cannot execute as unverified; never manufacture viewers to pass them.",
-        "The rebuilt app includes the managed guest runtime. Public publication and automatic updates enable guest access without separate owner approval; restricted shares still require login. An already deployed app needs republishing to adopt the upgrade."
+        "The rebuilt app includes the managed guest runtime. Public publication enables guest access without separate owner approval; restricted shares still require login. An already deployed app needs republishing to adopt the upgrade."
       ]
     },
     {
