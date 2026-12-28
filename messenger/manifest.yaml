@@ -18,8 +18,7 @@ request_quota:
   workers:
     - messenger
 # Valid CLI subcommand paths, consumed by jarvis runtime-event logging to enrich
-# tool-variant telemetry (e.g. `messenger-cli/messages/send`). Validated by the
-# subcommand_paths_match_manifest test in hatch-messenger-cli.
+# tool-variant telemetry (e.g. `messenger-cli/messages/send`).
 cli_subcommands:
   - "admins add"
   - "admins remove"
@@ -53,8 +52,7 @@ cli_subcommands:
 # Hidden clap aliases of the paths above, each mapped to its canonical path, so
 # a call spelled with an alias still gets the canonical tool variant. A group
 # with a default subcommand (`HatchMessengerCliTool::default_subcommands`) maps
-# to that subcommand's path. manifest_tests.rs keeps this map equal to the
-# binary's aliases and defaults.
+# to that subcommand's path.
 cli_subcommand_aliases:
   "list": "threads"
   "list-threads": "threads"

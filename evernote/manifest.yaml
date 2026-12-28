@@ -4,6 +4,31 @@ metadata:
 auth:
   provider: evernote
   required: true
+  mcp:
+    endpoint: https://mcp.evernote.com/mcp
+    oauth:
+      type: oauth
+      authorization_url: https://accounts.evernote.com/auth/authorize
+      token_url: https://accounts.evernote.com/auth/token
+      # Evernote advertises RFC 7591 Dynamic Client Registration. Authd obtains
+      # a per-VM public client identity; no shared secret enters Muse.
+      registration_url: https://accounts.evernote.com/auth/register
+      revoke_url: https://accounts.evernote.com/auth/revoke
+      scope: read create write delete
+    # Reviewed against https://dev.evernote.com/mcp/tools (2026-10-08).
+    # Provider schemas never determine local permissions. Unknown tools fail
+    # closed. Attachment capabilities are consumed only by the trusted worker.
+    tool_names:
+      content.read: [search_notebooks, search_tags, search_notes, get_note, semantic_search, search_spaces, get_space, search_tasks, search_assigned_tasks, get_task]
+      content.manage: [create_note, edit_note, restore_note, move_notes, update_note_tags, create_notebook, rename_notebook, move_notebook, create_space, create_tag, edit_tag, create_task, update_task, start_attachment_upload, finalize_attachment]
+      content.delete: [delete_note, delete_task]
+      attachments.download: [get_attachment]
+    # The evernote binary owns its command line (attachment file arguments)
+    # and its localized approval cards; the engine runs everything else.
+    cli:
+      display_name: Evernote
+      list_tools_method: content.read
+      approval: {}
 connector: evernote
 category: productivity
 display_name: Evernote

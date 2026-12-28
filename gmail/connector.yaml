@@ -13,10 +13,6 @@ features:
   gmail-webhook-registration:
     gk: abra_hatch_enable_gmail_webhook_relay_idtoken
     confidential_vm: false
-  gmail-scheduled-send:
-    # Approving an email when it is scheduled, so its task sends it with
-    # no card.
-    gk: hatch_hitl_scheduled_preapproval_enabled
 availability:
   confidential_vm: true
 auth:
@@ -26,3 +22,4 @@ sync:
   cadence_minutes: 60
   read_methods: [users.messages.list, users.messages.get]
   content_hints: [email]
+  group_key: evidence.thread_id

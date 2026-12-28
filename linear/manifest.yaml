@@ -4,6 +4,96 @@ metadata:
 auth:
   provider: linear
   required: true
+  mcp:
+    endpoint: https://mcp.linear.app/mcp
+    oauth:
+      type: oauth
+      authorization_url: https://mcp.linear.app/authorize
+      token_url: https://mcp.linear.app/token
+      registration_url: https://mcp.linear.app/register
+      revoke_url: https://mcp.linear.app/token
+      scope: read
+      resource: https://mcp.linear.app/mcp
+    # Keep the provider-owned catalogue fail closed. New tools must be reviewed
+    # before they can inherit a Sentinel permission. The `save_*` tools create
+    # under the method listed here and update under the matching `.manage`
+    # method when the call carries an `id`; the hosted provider selects it.
+    tool_names:
+      issues.read: [list_issues, get_issue, list_comments]
+      projects.read: [list_projects, get_project]
+      documents.read: [list_documents, get_document, search_documentation]
+      workspace.read: [list_teams, get_team, list_users, get_user, list_cycles, list_issue_labels, list_issue_statuses, get_issue_status, list_project_labels]
+      issues.create: [save_issue]
+      projects.create: [save_project]
+      comments.create: [save_comment]
+      # Linear still advertises the deprecated create-only alias.
+      labels.create: [save_issue_label, create_issue_label]
+    cli:
+      about: Use Linear's official remote MCP server
+      display_name: Linear
+      list_tools_method: workspace.read
+      commands:
+        status: {about: Check OAuth state or whether the grant covers one command, for_command: true}
+        authorize-url: {about: Generate an OAuth authorization URL}
+        exchange-code: {about: Exchange an OAuth authorization code for tokens}
+        refresh: {about: Refresh the stored access token}
+        disconnect: {about: Delete the stored OAuth connection}
+        list-tools: {about: "List the live MCP tools, schemas, and reviewed capabilities needing access"}
+        call-tool: {about: Call a reviewed tool from the official MCP server}
+      authorize:
+        send_scope: true
+        registration_scope: read write
+      tool_errors: verdict
+      approval:
+        actions:
+          create_issue_label: Create a Linear issue label
+        labels:
+          id: ID
+          issueid: Issue
+          projectid: Project
+          teamid: Team
+          assigneeid: Assignee
+          parentid: Parent issue
+          duedate: Due date
+          description: Content
+          body: Content
+          comment: Content
+        semantic:
+          title: title
+          name: title
+          description: body
+          body: body
+          comment: body
+          text: body
+          assignee: recipient
+          assigneeid: recipient
+          state: status
+          status: status
+          priority: status
+        priority:
+          id: 0
+          issueid: 0
+          projectid: 0
+          teamid: 0
+          assigneeid: 0
+          parentid: 0
+          title: 1
+          name: 1
+          description: 3
+          body: 3
+          comment: 3
+          text: 3
+        named_keys: [issueid, parentid, projectid, teamid, assigneeid, id]
+        enrich:
+          lookups:
+            - {keys: [issueid, parentid], tool: get_issue, param: id}
+            - {keys: [projectid], tool: get_project, param: query}
+            - {keys: [teamid], tool: get_team, param: query}
+            - {keys: [assigneeid], tool: get_user, param: query}
+          name_match:
+            id_keys: [id, identifier]
+            name_keys: [name, title, displayName, email]
+          share_session: true
 connector: linear
 category: business
 display_name: Linear

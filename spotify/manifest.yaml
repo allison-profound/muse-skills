@@ -97,7 +97,6 @@ commands:
   library: access.read
   search: access.read
   wearable-play: access.read
-  wearable-start: playback.control
   wearable-confirm: access.read
   now-playing: access.read
   devices: access.read

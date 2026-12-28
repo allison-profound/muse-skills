@@ -20,3 +20,4 @@ sync:
   # as calendar_list.list.
   read_methods: [events.list, calendar_list.list]
   content_hints: [calendar]
+  group_key: source_id

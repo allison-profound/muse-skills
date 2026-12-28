@@ -146,6 +146,9 @@ html canvas {
     white-space: normal;
     overflow-wrap: anywhere;
   }
+  :where(.recharts-tooltip-cursor[fill="#ccc"]) {
+    fill: color-mix(in srgb, currentColor 10%, transparent);
+  }
   @media (pointer: coarse), (max-width: 64rem) {
     :where(input[type="checkbox"], input[type="radio"]) {
       min-width: 2rem;

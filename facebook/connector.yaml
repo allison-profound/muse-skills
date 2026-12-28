@@ -159,3 +159,4 @@ sync:
   fetch_kind: connector_sync_facebook_marketplace
   cadence_minutes: 60
   read_methods: [facebook.search]
+  group_key: source_id

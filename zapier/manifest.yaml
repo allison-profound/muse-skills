@@ -4,6 +4,135 @@ metadata:
 auth:
   provider: zapier
   required: true
+  mcp:
+    endpoint: https://mcp.zapier.com/api/v1/connect
+    oauth:
+      type: oauth
+      authorization_url: https://mcp.zapier.com/oauth/authorize
+      token_url: https://mcp.zapier.com/api/v1/oauth/token
+      # Zapier advertises RFC 7591 Dynamic Client Registration. Authd obtains
+      # a per-VM public client identity; no shared secret enters Muse.
+      registration_url: https://mcp.zapier.com/api/v1/oauth/register
+      revoke_url: https://mcp.zapier.com/api/v1/oauth/revoke
+      scope: openid profile email
+    # Zapier's agentic-mode tools have fixed names. Managed-mode tools are
+    # intentionally unavailable until each dynamic action can be classified.
+    tool_names:
+      actions.read: [inspect_zapier_actions, discover_zapier_actions]
+      # Zapier classifies the selected dynamic action as read-only, so
+      # execution still asks rather than trusting that provider-owned label.
+      actions.execute_read: [execute_zapier_read_action]
+      connections.read: [list_zapier_connections]
+      configuration.read: [get_configuration_url]
+      skills.read: [list_zapier_skills, get_zapier_skill]
+      actions.configure: [enable_zapier_action, disable_zapier_action, auto_provision_mcp]
+      actions.execute: [execute_zapier_write_action, write_code_action, run_workflow, run_workflow_draft]
+      connections.manage: [manage_zapier_connections]
+      skills.manage: [create_zapier_skill, update_zapier_skill]
+      skills.delete: [delete_zapier_skill]
+      feedback.send: [send_feedback]
+      workflows.read:
+        - list_workflows
+        - get_workflow
+        - list_workflow_runs
+        - check_workflow_run
+        - get_run_output
+        - list_workflow_versions
+        - get_workflow_version
+        - list_workflow_drafts
+        - get_workflow_draft
+        - search_triggers
+        - get_trigger_fields
+        - get_trigger_field_choices
+        - get_trigger_run
+      workflows.manage:
+        - create_workflow
+        - import_zap_to_workflow
+        - update_workflow
+        - enable_workflow
+        - disable_workflow
+        - publish_workflow_draft
+      workflows.delete: [delete_workflow, discard_workflow_draft]
+      workflow_drafts.manage: [create_workflow_draft, update_workflow_draft]
+    cli:
+      about: Use Zapier's official remote MCP server
+      display_name: Zapier
+      list_tools_method: actions.read
+      commands:
+        status: {about: "Check OAuth state and, when connected, verify the MCP server"}
+        authorize-url: {about: Generate an OAuth authorization URL}
+        exchange-code: {about: Exchange an OAuth authorization code for tokens}
+        refresh: {about: Refresh the stored access token}
+        disconnect: {about: Delete the stored OAuth connection}
+        list-tools: {about: List the live MCP tools and schemas}
+        call-tool: {about: Call a reviewed tool from the official MCP server}
+      # Workflow trigger URLs can carry credentials that run the workflow.
+      redact_result_keys: [trigger_url, triggerUrl]
+      approval:
+        actions:
+          execute_zapier_read_action: Run a Zapier action
+          execute_zapier_write_action: Run a Zapier action that makes changes
+          write_code_action: Run code through Zapier
+          enable_zapier_action: Enable a Zapier action
+          disable_zapier_action: Disable a Zapier action
+          auto_provision_mcp: Configure Zapier actions
+          manage_zapier_connections: Manage Zapier connections
+          create_zapier_skill: Create a Zapier skill
+          update_zapier_skill: Update a Zapier skill
+          delete_zapier_skill: Delete a Zapier skill
+          send_feedback: Send feedback to Zapier
+        labels:
+          id: ID
+          actionid: Zapier action
+          actionname: Action name
+          connectionid: Connection
+          skillid: Skill
+          app: App
+          appname: App
+          name: Name
+          title: Name
+          instructions: Action inputs
+          input: Action inputs
+          data: Action inputs
+          params: Action inputs
+          parameters: Action inputs
+          code: Code
+          feedback: Content
+          message: Content
+          content: Content
+          description: Content
+        semantic:
+          actionname: name
+          app: name
+          appname: name
+          name: name
+          title: name
+          instructions: body
+          input: body
+          code: body
+          feedback: body
+          message: body
+          content: body
+          description: body
+          status: status
+          enabled: status
+        priority:
+          id: 0
+          actionid: 0
+          connectionid: 0
+          skillid: 0
+          actionname: 1
+          app: 1
+          appname: 1
+          name: 1
+          title: 1
+          instructions: 3
+          input: 3
+          code: 3
+          feedback: 3
+          message: 3
+          content: 3
+          description: 3
 connector: zapier
 category: business
 display_name: Zapier

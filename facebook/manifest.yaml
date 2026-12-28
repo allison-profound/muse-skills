@@ -14,8 +14,7 @@ description: Read Facebook highlights and publish personal text posts, comments 
 icon: facebook
 # Valid CLI subcommand paths, consumed by jarvis runtime-event logging to enrich
 # tool-variant telemetry (e.g. `facebook-cli/marketplace/search`). Source of
-# truth for this list; the `subcommand_paths_match_manifest` test in the
-# facebook-cli crate keeps it in lockstep with the clap subcommand tree.
+# truth for this list.
 #
 # The list tracks the `prod` build flavor in Cargo.toml, which is what ships.
 # Commands that exist in source but are gated out of `prod` do not belong here:
@@ -160,8 +159,7 @@ cli_subcommands:
 # still gets that command's tool variant. An alias of a group (`posts` for
 # `post`) spells every path below it. A group with a default subcommand
 # (`FacebookCliTool::default_subcommands`), under each of its spellings, maps to
-# that subcommand's path. manifest_tests.rs keeps this map equal to the binary's
-# aliases and defaults.
+# that subcommand's path.
 cli_subcommand_aliases:
   "pages posts": "pages posts list"
   "marketplace listings": "marketplace my-listings"

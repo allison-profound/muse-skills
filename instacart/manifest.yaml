@@ -9,6 +9,58 @@ auth:
   client_id: "P7hqb0ZvKE3Q9M14YvmgIazNyhkvESM02zv3f1CxtFo"
   provider: instacart
   required: true
+  mcp:
+    endpoint: https://fig-mcp.instacart.com/mcp
+    oauth:
+      type: oauth
+      # authd preserves provider-owned query parameters while adding the
+      # callback, state and PKCE challenge. RFC 8707 binds the resulting
+      # grant to the Instacart MCP protected resource.
+      authorization_url: https://www.instacart.com/oauth/authorize?addr=1&resource=https%3A%2F%2Ffig-mcp.instacart.com
+      token_url: https://connect.instacart.com/v2/oauth/token
+      scope: connect:fig_mcp
+    # The two reviewed tools are bound to their read methods here; the
+    # instacart binary selects `cart.write` per call after validating the
+    # arguments. Discovery has no per-action check. The checkout tools stay
+    # unbound: the binary lists and calls them only while the
+    # `instacart-native-checkout` feature is open.
+    tool_names:
+      products.read: [search_products]
+      cart.read: [cart]
+    # Every request, including discovery and session setup, is admitted
+    # through this connector's Sentinel quota.
+    connector_quota: true
+    # The instacart binary owns its typed commands, the per-call permission
+    # choice, the shopping envelope normalization and its token retry; the
+    # engine runs the OAuth lifecycle and renders the approval cards.
+    cli:
+      display_name: Instacart
+      token_timeout_secs: 90
+      approval:
+        labels:
+          query: Search
+          retailername: Retailer
+          replacementproductid: Replacement product
+          productid: Product
+          quantity: Quantity
+          clearcart: Clear cart
+          itemupdates: Item updates
+          quickaddsearchqueries: Items to add
+          servicetype: Service
+          setdefaultaddressid: Delivery address
+          showretailerselector: Show retailer selector
+        semantic:
+          query: query
+          retailername: name
+        priority:
+          servicetype: 0
+          setdefaultaddressid: 0
+          showretailerselector: 0
+          clearcart: 0
+          query: 1
+          retailername: 1
+          itemupdates: 3
+          quickaddsearchqueries: 3
 connector: instacart
 display_name: Instacart
 description: Shop for groceries for delivery or pickup

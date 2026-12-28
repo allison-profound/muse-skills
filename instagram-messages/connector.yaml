@@ -16,3 +16,4 @@ sync:
   cadence_minutes: 30
   read_methods: [messages.read]
   content_hints: [messaging]
+  group_key: evidence.thread_fbid

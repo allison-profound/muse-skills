@@ -17,3 +17,4 @@ sync:
   cadence_minutes: 30
   read_methods: [messages.read]
   content_hints: [messaging, end_to_end_encrypted]
+  group_key: evidence.conversation_id

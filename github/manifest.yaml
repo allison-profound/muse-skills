@@ -15,6 +15,96 @@ auth:
       subcommand: identity
     provider_account_id_field: id
     display_name_fields: [login]
+  mcp:
+    # GitHub's public, Copilot-hosted remote MCP server, the only deployment
+    # this connector targets. Its authorization server is always the public
+    # github.com OAuth host, so there is nothing to discover; the retired
+    # per-provider crate pinned the same endpoints.
+    endpoint: https://api.githubcopilot.com/mcp/
+    oauth:
+      type: oauth
+      authorization_url: https://github.com/login/oauth/authorize
+      token_url: https://github.com/login/oauth/access_token
+      # GitHub App user tokens are authorized by the app's configured
+      # permissions, not OAuth scopes; no scope is requested.
+    # GitHub's catalog is dynamic, but permission classification must remain
+    # local and reviewable: these tools are backed only by read-only
+    # operations (REST GETs and GraphQL queries) in the reviewed GitHub MCP
+    # surface. Unknown and newly advertised tools intentionally fall through
+    # to the write-capable path. The github binary reviews a tool that takes a
+    # `method` argument (issue_read, pull_request_read) only for its listed
+    # read methods.
+    tool_names:
+      mcp.read: [get_file_contents, get_me, issue_read, list_commits, list_issues, list_pull_requests, pull_request_read, search_code, search_issues, search_repositories, search_users]
+    # The github binary owns its command line (the App installation URL, the
+    # reviewed read path and the push_files snapshot) and the write path that
+    # accepts any advertised tool; the engine runs the OAuth and linked-account
+    # lifecycle and the approval cards render from these maps.
+    cli:
+      display_name: GitHub
+      list_tools_method: mcp.read
+      accounts:
+        identity_tool: get_me
+      approval:
+        labels:
+          owner: Repository owner
+          repo: Repository
+          repository: Repository
+          reponame: Repository
+          issuenumber: Issue
+          pullnumber: Pull request
+          pullrequestnumber: Pull request
+          workflowid: Workflow
+          workflow: Workflow
+          path: File path
+          filepath: File path
+          branch: Branch or ref
+          ref: Branch or ref
+          title: Title
+          name: Title
+          body: Content
+          comment: Content
+          message: Content
+          content: Content
+          sha: Commit
+          commitsha: Commit
+        semantic:
+          title: name
+          name: name
+          repo: target
+          repository: target
+          reponame: target
+          body: body
+          comment: body
+          message: body
+          content: body
+          url: url
+          state: status
+          status: status
+        # The destination comes before a bulk file list consumes the row budget.
+        priority:
+          owner: 0
+          repo: 0
+          repository: 0
+          reponame: 0
+          branch: 0
+          ref: 0
+          issuenumber: 1
+          pullnumber: 1
+          pullrequestnumber: 1
+          workflowid: 1
+          workflow: 1
+          path: 1
+          filepath: 1
+          sha: 1
+          commitsha: 1
+          title: 2
+          name: 2
+          body: 4
+          comment: 4
+          message: 4
+          content: 4
+        default_priority: 3
 connector: github
 category: business
 display_name: GitHub

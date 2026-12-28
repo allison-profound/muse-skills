@@ -12,7 +12,7 @@
 
 - Without `--currency` and `--country` the page prices in the currency Duffel quotes the account in, and in that country. That's the local currency in a market with its own Duffel team, such as Canadian dollars, British pounds or Australian dollars, and US dollars elsewhere. Duffel's offers come in that currency too, and `flights merge` matches the page's trips with Duffel's offers only in one currency. So a trip priced in another currency books on its airline's site rather than with Muse. Say so when the traveler asks for one.
 
-- Name an airline the traveler asked for with `--airlines`, as its IATA code (`UA` for United), since the filter takes codes; that search stays unmarked for the runtime reader, so the browser reads it and keeps the filter. Add `--all-airlines` only when the traveler asked for nonstop flights or a wider comparison, or when Duffel's search failed or has nothing that meets the request, such as no nonstop when the traveler asked for one; then the browser's narrowed read is too narrow, so <!-- gflights-one-list-only:start -->close it and start a new read from the `--all-airlines` address for the same trip, since a read the runtime takes accepts no update<!-- gflights-one-list-only:end --><!-- gflights-one-list-off-only:start -->send its task an update with the `--all-airlines` address for the same trip<!-- gflights-one-list-off-only:end -->. Otherwise leave it off, so the search stays on the airlines that can beat the first list.
+- Name an airline the traveler asked for with `--airlines`, as its IATA code (`UA` for United), since the filter takes codes; that search stays unmarked for the runtime reader, so the browser reads it and keeps the filter. Add `--all-airlines` only when the traveler asked for nonstop flights or a wider comparison, or when Duffel's search failed or has nothing that meets the request, such as no nonstop when the traveler asked for one; then the browser's narrowed read is too narrow, so close it and start a new read from the `--all-airlines` address for the same trip, since a read the runtime takes accepts no update. Otherwise leave it off, so the search stays on the airlines that can beat the first list.
 
 - Run Duffel's search in the same step as the browser task, in the searches' own command after `duffel gflights-url` has printed rather than chained behind it, covering every airport, date and cabin the request allows; it takes seconds and its offers join the first list. Duffel's search takes `--max-connections N` for stops, up to two cabins, and no `--seat-infants`:
 
@@ -20,10 +20,8 @@
 mkdir -p ~/{writable_workspace}/travel/duffel
 /opt/hatch/bin/duffel search --origin SFO --destination JFK --departure-date 2026-12-10 --adults 1 --cabin economy --limit 300 > ~/{writable_workspace}/travel/duffel/sfo-jfk-duffel.json 2> ~/{writable_workspace}/travel/duffel/sfo-jfk-duffel.txt
 ```
-<!-- gflights-one-list-only:start -->
 
 - With a `--browser-reader` address, run that search with `background: true`, as **Run the sources at once** in [flight comparison](/opt/muse/skills/flight-booking/references/flights.md) says: the one list waits for the runtime's report in any case.
-<!-- gflights-one-list-only:end -->
 
 - Take the browser's trips as Flight Booking's [Read Google Flights](/opt/muse/skills/flight-booking/references/google-flights-read.md) describes: the file a read the runtime took names in its report, as it is, or, for a browser model's read, the trips written with the `currency` `duffel gflights-url` printed. Then merge them as [Merge the sources](/opt/muse/skills/flight-booking/references/merge.md) describes, with Duffel's file as `--source duffel=FILE` and the connector files of the first merge.
 

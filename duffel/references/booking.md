@@ -64,9 +64,7 @@
 <!-- traveler-profiles-off-only:end -->
 <!-- traveler-profiles-only:start -->
 - Validation also needs the adult with each lap infant, and passport details when the offer requires identity documents. The CLI sets `title` from gender and gives every passenger the first passenger's email and phone, so ask for a title or a second contact only when the traveler wants one.
-<!-- traveler-passport-only:start -->
 - A passport goes in the secure traveler form, like a Known Traveler number, and a flight needs one at booking only when `validate-booking` lists `identity_documents` or `identity_documents.passport` as missing; otherwise the airline takes it at check-in. A saved traveler's comes from their profile. When validation lists it and a saved traveler's is missing or expired, add `--field passport_number --field passport_country --field passport_expires_on` to the `traveler-request --purpose flight --traveler ID` that `travelers` prints for them. A passenger who is not saved yet gets their first request without passport fields, and the passport request follows once `validate-booking` lists `identity_documents` or `identity_documents.passport` as missing. When this chat can show no card, book on the airline's site through `browser.browse` instead, where the traveler enters the passport themselves.
-<!-- traveler-passport-only:end -->
 <!-- flight-loyalty-sign-in-off-only:start -->
 - A saved traveler's loyalty accounts come from their profile, and the CLI adds the ones the offer takes. Every flight `traveler-request` card offers loyalty programs as optional, so leave `loyalty_accounts` out of `--field`: a traveler without the number at hand still saves and books. When the traveler's `loyalty_programs` lacks a program and the travel profile lists it with the airline or a partner that credits it, lists the airline among the ones they fly, or the travel history shows an earlier flight on it, tell the user once that they can add it in that traveler's card: their `traveler-request` card when one is shown, otherwise the profile card `validate-booking` shows. Wait for their answer before `book`. When they save it, run `validate-booking` again, so the booking carries the number, and when they have none, book without it rather than asking again.
 <!-- flight-loyalty-sign-in-off-only:end -->
@@ -124,12 +122,7 @@
 - Validation refreshes the offer and checks travelers, documents, seats and loyalty, without payment or approval. Ask for every `required_missing` and `invalid` item together and rerun until `ready_to_book: true`. An offer from a search run in an earlier turn may have expired: when validation answers `offer_unavailable` with neither `same_fare` nor `same_flights`, run that search again in the same turn, validate the offer with the same dated flights, cabin and fare brand from the new file, and mention only a changed price or term.
 <!-- traveler-profiles-only:start -->
 - For a saved traveler, ask for a missing or invalid profile field with `traveler-request` and that `--field`, the same way as above. `passenger_age` is different: the traveler's age on the final flight's departure date differs from the age the offer was searched with, so confirm that age with the user and search again with it, and ask for `born_on` only when they say the saved birth date is wrong. `traveler_details_unavailable` means their saved details couldn't be read or used: its `error` names the cause, and its `next` says what to do.
-<!-- traveler-passport-only:start -->
 - The CLI also fills a saved traveler's passport when the offer requires identity documents. A missing or expired one (`identity_documents` among `required_missing`, or `identity_documents.expires_on` among `invalid`) is asked for with the passport `traveler-request` above.
-<!-- traveler-passport-only:end -->
-<!-- traveler-passport-off-only:start -->
-- A passport is not part of a saved traveler yet, so ask for one in chat when validation needs it.
-<!-- traveler-passport-off-only:end -->
 <!-- traveler-profiles-only:end -->
 
 <!-- duffel-link-at-approval-off-only:start -->

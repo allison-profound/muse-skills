@@ -4,6 +4,100 @@ metadata:
 auth:
   provider: dropbox
   required: true
+  mcp:
+    # Dropbox provisioned this route specifically for Muse/Meta. It is the
+    # reviewed production resource and must not fall back to the generic endpoint.
+    endpoint: https://mcp.dropbox.com/muse_app_mcp
+    oauth:
+      type: oauth
+      # authd preserves provider-owned query parameters from this URL while
+      # adding the standard OAuth/PKCE parameters. Dropbox requires this to
+      # issue a refresh token.
+      authorization_url: https://www.dropbox.com/oauth2/authorize?token_access_type=offline
+      token_url: https://api.dropboxapi.com/oauth2/token
+      registration_url: https://www.dropbox.com/oauth2/register
+      revoke_url: https://api.dropboxapi.com/2/auth/token/revoke
+      # The initial grant covers reads; writes step up to the full tier.
+      scope: account_info.read file_requests.read files.content.read files.metadata.read sharing.read
+    # Dropbox's Muse MCP route catalogue as advertised on 2026-09-17. Keep this
+    # explicit so a provider-added mutation cannot silently inherit read access.
+    # Tool names are provider-owned and case-sensitive; the server advertises
+    # snake_case names. The dropbox binary exposes `download_link` as `download`.
+    tool_names:
+      content.read: [check_job_status, fetch, get_file_metadata, list_folder, search, who_am_i]
+      files.download: [download_link]
+      file_requests.read: [get_file_request, list_file_requests]
+      sharing.read: [get_shared_link_metadata, list_shared_links]
+      content.manage: [copy, create_folder, move]
+      file_requests.manage: [create_file_request]
+      sharing.manage: [create_shared_link]
+      content.delete: [delete]
+    # The dropbox binary owns its command line (`create-file` and the download
+    # output file), the public `download` name and its token retry; the engine
+    # runs the OAuth lifecycle, scope status and the approval cards.
+    cli:
+      display_name: Dropbox
+      list_tools_method: content.read
+      authorize:
+        send_scope: true
+        # The dynamic client registers every scope it may later step up to.
+        registration_scope: account_info.read file_requests.read file_requests.write files.content.read files.content.write files.metadata.read sharing.read sharing.write
+      approval:
+        actions:
+          copy: Copy Dropbox content
+          create_file_request: Create a Dropbox file request
+          create_folder: Create a Dropbox folder
+          create_shared_link: Create a Dropbox shared link
+          delete: Delete Dropbox content
+          move: Move Dropbox content
+        labels:
+          id: Dropbox item
+          fileid: Dropbox item
+          folderid: Dropbox item
+          path: Path
+          filepath: Path
+          frompath: Source
+          sourcepath: Source
+          topath: Destination
+          destinationpath: Destination
+          name: Name
+          title: Name
+          content: Content
+          text: Content
+          description: Content
+          url: Link
+          sharedlink: Link
+          email: Recipient
+          emails: Recipient
+        semantic:
+          name: name
+          title: name
+          content: body
+          text: body
+          description: body
+          topath: to
+          destinationpath: to
+          url: url
+          sharedlink: url
+          email: recipients
+          emails: recipients
+        priority:
+          id: 0
+          fileid: 0
+          folderid: 0
+          path: 0
+          filepath: 0
+          frompath: 0
+          sourcepath: 0
+          topath: 0
+          destinationpath: 0
+          email: 0
+          emails: 0
+          name: 1
+          title: 1
+          content: 3
+          text: 3
+          description: 3
 connector: dropbox
 category: business
 display_name: Dropbox
