@@ -75,3 +75,20 @@ commands:
   delete: healthconnect.delete
   "auth connect": null
   "auth disconnect": null
+# Korea's privacy law sets its own consent copy for health data, so the Android
+# app draws this sheet there. It reads it from
+# GET /connectors/google_health_connect, and draws its own sheet when that
+# answers 404: outside Korea, and for someone who reads Korean until all of
+# Korea's text is translated.
+consent_screen:
+  data_class: health
+  only_in_country: country_kr
+  overrides:
+    access:
+      variants:
+        country_kr:
+          text: "Muse will store and use information from Health Connect shared after you connect for your tasks and will be automatically updated with the latest information from your device going forward."
+    control:
+      variants:
+        country_kr:
+          text: "You can ask Muse to delete this info at any time, or disconnect from Health Connect in your device's settings to prevent future syncing. The information will be retained until you delete it."

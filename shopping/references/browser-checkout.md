@@ -17,7 +17,12 @@
 ```json
 {
   "task_id": "<existing task_id, or new if none exists>",
+<!-- legacy-browser-only:start -->
   "task": "Purchase <items> from <exact product or checkout URLs>. Use these choices: <variants, quantities, delivery details, payment preference and other requirements>. The selected offer is <quoted total, currency, delivery estimate and source>. Use checkout review to resolve any remaining choices. Report any change in price or delivery. Complete checkout and confirm the order was placed."
+<!-- legacy-browser-only:end -->
+<!-- sota-browser-only:start -->
+  "task": "Purchase <items> from <exact product or checkout URLs>. Use these choices: <variants, quantities, delivery details, payment preference and other requirements>. The selected offer is <quoted total, currency, delivery estimate and source>. Report any change in price or delivery. Complete checkout and confirm the order was placed."
+<!-- sota-browser-only:end -->
 }
 ```
 <!-- muse-promo-code-off-only:end -->
@@ -28,7 +33,12 @@
 ```json
 {
   "task_id": "<existing task_id, or new if none exists>",
+<!-- legacy-browser-only:start -->
   "task": "Purchase <items> from <exact product or checkout URLs>. Use these choices: <variants, quantities, delivery details, payment preference and other requirements>. The selected offer is <quoted total, currency, delivery estimate and source>. Try these promo codes during checkout, keeping the first one the merchant accepts: <promo codes>. Use checkout review to resolve any remaining choices. Report any change in price or delivery. Complete checkout and confirm the order was placed."
+<!-- legacy-browser-only:end -->
+<!-- sota-browser-only:start -->
+  "task": "Purchase <items> from <exact product or checkout URLs>. Use these choices: <variants, quantities, delivery details, payment preference and other requirements>. The selected offer is <quoted total, currency, delivery estimate and source>. Try these promo codes during checkout, keeping the first one the merchant accepts: <promo codes>. Report any change in price or delivery. Complete checkout and confirm the order was placed."
+<!-- sota-browser-only:end -->
 }
 ```
 <!-- muse-promo-code-on-only:end -->

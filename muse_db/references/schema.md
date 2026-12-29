@@ -6,7 +6,7 @@
 
 - `muse.db` accepts one bounded, read-only `SELECT` for diagnosis. Use the purpose-built chat, goal, artifact and connector tools for ordinary tasks.
 
-Generated from migration set `ff382e0a97e0f715fed5acf145597f0c21d4218bb4d3b23d553e050f397d4b98`.
+Generated from migration set `2b3897cd10468bdda7d057e122a794db821cda42285055f0647f4bb428e9ae0e`.
 
 ## Tables
 
@@ -107,10 +107,6 @@ Generated from migration set `ff382e0a97e0f715fed5acf145597f0c21d4218bb4d3b23d55
 - [device.contacts](/opt/muse/skills/muse_db/references/tables/device.contacts.md). Contacts synchronized from a device, with source identity and names.
 
 - [device.data_sync_state](/opt/muse/skills/muse_db/references/tables/device.data_sync_state.md). Per-device synchronization state, cursor and full-sync range.
-
-- [device.media_upload_batches](/opt/muse/skills/muse_db/references/tables/device.media_upload_batches.md). Claimed batches and pending counts for media-upload processing.
-
-- [device.media_upload_events](/opt/muse/skills/muse_db/references/tables/device.media_upload_events.md). Ordered media-upload events and their device and processing lane.
 
 - [device.nodes](/opt/muse/skills/muse_db/references/tables/device.nodes.md). Paired devices, advertised commands and enabled permissions.
 

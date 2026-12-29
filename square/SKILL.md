@@ -2,10 +2,6 @@
 
 ## Establish the records
 
-<!-- korea-pj-only:start -->
-- South Korea's regulations on information from financial accounts apply to this user. Read them in `~/docs/regulations/korea.md` with `muse.read` before you read or use bank balances, transactions or statements for this user.
-<!-- korea-pj-only:end -->
-
 - Identify the company, currency, accounting period and whether the books use cash or accrual accounting. When a broad question leaves these open, ask for them together in one message.
 
 - Find the records that govern each figure, such as the ledger, invoices, the payment processor and the bank. A card charge, its processor payout and the bank deposit can all describe the same sale.

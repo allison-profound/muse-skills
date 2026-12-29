@@ -91,13 +91,6 @@ a widget it counts as that confirmation.
 
 ### Data Sources
 
-<!-- korea-pj-only:start -->
-South Korea's regulations on information from financial accounts apply to this
-user. Read them in `~/docs/regulations/korea.md` with `muse.read` before
-you use their bank, card, e-money or investment accounts or statements as money
-signal.
-<!-- korea-pj-only:end -->
-
 Money signal comes from Plaid-linked bank, card, and investment accounts,
 email receipts and statements, documents in Drive, Docs, or Sheets,
 app-store receipt emails, calendar deadlines, task trackers, and the numbers

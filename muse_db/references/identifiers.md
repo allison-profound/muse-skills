@@ -36,8 +36,6 @@
 
 - `attempt` resolves in [feed.run_steps.attempt](/opt/muse/skills/muse_db/references/tables/feed.run_steps.md).
 
-- `batch_id` resolves in [device.media_upload_batches.batch_id](/opt/muse/skills/muse_db/references/tables/device.media_upload_batches.md).
-
 - `binding_id` resolves in [chat.message_bindings.binding_id](/opt/muse/skills/muse_db/references/tables/chat.message_bindings.md).
 
 - `briefing_id` resolves in [goals.briefings.briefing_id](/opt/muse/skills/muse_db/references/tables/goals.briefings.md).
@@ -174,7 +172,7 @@
 
 - `key` resolves in [ideas.discovery_pool_meta.key](/opt/muse/skills/muse_db/references/tables/ideas.discovery_pool_meta.md), [memory.metadata.key](/opt/muse/skills/muse_db/references/tables/memory.metadata.md).
 
-- `lane` resolves in [device.media_upload_batches.lane](/opt/muse/skills/muse_db/references/tables/device.media_upload_batches.md), [ideas.bandit_arm_state.lane](/opt/muse/skills/muse_db/references/tables/ideas.bandit_arm_state.md).
+- `lane` resolves in [ideas.bandit_arm_state.lane](/opt/muse/skills/muse_db/references/tables/ideas.bandit_arm_state.md).
 
 - `launch_occurrence_agent_id` resolves in [runtime.workflow_launch_occurrence_aliases.launch_occurrence_agent_id](/opt/muse/skills/muse_db/references/tables/runtime.workflow_launch_occurrence_aliases.md), [runtime.workflow_legacy_launch_occurrence_blocks.launch_occurrence_agent_id](/opt/muse/skills/muse_db/references/tables/runtime.workflow_legacy_launch_occurrence_blocks.md).
 
@@ -197,8 +195,6 @@
 - `marker_key` resolves in [runtime.maintenance_markers.marker_key](/opt/muse/skills/muse_db/references/tables/runtime.maintenance_markers.md).
 
 - `media_id` resolves in [media.descriptions.media_id](/opt/muse/skills/muse_db/references/tables/media.descriptions.md), [media.items.media_id](/opt/muse/skills/muse_db/references/tables/media.items.md), [media.locations.media_id](/opt/muse/skills/muse_db/references/tables/media.locations.md).
-
-- `media_upload_event_id` resolves in [device.media_upload_events.media_upload_event_id](/opt/muse/skills/muse_db/references/tables/device.media_upload_events.md).
 
 - `memory_embedding_id` resolves in [memory.embeddings.memory_embedding_id](/opt/muse/skills/muse_db/references/tables/memory.embeddings.md).
 
