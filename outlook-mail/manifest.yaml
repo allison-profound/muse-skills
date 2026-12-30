@@ -70,28 +70,17 @@ actions:
         label: Delete emails
 
 consent_screen:
-  bullets:
-    - icon: data_types
-      title: "Stay on top of your email"
-      text: "Muse will read new emails, so it can help you keep up with what’s important to you."
-    - icon: info
-      title: "You choose what Muse can do"
-      text: "By default, Muse will ask before taking actions it thinks need review. Manage whether Muse can read new emails or disconnect at any time in Settings."
-    - icon: caution
-      title: "Keep an eye on things"
-      text: "Muse may take unexpected actions. Monitor it carefully."
-  footer_paragraphs:
-    - text: "The data that Muse uses from Outlook Mail is part of your interactions with Muse, which may be used to improve AI at Meta. You can change this in Settings. [Learn more](https://muse.ai/privacy)"
-      variants:
-        european_region:
-          omit: true
-        united_kingdom:
-          omit: true
-        country_br:
-          omit: true
-        country_au:
-          omit: true
-    - "Muse will exchange info with Outlook Mail. To learn more, view their [terms](https://www.microsoft.com/servicesagreement) and [privacy policy](https://privacy.microsoft.com/privacystatement)."
+  data_class: messaging
+  access_summary: Muse will read new emails, so it can help you keep up with what’s important to you.
+  terms_url: https://www.microsoft.com/servicesagreement
+  privacy_url: https://privacy.microsoft.com/privacystatement
+  overrides:
+    access:
+      title: Stay on top of your email
+    control:
+      text: By default, Muse will ask before taking actions it thinks need review. Manage whether Muse can read new emails or disconnect at any time in Settings.
+    training:
+      text: The data that Muse uses from Outlook Mail is part of your interactions with Muse, which may be used to improve AI at Meta. You can change this in Settings. [Learn more](https://muse.ai/privacy)
 
 cli:
   binary: outlook-mail

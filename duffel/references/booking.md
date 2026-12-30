@@ -29,7 +29,8 @@
 <!-- duffel-link-at-approval-off-only:start -->
 - When the user picks an offer, call `wallet.list_payment_methods` with `provider: "stripe-link"` in the same turn.
 <!-- duffel-link-at-approval-off-only:end -->
-- In the same `wallet.get_user_info` result, `agent_wallet_spend_limits` holds the user's Link limits in minor units. When the offer is in the wallet's `default_spend_request_currency` and its total is above `per_transaction.limit` or the `daily` or `thirty_day` `remaining`, tell the user before collecting details: they can raise the limit in Link, which covers every Link card, or book on the airline's own site. `book` refuses such a purchase before the approval card with `link_spend_limit_exceeded`. When the currency differs or `default_spend_request_currency` is absent, skip this check and let `book` decide.
+- Before collecting traveler details, flag a fare above the user's wallet limit when `wallet.get_user_info` reports limits in the fare currency. Limits are in minor units. Offer the airline's own site if the user prefers that to raising the limit. Leave payment eligibility to `validate-booking` and `book`.
+
 - `validate-booking` also reports `link_payment`: the card Link would charge unless the user picks another on the approval card, or `card_refused` when Link takes none of the user's cards for this total.
 <!-- duffel-link-at-approval-only:start -->
 

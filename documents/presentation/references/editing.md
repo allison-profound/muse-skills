@@ -48,7 +48,7 @@ description: Revise the existing deck while preserving its identity, content and
 
 - To reorder, move entries in `deck.json` and leave every slide file unchanged.
 
-- To swap one image, re-source a real subject through the [Image Search skill](/opt/muse/skills/image-search/SKILL.md) or regenerate a concept image following [image direction](image-directive.md), then re-embed its `data:` URI in that slide's file.
+- To swap one image, re-source a real subject through the [Image Search skill](/opt/muse/skills/image-search/SKILL.md) or regenerate a concept image following [image direction](image-directive.md), then re-embed its `data:` URI in that slide's file. A slide that shows you, the user's Muse, gets the `image_path` from `avatar.get` instead, unless the user asks for a different picture.
 
 - An aspect-ratio change is global. Update `@page` and `.slide` in `deck.css`, then rerun the overflow audit.
 

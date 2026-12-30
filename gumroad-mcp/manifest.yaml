@@ -70,19 +70,6 @@ actions:
         label: "Unpublish product"
         approval_phrase: "unpublish product in Gumroad"
 consent_screen:
-  bullets:
-    - icon: data_types
-      title: "Level up with Gumroad"
-      text: "Muse will access things like products, sales, and customers."
-    - icon: info
-      title: "You choose what Muse can do"
-      text: "By default, Muse will ask before taking actions it thinks need review. Disconnect at any time in Settings."
-    - icon: caution
-      title: "Keep an eye on things"
-      text: "Muse may take unexpected actions. Monitor it carefully."
-  footer_paragraphs:
-    - text: "The info used for your tasks is part of your interactions with Muse, which we may use to improve AI at Meta. You can manage this in Settings. [Learn more](https://muse.ai/privacy)"
-      variants:
-        european_region:
-          omit: true
-    - "Muse will exchange info with Gumroad. To learn more, view their [terms](https://gumroad.com/terms) and [privacy policy](https://gumroad.com/privacy)."
+  access_summary: Muse will access things like products, sales, and customers.
+  terms_url: https://gumroad.com/terms
+  privacy_url: https://gumroad.com/privacy

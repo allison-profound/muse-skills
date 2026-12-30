@@ -11,6 +11,15 @@ cli:
   binary: expedia
   skill: expedia
 connector: expedia
+checkout_currencies: [USD]
+card_sites:
+  site_hosts: [expedia.com]
+checkout_merchant:
+  url: https://www.expedia.com/
+  items: stay
+  charge_row: [pay_now, expedia_collected_total]
+  min_legal_links: 3
+  icon_url: https://www.expedia.com/apple-touch-icon.png
 display_name: Expedia
 icon: expedia
 description: Search, book, and retrieve Expedia lodging.
@@ -51,7 +60,7 @@ actions:
         label: See the names of your saved travelers and which details each has saved
         approval_phrase: see your saved travelers
 purchase_commands:
-  book: wallet
+  book: {payment: wallet, approval_template: hotel_checkout, hotel_details: room_description}
 cli_subcommands:
   - profile
   - search
@@ -67,23 +76,6 @@ cli_subcommands:
 cli_subcommand_aliases:
   "search-hotels": "search"
 consent_screen:
-  bullets:
-    - icon: data_types
-      title: "Level up with Expedia"
-      text: "Muse will access things like your member profile, member discounts and hotel bookings."
-    - icon: info
-      title: "You choose what Muse can do"
-      text: "By default, Muse will ask before taking actions it thinks need review. Disconnect at any time in Settings."
-    - icon: caution
-      title: "Keep an eye on things"
-      text: "Muse may take unexpected actions. Monitor it carefully."
-  callout_title: "Non-confidential connector"
-  footer_paragraphs:
-    - text: "The info used for your tasks is part of your interactions with Muse, which we may use to improve AI at Meta. You can manage this in Settings. [Learn more](https://muse.ai/privacy)"
-      variants:
-        confidential_vm:
-          text: "Expedia works by connecting through Meta, which means the info exchanged is visible to Meta. [Learn more](https://muse.ai/privacy)"
-          placement: callout
-        european_region:
-          omit: true
-    - "Muse will exchange info with Expedia. To learn more, view their [terms](https://www.expedia.com/lp/lg-terms) and [privacy policy](https://www.expedia.com/lp/lg-privacy)."
+  access_summary: Muse will access things like your member profile, member discounts and hotel bookings.
+  terms_url: https://www.expedia.com/lp/lg-terms
+  privacy_url: https://www.expedia.com/lp/lg-privacy

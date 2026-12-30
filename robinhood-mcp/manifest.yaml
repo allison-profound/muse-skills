@@ -179,19 +179,6 @@ actions:
         approval_attention: trading_risk
         list_cells_replace_summary: true
 consent_screen:
-  bullets:
-    - icon: data_types
-      title: "Level up with Robinhood"
-      text: "Muse will access things like account balances, trades and transaction history."
-    - icon: info
-      title: "You choose what Muse can do"
-      text: "By default, Muse will ask before taking actions it thinks need review. Disconnect at any time in Settings."
-    - icon: caution
-      title: "Keep an eye on things"
-      text: "Muse may take unexpected actions. Monitor it carefully."
-  footer_paragraphs:
-    - text: "The info used for your tasks is part of your interactions with Muse, which we may use to improve AI at Meta. You can manage this in Settings. [Learn more](https://muse.ai/privacy)"
-      variants:
-        european_region:
-          omit: true
-    - "Muse will exchange info with Robinhood. To learn more, view their [terms](https://robinhood.com/us/en/about/legal/) and [privacy policy](https://robinhood.com/us/en/support/articles/privacy-policy/)."
+  access_summary: Muse will access things like account balances, trades and transaction history.
+  terms_url: https://robinhood.com/us/en/about/legal/
+  privacy_url: https://robinhood.com/us/en/support/articles/privacy-policy/

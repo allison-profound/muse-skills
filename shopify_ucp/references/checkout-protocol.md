@@ -304,7 +304,8 @@
   - `pay_again` allows a new attempt. It does not establish whether a previously unconfirmed order went through. Keep the checkout. For a declined payment, name the merchant's error and ask which other card or wallet to use. For a change in terms, explain the change and get the user's approval. Otherwise ask whether to retry with the same wallet and card. Use any answer already given for this attempt. After a service restart, follow the restart rule in the Safety rules of `/opt/hatch/connectors/ucp/CONNECTOR.md`.
   - `continue_in_browser`: the merchant placed no order and needs the buyer to finish in the browser. Tell the user the store needs them to finish there, then continue in the browser right away as **Continue in the browser** describes. Open the exact `escalation.continue_url` when the output has one, and name the merchant's message from `result.checkout.messages` in the brief as the step to resolve. The direct payment does not carry over to that page, so when the page asks for payment the browser task pays with that wallet and card through its own payment approval. Never tell it a payment was already submitted or to avoid entering payment. Do not retry `checkout complete`.
   - For `check_order`, run `order get` and follow its `next_action`. A running payment can still finish. Wait for `check_again_in_seconds`, about five minutes if absent, or the user's request before checking again. Never switch or pay again automatically. If the user already chose to retry after an `order_unknown` warning and the original checkout still reports `complete_in_progress`, it cannot take another payment. Use a fresh checkout or continue on the website with the user's agreement. Do not recapture a browser cart.
-  - `stop`: this checkout cannot be paid. For `reason: merchant_canceled`, tell the user the store cancelled the checkout and offer a fresh checkout. For `purchase_in_progress`, another payer holds this purchase, so do not start another payment: `holder` names it, and `error` gives the next step for that browser window, Shopify checkout or merchant order. For `purchase_closed`, the purchase approval was used or changed, so offer a fresh checkout with the ordinary approval. For `checkout_unpayable`, the merchant reported an error this checkout cannot recover from, so name its `error` and offer a fresh checkout.
+  - For a wallet `stop` whose `next_action.instruction` says how to resume the original payment, wait for the user as the instruction directs. For any other wallet stop, follow the instruction and stop.
+  - `stop` for a merchant or purchase reason means this checkout cannot be paid. For `reason: merchant_canceled`, tell the user the store cancelled the checkout and offer a fresh checkout. For `purchase_in_progress`, another payer holds this purchase, so do not start another payment: `holder` names it, and `error` gives the next step for that browser window, Shopify checkout or merchant order. For `purchase_closed`, the purchase approval was used or changed, so offer a fresh checkout with the ordinary approval. For `checkout_unpayable`, the merchant reported an error this checkout cannot recover from, so name its `error` and offer a fresh checkout.
 
 - `error_code: requires_escalation` or an `escalation.continue_url` from `checkout complete` means the merchant placed no order and needs the buyer to finish in the browser. Follow the `continue_in_browser` step above, also when the output has no `next_action`.
 
@@ -314,11 +315,17 @@
 
 - `error_code: total_changed` from `checkout complete` means the store's total went up and that run sent nothing and charged nothing. Do what its `error` says right away, without asking the user first: the next `checkout complete` asks for a new approval that shows the new total. Tell the user the total went up in your reply after that approval. This comes before `next_action`: do not offer another card or the other wallet for it.
 
-- `error_code: link_requires_action` from `checkout complete` means Link needs the user to finish a secure step before it pays, and no order was placed. Share the output's `user_action.url`, labelled with its `user_action.label`, and end the reply. When the output has no `user_action`, Link gave no link: tell the user so, pass on what the `error` says Link asks for, and never make up a link.
+- For `link_requires_action`, share Link’s message and the supplied `user_action.url` with its label when present. Keep the URL unchanged. When no page is available, relay only the instructions. Follow `next_action` on the same checkout.
 
-- When that `error` says Link will not issue a card from this payment method, no step makes the same card pay. Share the `user_action` as above when there is one, then ask which other card to use, or offer the other wallet, and run `checkout complete` on the same checkout with it. That run asks for a new approval, and the same card gets the same answer.
+- For `link_recover_request`, ask whether to continue the existing payment. For `link_payment_review`, check payment activity and order status before any further attempt. For `link_account_restricted`, explain the restriction and offer a supported alternative outside Link.
 
-- Otherwise, when the user says that Link step is done, run the same `checkout complete` again on the same checkout with the same wallet and card. With `resolution: auto_resume` or no `resolution`, that run resumes the payment the user already approved, so do not run `checkout get` or `checkout update` first, and do not offer another card or the other wallet meanwhile. With `resolution: replacement_required`, Link closed that payment request, so tell the user the next run asks for a new approval.
+- Verification alone needs no `checkout update`. Use it only when changing the order.
+
+- For `link_new_request` or a step requiring fresh approval, recheck the terms before continuing on the same checkout.
+
+- For `link_change_card` or a Link step that requires fresh approval, the user can choose another supported wallet immediately. When the user chooses a different Link card, pass its `payment_method_id` to `checkout complete`.
+
+- For `link_status_unknown` whose `next_action.instruction` says this attempt stopped before sending an order, ask the user to check verification and payment activity in Link. Continue only if they confirm verification is complete, no payment appeared, and they want to proceed. If anything remains unclear or the instruction does not say that, stop and follow `next_action`.
 
 - If the error contains `shop_pay_approval_failed` or `shop_pay_approval_outcome_unknown`, no order was sent. Ask which other payment method the user wants and use their choice. An approval call still running must finish or time out before the next attempt.
 
@@ -334,11 +341,27 @@
 
 - A confirming result may include `optional_wallet_offer.brief`; carry it with the purchase result.
 
-- After a successful native completion, follow **Check order status** below to read the placed order and include its merchant order link in the completion summary. If that read fails, the successful completion still confirms the purchase: summarize its available fields, keep any returned confirmation link, and explain that current order details could not be read. Never repeat checkout to recover order details or a missing link.
+- Keep **View order** in the confirmation summary as described under **Check order status**. The user may have switched tabs before the page opened.
 
-- For a captured checkout, once `checkout complete` or `order get` confirms the purchase, call `browser.browse` with the original `shopify_cart.browser_task_id` to display its confirmation. Open the exact returned merchant order, confirmation or status URL for that purchase; if none was returned, refresh the existing checkout tab once. Tell the browser the purchase completed through UCP and this task is display-only: do not fill forms, prepare checkout or pay again. Failure to display confirmation does not undo the confirmed purchase.
+- Read the order if the summary needs details or a link that checkout did not return. A different URL format alone needs no additional read.
+
+- If the read fails, summarize the confirmed purchase with the details already available and explain what you could not verify. The failed read does not undo the purchase.
 
 - For a later status question about a native order confirmed in this conversation by successful `checkout complete` or `order get`, follow **Check order status** below. Keep a browser-completed Shop Pay or Link order on the browser-owned path.
+
+### Display confirmation for a captured checkout
+
+When `checkout complete` or `order get` first confirms the purchase, use only `confirmation_display.kind` from that result to decide whether to open the confirmation.
+
+- Never pay again to get a confirmation page. The purchase stays confirmed even if the page fails to open.
+
+- Skip the browser call for `automatic`. The runtime handles display, and resuming the task can interrupt it.
+
+- Call `browser.browse` only for `continue_browser`. Set `task_id` to `confirmation_display.task_id` to use the original browser task.
+  - Tell the browser that UCP already placed the order. Its only job is to display confirmation without filling forms, preparing checkout or placing another order.
+  - Ask it to open the exact merchant order, confirmation or status URL returned for this purchase. If none was returned, ask it to refresh the existing checkout tab once.
+
+- Skip the browser call if the result omits the display instructions or the required task ID. Never start a new task to show confirmation.
 
 ## Check order status
 
@@ -350,7 +373,11 @@
 
 - Read the top-level `ok` before describing the order. On success, summarize the merchant's order number in `label`, `line_items`, `totals`, and available fulfillment or tracking details. Use the reported `status` if present, otherwise describe the fulfillment events. Do not infer that every item shipped from one package's event.
 
-- Include one clickable `[View order](<order_url>)` link by default when a merchant order, confirmation, or status URL is available from a successful native checkout result or order read for that same confirmed purchase, even when the user asked only for status. Prefer the merchant's permanent order page when available; otherwise use its confirmation URL, then its status URL. Copy the complete URL verbatim. Never invent or shorten a link or expose a checkout or order ID.
+- Include one clickable `[View order](<order_url>)` link when available for this confirmed purchase, even for a status question.
+
+- Prefer the merchant’s permanent link from `result.checkout.order.permalink_url` on completion or `order.permalink_url` on a successful read. Otherwise use the confirmation URL, then the status URL.
+
+- Copy the full URL verbatim because its query can be required to open the order. Never invent or shorten a link or expose a checkout or order ID.
 
 - Prefer `fulfillment.events[].tracking_url` for a shipped package's tracking link. Relay important `messages` and relevant `adjustments`, such as refunds, returns, credits, disputes or cancellations. Reads add UTC and user-local forms of provider times; an order-status message time is not a delivery time.
 

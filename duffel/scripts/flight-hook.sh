@@ -17,8 +17,9 @@ if [[ $(jq -r '.disable // false' <<<"$result") == true ]]; then
 fi
 reason=$(jq -r '.reason // empty' <<<"$result")
 payload=$(jq -c '.payload // {}' <<<"$result")
+observations=$(jq -c '.connector_observations // false' <<<"$result")
 case $(jq -r '.decision // empty' <<<"$result") in
-    wake) wake "$reason" "$payload" ;;
-    silent) silent "$reason" "$payload" ;;
+    wake) wake "$reason" "$payload" "$observations" ;;
+    silent) silent "$reason" "$payload" "$observations" ;;
     *) jq 'del(.state)' <<<"$result" ;;
 esac

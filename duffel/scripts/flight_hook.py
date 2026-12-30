@@ -242,12 +242,13 @@ def baseline(
     }
 
 
-def decision(state, reason, payload=None, *, wake=False, disable=False):
+def decision(state, reason, payload=None, *, wake=False, disable=False, observations=False):
     return {
         "state": state,
         "decision": "wake" if wake else "silent",
         "reason": reason,
         "payload": payload or {},
+        "connector_observations": observations,
         "disable": disable,
     }
 
@@ -269,7 +270,8 @@ def changed(state, now, reason, snapshot=None, *, disable=False):
         "outcome": (snapshot or state["seen"])["outcome"],
         "expires_at": state["expires_at"],
     }
-    return decision(state, reason, payload, wake=True, disable=disable)
+    return decision(state, reason, payload, wake=True, disable=disable,
+                    observations=bool(snapshot or state["seen"]))
 
 
 def observe(state, now, snapshot):
@@ -307,6 +309,7 @@ def poll(state, hook_id, now, fetch=read_order):
             "decision": "wake",
             "reason": "monitor_state_unavailable",
             "payload": {"needs_review": True},
+            "connector_observations": False,
             "disable": True,
         }
     # Stop only once the result was handled, so a worker whose read fails can't

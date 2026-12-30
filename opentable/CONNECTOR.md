@@ -61,6 +61,8 @@
 
 - When a booking fails at `make_reservation` without `outcome_unknown`, it was refused and nothing was reserved. Tell the user the reason the result gives. If the diner already has a reservation that overlaps the requested time, that reservation has to be cancelled or moved before this one can be booked.
 
+- After Link verification, recheck the slot and terms, then repeat the same booking or change once. An open payment can finish with the original approval. A replacement requires fresh approval.
+
 - If OpenTable needs another step, explain it instead of retrying. If the result is unconfirmed, keep the reference, offer only a continuation or recovery link the command returned, and never retry automatically.
 
 - A success with `resource_authorization.persisted: false` still went through. Give the user the confirmation number and say later management here may not be available, and do not repeat the booking, change or cancellation.

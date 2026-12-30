@@ -63,6 +63,8 @@ export interface DataFrame {
 export interface EndFrame {
   kind: "end";
   request_id: string;
+  /** The action wrote data or called `ctx.invalidateQueries`, so what its caller read before may be out of date. */
+  changed_data?: true;
 }
 
 export interface ErrorFrame {

@@ -71,6 +71,9 @@ shopping:
   edit_cart: true
   checkout: handoff
   cart_checkout: true
+card_sites:
+  site_hosts: [instacart.com]
+  image_hosts: [d2lnr5mha7bycj.cloudfront.net]
 request_quota:
   mode: shadow
   workers: [instacart]
@@ -104,6 +107,7 @@ actions:
         response_guard: disabled
       order.place:
         purchase: merchant_saved
+        approval_template: food_checkout
         default: ask
         approval_policy: fresh_consent_only
         label: Place Instacart orders
@@ -124,22 +128,9 @@ commands:
   update-checkout: checkout.prepare
   finalize-checkout: order.place
 consent_screen:
-  bullets:
-    - icon: data_types
-      title: "Level up with Instacart"
-      text: "Muse will access things like stores, products, carts, orders and delivery address."
-    - icon: info
-      title: "You choose what Muse can do"
-      text: "By default, Muse will ask before taking actions it thinks need review. Disconnect at any time in Settings."
-    - icon: caution
-      title: "Keep an eye on things"
-      text: "Muse may take unexpected actions. Monitor it carefully."
-  footer_paragraphs:
-    - text: "The info used for your tasks is part of your interactions with Muse, which we may use to improve AI at Meta. You can manage this in Settings. [Learn more](https://muse.ai/privacy)"
-      variants:
-        european_region:
-          omit: true
-    - "Muse will exchange info with Instacart. To learn more, view their [terms](https://www.instacart.com/terms) and [privacy policy](https://www.instacart.com/privacy)."
+  access_summary: Muse will access things like stores, products, carts, orders and delivery address.
+  terms_url: https://www.instacart.com/terms
+  privacy_url: https://www.instacart.com/privacy
 # Per-account order limit, enforced by Sentinel
 # (hatch-sentinel/docs/checkout-handoff.md). Normal buyers rarely exceed it.
 connector_limits:

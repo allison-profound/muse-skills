@@ -1,4 +1,6 @@
 import { drizzle } from "drizzle-orm/d1";
+import { reportBlobWrites } from "../../sdk/src/report-blob-writes";
+import { mayWrite } from "../../sdk/src/sql-statement";
 import { parseActionArgs } from "../../sdk/src/parse-action-args";
 import { ActionRequestError, readActionRequest } from "./action-request";
 import { admitSharedAction, sharedStateAvailable, SharedStateUnavailable, type SharedDatabase } from "./shared-state";
@@ -324,6 +326,20 @@ function buildActionMap(actionsExport: unknown): Map<string, CloudflareActionDef
   return actions;
 }
 
+/** `database`, calling `onWrite` whenever a statement that can change data is prepared. */
+function reportWrites<T extends SharedDatabase>(database: T, onWrite: () => void): T {
+  return new Proxy(database, {
+    get(target, name) {
+      const member: unknown = Reflect.get(target, name, target);
+      if (typeof member !== "function") return member;
+      return (...args: unknown[]): unknown => {
+        if (name === "prepare" && mayWrite(String(args[0]))) onWrite();
+        return member.apply(target, args);
+      };
+    },
+  });
+}
+
 function createCtx(
   slug: string,
   env: CloudflareEnv,
@@ -333,6 +349,7 @@ function createCtx(
   access: "full" | "view" | "over_database_quota",
   hatch: UploadChecker | undefined,
   published: PublishedSpace,
+  onDataChange: () => void,
 ): Ctx {
   let db: SpaceDb | null = null;
   const viewer = viewerFromHeaders(request.headers);
@@ -350,7 +367,7 @@ function createCtx(
     throw new SpaceActionForbiddenError(STORAGE_QUOTA_MESSAGE, STORAGE_QUOTA_CODE);
   };
   const readOnly = access === "view";
-  const blobs = createBlobClient(env, hatch);
+  const blobs = reportBlobWrites(createBlobClient(env, hatch), onDataChange);
   return {
     slug,
     invocationId,
@@ -361,7 +378,7 @@ function createCtx(
     tool: createToolClient(),
     db: () => {
       db ??= drizzle(
-        (access === "full" ? env.DB : readOnlyDatabase(env.DB as never, denyDatabaseWrite)) as never,
+        (access === "full" ? reportWrites(env.DB, onDataChange) : readOnlyDatabase(env.DB as never, denyDatabaseWrite)) as never,
       ) as unknown as SpaceDb;
       return db;
     },
@@ -374,10 +391,7 @@ function createCtx(
       ? { savedProductLists: published.savedProductLists }
       : {}),
     executePrivileged: privilegedExecutor.executePrivileged,
-    invalidateQueries(): void {
-      // Cloudflare Spaces serve actions remotely; viewer clients refetch on
-      // action completion, so invalidation is currently a compatibility no-op.
-    },
+    invalidateQueries: readOnly ? () => {} : onDataChange,
   };
 }
 
@@ -1015,6 +1029,7 @@ export function createWorker(
       // The owner keeps writing so they can delete data from inside the app.
       const overDatabaseQuota = admission.databaseBytes !== undefined && viewer?.isOwner !== true &&
         admission.databaseBytes >= databaseQuotaBytes(env);
+      let changedData = false;
       const data = await action.handler(
         createCtx(
           slug,
@@ -1025,6 +1040,7 @@ export function createWorker(
           readOnly || published.readOnly === true ? "view" : overDatabaseQuota ? "over_database_quota" : "full",
           hatch,
           published,
+          () => { changedData = true; },
         ),
         parsedArgs.data,
       );
@@ -1038,7 +1054,11 @@ export function createWorker(
           409,
         );
       }
-      return jsonResponse({ data: parsedResponse.data, version: 1 });
+      return jsonResponse({
+        data: parsedResponse.data,
+        version: 1,
+        ...(changedData ? { changedData: true } : {}),
+      });
     } catch (error) {
       if (error instanceof ActionRequestError) {
         return jsonResponse({ error: error.message }, error.status);

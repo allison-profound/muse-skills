@@ -80,10 +80,12 @@ commands:
   disconnect: null
   "+read": spreadsheets.get
   "+append": spreadsheets.values.update.private
+  spreadsheets.batch_update: spreadsheets.batch_update.private
   spreadsheets.developer_metadata.get: spreadsheets.get
   spreadsheets.developer_metadata.search: spreadsheets.get
   spreadsheets.get_by_data_filter: spreadsheets.get
   spreadsheets.sheets.copy_to: spreadsheets.batch_update.shared
+  spreadsheets.values.append: spreadsheets.values.update.private
   spreadsheets.values.batch_clear: spreadsheets.values.clear
   spreadsheets.values.batch_clear_by_data_filter: spreadsheets.values.clear
   spreadsheets.values.batch_get: spreadsheets.get
@@ -94,19 +96,6 @@ commands:
   spreadsheets.values.update: spreadsheets.values.update.private
 
 consent_screen:
-  bullets:
-    - icon: data_types
-      title: "Level up with Google Sheets"
-      text: "Muse will access things like spreadsheet content and metadata."
-    - icon: info
-      title: "You choose what Muse can do"
-      text: "By default, Muse will ask before taking actions it thinks need review. Disconnect at any time in Settings."
-    - icon: caution
-      title: "Keep an eye on things"
-      text: "Muse may take unexpected actions. Monitor it carefully."
-  footer_paragraphs:
-    - text: "The info used for your tasks is part of your interactions with Muse, which we may use to improve AI at Meta. You can manage this in Settings. [Learn more](https://muse.ai/privacy)"
-      variants:
-        european_region:
-          omit: true
-    - "Muse will exchange info with Google Sheets. To learn more, view their [terms](https://policies.google.com/terms) and [privacy policy](https://policies.google.com/privacy)."
+  access_summary: Muse will access things like spreadsheet content and metadata.
+  terms_url: https://policies.google.com/terms
+  privacy_url: https://policies.google.com/privacy

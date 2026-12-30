@@ -171,6 +171,8 @@ mkdir -p ~/{writable_workspace}/travel/duffel
 
 - `book` asks the user to approve, then books with their Link card. A pay-now rate is charged at booking. A guarantee rate charges nothing at booking. The guest pays at the hotel, and the card guarantees the booking, so the hotel can charge it as the rate's terms allow. The approval shows the hotel, dates, rooms, guests, room, amounts and cancellation terms.
 
+- For wallet verification or recovery before a stay is submitted, follow [Wallet steps](recovery.md#wallet-steps).
+
 - `booking_confirmed` includes the hotel's booking `reference`. `supplier_confirmed_details_pending` means the hotel confirmed the booking and the reference comes later.
 
 <!-- traveler-profiles-only:start -->

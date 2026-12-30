@@ -70,7 +70,9 @@ import {
   settlePage,
   unnamedInteractiveNodes,
   type ObservedNode,
+  type SettleResult,
 } from "./probe-ui-observe";
+import { WebFonts } from "./web-fonts";
 import {
   TARGET_VIEW_NAMES,
   paintHostBackdrop,
@@ -367,6 +369,8 @@ interface SessionState {
   /** Refused-external console errors diverted out of `consoleErrors` under
    *  lockdown, counted so they stay visible as a lockdown artifact. */
   externalFetchFailures: { count: number; samples: string[] };
+  /** Loads the page's Google fonts, or null when the session doesn't. */
+  webFonts: WebFonts | null;
   findings: ProbeFinding[];
   navStatus: number | null;
   observes: number;
@@ -535,12 +539,21 @@ export function narrowToFind(
   };
 }
 
+/** Settles the page together with its Google fonts, so that nothing is measured in a fallback font. */
+async function settleSession(state: SessionState): Promise<SettleResult> {
+  const startedAt = Date.now();
+  const settle = await settlePage(state.page, NETWORK_IDLE_FALLBACK_MS);
+  if (!state.webFonts) return settle;
+  await state.webFonts.drawn(state.page);
+  return { ...settle, settle_ms: Date.now() - startedAt };
+}
+
 async function doObserve(
   state: SessionState,
   auditDir: string | null,
   find?: string,
 ): Promise<Record<string, unknown>> {
-  const settle = await settlePage(state.page, NETWORK_IDLE_FALLBACK_MS);
+  const settle = await settleSession(state);
   const walk = await observeNodes(state.page);
   const aria = await ariaSnapshot(state.page);
   state.observes += 1;
@@ -1252,7 +1265,7 @@ async function doAct(
   state.acts += 1;
   if (acted) state.actedOk += 1;
 
-  const settle = await settlePage(state.page, NETWORK_IDLE_FALLBACK_MS);
+  const settle = await settleSession(state);
   const aria = await ariaSnapshot(state.page);
   // A fresh snapshot id: the act changed the page, so every previously offered
   // node number is now unverified.
@@ -1661,12 +1674,13 @@ async function serve(flags: Map<string, string>): Promise<number> {
           `${proxyAuthUsername ?? "hatch-runtime"}:${proxyAuthToken}`,
         ).toString("base64")
       : null;
+  const webFonts = flags.has("web-fonts") ? new WebFonts(spaceDir, proxyServer, proxyAuthHeader) : null;
   let effectiveProxy = proxyServer;
 
   // Front the resident Chromium with the loopback SOCKS5 transport ledger and
   // egress lockdown the one-shot audit uses: only the artifact's own origin
   // (exact host AND port) tunnels out, every other destination is recorded and
-  // refused at this hop, so the interaction phase reaches Sentinel with nothing
+  // refused at this hop, so the browser reaches Sentinel with nothing
   // and raises no mid-build approval prompt. The ledger injects the egress token
   // on its upstream CONNECT to Sentinel. Chromium is pointed at the ledger's
   // socks5 URL, which also switches `buildHostResolverRulesArg` into its socks5h
@@ -1760,6 +1774,9 @@ async function serve(flags: Map<string, string>): Promise<number> {
       blockedRequests,
       externalRequests,
       sandboxApiSocket,
+      undefined,
+      undefined,
+      webFonts,
     );
     installPageDiagnostics(
       page,
@@ -1807,6 +1824,7 @@ async function serve(flags: Map<string, string>): Promise<number> {
     failedImages,
     egressLockdown,
     externalFetchFailures,
+    webFonts,
     findings: [],
     // Filled in by the deferred navigation below the socket bind.
     navStatus: null,

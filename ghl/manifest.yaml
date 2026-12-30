@@ -352,25 +352,7 @@ commands:
   # an uncatalogued operation ID needs a one-shot write approval.
   execute-operation: null
 consent_screen:
-  bullets:
-    - icon: data_types
-      title: "Level up with HighLevel"
-      text: "Muse will access things like contacts, tags, campaigns and form submissions."
-    - icon: info
-      title: "You choose what Muse can do"
-      text: "By default, Muse will ask before taking actions it thinks need review. Disconnect at any time in Settings."
-    - icon: caution
-      title: "Keep an eye on things"
-      text: "Muse may take unexpected actions. Monitor it carefully."
-  footer_paragraphs:
-    - text: "The info used for your tasks is part of your interactions with Muse, which we may use to improve AI at Meta. You can manage this in Settings. [Learn more](https://muse.ai/privacy)"
-      variants:
-        european_region:
-          omit: true
-        united_kingdom:
-          omit: true
-        country_br:
-          omit: true
-        country_au:
-          omit: true
-    - "Muse will exchange info with HighLevel. To learn more, view their [terms](https://www.gohighlevel.com/terms-of-service) and [privacy policy](https://www.gohighlevel.com/privacy-policy)."
+  data_class: messaging
+  access_summary: Muse will access things like contacts, tags, campaigns and form submissions.
+  terms_url: https://www.gohighlevel.com/terms-of-service
+  privacy_url: https://www.gohighlevel.com/privacy-policy

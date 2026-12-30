@@ -68,19 +68,6 @@ actions:
         label: "Cancel job"
         approval_phrase: "cancel job in Krea"
 consent_screen:
-  bullets:
-    - icon: data_types
-      title: "Level up with Krea"
-      text: "Muse will access things like prompts, generated images and videos, and uploaded assets."
-    - icon: info
-      title: "You choose what Muse can do"
-      text: "By default, Muse will ask before taking actions it thinks need review. Disconnect at any time in Settings."
-    - icon: caution
-      title: "Keep an eye on things"
-      text: "Muse may take unexpected actions. Monitor it carefully."
-  footer_paragraphs:
-    - text: "The info used for your tasks is part of your interactions with Muse, which we may use to improve AI at Meta. You can manage this in Settings. [Learn more](https://muse.ai/privacy)"
-      variants:
-        european_region:
-          omit: true
-    - "Muse will exchange info with Krea. To learn more, view their [terms](https://www.krea.ai/terms) and [privacy policy](https://www.krea.ai/privacy)."
+  access_summary: Muse will access things like prompts, generated images and videos, and uploaded assets.
+  terms_url: https://www.krea.ai/terms
+  privacy_url: https://www.krea.ai/privacy

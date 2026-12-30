@@ -103,7 +103,10 @@ commands:
   # Reads only Duffel's rollout gate; touches no Duffel data.
   status: null
 purchase_commands:
-  book: wallet
+  book:
+    payment: wallet
+    approval_template: [flight_checkout, hotel_checkout, shopping_checkout]
+    hotel_details: separate_rows
 cli_subcommands:
   - search
   - seat-options
@@ -142,26 +145,9 @@ cli_subcommand_aliases:
   "hotel-search": "stay-search"
   "search-hotels": "stay-search"
 consent_screen:
-  bullets:
-    - icon: data_types
-      title: "Level up with Duffel"
-      text: "Muse will access things like flights, rental cars, traveler and driver details, and booking information."
-    - icon: info
-      title: "You choose what Muse can do"
-      text: "By default, Muse will ask before taking actions it thinks need review. Disconnect at any time in Settings."
-    - icon: caution
-      title: "Keep an eye on things"
-      text: "Muse may take unexpected actions. Monitor it carefully."
-  callout_title: "Non-confidential connector"
-  footer_paragraphs:
-    - text: "The info used for your tasks is part of your interactions with Muse, which we may use to improve AI at Meta. You can manage this in Settings. [Learn more](https://muse.ai/privacy)"
-      variants:
-        confidential_vm:
-          text: "Duffel works by connecting through Meta, which means the info exchanged is visible to Meta. [Learn more](https://muse.ai/privacy)"
-          placement: callout
-        european_region:
-          omit: true
-    - "Muse will exchange info with Duffel. To learn more, view their [terms](https://duffel.com/booking-terms-and-conditions) and [privacy policy](https://duffel.com/traveller-privacy-notice)."
+  access_summary: Muse will access things like flights, rental cars, traveler and driver details, and booking information.
+  terms_url: https://duffel.com/booking-terms-and-conditions
+  privacy_url: https://duffel.com/traveller-privacy-notice
 # Per-account order limit, enforced by Sentinel
 # (hatch-sentinel/docs/checkout-handoff.md). Normal buyers rarely exceed it.
 connector_limits:

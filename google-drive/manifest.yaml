@@ -14,11 +14,11 @@ request_quota:
   mode: enforce
   workers:
     - hatch-gws-cli-fully-isolated
-  # Keep the per-VM guard within the documented per-user allowance of about
-  # ten requests per second.
-  queries_per_minute: 600
-  burst: 20
-  queries_per_day: 5500
+  limits:
+    total:
+      # Keep the per-VM guard within the documented per-user allowance of about
+      # ten requests per second.
+      global: { per_minute: 600, burst: 20, per_day: 5500 }
 cli:
   binary: hatch_gws_cli
   skill: google_drive
@@ -142,19 +142,6 @@ commands:
   teamdrives.update: files.update.shared
 
 consent_screen:
-  bullets:
-    - icon: data_types
-      title: "Level up with Google Drive"
-      text: "Muse will access things like file content, file metadata and folder permissions."
-    - icon: info
-      title: "You choose what Muse can do"
-      text: "By default, Muse will ask before taking actions it thinks need review. Disconnect at any time in Settings."
-    - icon: caution
-      title: "Keep an eye on things"
-      text: "Muse may take unexpected actions. Monitor it carefully."
-  footer_paragraphs:
-    - text: "The info used for your tasks is part of your interactions with Muse, which we may use to improve AI at Meta. You can manage this in Settings. [Learn more](https://muse.ai/privacy)"
-      variants:
-        european_region:
-          omit: true
-    - "Muse will exchange info with Google Drive. To learn more, view their [terms](https://policies.google.com/terms) and [privacy policy](https://policies.google.com/privacy)."
+  access_summary: Muse will access things like file content, file metadata and folder permissions.
+  terms_url: https://policies.google.com/terms
+  privacy_url: https://policies.google.com/privacy

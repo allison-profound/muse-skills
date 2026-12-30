@@ -2,9 +2,12 @@ import { afterEach, expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { MutationObserver, QueryObserver } from "@tanstack/react-query";
-import { spaceQueryClient } from "./src/client";
+import type { ZodType } from "zod";
+import { createActionClient, spaceQueryClient } from "./src/client";
 import { installSpaceA11y } from "./src/client/space-a11y";
 import { createSpaceViewerStore } from "./src/client/viewer";
+
+type ClientAction = { request: ZodType<object>; response: ZodType<unknown> };
 
 afterEach(() => {
   spaceQueryClient.clear();
@@ -187,6 +190,244 @@ test("switching away from a saved view and returning does not synchronously serv
   unsub();
 });
 
+/** Boards kept by a stand-in server. A save waits for `running`. */
+function boardApi(running?: Promise<void>) {
+  const boards: Record<string, string[]> = { a: [], b: [] };
+  type Board = { request: ZodType<{ id: string; items?: string[] }>; response: ZodType<{ items: string[] }> };
+  return createActionClient<{ getBoard: Board; saveBoard: Board }>({
+    endpoint: "https://space.test/actions",
+    fetch: (async (_url: string, init: RequestInit) => {
+      const { action, args } = JSON.parse(String(init.body));
+      if (action === "saveBoard") await running;
+      if (action === "saveBoard") boards[args.id] = args.items;
+      const data = { items: [...boards[args.id]!] };
+      return Response.json(action === "saveBoard" ? { data, changedData: true } : { data });
+    }) as unknown as typeof fetch,
+  });
+}
+
+test("a save made outside useMutation does not serve the pre-save copy on return", async () => {
+  const api = boardApi();
+  const board = (id: string) => ({ queryKey: ["board", id], queryFn: () => api.getBoard({ id }) });
+  const settle = () => new Promise((resolve) => setTimeout(resolve, 10));
+
+  const observer = new QueryObserver(spaceQueryClient, board("a"));
+  const unsubscribe = observer.subscribe(() => {});
+  await settle();
+  spaceQueryClient.setQueryData(["loaded-once"], "draft");
+  const switchedOff = { queryKey: ["loaded-once"], queryFn: async () => "from the server", enabled: false };
+  const loadedOnce = new QueryObserver<string>(spaceQueryClient, switchedOff);
+  const stopReading = loadedOnce.subscribe(() => {});
+  await api.saveBoard({ id: "a", items: ["sticky note"] });
+  expect(observer.getCurrentResult().data).toEqual({ items: [] });
+  loadedOnce.setOptions(switchedOff);
+  expect(loadedOnce.getCurrentResult().data).toBe("draft");
+  stopReading();
+
+  observer.setOptions(board("b"));
+  await settle();
+  observer.setOptions(board("a"));
+  expect(observer.getCurrentResult().data).toBeUndefined();
+  await settle();
+  expect(observer.getCurrentResult().data).toEqual({ items: ["sticky note"] });
+
+  unsubscribe();
+});
+
+/** What a view that opens this read shows at once. */
+function openingData(queryKey: string[]): unknown {
+  const view = new QueryObserver(spaceQueryClient, { queryKey, queryFn: async () => "from the server" });
+  return view.getCurrentResult().data;
+}
+
+test("a read that writes leaves the other views' copies alone", async () => {
+  const api = boardApi();
+  await spaceQueryClient.fetchQuery({ queryKey: ["other-view"], queryFn: async () => "cached" });
+  await spaceQueryClient.fetchQuery({
+    queryKey: ["read-that-writes"],
+    queryFn: () => api.saveBoard({ id: "a", items: ["default row"] }),
+  });
+  expect(openingData(["other-view"])).toBe("cached");
+});
+
+test("a direct save counts while an unrelated mutation runs", async () => {
+  const api = boardApi();
+  await spaceQueryClient.fetchQuery({ queryKey: ["other-view"], queryFn: async () => "cached" });
+  let finish: () => void;
+  const refresh = spaceQueryClient.getMutationCache().build(spaceQueryClient, {
+    mutationFn: () => new Promise<void>((resolve) => { finish = resolve; }),
+    onSuccess: () => {},
+  });
+  const running = refresh.execute(undefined);
+  await api.saveBoard({ id: "a", items: ["sticky note"] });
+  expect(openingData(["other-view"])).toBeUndefined();
+  finish!();
+  await running;
+});
+
+test("a list that the app adds to after two saves keeps its earlier items", async () => {
+  const api = boardApi();
+  const list = new QueryObserver(spaceQueryClient, { queryKey: ["notes"], queryFn: async () => ["first"] });
+  const closeList = list.subscribe(() => {});
+  await new Promise((resolve) => setTimeout(resolve, 5));
+  const added = await Promise.all(["second", "third"].map((note) => api.saveBoard({ id: "a", items: [note] })));
+  closeList();
+  spaceQueryClient.setQueryData<string[]>(["notes"], (old = []) => [...old, ...added.flatMap((saved) => saved.items)]);
+  expect(openingData(["notes"])).toEqual(["first", "second", "third"]);
+});
+
+test("while a save runs, what the app changes is kept until the next save, and what it fetches is not", async () => {
+  let finish: () => void;
+  const api = boardApi(new Promise<void>((resolve) => { finish = resolve; }));
+  const pause = () => new Promise((resolve) => setTimeout(resolve, 5));
+  await spaceQueryClient.fetchQuery({ queryKey: ["board"], queryFn: async () => "as loaded" });
+  spaceQueryClient.setQueryData(["list"], "changed by the app");
+  const saving = api.saveBoard({ id: "a", items: ["edit 1"] });
+  await pause();
+  spaceQueryClient.setQueryData(["board"], "edit 2, not saved yet");
+  await spaceQueryClient.fetchQuery({ queryKey: ["list"], queryFn: async () => "fetched too early", staleTime: 0 });
+  finish!();
+  await saving;
+  expect(openingData(["board"])).toBe("edit 2, not saved yet");
+  expect(openingData(["list"])).toBeUndefined();
+  await pause();
+  await api.saveBoard({ id: "a", items: ["edit 2"] });
+  expect(openingData(["board"])).toBeUndefined();
+});
+
+test("only a fetch that began after a save makes a read current again", async () => {
+  const api = boardApi();
+  let answer: (value: string) => void;
+  const overlapping = spaceQueryClient.fetchQuery({
+    queryKey: ["overlapping"],
+    queryFn: () => new Promise<string>((resolve) => { answer = resolve; }),
+  });
+  for (const name of ["refetched", "failed"]) {
+    await spaceQueryClient.fetchQuery({ queryKey: [name], queryFn: async () => "from before the save" });
+  }
+  await api.saveBoard({ id: "a", items: ["sticky note"] });
+  answer!("from before the save");
+  await overlapping;
+  const refetch = (name: string, queryFn: () => Promise<string>) => {
+    const query = spaceQueryClient.getQueryCache().find({ queryKey: [name] })!;
+    return query.fetch({ ...query.options, retry: false, queryFn }).catch(() => {});
+  };
+  await refetch("refetched", async () => "after the save");
+  await refetch("failed", async () => { throw new Error("offline"); });
+
+  expect(openingData(["overlapping"])).toBeUndefined();
+  expect(openingData(["refetched"])).toBe("after the save");
+  expect(openingData(["failed"])).toBeUndefined();
+});
+
+test("a view with initial data opens with the newest copy the page has, and asks the server again", async () => {
+  const api = boardApi();
+  spaceQueryClient.setQueryData(["list"], { a: "from the list" });
+  const inList = (id: string) => () => spaceQueryClient.getQueryData<Record<string, string>>(["list"])?.[id];
+  const open = (id: string) => {
+    const view = new QueryObserver<string>(spaceQueryClient, {
+      queryKey: ["detail", id],
+      queryFn: async () => "from the server",
+      initialData: inList(id),
+    });
+    const close = view.subscribe(() => {});
+    return { shown: () => view.getCurrentResult().data, close };
+  };
+  await spaceQueryClient.fetchQuery({ queryKey: ["detail", "b"], queryFn: async () => "from before the save" });
+  open("a").close();
+  spaceQueryClient.setQueryData(["detail", "a"], "edited on this page");
+  await new Promise((resolve) => setTimeout(resolve, 5));
+  await api.saveBoard({ id: "a", items: ["sticky note"] });
+
+  const [listed, unlisted] = [open("a"), open("b")];
+  expect(listed.shown()).toBe("edited on this page");
+  expect(unlisted.shown()).toBeUndefined();
+  await new Promise((resolve) => setTimeout(resolve, 5));
+  expect(listed.shown()).toBe("from the server");
+  listed.close();
+  unlisted.close();
+});
+
+test("a view with initial data keeps the newest copy until the server has answered", async () => {
+  const api = boardApi();
+  const tick = (ms = 5) => new Promise((resolve) => setTimeout(resolve, ms));
+  const open = (id: string, queryFn: () => Promise<string>) => {
+    const view = new QueryObserver<string>(spaceQueryClient, {
+      queryKey: ["detail", id],
+      queryFn,
+      initialData: "from the list",
+      retry: false,
+    });
+    const close = view.subscribe(() => {});
+    return { shown: () => view.getCurrentResult().data, close };
+  };
+  const slow = () => tick(20).then(() => "from the server");
+  const offline = async () => { throw new Error("offline"); };
+  for (const [id, queryFn] of [["closed early", slow], ["failed", offline], ["saved again", slow], ["saved with useMutation", slow]] as const) {
+    open(id, queryFn).close();
+    spaceQueryClient.setQueryData(["detail", id], "edited on this page");
+    await tick();
+    await api.saveBoard({ id: "a", items: ["sticky note"] });
+    const first = open(id, queryFn);
+    await tick();
+    if (id === "saved again") await api.saveBoard({ id: "a", items: ["another note"] });
+    if (id === "saved with useMutation") {
+      await spaceQueryClient.getMutationCache().build(spaceQueryClient, { mutationFn: async () => "ok", onSuccess: () => {} }).execute(undefined);
+    }
+    first.close();
+    await tick();
+    const kept = spaceQueryClient.getQueryData(["detail", id]);
+    expect(kept).toBe(id === "saved with useMutation" ? undefined : "edited on this page");
+    if (id !== "closed early") continue;
+    const again = open(id, queryFn);
+    expect(again.shown()).toBe("edited on this page");
+    await tick(40);
+    expect(again.shown()).toBe("from the server");
+    again.close();
+  }
+});
+
+test("a list that is out of date when it closes doesn't fill a view that opens after it", async () => {
+  const api = boardApi();
+  const tick = () => new Promise((resolve) => setTimeout(resolve, 5));
+  let answer = async () => "old name";
+  const list = new QueryObserver(spaceQueryClient, { queryKey: ["names"], queryFn: () => answer(), retry: false });
+  const closeList = list.subscribe(() => {});
+  await tick();
+  await api.saveBoard({ id: "a", items: ["sticky note"] });
+  answer = async () => { throw new Error("offline"); };
+  await spaceQueryClient.invalidateQueries({ queryKey: ["names"] });
+  closeList();
+
+  const detail = new QueryObserver<string>(spaceQueryClient, {
+    queryKey: ["name"],
+    queryFn: async () => "new name",
+    initialData: () => spaceQueryClient.getQueryData<string>(["names"]),
+  });
+  const closeDetail = detail.subscribe(() => {});
+  await tick();
+  expect(detail.getCurrentResult().data).toBe("new name");
+  closeDetail();
+});
+
+test("a view that is switched on again after a save waits for the server", async () => {
+  const api = boardApi();
+  let answer = "from before the save";
+  const history = (enabled: boolean) => ({ queryKey: ["history"], queryFn: async () => answer, enabled });
+  const view = new QueryObserver(spaceQueryClient, history(true));
+  const unsubscribe = view.subscribe(() => {});
+  await new Promise((resolve) => setTimeout(resolve, 5));
+  view.setOptions(history(false));
+  answer = "after the save";
+  await api.saveBoard({ id: "a", items: ["sticky note"] });
+  expect(view.getCurrentResult().data).toBe("from before the save");
+  view.setOptions(history(true));
+  expect(view.getCurrentResult().data).toBeUndefined();
+  await new Promise((resolve) => setTimeout(resolve, 5));
+  expect(view.getCurrentResult().data).toBe("after the save");
+  unsubscribe();
+});
+
 test("read-only switching between views without a mutation keeps the 30s cache hit", async () => {
   let fetchesA = 0;
   const observer = new QueryObserver(spaceQueryClient, {
@@ -219,13 +460,17 @@ test("mutation with meta.skipAutoInvalidate opts out of cache invalidation and e
     queryFn: async () => ({ count: 1 }),
   });
 
+  const api = createActionClient<{ save: ClientAction }>({
+    endpoint: "https://space.test/actions",
+    fetch: (async () => Response.json({ data: {}, changedData: true })) as unknown as typeof fetch,
+  });
   const mutation = spaceQueryClient.getMutationCache().build(spaceQueryClient, {
-    mutationFn: async () => ({ ok: true }),
+    mutationFn: () => api.save({}),
     meta: { skipAutoInvalidate: true },
   });
   await mutation.execute(undefined);
 
-  expect(spaceQueryClient.getQueryData(["boards"])).toEqual({ count: 1 });
+  expect(openingData(["boards"])).toEqual({ count: 1 });
   expect(spaceQueryClient.getQueryState(["boards"])?.isInvalidated).toBe(false);
 });
 

@@ -49,20 +49,11 @@ actions:
       status.read:
         label: Check connection and estate-plan status
 consent_screen:
-  bullets:
-  - icon: data_types
-    title: Connect to Trust & Will
-    text: Check your connection and estate plan status in Trust & Will.
-  - icon: info
-    title: You choose what Muse can do
-    text: Muse can check your connection and estate plan status. This connection does not support plan
-      changes, checkout or document generation. Disconnect at any time in Settings.
-  - icon: caution
-    title: Keep an eye on things
-    text: Muse may take unexpected actions. Monitor it carefully.
-  footer_paragraphs:
-  - text: "The info used for your tasks is part of your interactions with Muse, which we may use to improve AI at Meta. You can manage this in Settings. [Learn more](https://muse.ai/privacy)"
-    variants:
-      european_region:
-        omit: true
-  - Muse will exchange info with Trust & Will. To learn more, view their [terms](https://trustandwill.com:443/security/terms) and [privacy policy](https://trustandwill.com:443/security/privacy-policy).
+  access_summary: Check your connection and estate plan status in Trust & Will.
+  terms_url: https://trustandwill.com:443/security/terms
+  privacy_url: https://trustandwill.com:443/security/privacy-policy
+  overrides:
+    access:
+      title: Connect to Trust & Will
+    control:
+      text: Muse can check your connection and estate plan status. This connection does not support plan changes, checkout or document generation. Disconnect at any time in Settings.

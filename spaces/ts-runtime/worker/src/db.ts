@@ -24,9 +24,11 @@ import { drizzle, type LibSQLDatabase } from "drizzle-orm/libsql";
 import type { SpaceDbAccessor } from "@hatch/space-sdk";
 
 import { readOnlyClient } from "./read_only";
+import { reportWrites } from "./report_writes";
 
 export interface SpaceDb {
-  accessor: SpaceDbAccessor;
+  /** The accessor one action gets. `onWrite` runs whenever that action sends a statement that can change data. */
+  accessor(onWrite: () => void): SpaceDbAccessor;
   /**
    * The accessor a `view` grantee's action gets (`read_only.ts`). Its
    * connection opens on first use, so a Space no one views read-only never
@@ -56,12 +58,13 @@ export async function openSpaceDb(dbPath: string): Promise<SpaceDb> {
   await client.execute("PRAGMA busy_timeout = 5000");
   await client.execute("PRAGMA journal_mode = WAL");
   await client.execute("PRAGMA foreign_keys = ON");
-  const drizzleInstance = drizzle(client);
   let readOnlyRaw: Promise<Client> | null = null;
 
   return {
-    accessor: <TSchema extends Record<string, unknown>>() =>
-      drizzleInstance as unknown as LibSQLDatabase<TSchema>,
+    accessor(onWrite): SpaceDbAccessor {
+      const instance = drizzle(reportWrites(client, onWrite));
+      return <TSchema extends Record<string, unknown>>() => instance as unknown as LibSQLDatabase<TSchema>;
+    },
     async readOnlyAccessor(): Promise<SpaceDbAccessor> {
       readOnlyRaw ??= openReadOnlyClient(dbPath).catch((err: unknown) => {
         readOnlyRaw = null;

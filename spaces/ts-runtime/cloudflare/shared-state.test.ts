@@ -1,8 +1,9 @@
 import { afterEach, expect, spyOn, test } from "bun:test";
 import { Database } from "bun:sqlite";
+import { sql } from "drizzle-orm";
 import { createWorker } from "./src/worker-runtime";
 import { READ_ONLY_ACTIONS_PATH } from "./src/read-only-access";
-import { defineAction, SpaceActionAuthRefreshRequiredError, z } from "./src/sdk";
+import { defineAction, SpaceActionAuthRefreshRequiredError, z, type Ctx } from "./src/sdk";
 import { admitSharedAction, sharedStateAvailable } from "./src/shared-state";
 import { createActionClient, shouldRetryAction, SpaceActionError } from "../sdk/src/client";
 
@@ -208,6 +209,24 @@ test("a write followed by failure cannot authorize an automatic replay", async (
     expect(f.sqlite.query("SELECT count(*) AS n FROM entries").get()).toEqual({ n: 1 });
     expect(f.sqlite.query("SELECT count(*) AS n FROM __hatch_shared_invocations").get()).toEqual({ n: 0 });
   }
+});
+
+test("an action's response says when it changed data, and only then", async () => {
+  const f = fixture();
+  const action = (handler: (ctx: Ctx) => Promise<unknown>) => defineAction({
+    request: z.object({}),
+    response: z.object({}),
+    handler: async (ctx) => { await handler(ctx); return {}; },
+  });
+  const worker = createWorker({
+    read: action(ctx => ctx.db().all(sql`SELECT * FROM entries`)),
+    save: action(ctx => ctx.db().run(sql`INSERT INTO entries VALUES ('saved')`)),
+    refresh: action(async ctx => ctx.invalidateQueries()),
+  }, "demo");
+  const call = async (name: string) => (await worker.fetch(request({ action: name, args: {} }), f.env, f.execution)).json();
+  expect(await call("read")).toEqual({ data: {}, version: 1 });
+  expect(await call("save")).toEqual({ data: {}, version: 1, changedData: true });
+  expect(await call("refresh")).toEqual({ data: {}, version: 1, changedData: true });
 });
 
 test("viewer context omits identity while VM capability denial remains enforced", async () => {

@@ -170,6 +170,7 @@ import {
   type TargetViewReport,
   type TargetViewSpec,
 } from "./target-views";
+import { WebFonts } from "./web-fonts";
 import {
   SCENARIO_CLOCK_OFFSET_MS,
   ariaSnapshot,
@@ -438,6 +439,10 @@ interface CliArgs {
   // cards and thumbnails keep rendering external assets exactly as at base.
   egressLockdown: boolean;
   observeQualityProbes: boolean;
+  /** `--web-fonts`: load the page's Google fonts for it. */
+  loadWebFonts: boolean;
+  /** Loads them, once the audit has its proxy credential. */
+  webFonts: WebFonts | null;
 }
 
 interface BrokenImage {
@@ -1295,6 +1300,13 @@ interface AuditDiagnostics {
   // 844 px view; the other values say why the pass went back to it. Absent
   // without a phone pass.
   phone_bar?: PhoneBarMode;
+  /** The audit was to load the page's Google fonts, even if the page names none. An edit's audits read this from the
+   *  report beside the picture that they compare with. */
+  web_fonts?: true;
+  /** How many font files the audit handed to the page. */
+  web_fonts_loaded?: number;
+  /** How many of the page's font stylesheets and files didn't load, counting each address once. */
+  web_fonts_failed?: number;
 }
 type TapDiagnostics = Pick<AuditDiagnostics, "tap_cleared" | "tap_undrawn" | "tap_walk_failed">;
 
@@ -1904,6 +1916,7 @@ function parseArgs(argv: string[]): CliArgs {
   let skipInstall = false;
   let egressLockdown = false;
   let observeQualityProbes = false;
+  let loadWebFonts = false;
   for (const raw of argv) {
     if (raw === "--skip-install") {
       skipInstall = true;
@@ -1915,6 +1928,10 @@ function parseArgs(argv: string[]): CliArgs {
     }
     if (raw === "--quality-probes-observe") {
       observeQualityProbes = true;
+      continue;
+    }
+    if (raw === "--web-fonts") {
+      loadWebFonts = true;
       continue;
     }
     const eq = raw.indexOf("=");
@@ -1977,6 +1994,8 @@ function parseArgs(argv: string[]): CliArgs {
     transport: null,
     egressLockdown,
     observeQualityProbes,
+    loadWebFonts,
+    webFonts: null,
   };
 }
 
@@ -2672,6 +2691,7 @@ export async function attachAuditNetworkPolicy(
   sandboxApiSocket: string | null = null,
   onTransportFailure?: () => void,
   isProbeWindowActive?: () => boolean,
+  webFonts: WebFonts | null = null,
 ): Promise<string> {
   const daemonOrigin = new URL(url).origin;
   const daemonHost = new URL(url).host;
@@ -2763,6 +2783,7 @@ export async function attachAuditNetworkPolicy(
         },
         daemonOrigin,
       );
+      if (await webFonts?.answer(route)) return;
     }
     const rewrittenBlobUrl = rewriteLegacyAuditBlobUrl(
       reqUrl,
@@ -3310,6 +3331,7 @@ async function captureViewport(
   sandboxApiSocket: string | null = null,
   observeQualityProbes: boolean = false,
   mobileScale = 3,
+  webFonts: WebFonts | null = null,
 ): Promise<{
   screenshot_path: string | null;
   /** The viewport height the capture ended at (758 while the phone view held). */
@@ -3419,6 +3441,7 @@ async function captureViewport(
         }
       },
       isProbeWindowActive,
+      webFonts,
     );
     let priorAttemptTransportFailed = false;
     const navigation = await navigateForCapture(page, url, () => {
@@ -3757,6 +3780,9 @@ async function captureTargetView(
         sinks.blockedRequests,
         sinks.externalRequests,
         args.sandboxApiSocket ?? null,
+        undefined,
+        undefined,
+        args.webFonts,
       );
       const navigation = await navigateForCapture(page, `${args.url}#${spec.hash}`, () => {});
       if (navigation.status === null || navigation.status < 200 || navigation.status >= 300) {
@@ -3915,6 +3941,8 @@ async function runAudit(args: CliArgs): Promise<AuditReport> {
           liveShared(),
           args.sandboxApiSocket ?? null,
           args.observeQualityProbes,
+          args.mobileScale,
+          args.webFonts,
         );
         desktopQuality = desktop.quality_telemetry;
         report.viewports.desktop.screenshot_path = desktop.screenshot_path;
@@ -3984,6 +4012,7 @@ async function runAudit(args: CliArgs): Promise<AuditReport> {
           args.sandboxApiSocket ?? null,
           args.observeQualityProbes,
           args.mobileScale,
+          args.webFonts,
         );
         mobileQuality = mobile.quality_telemetry;
         tapDiagnostics = mobile.tap_diagnostics;
@@ -4165,6 +4194,9 @@ async function runAudit(args: CliArgs): Promise<AuditReport> {
     mobile_overflow_probe_failed: mobileOverflowProbeFailed || undefined,
     ...tapDiagnostics,
     phone_bar: phoneBarModeThisRun ?? undefined,
+    web_fonts: args.webFonts === null ? undefined : true,
+    web_fonts_loaded: args.webFonts?.loaded.size,
+    web_fonts_failed: args.webFonts?.failed.size || undefined,
   };
   logAuditEvent("done", {
     ok: report.ok,
@@ -4292,6 +4324,8 @@ async function openBlueprintPage(
     newExternalRequestLog(),
     args.sandboxApiSocket ?? null,
     () => (failed = true),
+    undefined,
+    args.webFonts,
   );
   return { page, transportFailed: () => failed };
 }
@@ -4398,8 +4432,9 @@ async function main(): Promise<number> {
     notaryToken: tokens.notaryToken,
     proxyAuthToken: tokens.proxyAuthToken,
   };
-  // Inject the runtime egress credential only through the origin-scoped ledger,
-  // never through Chromium or a separate unrestricted relay (T290000266).
+  // Inject the runtime egress credential only through the origin-scoped ledger
+  // and `WebFonts`, never through Chromium or a separate unrestricted relay
+  // (T290000266).
   // Preview and inspection captures also need lockdown when credentialed: page
   // JS reachability does not authorize another in-cell process to borrow the
   // Space identity. External assets in those captures are consequently blocked;
@@ -4412,13 +4447,14 @@ async function main(): Promise<number> {
         ).toString("base64")
       : null;
   args = { ...args, egressLockdown: args.egressLockdown || proxyAuthHeader !== null };
+  if (args.loadWebFonts) args = { ...args, webFonts: new WebFonts(args.spaceDir, args.proxyServer, proxyAuthHeader) };
   let transportLedger: TransportLedgerHandle | null = null;
   let ledgerStartFailure: string | null = null;
   if (args.proxyServer !== null) {
     try {
       // Origin lockdown: only the artifact's own daemon origin
       // (exact host AND port) may tunnel out. Every other destination is recorded + refused at the
-      // ledger, so the render generates zero Sentinel traffic (and zero
+      // ledger, so the browser generates zero Sentinel traffic (and zero
       // approval prompts); the attempts still feed the capture cross-check,
       // the egress screen, and the critique. Published pages run in viewers'
       // browsers without this capture restriction; inspectors receive the

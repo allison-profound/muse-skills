@@ -76,19 +76,6 @@ commands:
   # Each reviewed provider tool selects its own method at runtime.
   call-tool: null
 consent_screen:
-  bullets:
-    - icon: data_types
-      title: "Level up with Evernote"
-      text: "Muse will access things like notes, notebooks, Spaces, tags, tasks and attachments."
-    - icon: info
-      title: "You choose what Muse can do"
-      text: "By default, Muse will ask before taking actions it thinks need review. Disconnect at any time in Settings."
-    - icon: caution
-      title: "Keep an eye on things"
-      text: "Muse may take unexpected actions. Monitor it carefully."
-  footer_paragraphs:
-    - text: "The info used for your tasks is part of your interactions with Muse, which we may use to improve AI at Meta. You can manage this in Settings. [Learn more](https://muse.ai/privacy)"
-      variants:
-        european_region:
-          omit: true
-    - "Muse will exchange info with Evernote. To learn more, view their [terms](https://evernote.com/legal/tos.php) and [privacy policy](https://evernote.com/privacy)."
+  access_summary: Muse will access things like notes, notebooks, Spaces, tags, tasks and attachments.
+  terms_url: https://evernote.com/legal/tos.php
+  privacy_url: https://evernote.com/privacy

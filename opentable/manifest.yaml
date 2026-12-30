@@ -42,9 +42,11 @@ actions:
     methods:
       reservation.book:
         purchase: wallet
+        approval_template: reservation_checkout
         label: Book reservations
         approval_phrase: book a reservation on OpenTable
       reservation.modify:
+        approval_template: reservation_checkout
         label: Modify reservations
         approval_phrase: modify a reservation on OpenTable
       reservation.cancel:
@@ -76,23 +78,7 @@ commands:
   booking-policies: restaurant.lookup
   cancellation-policies: restaurant.lookup
 consent_screen:
-  bullets:
-    - icon: data_types
-      title: "Level up with OpenTable"
-      text: "Muse will access things like reservation and restaurant info."
-    - icon: info
-      title: "You choose what Muse can do"
-      text: "By default, Muse will ask before taking actions it thinks need review. Disconnect at any time in Settings."
-    - icon: caution
-      title: "Keep an eye on things"
-      text: "Muse may take unexpected actions. Monitor it carefully."
-  callout_title: "Non-confidential connector"
-  footer_paragraphs:
-    - text: "The info used for your tasks is part of your interactions with Muse, which we may use to improve AI at Meta. You can manage this in Settings. [Learn more](https://muse.ai/privacy)"
-      variants:
-        confidential_vm:
-          text: "OpenTable works by connecting through Meta, which means the info exchanged is visible to Meta. [Learn more](https://muse.ai/privacy)"
-          placement: callout
-        european_region:
-          omit: true
-    - "Muse will exchange info with OpenTable. By connecting, you agree to OpenTable's [Terms of Use](https://www.opentable.com/legal/terms-and-conditions) and [Privacy Policy](https://www.opentable.com/legal/privacy-policy)."
+  access_summary: Muse will access things like reservation and restaurant info.
+  overrides:
+    partner_terms:
+      text: Muse will exchange info with OpenTable. By connecting, you agree to OpenTable's [Terms of Use](https://www.opentable.com/legal/terms-and-conditions) and [Privacy Policy](https://www.opentable.com/legal/privacy-policy).

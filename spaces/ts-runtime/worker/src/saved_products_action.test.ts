@@ -61,7 +61,7 @@ async function appDb(): Promise<string> {
 async function writer(path: string): Promise<SpaceDb> {
   const database = await openSpaceDb(path);
   databases.push(database);
-  return database.accessor();
+  return database.accessor(() => {})();
 }
 
 /** A `view` grantee's connection, exactly as the worker opens it. */

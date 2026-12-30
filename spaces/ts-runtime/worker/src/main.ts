@@ -44,6 +44,7 @@ import {
 } from "@hatch/space-sdk";
 
 import { parseActionArgs } from "../../sdk/src/parse-action-args";
+import { reportBlobWrites } from "../../sdk/src/report-blob-writes";
 import { openSpaceDb, type SpaceDb } from "./db";
 import { ViewOnlyError, VIEW_ONLY_CODE, isReadOnlyRefusal, readOnlyBlobs } from "./read_only";
 import { createAgentClient } from "./agent";
@@ -124,8 +125,8 @@ function emitData(requestId: string, data: unknown): void {
   writeFrame({ kind: "data", request_id: requestId, data });
 }
 
-function emitEnd(requestId: string): void {
-  writeFrame({ kind: "end", request_id: requestId });
+function emitEnd(requestId: string, changedData = false): void {
+  writeFrame({ kind: "end", request_id: requestId, ...(changedData ? { changed_data: true } : {}) });
 }
 
 const RUNTIME_ERROR_TYPES = [TypeError, RangeError, ReferenceError, SyntaxError, EvalError, URIError];
@@ -342,6 +343,7 @@ function buildCtx(args: {
   privileged?: readonly PrivilegedContract[];
   transport: InvokeCommand["transport"];
   queryInvalidation: QueryInvalidationState;
+  onDataChange: () => void;
   readOnly: boolean;
   /** The read-only accessor a read-only invocation's data access uses. */
   readOnlyDb: SpaceDbAccessor | null;
@@ -361,10 +363,10 @@ function buildCtx(args: {
     args.rootRequestId,
     args.timeoutMs,
   );
-  const dataBlobs = createBlobClient({
+  const dataBlobs = reportBlobWrites(createBlobClient({
     spaceDir: args.spaceDir,
     blobDir: args.blobDir,
-  });
+  }), args.onDataChange);
   const blobs = args.readOnly ? readOnlyBlobs(dataBlobs) : dataBlobs;
   const privilegedExecutor = createPrivilegedExecutor(
     args.privileged,
@@ -405,7 +407,7 @@ function buildCtx(args: {
     slug: args.slug,
     invocationId: args.invocationId,
     spaceDir: args.spaceDir,
-    db: args.readOnlyDb ?? args.spaceDb.accessor,
+    db: args.readOnlyDb ?? args.spaceDb.accessor(args.onDataChange),
     ...(args.viewer !== undefined ? { viewer: args.viewer } : {}),
     agent,
     inference,
@@ -423,6 +425,7 @@ function buildCtx(args: {
       if (args.readOnly) {
         return;
       }
+      args.onDataChange();
       const invalidation = normalizeQueryInvalidationInput(input);
       if (invalidation === undefined || args.queryInvalidation.invalidateAll) {
         return;
@@ -479,6 +482,7 @@ async function runInvocation(args: {
     invalidateAll: false,
     queryKeys: [],
   };
+  let changedData = false;
   const readOnly = command.read_only === true;
   let readOnlyDb: SpaceDbAccessor | null = null;
   if (readOnly) {
@@ -504,6 +508,7 @@ async function runInvocation(args: {
     privileged: definition.privileged,
     transport: command.transport,
     queryInvalidation,
+    onDataChange: () => { changedData = true; },
     readOnly,
     readOnlyDb,
     savedProductLists: await readDeclaredSavedProductLists(spaceDir),
@@ -525,7 +530,7 @@ async function runInvocation(args: {
     emitQueuedInvalidations();
     const validated = definition.response.parse(result);
     emitData(command.request_id, validated as unknown);
-    emitEnd(command.request_id);
+    emitEnd(command.request_id, changedData);
   } catch (err) {
     emitQueuedInvalidations();
     if (err instanceof z.ZodError) {

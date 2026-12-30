@@ -129,6 +129,7 @@ description: Write clear, readable slides using the deck's shared theme and layo
 - By default every deck needs imagery. Source a real subject, such as a logo, product, place or person, through the [Image Search skill](/opt/muse/skills/image-search/SKILL.md), and generate a concept with `media.generate_image` following [image direction](image-directive.md).
 <!-- legacy-image-tool-only:end -->
 
+- A slide that shows you, the user's Muse, uses the `image_path` from `avatar.get`, copied under `.src/media/`, unless the user asks for a different picture.
 - An all-typography deck, or one that fills space with CSS gradients and inline SVG, misses the brief unless imagery cannot be obtained or the brief asks for no imagery at all. Charts carry the data and images carry the concept.
 
 - A brief that forbids synthetic imagery removes only the generate route. Still source a real subject.

@@ -24,6 +24,7 @@ import { showFailureNotice } from "./client/failure-notice";
 export { setFailureNoticeText, type FailureNoticeText } from "./client/failure-notice";
 import { installSpaceThemeListener } from "./client/host-theme";
 import { installSpaceA11y } from "./client/space-a11y";
+import { SpaceQueryCache } from "./client/space-query-cache";
 import { requestSchemaIssues, requestSchemaMessage, type SpaceActionIssue } from "./client/request-issues";
 import {
   createSpaceViewerStore,
@@ -134,6 +135,8 @@ export function actionRetryDelay(failureCount: number, error: unknown): number {
   return floor + Math.random() * ceiling;
 }
 
+const spaceQueryCache = new SpaceQueryCache();
+
 /**
  * Shared TanStack Query client for every Muse Space.
  *
@@ -157,6 +160,7 @@ export function actionRetryDelay(failureCount: number, error: unknown): number {
  * handler is never silent.
  */
 export const spaceQueryClient = new QueryClient({
+  queryCache: spaceQueryCache,
   mutationCache: new MutationCache({
     onSuccess: (_data, _variables, _context, mutation) => {
       if (mutation.meta?.skipAutoInvalidate === true) {
@@ -181,6 +185,8 @@ export const spaceQueryClient = new QueryClient({
       retryDelay: actionRetryDelay,
       staleTime: 30_000,
       refetchOnWindowFocus: false,
+      persister: spaceQueryCache.startRead,
+      networkMode: "online",
     },
   },
 });
@@ -194,24 +200,7 @@ spaceQueryClient.getMutationCache().subscribe((event) => {
     event.action.type === "success" &&
     event.mutation.meta?.skipAutoInvalidate !== true
   ) {
-    spaceQueryClient.removeQueries({
-      type: "inactive",
-      predicate: (query) => query.state.isInvalidated,
-    });
-  }
-});
-
-// Evict an invalidated query once its last observer detaches (for example when
-// switching tabs, boards, or records after saving) so returning to that view
-// waits for fresh server data instead of synchronously hydrating pre-save cache
-// into one-shot useState/useRef state.
-spaceQueryClient.getQueryCache().subscribe((event) => {
-  if (
-    event.type === "observerRemoved" &&
-    event.query.getObserversCount() === 0 &&
-    event.query.state.isInvalidated
-  ) {
-    spaceQueryClient.getQueryCache().remove(event.query);
+    spaceQueryCache.dropUnused();
   }
 });
 
@@ -858,11 +847,13 @@ export function createActionClient<A extends Record<string, ClientActionShape>>(
         actionCallId,
       }),
     });
-  const readActionData = async (response: Response, name: string): Promise<unknown> => {
-    const body = (await response.json()) as { data?: unknown; error?: string };
+  const readActionData = async (response: Response, name: string, savingSince: number | undefined): Promise<unknown> => {
+    const body = (await response.json()) as { data?: unknown; error?: string; changedData?: boolean };
     if (body && typeof body === "object" && "error" in body && body.error) {
       throw new Error(`action ${name} error: ${String(body.error)}`);
     }
+    const optedOut = spaceQueryClient.isMutating({ predicate: ({ meta }) => meta?.skipAutoInvalidate === true }) > 0;
+    if (body?.changedData === true && savingSince !== undefined && !optedOut) spaceQueryCache.recordSave(savingSince);
     return (body as { data: unknown }).data;
   };
   return new Proxy({} as ActionClient<A>, {
@@ -882,6 +873,7 @@ export function createActionClient<A extends Record<string, ClientActionShape>>(
         return undefined;
       }
       const invokeAction = async (args: unknown): Promise<unknown> => {
+        const savingSince = spaceQueryCache.startingRead ? undefined : Date.now();
         throwIfSpaceUnavailable();
         const actionCallId = createActionCallId();
         rememberLocalActionCall(actionCallId);
@@ -938,11 +930,11 @@ export function createActionClient<A extends Record<string, ClientActionShape>>(
               }
               throw failedActionError(name, "failed after auth refresh", retryResponse, retryBody);
             }
-            return readActionData(retryResponse, name);
+            return readActionData(retryResponse, name, savingSince);
           }
           throw failedActionError(name, "failed", response, body);
         }
-        return readActionData(response, name);
+        return readActionData(response, name, savingSince);
       };
       // A network drop or failed auth refresh arrives as a plain error. The request may
       // already have run, so it reads like any outcome we can't confirm; `detail` keeps

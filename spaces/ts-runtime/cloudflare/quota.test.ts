@@ -129,6 +129,7 @@ test("a share over its database quota stays readable while only its owner can wr
   // A blob put records its size in D1, so it stops at the database quota too.
   expect((await send(call("putBlob", { key: "k", size: 1 }))).body.code).toBe("storage_quota_exceeded");
   expect((await send(call("putBlob", { key: "k", size: 1 }, true))).status).toBe(200);
+  expect((await send(call("deleteBlob", { key: "k" }))).body).toEqual({ data: true, version: 1, changedData: true });
   // Deleting is a write too: only the owner can free space.
   expect((await send(call("clear", {}))).status).toBe(403);
   expect((await send(call("add", { value: "owner" }, true))).status).toBe(200);

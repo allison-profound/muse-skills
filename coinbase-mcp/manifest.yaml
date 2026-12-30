@@ -125,19 +125,6 @@ actions:
         label: "Send feedback to Coinbase"
         approval_phrase: "send feedback about Coinbase's tools to Coinbase"
 consent_screen:
-  bullets:
-    - icon: data_types
-      title: "Level up with Coinbase"
-      text: "Muse will access things like account balances, transaction history and asset prices."
-    - icon: info
-      title: "You choose what Muse can do"
-      text: "By default, Muse will ask before taking actions it thinks need review. Disconnect at any time in Settings."
-    - icon: caution
-      title: "Keep an eye on things"
-      text: "Muse may take unexpected actions. Monitor it carefully."
-  footer_paragraphs:
-    - text: "The info used for your tasks is part of your interactions with Muse, which we may use to improve AI at Meta. You can manage this in Settings. [Learn more](https://muse.ai/privacy)"
-      variants:
-        european_region:
-          omit: true
-    - "Muse will exchange info with Coinbase. To learn more, view their [terms](https://www.coinbase.com/legal/user_agreement) and [privacy policy](https://www.coinbase.com/legal/privacy)."
+  access_summary: Muse will access things like account balances, transaction history and asset prices.
+  terms_url: https://www.coinbase.com/legal/user_agreement
+  privacy_url: https://www.coinbase.com/legal/privacy
