@@ -273,6 +273,17 @@ async function collectMigrations(spaceDir) {
   );
 }
 
+async function withJournalTimes(spaceDir, migrations) {
+  const journal = await readJsonIfExists(path.join(spaceDir, "drizzle", "meta", "_journal.json"));
+  const journalTimes = new Map(
+    (journal.entries ?? []).map((entry) => [`${entry.tag}.sql`, entry.when]),
+  );
+  return migrations.map((migration) => {
+    const when = journalTimes.get(migration.name);
+    return Number.isSafeInteger(when) ? { ...migration, when } : migration;
+  });
+}
+
 /**
  * The lists `space.json` declares at publication, read like the daemon reads
  * them: a regular file of at most 64 KiB, never through a link. A missing or
@@ -479,7 +490,7 @@ async function writeDeployManifest({ spaceDir, outDir, workerPath }) {
     name: packageJson.hatch?.name ?? packageJson.name ?? path.basename(spaceDir),
     workerJs,
     serverActions,
-    migrations: await collectMigrations(spaceDir),
+    migrations: await withJournalTimes(spaceDir, await collectMigrations(spaceDir)),
     clientFiles: await collectClientFiles(spaceDir),
   };
   const manifestPath = path.join(outDir, defaultManifestName);

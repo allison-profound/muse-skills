@@ -90,20 +90,6 @@ actions:
         label: Generate and analyze content and manage competitors
         approval_policy: fresh_consent_only
 consent_screen:
-  bullets:
-  - icon: data_types
-    title: Connect to vidIQ
-    text: Research YouTube performance and generate content ideas with vidIQ.
-  - icon: info
-    title: You choose what Muse can do
-    text: Muse can read information for your tasks. It will ask each time before making changes or running
-      other actions. Disconnect at any time in Settings.
-  - icon: caution
-    title: Keep an eye on things
-    text: Muse may take unexpected actions. Monitor it carefully.
-  footer_paragraphs:
-  - text: "The info used for your tasks is part of your interactions with Muse, which we may use to improve AI at Meta. You can manage this in Settings. [Learn more](https://muse.ai/privacy)"
-    variants:
-      european_region:
-        omit: true
-  - Muse will exchange info with vidIQ. To learn more, view their [terms](https://vidIQ.com/terms/) and [privacy policy](https://vidiq.com/privacy/).
+  access_summary: Research YouTube performance and generate content ideas with vidIQ.
+  terms_url: https://vidIQ.com/terms/
+  privacy_url: https://vidiq.com/privacy/

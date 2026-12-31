@@ -71,20 +71,7 @@ actions:
         label: Manage recipes, meal plans and groceries
         approval_policy: fresh_consent_only
 consent_screen:
-  bullets:
-  - icon: data_types
-    title: Level up with Deglaze Recipes and Meal Planning
-    text: Muse can read your recipes, meal plans, cooking history, and grocery list. It can add or change
-      them.
-  - icon: info
-    title: You choose what Muse can do
-    text: By default, Muse will ask before taking actions it thinks need review. Disconnect at any time
-      in Settings.
-  - icon: caution
-    title: Keep an eye on things
-    text: Muse may take unexpected actions. Monitor it carefully.
-  footer_paragraphs:
-  - Learn more about how we use this info in our [Privacy Policy](https://muse.ai/privacy) and [Health
-    Policy](https://www.facebook.com/privacy/policies/health/).
-  - Muse will exchange info with Deglaze Recipes and Meal Planning. To learn more, view their [terms](https://www.deglaze.app/terms)
-    and [privacy policy](https://www.deglaze.app/privacy).
+  data_class: health
+  access_summary: Muse can read your recipes, meal plans, cooking history, and grocery list. It can add or change them.
+  terms_url: https://www.deglaze.app/terms
+  privacy_url: https://www.deglaze.app/privacy

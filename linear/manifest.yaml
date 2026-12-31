@@ -180,19 +180,6 @@ commands:
   # Each reviewed provider tool selects its own method at runtime.
   call-tool: null
 consent_screen:
-  bullets:
-    - icon: data_types
-      title: "Level up with Linear"
-      text: "Muse will access things like projects, issues, comments and member info."
-    - icon: info
-      title: "You choose what Muse can do"
-      text: "The first connection requests read-only access. You can add write access in Settings when you want Muse to create or update Linear work; those actions still require approval."
-    - icon: caution
-      title: "Keep an eye on things"
-      text: "Muse may take unexpected actions. Monitor it carefully."
-  footer_paragraphs:
-    - text: "The info used for your tasks is part of your interactions with Muse, which we may use to improve AI at Meta. You can manage this in Settings. [Learn more](https://muse.ai/privacy)"
-      variants:
-        european_region:
-          omit: true
-    - "Muse will exchange info with Linear. To learn more, view their [terms](https://linear.app/terms) and [privacy policy](https://linear.app/privacy)."
+  access_summary: Muse will access things like projects, issues, comments and member info.
+  terms_url: https://linear.app/terms
+  privacy_url: https://linear.app/privacy

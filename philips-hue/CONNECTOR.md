@@ -32,6 +32,8 @@
 
 - Get current IDs from `list-lights`, `list-rooms`, `list-zones` and `list-scenes`, which takes an optional `--room`. `list-devices` lists physical devices, `list-sensors` lists motion, temperature and light-level sensors, and `list-buttons` lists buttons and rotary controls.
 
+- A successful `list-lights` command returns a JSON object with the lights in its `body` array. Each light has an `id`, a name in `metadata.name` and a boolean power state in `on.on`. To confirm a change, look up the same `id` in a fresh `list-lights` result.
+
 - Match the user's words to one light, room or zone, and ask when several fit. Control a room or zone through `group` with the `rid` of the `grouped_light` entry in its `services`, not the room or zone ID, and recall a scene with its own ID.
 
 ## Set the requested state

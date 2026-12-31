@@ -66,22 +66,6 @@ actions:
         label: Generate and edit images and video
         approval_policy: fresh_consent_only
 consent_screen:
-  bullets:
-  - icon: data_types
-    title: Level up with FLUX - Create Video and Images
-    text: Muse will access things like your BFL account, credit balance, creation history and uploaded
-      media, and can generate, edit, and animate images and videos using your paid credits.
-  - icon: info
-    title: You choose what Muse can do
-    text: By default, Muse will ask before taking actions it thinks need review. Disconnect at any time
-      in Settings.
-  - icon: caution
-    title: Keep an eye on things
-    text: Muse may take unexpected actions. Monitor it carefully.
-  footer_paragraphs:
-  - text: "The info used for your tasks is part of your interactions with Muse, which we may use to improve AI at Meta. You can manage this in Settings. [Learn more](https://muse.ai/privacy)"
-    variants:
-      european_region:
-        omit: true
-  - Muse will exchange info with FLUX - Create Video and Images. To learn more, view their [terms](https://bfl.ai/legal/terms-of-service)
-    and [privacy policy](https://bfl.ai/legal/privacy-policy).
+  access_summary: Muse will access things like your BFL account, credit balance, creation history and uploaded media, and can generate, edit, and animate images and videos using your paid credits.
+  terms_url: https://bfl.ai/legal/terms-of-service
+  privacy_url: https://bfl.ai/legal/privacy-policy

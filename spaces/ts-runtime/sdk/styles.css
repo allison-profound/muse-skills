@@ -158,8 +158,13 @@ html canvas {
       min-height: 2rem;
       min-width: 2rem;
     }
-    :where(a[href]:not([role], .flex, .inline-flex, .block, .inline-block, .grid):not(:has(> img, > video, > canvas))) {
+    a:where([href]:not([role], :focus-visible, .flex, .inline-flex, .block, .inline-block, .grid):not(:has(> img, > video, > canvas))):not(
+      :where(.flex, .inline-flex, .grid, .inline-grid, [class*=":flex"], [class*=":inline-flex"], [class*=":grid"], [class*=":inline-grid"]) > *
+    ) {
       padding-block: max(0px, calc(1rem - 0.55em));
+      &:where(a ~ a, a ~ * > a, :has(> a) ~ a, :has(> a) ~ * > a) {
+        padding-block-start: max(0px, calc(0.5lh - 0.6em));
+      }
     }
     :where(label:has(> input:is([type="checkbox"], [type="radio"]))) {
       min-height: 2rem;

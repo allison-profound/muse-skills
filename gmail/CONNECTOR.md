@@ -50,6 +50,10 @@
 
 - Use Gmail search syntax such as `from:`, `to:`, `subject:`, `after:`, `before:`, `has:attachment`, `is:unread`, `in:inbox` and `-category:promotions`. Start narrow with a small `--max`, then widen the query, dates or count when results look thin.
 
+- Search read and unread mail across all folders with `users messages list --params '{"userId":"me","q":"after:<second>","includeSpamTrash":true,"maxResults":1}'`. Gmail excludes spam and trash by default. The `after:` operator takes whole Unix seconds and excludes that second. For an inclusive start in milliseconds, round down to seconds and subtract one.
+
+- Check the message IDs and pagination in the response. On a successful empty search, `messages` is missing or empty, there is no `nextPageToken` and `resultSizeEstimate` is zero. Gmail only estimates the count. The CLI adds `retrieved_at` to record the lookup time even on empty pages.
+
 - When a task needs every match, page `users messages list --params '{"userId":"me","q":"<query>","maxResults":500}' --page-all`, which prints one JSON line per page. Raise `--page-limit`, which defaults to 10 pages, until the pages run out.
 
 ```text

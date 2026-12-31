@@ -36,7 +36,13 @@ mkdir -p ~/{writable_workspace}/travel/duffel
 
 - Read the output as it prints. It is compact JSON for a shortlist, and `tee` saves it unchanged as a `cars merge` source (`--source duffel=FILE`). Use a new file name for each search and keep the file, unedited, until the list is created.
 
-- The output is `{ok, status, provider, search_id, rates_total, rates_returned, suppliers, rates}`, the shared car output with `provider` `duffel`, where `rates_total` counts every rate Duffel returned before filters. Each entry of `rates` has `rate_id` (internal), `total_amount` and `total_currency`, `base_amount` and `base_currency`, `payment_type` (`postpaid`, `guarantee` or `prepaid`), `mileage` (`{type: "unlimited"}` or `{type: "limited", limit, unit}`), `supplier` (`name`, `logo_url`), `car` (`name`, `category`, `type`, `transmission`, `max_passengers`, `baggage` with `large` and `small`, `air_conditioning`, `fuel` and at most one image in `images`), `pickup_location` and `dropoff_location` (`name`, `access` as `in_terminal`, `shuttle`, `meet_and_greet` or `call_for_pickup`, `address` with its `postal_code`, `phone_number` (the branch's own number, to give the user for questions about the pickup), `opening_hours` and up to two `additional_information` entries), the local `pickup_date`, `pickup_time`, `dropoff_date` and `dropoff_time`, and `expires_at`, the UTC time until which Duffel quotes the rate. A field Duffel did not return is absent.
+- The output is `{ok, status, provider, search_id, rates_total, rates_returned, suppliers, rates}`, the shared car output with `provider` `duffel`, where `rates_total` counts every rate Duffel returned before filters. Each entry of `rates` has `rate_id` (internal), `total_amount` and `total_currency`, `base_amount` and `base_currency`, `payment_type` (`postpaid`, `guarantee` or `prepaid`), `mileage` (`{type: "unlimited"}` or `{type: "limited", limit, unit}`), `supplier` (`name`, `logo_url`), `car` (`name`, `category`, `type`, `transmission`, `max_passengers`, `baggage` with `large` and `small`, `air_conditioning`, `fuel`, `drive` and at most one image in `images`), `pickup_location` and `dropoff_location` (`name`, `access` as `in_terminal`, `shuttle`, `meet_and_greet` or `call_for_pickup`, `address` with its `postal_code`, `phone_number` (the branch's own number, to give the user for questions about the pickup), `opening_hours` and up to two `additional_information` entries), the local `pickup_date`, `pickup_time`, `dropoff_date` and `dropoff_time`, and `expires_at`, the UTC time until which Duffel quotes the rate. A field Duffel did not return is absent.
+
+- `car.drive` is `all_wheel` or `four_wheel` when the rental company's classification of the car states how it is driven. Many companies send a classification that does not, and then the car has no `drive`. A car with no `drive` has an unknown drive, not two-wheel drive, so say that its drive is unconfirmed rather than that it lacks all-wheel drive.
+
+- When the user needs all-wheel or four-wheel drive, such as for snow, add `--drive all_wheel,four_wheel` to the search. Cars with one of those drives fill the shortlist first, so a cheaper car without a stated drive cannot crowd them out.
+
+- Cars with no `drive` follow them in the same results, and `rates_drive_unstated` counts how many of Duffel's rates had none. A car whose `drive` is one the user did not ask for is left out.
 
 - `suppliers` lists every rental company among the rates that match the other filters, cheapest first, as `{name, rates, cheapest_total, currency}`. It ignores `--supplier`, so a company missing from it has no rate from this source for the search.
 
@@ -121,6 +127,8 @@ mkdir -p ~/{writable_workspace}/travel/duffel
 ## Recover
 
 - `ok: false` with `code: duffel_unavailable` means new rental-car searches and reservations are unavailable right now; continue on the rental company's official site with `browser.browse`. Existing reservations stay readable and cancellable.
+
+- When `car-book` fails before Duffel takes the reservation, nothing was reserved.
 
 - When Duffel finds no matching inventory, say only that this source had none for the search, which does not show that no cars exist.
 

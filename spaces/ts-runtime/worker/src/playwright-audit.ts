@@ -170,6 +170,7 @@ import {
   type TargetViewReport,
   type TargetViewSpec,
 } from "./target-views";
+import { findBrokenWords, findWrappedLabels, measureCoverage } from "./first-screen";
 import { WebFonts } from "./web-fonts";
 import {
   SCENARIO_CLOCK_OFFSET_MS,
@@ -439,6 +440,9 @@ interface CliArgs {
   // cards and thumbnails keep rendering external assets exactly as at base.
   egressLockdown: boolean;
   observeQualityProbes: boolean;
+  /** `--first-screen-findings`: also report what a person would notice on the page's first screen: words broken over
+   *  two lines, button labels that wrap on a phone, and how much of it is filled on a desktop. */
+  firstScreenFindings: boolean;
   /** `--web-fonts`: load the page's Google fonts for it. */
   loadWebFonts: boolean;
   /** Loads them, once the audit has its proxy credential. */
@@ -1270,6 +1274,11 @@ interface AuditReport {
   browser_launches?: number;
   audit_path?: string;
   quality_probes_telemetry?: QualityProbesTelemetry;
+  broken_words?: { desktop: string[] | null; mobile: string[] | null };
+  /** Short button labels that wrap onto a second line in the phone view. */
+  wrapped_labels?: string[] | null;
+  /** The share of the desktop view's first screen with text, a picture or a control on it, from 0 to 1. */
+  desktop_covered?: number | null;
   // Structured per-fix decision record for validation (which flags were on,
   // which path ran, retries taken, fallbacks triggered). Additive; consumers
   // tolerate absence. Mirrors the [spaces-audit] stderr lines.
@@ -1916,6 +1925,7 @@ function parseArgs(argv: string[]): CliArgs {
   let skipInstall = false;
   let egressLockdown = false;
   let observeQualityProbes = false;
+  let firstScreenFindings = false;
   let loadWebFonts = false;
   for (const raw of argv) {
     if (raw === "--skip-install") {
@@ -1928,6 +1938,10 @@ function parseArgs(argv: string[]): CliArgs {
     }
     if (raw === "--quality-probes-observe") {
       observeQualityProbes = true;
+      continue;
+    }
+    if (raw === "--first-screen-findings") {
+      firstScreenFindings = true;
       continue;
     }
     if (raw === "--web-fonts") {
@@ -1994,6 +2008,7 @@ function parseArgs(argv: string[]): CliArgs {
     transport: null,
     egressLockdown,
     observeQualityProbes,
+    firstScreenFindings,
     loadWebFonts,
     webFonts: null,
   };
@@ -3332,6 +3347,7 @@ async function captureViewport(
   observeQualityProbes: boolean = false,
   mobileScale = 3,
   webFonts: WebFonts | null = null,
+  firstScreenFindings = false,
 ): Promise<{
   screenshot_path: string | null;
   /** The viewport height the capture ended at (758 while the phone view held). */
@@ -3347,6 +3363,12 @@ async function captureViewport(
   unreachable_controls: UnreachableControl[];
   /** Text runs the walk measured as visibly cut off at THIS viewport. */
   clipped: ClippedNode[];
+  /** Words split over two lines at THIS viewport. */
+  broken_words: string[] | null;
+  /** Short button labels on two lines, on the mobile pass; null on desktop. */
+  wrapped_labels: string[] | null;
+  /** The share of the first screen with content on it, on the desktop pass; null on mobile. */
+  covered: number | null;
   /** Page-derived count of interactive controls at THIS viewport (0 if the
    *  observe pass failed). runAudit takes the max across viewports for the
    *  envelope's `interactive_nodes`. */
@@ -3518,6 +3540,9 @@ async function captureViewport(
       ? await evaluateHorizontalScrollers(page)
       : [];
 
+    const broken_words = firstScreenFindings ? await findBrokenWords(page, MAX_LOGGED_TEXT_ISSUES).catch(() => null) : null;
+    const wrapped_labels = firstScreenFindings && isMobile ? await findWrappedLabels(page, MAX_LOGGED_TEXT_ISSUES).catch(() => null) : null;
+    const covered = firstScreenFindings && !isMobile ? await measureCoverage(page).catch(() => null) : null;
     // Controls the user cannot reach at this viewport: occluded by an overlay,
     // invisible up the ancestor chain, or clipped outside a scrollport that
     // cannot scroll to them. This is deterministic and costs one in-page pass,
@@ -3668,6 +3693,9 @@ async function captureViewport(
       horizontal_scrollers,
       unreachable_controls,
       clipped,
+      broken_words,
+      wrapped_labels,
+      covered,
       interactive_nodes,
       fullpage_screenshot_path,
       aria_snapshot,
@@ -3943,6 +3971,7 @@ async function runAudit(args: CliArgs): Promise<AuditReport> {
           args.observeQualityProbes,
           args.mobileScale,
           args.webFonts,
+          args.firstScreenFindings,
         );
         desktopQuality = desktop.quality_telemetry;
         report.viewports.desktop.screenshot_path = desktop.screenshot_path;
@@ -3950,6 +3979,10 @@ async function runAudit(args: CliArgs): Promise<AuditReport> {
           desktop.fullpage_screenshot_path;
         report.unreachable_controls.desktop = desktop.unreachable_controls;
         report.clipped.desktop = desktop.clipped;
+        if (args.firstScreenFindings) {
+          report.broken_words = { desktop: desktop.broken_words, mobile: report.broken_words?.mobile ?? null };
+          report.desktop_covered = desktop.covered;
+        }
         report.aria_snapshot = desktop.aria_snapshot;
         report.document_text = desktop.document_text;
         report.blocked_affordances = desktop.blocked_affordances;
@@ -4013,6 +4046,7 @@ async function runAudit(args: CliArgs): Promise<AuditReport> {
           args.observeQualityProbes,
           args.mobileScale,
           args.webFonts,
+          args.firstScreenFindings,
         );
         mobileQuality = mobile.quality_telemetry;
         tapDiagnostics = mobile.tap_diagnostics;
@@ -4022,6 +4056,10 @@ async function runAudit(args: CliArgs): Promise<AuditReport> {
         report.horizontal_scrollers = mobile.horizontal_scrollers;
         report.unreachable_controls.mobile = mobile.unreachable_controls;
         report.clipped.mobile = mobile.clipped;
+        if (args.firstScreenFindings) {
+          report.broken_words = { desktop: report.broken_words?.desktop ?? null, mobile: mobile.broken_words };
+          report.wrapped_labels = mobile.wrapped_labels;
+        }
         report.interactive_nodes = Math.max(
           report.interactive_nodes,
           mobile.interactive_nodes,

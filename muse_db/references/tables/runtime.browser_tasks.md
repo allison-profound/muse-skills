@@ -220,6 +220,10 @@ Browser tasks, their ownership, session and execution state.
 
 - `relocation_hold_page` uses `jsonb` and is nullable.
 
+- `disable_browser_fallbacks` uses `boolean` and is required.
+
+  Default: `false`.
+
 ## Keys and relationships
 
 - PRIMARY KEY `browser_tasks_pkey` covers `task_id`.

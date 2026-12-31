@@ -205,11 +205,24 @@
 <!-- grounded-product-answers-on-only:start -->
 ### Answer a product question
 
-- A product question asks about one product the user names or owns, such as its specs, fit, compatibility or subscription plan.
+- A product question asks about one product the user names, such as its specs, fit, compatibility or subscription plan.
 
 - For price, stock or availability questions, follow "Find a specific product" instead.
 
-- Read the product details from Meta Catalog, a relevant connector, or the product's page with `browser.open`. If you do not have the product's page then you can use `browser.search` to find the product's page and then use `browser.open` for the most up-to-date content. You can use `browser.browse` when neither produced valid results. You can use 1 to many sources in parallel. Answer without a deal search or results widget.
+- Look the product up in these sources at the same time, without a deal search:
+<!-- shopping-native-tools-off-only:start -->
+  - [Meta Catalog](/opt/hatch/connectors/meta_catalog_search/CONNECTOR.md), with one search for the product.
+<!-- shopping-native-tools-off-only:end -->
+<!-- shopping-native-tools-on-only:start -->
+  - `shopping.search_catalogs`, with one search for the product.
+<!-- shopping-native-tools-on-only:end -->
+  - The product's page with `browser.open`, or a relevant connector. If you don't have the page, find it with `browser.search`, then open it for the most up-to-date content.
+
+- If none of these answers the question, run a browser product search as "Brief the browser search" describes, leaving out the deal search context. The brief's goal should be answering the product question.
+
+- Before you answer, resolve the exact product as "Resolve and cite products" describes.
+
+- Open the reply with the answer. You can also show the product in a results widget as "Present the results" describes.
 
 <!-- grounded-product-answers-on-only:end -->
 <!-- style-tryon-only:start -->

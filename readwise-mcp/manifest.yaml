@@ -78,20 +78,6 @@ actions:
         label: Save, edit and delete library content
         approval_policy: fresh_consent_only
 consent_screen:
-  bullets:
-  - icon: data_types
-    title: Connect to Readwise
-    text: Work with your Readwise highlights and reading library.
-  - icon: info
-    title: You choose what Muse can do
-    text: Muse can read information for your tasks. It will ask each time before making changes or running
-      other actions. Disconnect at any time in Settings.
-  - icon: caution
-    title: Keep an eye on things
-    text: Muse may take unexpected actions. Monitor it carefully.
-  footer_paragraphs:
-  - text: "The info used for your tasks is part of your interactions with Muse, which we may use to improve AI at Meta. You can manage this in Settings. [Learn more](https://muse.ai/privacy)"
-    variants:
-      european_region:
-        omit: true
-  - Muse will exchange info with Readwise. To learn more, view their [terms](https://readwise.io/tos) and [privacy policy](https://readwise.io/privacy).
+  access_summary: Work with your Readwise highlights and reading library.
+  terms_url: https://readwise.io/tos
+  privacy_url: https://readwise.io/privacy

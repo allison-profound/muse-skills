@@ -62,11 +62,21 @@ wait
 
 - Keep every source file and the merged file unchanged until the list exists and the user has chosen: the list reads the rates through the merged file, and the quote reads the connector's file it points at.
 
+- After the list, offer to compare the rental company's own site and a broker from Trip Transport's Websites with `browser.browse`, and say it takes several minutes. Compare right away when no connector returns a rate that meets the request, a connector is unavailable, or a quote's price rises or its terms get worse.
+- A rate whose details leave the need unconfirmed, such as all-wheel drive, winter tires or permission to cross a border, can still meet it.
+  - Read the quote's conditions for the closest of those rates first.
+  - Say what the conditions leave unstated.
+  - Compare websites when the conditions leave the need open.
 <!-- traveler-profiles-off-only:start -->
-- After the list, offer to compare the rental company's own site and a broker from Trip Transport's Websites with `browser.browse`, and say it takes several minutes. Compare right away when no connector returns a rate that meets the request, a connector is unavailable, or a quote's price rises or its terms get worse. Use the same places, local dates and times, driver age and vehicle needs, and stop when another source is unlikely to change the pick.
+- Use the same places, local dates and times, driver age and vehicle needs.
 <!-- traveler-profiles-off-only:end -->
 <!-- traveler-profiles-only:start -->
-- After the list, offer to compare the rental company's own site and a broker from Trip Transport's Websites with `browser.browse`, and say it takes several minutes. Compare right away when no connector returns a rate that meets the request, a connector is unavailable, or a quote's price rises or its terms get worse. Use the same places, local dates and times and vehicle needs, and stop when another source is unlikely to change the pick. A website comparison or booking needs the driver's age: ask the user for it at that point, for a saved driver too, and keep their birth date out of the browser task.
+- Use the same places, local dates and times and vehicle needs.
+<!-- traveler-profiles-only:end -->
+- Start with the one or two sites most likely to change the pick, such as the company whose rate came closest and one broker.
+- Add another site only when those leave the need open.
+<!-- traveler-profiles-only:start -->
+- A website comparison or booking needs the driver's age: ask the user for it at that point, for a saved driver too, and keep their birth date out of the browser task.
 <!-- traveler-profiles-only:end -->
 
 - When the user asks for other or specific rental companies, answer from the companies the connector already returned, searching it again for them when its doc says how, and browse for the companies it does not return. This does not replace the website comparison above: still offer it, and run it when the user asks or one of its triggers applies.
@@ -107,7 +117,7 @@ wait
 
 - Keep every visible fact bound to the same rate: the supplier, the exact vehicle or "or similar", the category or type, the local rental period, the pickup location type and transfer estimate, and the full total and currency.
 
-- Treat age, license, deposit, card, geography, mileage, fuel and cancellation conditions as supplier terms stated by the source, and remember that a model shown as "or similar" is not guaranteed.
+- Treat age, license, deposit, card, geography, mileage, fuel and cancellation conditions as supplier terms stated by the source, and remember that a model shown as "or similar" is not guaranteed. Winter tires and permission to drive into another country are such terms.
 
 ## Choose and book
 

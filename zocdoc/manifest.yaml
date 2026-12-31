@@ -65,16 +65,7 @@ commands:
   # Each reviewed provider tool selects its own method at runtime.
   call-tool: null
 consent_screen:
-  bullets:
-    - icon: data_types
-      title: "Level up with Zocdoc"
-      text: "Muse can find US healthcare providers, check insurance coverage and deductibles, and book appointments."
-    - icon: info
-      title: "You choose what Muse can do"
-      text: "By default, Muse will ask before taking actions it thinks need review. Disconnect at any time in Settings."
-    - icon: caution
-      title: "Keep an eye on things"
-      text: "Muse may take unexpected actions. Monitor it carefully."
-  footer_paragraphs:
-    - "Learn more about how we use this info in our [Privacy Policy](https://www.facebook.com/privacy/policy/) and [Health Policy](https://www.facebook.com/privacy/policies/health/)."
-    - "Muse will exchange info with Zocdoc. To learn more, view their [terms](https://www.zocdoc.com/about/terms/) and [privacy policy](https://www.zocdoc.com/about/privacypolicy/)."
+  data_class: health
+  access_summary: Muse can find US healthcare providers, check insurance coverage and deductibles, and book appointments.
+  terms_url: https://www.zocdoc.com/about/terms/
+  privacy_url: https://www.zocdoc.com/about/privacypolicy/

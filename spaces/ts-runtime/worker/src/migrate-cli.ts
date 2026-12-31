@@ -4,7 +4,8 @@
 //
 // Bundle build emits this as `dist/migrate.js` next to `worker.js`; the
 // build pipeline shells out to `bun run migrate.js --space-dir=<path>
-// --db-path=<path>`.
+// --db-path=<path>`. With `--copy-of=<path>`, `--db-path` first becomes a
+// copy of that database.
 //
 // On success: writes `{"ok":true}` to stdout, exits 0.
 // On failure: writes the SQLite error message to stderr, exits 1.
@@ -17,9 +18,9 @@ import type { Client } from "@libsql/client";
 import { createClient } from "@libsql/client";
 import { drizzle } from "drizzle-orm/libsql";
 import { migrate } from "drizzle-orm/libsql/migrator";
-import { existsSync } from "node:fs";
-import { readFile, writeFile } from "node:fs/promises";
-import { join } from "node:path";
+import { existsSync, statSync } from "node:fs";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { dirname, join, resolve } from "node:path";
 
 import {
   checkStatementBreakpoints,
@@ -40,11 +41,26 @@ function arg(name: string): string | undefined {
 
 const spaceDir = arg("space-dir");
 const dbPath = arg("db-path");
-if (!spaceDir || !dbPath) {
+const copyOf = arg("copy-of");
+const durableDbPath = arg("durable-db-path");
+const appliedRecordPath = arg("applied-record");
+if (!spaceDir || !dbPath || !durableDbPath || !appliedRecordPath) {
   process.stderr.write(
-    "usage: migrate.js --space-dir=<path> --db-path=<path>\n",
+    "usage: migrate.js --space-dir=<path> --db-path=<path> " +
+      "--durable-db-path=<path> --applied-record=<path> [--copy-of=<path>]\n",
   );
   process.exit(2);
+}
+const migrationPaths = {
+  db: dbPath,
+  durableDb: durableDbPath,
+  appliedRecord: appliedRecordPath,
+};
+
+if (copyOf !== undefined && existsSync(copyOf) && statSync(copyOf).size > 0) {
+  const source = createClient({ url: `file:${copyOf}` });
+  await source.execute({ sql: "VACUUM INTO ?", args: [dbPath] });
+  source.close();
 }
 
 const drizzleDir = join(spaceDir, "drizzle");
@@ -101,7 +117,7 @@ function isNotFoundError(err: unknown): boolean {
 
 async function readJournalEntries(
   path: string,
-): Promise<Array<{ tag: string; when: number }>> {
+): Promise<JournalEntry[]> {
   let raw: string;
   try {
     raw = await readFile(path, "utf8");
@@ -110,7 +126,7 @@ async function readJournalEntries(
     throw err;
   }
   const parsed = JSON.parse(raw) as {
-    entries?: Array<{ tag: string; when: number }>;
+    entries?: JournalEntry[];
   };
   return parsed.entries ?? [];
 }
@@ -132,11 +148,11 @@ async function readJournalEntries(
  * Returns the filenames whose missing `--> statement-breakpoint` markers were
  * auto-inserted this run, so the caller can surface when the fix fired.
  */
-async function validateMigrations(client: Client): Promise<string[]> {
+async function validateMigrations(
+  entries: JournalEntry[],
+  lastApplied: number,
+): Promise<string[]> {
   const normalizedFiles: string[] = [];
-  const entries = await readJournalEntries(
-    join(drizzleDir, "meta", "_journal.json"),
-  );
   if (entries.length === 0) return normalizedFiles;
 
   // Every journal entry, not just the pending ones (drizzle runs them all on
@@ -147,7 +163,6 @@ async function validateMigrations(client: Client): Promise<string[]> {
     if (crossDatabase !== null) throw new Error(`drizzle/${entry.tag}.sql: ${crossDatabase}`);
   }
 
-  const lastApplied = await lastAppliedTimestamp(client);
   const pending = entries.filter((e) => e.when > lastApplied);
 
   for (const entry of pending) {
@@ -193,15 +208,94 @@ async function validateMigrations(client: Client): Promise<string[]> {
   return normalizedFiles;
 }
 
+type JournalEntry = { tag: string; when: number };
+type AppliedMigrations = Record<string, string>;
+
+function readMigration(tag: string): Promise<string> {
+  return readFile(join(drizzleDir, `${tag}.sql`), "utf8");
+}
+
+async function durableLastApplied(): Promise<number> {
+  if (!existsSync(migrationPaths.durableDb)) return 0;
+  const durable = createClient({ url: `file:${migrationPaths.durableDb}` });
+  try {
+    return await lastAppliedTimestamp(durable);
+  } finally {
+    durable.close();
+  }
+}
+
+async function readAppliedMigrations(): Promise<AppliedMigrations> {
+  let raw: string;
+  try {
+    raw = await readFile(migrationPaths.appliedRecord, "utf8");
+  } catch (err) {
+    if (isNotFoundError(err)) return {};
+    throw err;
+  }
+  return JSON.parse(raw) as AppliedMigrations;
+}
+
+async function refuseEditedAppliedMigrations(
+  entries: JournalEntry[],
+  durableApplied: number,
+  applied: AppliedMigrations,
+): Promise<void> {
+  for (const entry of entries) {
+    const recorded = applied[entry.tag];
+    if (entry.when > durableApplied || recorded === undefined) continue;
+    if ((await readMigration(entry.tag)) === recorded) continue;
+    throw new Error(
+      `drizzle/${entry.tag}.sql already ran on this Space's database, so the migrator ` +
+        "skips it and this edit never reaches the data. " +
+        `Restore the file to its recorded text, saved under "${entry.tag}" in ` +
+        ".harness/applied_migrations.json. " +
+        "Put the change in a new migration from `web_artifacts.new_migration`.",
+    );
+  }
+}
+
+async function recordAppliedMigrations(
+  client: Client,
+  entries: JournalEntry[],
+  appliedBefore: number,
+  applied: AppliedMigrations,
+): Promise<void> {
+  const lastApplied = await lastAppliedTimestamp(client);
+  const record: AppliedMigrations = {};
+  for (const entry of entries) {
+    if (entry.when > lastApplied) continue;
+    const kept = entry.when <= appliedBefore ? applied[entry.tag] : undefined;
+    record[entry.tag] = kept ?? (await readMigration(entry.tag));
+  }
+  await mkdir(dirname(migrationPaths.appliedRecord), { recursive: true });
+  await writeFile(
+    migrationPaths.appliedRecord,
+    JSON.stringify(record, null, 2) + "\n",
+    "utf8",
+  );
+}
+
 async function main(): Promise<number> {
   const client = createClient({ url: `file:${dbPath}` });
   await client.execute("PRAGMA journal_mode = WAL");
   await client.execute("PRAGMA foreign_keys = ON");
   const db = drizzle(client);
 
+  const migratesDurable =
+    resolve(migrationPaths.db) === resolve(migrationPaths.durableDb);
+
   try {
-    const normalized = await validateMigrations(client);
+    const entries = await readJournalEntries(join(drizzleDir, "meta", "_journal.json"));
+    const lastApplied = await lastAppliedTimestamp(client);
+    const durableApplied = migratesDurable ? lastApplied : await durableLastApplied();
+    const applied = await readAppliedMigrations();
+    await refuseEditedAppliedMigrations(entries, durableApplied, applied);
+    const normalized = await validateMigrations(entries, lastApplied);
     await migrate(db, { migrationsFolder: drizzleDir });
+    if (migratesDurable) {
+      await recordAppliedMigrations(client, entries, lastApplied, applied);
+    }
     // `normalized` lists any pending migrations the auto-fix rewrote; the
     // daemon-side runner (migrations.rs) logs it when non-empty.
     process.stdout.write(JSON.stringify({ ok: true, normalized }) + "\n");

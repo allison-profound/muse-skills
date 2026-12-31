@@ -75,20 +75,6 @@ actions:
         label: Manage meetings, action items and sharing
         approval_policy: fresh_consent_only
 consent_screen:
-  bullets:
-  - icon: data_types
-    title: Connect to Circleback
-    text: Work with your Circleback meeting notes and action items.
-  - icon: info
-    title: You choose what Muse can do
-    text: Muse can read information for your tasks. It will ask each time before making changes or running
-      other actions. Disconnect at any time in Settings.
-  - icon: caution
-    title: Keep an eye on things
-    text: Muse may take unexpected actions. Monitor it carefully.
-  footer_paragraphs:
-  - text: "The info used for your tasks is part of your interactions with Muse, which we may use to improve AI at Meta. You can manage this in Settings. [Learn more](https://muse.ai/privacy)"
-    variants:
-      european_region:
-        omit: true
-  - Muse will exchange info with Circleback. To learn more, view their [terms](https://circleback.ai/terms) and [privacy policy](https://circleback.ai/privacy).
+  access_summary: Work with your Circleback meeting notes and action items.
+  terms_url: https://circleback.ai/terms
+  privacy_url: https://circleback.ai/privacy
