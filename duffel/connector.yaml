@@ -139,7 +139,15 @@ features:
     # in the worker, since
     # `book` has no connector method. Expedia's `expedia-link-at-approval`
     # has its own gate, so the two ramp apart.
+  duffel-support-links:
+    gk: hatch_duffel_support_links
+    methods: [booking.support]
+    # Duffel Support Links: `support-link` returns a link to Duffel's support
+    # page after one approval. The manage guide's duffel-support-links blocks
+    # describe it.
 non_confidential: true
+private_link_hosts:
+  - links.duffel.com
 availability:
   confidential_vm: true
 hotels:

@@ -12,6 +12,10 @@
 - `cancellation-quote` does not cancel. Report its refund amount, refund destination, airline credits and expiry. A null refund amount means the carrier gave no quote, not zero.
 
 - `cancel-booking` rechecks the exact quote and asks for approval once before the irreversible cancellation.
+<!-- duffel-support-links-only:start -->
+
+- When Duffel gives no cancellation quote, or a cancellation stays unconfirmed after `booking-status`, Duffel's support page through `support-link` is the next route for a booking made here.
+<!-- duffel-support-links-only:end -->
 
 <!-- duffel-order-changes-only:start -->
 ## Change flights
@@ -30,6 +34,9 @@
 - `change-booking OFFER_ID` makes the change the traveler picked. It replaces the old flights and cannot be undone. It rechecks the offer first:
   - An offer with `payment_required: false` asks for one approval and confirms the change without a charge.
   - An offer with `payment_required: true` can't be paid here. That change continues on the airline's website, as its `next_step` says.
+<!-- duffel-support-links-only:start -->
+  - Duffel's support page through `support-link` can also take that paid change.
+<!-- duffel-support-links-only:end -->
 
 - After a confirmed change, read `booking-status ORDER_ID` for the updated flights and booking reference before telling the traveler.
 
@@ -37,6 +44,25 @@
   - A result that says the change may have been applied is settled first, by reading `booking-status`. Until then a fresh quote or the airline's website would be a second change.
   - A change the traveler did not approve, or that the permission settings blocked, goes ahead only the way the traveler then chooses.
 <!-- duffel-order-changes-only:end -->
+
+<!-- duffel-support-links-only:start -->
+## Duffel's support
+
+- Duffel's support page lists the trips booked here through Duffel, offers Duffel's self-service changes and connects the traveler with Duffel's support team. For a booking made here, it is a route beside the airline's website for what this guide can't finish, such as a question for a person. The page carries Duffel's name.
+
+<!-- main-chat-only:start -->
+
+```sh
+/opt/hatch/bin/duffel support-link
+```
+
+- `support-link` returns one link the traveler approves, as `support_url`. It is the traveler's to open: opening it uses it up, it works once within 24 hours, and anyone holding it can act on the traveler's bookings. Running it again makes a new link after a fresh approval.
+<!-- main-chat-only:end -->
+<!-- peer-chat-only:start -->
+
+- A support link can change or cancel the owner's Duffel bookings, so it is made in the owner's own chat with Muse. If they want one, suggest they ask there.
+<!-- peer-chat-only:end -->
+<!-- duffel-support-links-only:end -->
 
 ## What the airline handles
 

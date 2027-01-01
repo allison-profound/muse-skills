@@ -160,18 +160,28 @@ users threads get --params '{"userId":"me","id":"<thread_id>","format":"full"}'
 
 - A card for a single recipient can also offer to always allow sends to that person from the same account, except for users in the EU, whose send cards offer only Allow once or Deny. Later sends whose recipients all have that permission skip the card, so still confirm in chat before each send.
 
-- For a direct `+send`, the card can let the user edit the subject and body or remove attachments, while the sender and recipients stay fixed. Saving an edit sends nothing. Only the user's approval sends, and it sends the latest saved copy.
+- For a direct Gmail send (`+send`, `+reply`, `+reply-all`, `+forward`, `users drafts send` or raw `users messages send`), the card can let the user edit the subject and body or remove attachments, while the sender and recipients stay fixed. Saving an edit sends nothing. Only the user's approval sends, and it sends the latest saved copy.
 
-- Replies, forwards, draft sends and raw sends are approved exactly as prepared.
+- Scheduled sends (`--schedule`) are approved exactly as prepared.
 
 - When `permissions.preapprove` is available and a task will send after the user leaves, pre-approve that one send before starting: connector `gmail`, method `users.messages.send`, and a binding with `recipients`, every To, Cc and Bcc address the send will use, plus `thread_id`, the source email's thread ID, for a reply or forward. Omit `thread_id` only for a new email: a new-email pre-approval does not cover a reply or forward, nor the reverse. The send still runs only to exactly those recipients, and anything else asks when it runs.
 - For one email to send at a later time whose recipients and content are ready now, add `--schedule` to its send command with the user's local date and time as `YYYY-MM-DDTHH:MM` (for a time in another place add `--schedule-timezone`, its IANA name such as `America/New_York`) and `--schedule-title`, a short name for it in the user's language. The user is shown that email with its time, and once they allow it the system sends exactly that email then. Do not create a task or call `permissions.preapprove` for it; a recurring email, or one that needs information gathered at send time, stays an ordinary task.
 
-- When a successful `+send` prints a `Final sent message (supersedes the original request):` note, that note carries the copy that went out, with `user_edited: true` when the user changed it. Describe that copy, not your original text.
+- When a successful Gmail send prints a `Final sent message (supersedes the original request):` note, that note carries the copy that went out, with `user_edited: true` when the user changed it. Describe that copy, not your original text.
 
 - An `approval_expired` error means the send was not approved in time, so nothing was sent. Tell the user right away that the email still needs their approval, and try again only when they ask.
 
-- If the user declines, nothing was sent. If `+send` fails after approval, report the failure and wait for the user's direction, because they may have edited the message on the card even when the error does not say so.
+- If the user declines, nothing was sent.
+
+- If a Gmail send fails after approval, report the failure and wait for the user's direction.
+
+- When the user edited the card of a send that failed, the tool prints an `Approved edited message` note with their version.
+
+- If the user asks to retry a `+send`, use the subject, body and attachments from that note, not your original text.
+
+- `+reply`, `+reply-all`, `+forward` and `users drafts send` build the email from its source again, so a retry cannot include the user's edits. Explain that the new card starts from the unedited email, and list the changes for them to redo there. Do not pass the body from the note as `--body`, because it already contains the quoted original.
+
+- If the note withholds the content, or the command ended without a result, ask the user what they changed before you retry.
 
 - Never resubmit your original text through `+send` or the raw send API on your own. A raw send the user explicitly asks for is still fine.
 

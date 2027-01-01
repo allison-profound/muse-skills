@@ -64,6 +64,13 @@ actions:
         label: Cancel a hotel booking
         approval_policy: fresh_consent_only
         approval_phrase: cancel this hotel booking with Duffel
+      # Each support link is approved on its own: whoever holds it can change
+      # or cancel the traveler's Duffel bookings on Duffel's support page.
+      booking.support:
+        label: Open Duffel's support page for your bookings
+        approval_policy: fresh_consent_always
+        approval_phrase: open Duffel's support page for your bookings
+        refuses_chat_workers: true
 commands:
   search: flight.quote
   seat-options: flight.read
@@ -102,6 +109,9 @@ commands:
   travelers: traveler.read
   # Reads only Duffel's rollout gate; touches no Duffel data.
   status: null
+  # Asks Duffel for a one-time link to its support page. Whoever holds the
+  # link can change or cancel the traveler's Duffel bookings.
+  support-link: booking.support
 purchase_commands:
   book:
     payment: wallet
@@ -138,6 +148,7 @@ cli_subcommands:
   - traveler-request
   - travelers
   - status
+  - support-link
 # The CLI's hidden spellings of these commands, which agents write in place of
 # the documented ones.
 cli_subcommand_aliases:
