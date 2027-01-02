@@ -9,13 +9,19 @@
 
 - `booking-status ORDER_ID` looks up a booking. Without the ID, `booking-status` lists bookings, and matching the trip's dates, route and total identifies the right one before sharing a confirmation number. It checks up to 25 bookings made here, so the list may be incomplete.
 
+- Before offering to cancel or change a booking, run `booking-status ORDER_ID` and look for `actions_not_available`. It says what Duffel can't do with the booking.
+
 - `cancellation-quote` does not cancel. Report its refund amount, refund destination, airline credits and expiry. A null refund amount means the carrier gave no quote, not zero.
 
 - `cancel-booking` rechecks the exact quote and asks for approval once before the irreversible cancellation.
+
+## When Duffel can't cancel or change a booking
 <!-- duffel-support-links-only:start -->
 
-- When Duffel gives no cancellation quote, or a cancellation stays unconfirmed after `booking-status`, Duffel's support page through `support-link` is the next route for a booking made here.
+- Offer Duffel's support page first, as "Duffel's support" below describes. It is also the next route when Duffel gives no cancellation quote for another reason, or a cancellation stays unconfirmed after `booking-status`.
 <!-- duffel-support-links-only:end -->
+
+- Offer to try the airline's website with `browser.browse`, using the booking reference. Say first that an airline may send a booking made through an agency back to the agency. If it does, stop and tell the traveler.
 
 <!-- duffel-order-changes-only:start -->
 ## Change flights
@@ -27,16 +33,13 @@
 
 - Try Duffel first for a booking made here when the traveler wants different dates or times on the same route or a nearby one. It is quicker and more reliable than the airline's website.
 
-- `change-quote` changes nothing. Pass one `--remove-slice` for each flight that changes, using the `data.slices[].id` from `booking-status ORDER_ID`, and one `--add ORIGIN,DESTINATION,YYYY-MM-DD` for each replacement. Leave out `--cabin-class` to keep the booking's cabin; `change-quote` refuses another cabin, and a cabin change goes to the airline's website. The other slices stay as booked.
+- `change-quote` changes nothing. Pass one `--remove-slice` for each flight that changes, using the `data.slices[].id` from `booking-status ORDER_ID`, and one `--add ORIGIN,DESTINATION,YYYY-MM-DD` for each replacement. Leave out `--cabin-class` to keep the booking's cabin; `change-quote` refuses another cabin. The other slices stay as booked.
 
 - Each offer has its change total (negative is a refund), the airline penalty, where a refund goes, its expiry and its new flights. Show the options with those facts.
 
 - `change-booking OFFER_ID` makes the change the traveler picked. It replaces the old flights and cannot be undone. It rechecks the offer first:
   - An offer with `payment_required: false` asks for one approval and confirms the change without a charge.
-  - An offer with `payment_required: true` can't be paid here. That change continues on the airline's website, as its `next_step` says.
-<!-- duffel-support-links-only:start -->
-  - Duffel's support page through `support-link` can also take that paid change.
-<!-- duffel-support-links-only:end -->
+  - An offer with `payment_required: true` can't be paid here, and its `next_step` says where that change goes.
 
 - After a confirmed change, read `booking-status ORDER_ID` for the updated flights and booking reference before telling the traveler.
 

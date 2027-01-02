@@ -141,7 +141,7 @@ mkdir -p ~/{writable_workspace}/travel/duffel
 - A hand-off to the airline's website through `browser.browse` carries the itinerary, the fare and the traveler names, with a `traveler://<id>` reference for each saved traveler so the runtime hands the task their saved details, as [browser booking](/opt/muse/assets/booking/references/browser-booking.md) describes. Write no passport, traveler-security, redress or loyalty number in the task text yourself. A traveler whose details are not saved yet saves them in the secure traveler card first, which the hand-off then carries, or enters them on the airline's own form during a takeover when the site asks.
 <!-- traveler-profiles-only:end -->
 
-- `enumeration.incomplete: true` means the booking list may omit bookings. Present readable bookings and state that the list is incomplete; an empty incomplete list does not mean there are no bookings. When `enumeration.failed_team_records` is nonzero, manage affected bookings with the airline using `browser.browse`.
+- `enumeration.incomplete: true` means the booking list may omit bookings. Present readable bookings and state that the list is incomplete; an empty incomplete list does not mean there are no bookings.
 
 - For other errors, an unchanged failed search fails the same way again, even when its response says `retriable: true`, so a changed query or another source is the next step.
 

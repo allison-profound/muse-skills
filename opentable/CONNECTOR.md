@@ -47,7 +47,19 @@
 
 - Before running `book-reservation`, write one short line naming the restaurant, local date and time and party size, and end it with this sentence word for word: By booking through OpenTable, you agree to the OpenTable [Terms of Use](https://www.opentable.com/legal/terms-and-conditions) and [Privacy Policy](https://www.opentable.com/legal/privacy-policy). Then run the command in the same turn without waiting for a reply, since the line is not a confirmation request. Do not paraphrase the sentence or ask the user to agree separately. Changes and cancellations do not need it.
 
-- For an experience, find it with `list-experiences --rid RID`, check times with `search-availability --include-experiences true`, and book with `--experience-json` containing the experience `id` and `version`.
+- For an experience, find it with `list-experiences --rid RID`, check times with `search-availability --include-experiences true`, and book with this `--experience-json`, the same in every command:
+
+  ```json
+  {"id": EXPERIENCE_ID, "version": VERSION, "party_size_per_price_type": [{"id": PRICE_ID, "count": GUESTS}], "add_ons": [{"item_id": "ITEM_ID", "quantity": 1}]}
+  ```
+
+  - `EXPERIENCE_ID` is the listed `experience_id`.
+  - `party_size_per_price_type` says how many guests take each price. Send it when `priceType` is `PER_PERSON`, with counts that add up to the party size.
+  - Otherwise leave it out. A `PER_PARTY` price doesn't depend on the guests.
+  - `PRICE_ID` is a `priceId` in `price_info.prices`.
+  - `ITEM_ID` is an item's `id` in `add_ons.groups`.
+  - Leave out `add_ons` when the user chose none.
+  - Send no other field.
 
 - `booking-policies`, `cancellation-policies`, `availability-metadata` and `delete-slot-lock` cover policies, seating areas and releasing a stuck slot lock. Read `opentable COMMAND --help` for their flags.
 
